@@ -9,7 +9,7 @@
 | Pronouns | she / her | he / him |
 | Job at the studio | **Modeler** | **Rigger and animator** |
 | Colour | **Blender orange `#E87D0D`** | **Blender blue `#265787`** (rim/glow `#4D8FD6` so he reads against the dark viewport) |
-| Inside Blender | A low-poly **mesh**: heavy, solid, casts a shadow, sinks into the node layer; Extrude and Move | An **armature**: light, jumps high, no shadow, invisible to the render camera; Draw Curve and Constrain |
+| Inside Blender | A low-poly **mesh**: heavy (presses weight pins), casts a shadow, shows up in renders. Holds the modeling tools (Grab, Scale, Extrude) and Grab in later departments | An **armature**: light, jumps high, casts no shadow, never renders. Holds Rotate (bones, controls, lamps, camera) and Insert Keyframe |
 
 Both colours come from the official Blender logo palette (orange PMS 716 `#E87D0D`, blue PMS 647 `#265787`, see [blender.org/about/logo](https://www.blender.org/about/logo/)). They are used only as character colours; the game never uses the Blender logo itself.
 

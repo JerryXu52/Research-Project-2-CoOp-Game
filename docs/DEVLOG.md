@@ -15,6 +15,11 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-29: Docs for the rebuild (v0.15.0)
+**Did:** rewrote the game design and level design to match the rebuilt game (nothing from the old approach is described as current any more), refreshed both READMEs and the character abilities, and created GitHub Releases for v0.10.0 to v0.15.0.
+
+**Next:** hand-playtest all five departments, pick the character look, then model Polly, Rick, the cat, the bowl and the can.
+
 ## 2026-11-29: Rebuild step 5: Rendering (v0.14.0)
 **Did:**
 - Built Rendering around Blender camera concepts: the clip range, the camera frame, and the final F12 render.

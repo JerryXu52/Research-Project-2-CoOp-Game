@@ -19,6 +19,12 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.15.0, 2026-11-29: Docs for the rebuilt game
+- `docs/GAME_DESIGN.md` v4 (+zh-CN) describes the new logic: the department hand-off, modal tools, deliverables and publishing, the characters' mesh/armature traits, fairness and difficulty, the camera, the interface, the look per department, the clock and a code map.
+- `docs/LEVEL_DESIGN.md` v2 (+zh-CN) covers all 15 rooms as built: goal, solution and why only co-op works.
+- READMEs (EN + zh-CN): the game, controls (undo, reopen), how to run and build, 25 tests, the new layout and the version table.
+- `docs/CHARACTERS.md`: in-Blender abilities updated to the new traits.
+
 ## v0.14.0, 2026-11-29: Rebuild step 5: Rendering department (all five departments playable)
 - **Department 5, Rendering:** only what the render sees is real. Clipped or out-of-frame geometry is culled into ghosts. Polly holds Grab (camera dolly, clip slider, props) and Rick holds Rotate (camera pan, clip dial). Polly is a mesh and shows up in renders; Rick never does. Deliverable: two test renders plus the final frame.
   - **Clip Range:** only geometry inside a 5 m clip window exists. Polly's slider walks the window forward under Rick; then Rick's dial walks it under Polly (the last control moved wins).

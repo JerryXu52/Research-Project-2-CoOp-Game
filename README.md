@@ -10,78 +10,71 @@
 >
 > **Current version:** see [Releases](../../releases) and [CHANGELOG.md](CHANGELOG.md). **Dev log:** [docs/DEVLOG.md](docs/DEVLOG.md). All work happens on `main`; every version is tagged and can be restored (see the changelog).
 
-## Current direction
-A **3D, two-player local co-op puzzle-platformer** seen from a **fixed high angle, close to isometric**. It draws on two references:
+## The game
+A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from a high-angle shared camera.
 
-- ***Pode***: two characters with opposite natures who **transform the environment for each other** (symbiotic co-op). Each room is a self-contained **diorama** whose layout is the whole puzzle. The camera moves smoothly between rooms, and there are **no UI prompts**, only visual cues.
-- ***River Tails: Stronger Together***: a **fixed, high-angle tracking camera**, **complementary traits and sizes**, and a **two-layer space above and below water**. One character fears water while the other can reach and trigger things underwater.
+**Polly** (she, the studio's modeler) and **Rick** (he, rigger and animator) are making a TV commercial in **Blender** for **MEOW-MUNCH**, a fictional cat food brand. Its star is a small dark grey cat with yellow-amber eyes, inspired by the cat in *Flow*. The night before the deadline, Blender freezes and pulls them into the file. To get out, they have to finish the commercial from the inside, one department at a time: **Modeling → Rigging → Animation → Lighting → Rendering**. There's no villain, only the **deadline**: if a department's time runs out, Blender closes without saving and that department starts over.
 
-We're studying how these games are built, not copying their content. Characters, levels and story are our own.
+**Core logic, the department hand-off:**
+- Whoever owns the department holds its tools, which are Blender's modal operations: select, drive it live with the stick, then confirm or cancel.
+- While operating you stand still and can't operate what you stand on. The other artist has to move through the scene as it's being built.
+- Every room adds a piece of the department's **deliverable** (a ghost shows the target). A level is **published** only when the deliverable is complete and both artists are on the publish pad.
 
-## Story and world
-**Polly** (she, the studio's modeler) and **Rick** (he, rigger and animator) are making a TV commercial in **Blender** for **MEOW-MUNCH**, a fictional cat food brand. Its star is a small dark grey cat with yellow-amber eyes, inspired by the cat in *Flow*. The night before the client's deadline, Blender freezes and pulls them into the file. To get out, they have to take the unfinished shot through the whole production pipeline from the inside: **Modeling → Rigging → Animation → Lighting → Rendering**, one level per stage. When the final frame renders, it becomes the door home.
+| | **Polly**: a mesh (Blender orange) | **Rick**: an armature (Blender blue) |
+|---|---|---|
+| Body | heavy, ~1.25 m jump | light, ~2.4 m jump |
+| Weight | presses weight pins | too light |
+| Light | casts a shadow | casts no shadow |
+| Render | shows up in renders | never renders |
 
-There's no villain, only the **deadline**. If it arrives before they escape, the file closes unsaved, and they and the whole world inside it are gone. Puzzle rooms are untimed, and each level ends with a "deadline run" ahead of a purge wall.
+| # | Department | Polly holds | Rick holds | Deliverable | Rooms |
+|---|---|---|---|---|---|
+| 1 | Modeling | Grab, Scale, Extrude | (traverses) | cat blockout | Head · Body · Tail |
+| 2 | Rigging | (her weight) | Rotate bones / controls | cat rig | Spine · Leg · Tail |
+| 3 | Animation | Grab (pose) | Insert Keyframe | walk motions | Two Keys · Lift and Paw · Relay |
+| 4 | Lighting | Grab (slide lamps) | Rotate (aim lamps) | lit shot | Key Light · Exposure · Three-Point |
+| 5 | Rendering | Grab (dolly, clip, props) | Rotate (pan, clip dial) | final frame | Clip Range · Frustum · Final Frame |
 
-Inside Blender, **Polly** becomes a heavy low-poly **mesh** (solid, casts shadows, sinks into the node layer, extrudes and moves blocks). **Rick** becomes a weightless **armature** (jumps high, draws curves, drives constraints, casts no shadow, invisible in the render). A mesh can't move without an armature, and an armature can't be seen without a mesh, so every room needs both. In the finale they bind into one character.
-
-The look and UI follow **Blender's default dark theme**: a grey viewport with red and green grid axes, Blender orange `#E87D0D` for Polly and Blender blue `#265787` for Rick, a splash-screen title, workspace tabs as the level select, a status bar with the deadline clock, and a pie-menu pause.
-
-The full design (characters, palette and UI, global rules, the deadline, all five levels, progression, and how it maps onto the current code) is in **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)**. The **final level design** (prologue, five levels of four rooms each, epilogue, a style concept per level) is in **[docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md)**. Character sheets, the three look options and the MEOW-MUNCH logo are in **[docs/CHARACTERS.md](docs/CHARACTERS.md)**. Reference images and credits are in [docs/references](docs/references/README.md).
+- Full design: **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)**.
+- Every room and its solution: **[docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md)**.
+- Characters, the cat and the MEOW-MUNCH logo: **[docs/CHARACTERS.md](docs/CHARACTERS.md)**.
+- Reference images and credits: [docs/references](docs/references/README.md).
 
 ![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 
-## The playable demo (3 levels, greybox, Blender look)
-The demo is a greybox of the core mechanics, re-skinned in the Blender palette with Polly and Rick. Its rooms will be rebuilt into the five pipeline levels.
-
-| | **Polly** (P1, Blender orange) | **Rick** (P2, Blender blue) |
-|---|---|---|
-| Body | Heavy orange mesh, slow, small hop (~0.9 m) | Light blue armature with a control circle, fast, high jump (~2 m) |
-| Node fluid (teal pools) | Sinks and walks along the bottom | Can't touch it (reverts to the room's autosave) |
-| Ability (Act) | Orange tool icons: extrude pillars, plug in node sockets that raise bridges and the fluid level | Blue tool icons: draw a curve up a wall |
-| Other | Moves blocks (red/blue move gizmo); weighs down heavy plates | Too light for heavy plates |
-
-Both can climb curves. A tool icon on the ground **lights up only when the character who can use it is standing close**; that's the only prompt the game gives. Yellow node cables show what each switch drives. The level select (workspace tabs) is in the header, and autosave and "Saved" reports appear in the status bar. The cat and a MEOW-MUNCH can wait by each exit as placeholders.
-
-| Level | Rooms | What it teaches |
-|---|---|---|
-| 1. The Blockout | Ledge → Shelf | Rick jumps where Polly can't; Rick draws a curve so Polly can climb; Polly extrudes a pillar under Rick. |
-| 2. Node Pools | Pool → Basin | The node layer: Polly sinks into the fluid and plugs in a socket that raises a bridge, climbs out by steps, then raises the fluid so the floating nodes lift for Rick. |
-| 3. Mesh and Armature | Ford → Gate → Shelf | Everything combined: move a block into the pool as a stepping stone, hold a heavy plate, draw a curve over a wall, then a pillar plus a curve to the final shelf. |
-
-Each room is a diorama with its own camera framing and is also the autosave point.
-
 ### Controls
-| | Move | Jump | Act |
+| | Move | Jump / cancel | Act (select, confirm, use) |
 |---|---|---|---|
 | Polly (P1) | WASD | Space | E |
 | Rick (P2) | Arrow keys | Right Shift | Enter |
 | Gamepad (order = player) | Left stick / D-pad | South (A / Cross) | West (X / Square) |
 
-`R` restarts the level, `N` skips to the next one, and holding `Tab` shows the controls.
+- **Ctrl+Z**, **Backspace** or the pad's **View** button: undo to the last autosave.
+- **R**: reopen the file (restart the department).
+- **Shift+N**: skip the department (debug).
 
 ### Running it
 1. Open the project in Unity `6000.3.29f1`.
-2. Open `Assets/Game/Scenes/Level01_Blockout.unity` and press Play. Levels advance automatically when both players reach the exit frame.
-3. To regenerate the levels after changing mechanics, use the menu **Co-op 3D → Build Demo Levels**. Levels are built from code in `Assets/Game/Scripts/Editor/PuzzleLevelBuilder.cs`, so layouts are easy to tweak and review in diffs.
+2. Open `Assets/Pipeline/Scenes/1_Modeling.unity` and press Play. Publishing a department loads the next one, and publishing Rendering delivers the commercial.
+3. Scenes are generated from code. After changing anything in `Assets/Pipeline/Scripts/Editor/Factory.cs` or `Kit.cs`, run **Pipeline ▸ Build Departments**.
 
 ### Tests
-`Assets/Game/Tests/PlayMode/DemoLevelTests.cs` holds play-mode regression tests for every mechanic: each character's abilities and limits, curves, extruded pillars, sinking into and reverting from node fluid, sockets, rising fluid and floating nodes, push blocks, heavy plates and level completion. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 25 play-mode tests: each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline and publishing. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
-Assets/Game/
-  Scripts/            Coop3D.Runtime assembly
-    Player/           PlayerController (both characters, input, climbing, water, pushing)
-    Camera/           CoopCamera (per-room fixed framing, smooth transitions)
-    Level/            LevelManager (Blender-style header and status bar), Room, Goal, KillZone
-    Mechanisms/       AbilitySpot, VineGrowth, Climbable, WaterVolume, Floater,
-                      PushBlock, PressurePlate, PoweredMover, KinematicMover, Activatable
-    Theme/            BlenderTheme (the palette: Blender UI colours + Polly orange / Rick blue)
-    Editor/           PuzzleLevelBuilder (generates scenes and materials)
-  Tests/PlayMode/     DemoLevelTests
-  Scenes/, Materials/ generated by the builder
-Assets/_Legacy/OutOfFrame2D/   the first 2D prototype, kept for reference
+Assets/Pipeline/
+  Scripts/                Pipeline.Runtime assembly
+    Core/                 Avatar, Motion, Stage, Room, ShotCamera, Hud, Palette
+    Tools/                ToolBelt, Selectable, Grabbable, Scalable, Extrudable, Rotatable
+    World/                Slot, Switch, Visibility, WeightPlate, Constraint, Powered, PublishPad, Void
+    Animation/            Timeline, Animated, TimelineButton, KeyCheck
+    Lighting/             StageLamp, LitSurface, ShadowSensor, LightTarget
+    Rendering/            RenderCam, ClipWindow, FramedSurface, ReachZone, RenderShot
+    Editor/               Kit, Factory (builds the five department scenes)
+  Tests/                  Pipeline.Tests (play mode)
+  Scenes/, Materials/     generated by the factory
+docs/                     design, level design, characters, references, dev log
 ```
 
 ## Project history and rollback points
@@ -93,7 +86,8 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.2.0` | The original **"Out of Frame"** 2D prototype (the full proposal is in that version's README) |
 | `v0.3.0` | *Biped*-inspired 5-level greybox demo (superseded) |
 | `v0.4.0` | *Pode* / *River Tails*-inspired 3-level demo (Stone + Sprout) |
-| `v0.5.0`–`v0.7.0` | The pipeline story, Blender setting, characters and MEOW-MUNCH (design docs) |
+| `v0.5.0`–`v0.9.0` | The pipeline story, Blender setting, characters, MEOW-MUNCH and the first level design (docs; the demo was re-skinned in v0.8.0) |
+| `v0.10.0`–`v0.14.0` | **The rebuild from scratch**, one department per version: core + Modeling, Rigging, Animation, Lighting, Rendering |
 
 To look at an old version: `git switch --detach v0.4.0`. To start over from one: `git switch -c <new-branch> v0.4.0`. To undo `main` back to a version safely: `git revert --no-edit <version>..HEAD`.
 
@@ -118,11 +112,10 @@ We're both on **Unity 6.3 LTS, `6000.3.29f1`** (changeset `96d2fe17529c`). Openi
 The editor package **MCP for Unity** (used to drive the editor from Claude Code) is pinned to a fixed commit in `Packages/manifest.json`, so both machines resolve the same version.
 
 ## Next steps
-- Re-skin the demo as Level 1 (Modeling) and Level 2 (Rigging), then build Animation, Lighting and Rendering (build order in the design doc, section 7).
-- Decide the open story questions (design doc, section 8).
-- Replace the placeholder primitives with real models (Maya/Blender) and add animation.
-- Playtest the three rooms with classmates and tune jump heights, gaps and timings.
-- Title screen, level select, sound and a standalone build.
+- Hand-playtest all five departments with real controllers; tune deadlines, jump gaps, timeline speed and camera ranges.
+- Pick the character look (A, B or C in [docs/CHARACTERS.md](docs/CHARACTERS.md)) and name the cat.
+- Replace the placeholder primitives with real models (Blender/Maya): Polly, Rick, the cat, the bowl and the can.
+- Prologue/epilogue in the studio, a title screen, sound, and a standalone build.
 
 ## Tentative split
 - **Jerry:** player controllers, co-op mechanics, level building, game flow.
