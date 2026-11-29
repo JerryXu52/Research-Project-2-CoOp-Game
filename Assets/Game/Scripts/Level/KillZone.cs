@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Coop3D
 {
-    /// <summary>Falling into this sends players to the last checkpoint and crates back to their start.</summary>
+    /// <summary>Falling into this sends players back to the current room's spawn.</summary>
     [RequireComponent(typeof(Collider))]
     public class KillZone : MonoBehaviour
     {
@@ -11,9 +11,7 @@ namespace Coop3D
         void OnTriggerEnter(Collider other)
         {
             var p = TriggerUtil.Player(other);
-            if (p != null) { LevelManager.Instance?.RespawnPlayer(p); return; }
-            var crate = other.attachedRigidbody ? other.attachedRigidbody.GetComponent<Crate>() : null;
-            if (crate != null) crate.ResetToStart();
+            if (p != null) LevelManager.Instance?.RespawnPlayer(p);
         }
     }
 }

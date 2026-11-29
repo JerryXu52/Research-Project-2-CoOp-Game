@@ -45,3 +45,6 @@ crashlytics-build.properties
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Unity Test Runner temporary scenes
+/[Aa]ssets/InitTestScene*.unity*

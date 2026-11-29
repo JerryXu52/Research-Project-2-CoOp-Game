@@ -6,20 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Game/Scenes/Level01_FirstSteps.unity
-    guid: 5d06da63248d043e89648b364bb61b7a
+    path: Assets/Game/Scenes/Level01_TwoShapes.unity
+    guid: ad8fd9fbe999942448858a26d478eb51
   - enabled: 1
-    path: Assets/Game/Scenes/Level02_HoldTheLine.unity
-    guid: 982115db76a5d4a21b816b3b8e80ece7
+    path: Assets/Game/Scenes/Level02_Riverbed.unity
+    guid: 47c0b95f0171342e098818f6f63aa3cf
   - enabled: 1
-    path: Assets/Game/Scenes/Level03_Balance.unity
-    guid: 64a9e097b87374c6f8cbfea98cc4cb0c
-  - enabled: 1
-    path: Assets/Game/Scenes/Level04_YourColorMyColor.unity
-    guid: 3a0a1f4074ae7491794ef95127c28331
-  - enabled: 1
-    path: Assets/Game/Scenes/Level05_TheMachine.unity
-    guid: 977a533697aea4971919ab1b4faaa645
+    path: Assets/Game/Scenes/Level03_StoneAndStem.unity
+    guid: 7fd9757bf9b1940748b737d0989cba88
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

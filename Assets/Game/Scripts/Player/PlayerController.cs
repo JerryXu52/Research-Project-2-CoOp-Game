@@ -1,41 +1,51 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Coop3D
 {
     /// <summary>
-    /// Rigidbody-based 3D platformer controller for one local co-op player.
-    /// Movement is camera-relative, rides moving/tilting platforms, and slides off slopes
-    /// steeper than <see cref="maxSlope"/> (which is what makes balance planks dangerous).
-    /// P1: WASD + Space. P2: Arrow keys + Right Shift / Enter. Gamepads map by player index.
+    /// 3D co-op platformer controller with two complementary characters:
+    ///   Stone  - heavy, small hop, sinks and walks along riverbeds, pushes blocks, uses stone glyphs.
+    ///   Sprout - light, high jump, can't touch water, uses seed glyphs (grows vines).
+    /// Both can climb grown vines. Movement is camera-relative.
+    /// P1 (Stone): WASD move, Space jump, E act.  P2 (Sprout): Arrows move, Right Shift jump, Enter act.
+    /// Gamepads: left stick, South = jump, West = act (pad order = player order).
     /// </summary>
     [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
     public class PlayerController : MonoBehaviour
     {
+        public enum Character { Stone, Sprout }
         public enum KeyboardScheme { WASD, Arrows }
 
-        [Header("Player")]
-        [Tooltip("0 = player 1, 1 = player 2. Also selects which connected gamepad this player uses.")]
+        [Header("Identity")]
+        public Character character = Character.Stone;
+        [Tooltip("0 = player 1, 1 = player 2. Also selects which gamepad this player uses.")]
         public int playerIndex;
         public KeyboardScheme keyboardScheme = KeyboardScheme.WASD;
 
         [Header("Run")]
-        public float maxSpeed = 6f;
+        public float maxSpeed = 5f;
         public float groundAcceleration = 60f;
         public float groundDeceleration = 70f;
         public float airAcceleration = 25f;
         public float turnSpeed = 900f;
 
         [Header("Jump")]
-        public float jumpHeight = 1.6f;
+        public float jumpHeight = 1.0f;
         public float coyoteTime = 0.1f;
         public float jumpBuffer = 0.12f;
-        [Tooltip("Multiplier on Physics.gravity for this player.")]
         public float gravityMultiplier = 2.2f;
-        [Tooltip("Extra gravity multiplier while falling.")]
         public float fallMultiplier = 1.5f;
         [Range(0f, 1f)] public float jumpCutMultiplier = 0.5f;
         public float maxFallSpeed = 25f;
+
+        [Header("Water")]
+        [Tooltip("Stone: speed multiplier on the riverbed. Sprout ignores this (water respawns it).")]
+        public float underwaterSpeedMultiplier = 0.65f;
+
+        [Header("Climbing")]
+        public float climbSpeed = 2.6f;
 
         [Header("Leash")]
         [Tooltip("Set by CoopCamera. Steering further than leashDistance from this partner is blocked.")]
@@ -43,31 +53,36 @@ namespace Coop3D
         public float leashDistance = 16f;
 
         [Header("Ground")]
-        [Tooltip("Steeper surfaces than this (degrees) can't be stood on; you slide.")]
-        public float maxSlope = 30f;
+        public float maxSlope = 40f;
         public float groundCheckDistance = 0.12f;
         public LayerMask groundMask = ~0;
 
         public bool IsGrounded { get; private set; }
+        public bool IsClimbing { get; private set; }
+        public bool IsSubmerged { get; private set; }
         public Vector3 GroundVelocity { get; private set; }
         public Rigidbody Body => _rb;
+        public Collider Collider => _col;
+        public bool CanPush => character == Character.Stone;
+        public bool SinksInWater => character == Character.Stone;
 
         /// <summary>Drives this player without devices (automated play-tests, cutscenes). Null = read devices.</summary>
         public Vector2? ScriptedMove { get; set; }
-        /// <summary>Scripted jump button, treated as held while true.</summary>
         public bool ScriptedJump { get; set; }
-        bool _scriptedJumpPrev;
-        public Collider Collider => _col;
+        public bool ScriptedAct { get; set; }
 
         Rigidbody _rb;
         CapsuleCollider _col;
         Vector2 _move;
         float _lastJumpPressed = float.NegativeInfinity;
         float _lastGrounded = float.NegativeInfinity;
-        bool _cutJump;
+        bool _cutJump, _actQueued, _scriptedJumpPrev, _scriptedActPrev;
+        float _drownCooldown;
         readonly RaycastHit[] _hits = new RaycastHit[8];
+        readonly List<Climbable> _climbables = new List<Climbable>();
 
         float Gravity => -Physics.gravity.y * gravityMultiplier;
+        public float HalfHeight => _col != null ? _col.height * 0.5f : 0.6f;
 
         void Awake()
         {
@@ -92,39 +107,41 @@ namespace Coop3D
             _move = ScriptedMove ?? ReadMove();
             if (JumpPressed() || (ScriptedJump && !_scriptedJumpPrev)) _lastJumpPressed = Time.time;
             if (JumpReleased() || (!ScriptedJump && _scriptedJumpPrev)) _cutJump = true;
+            if (ActPressed() || (ScriptedAct && !_scriptedActPrev)) _actQueued = true;
             _scriptedJumpPrev = ScriptedJump;
+            _scriptedActPrev = ScriptedAct;
         }
 
         void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime;
             CheckGround();
+            CheckWater();
             if (IsGrounded) _lastGrounded = Time.time;
 
+            if (_actQueued)
+            {
+                _actQueued = false;
+                AbilitySpot.TryUse(this);
+            }
+
+            Vector3 wish = WishDirection();
             Vector3 v = _rb.linearVelocity;
 
-            // Camera-relative desired direction on the ground plane.
-            Vector3 fwd = Vector3.forward, right = Vector3.right;
-            var cam = Camera.main;
-            if (cam != null)
+            // Climbing: push toward a grown vine to climb it.
+            var climb = ActiveClimbable();
+            IsClimbing = climb != null && Vector3.Dot(wish, -climb.Outward) > 0.3f;
+            if (IsClimbing)
             {
-                fwd = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized;
-                right = Vector3.ProjectOnPlane(cam.transform.right, Vector3.up).normalized;
+                Vector3 lateral = Vector3.ProjectOnPlane(wish, climb.Outward);
+                lateral.y = 0f;
+                v = Vector3.up * climbSpeed - climb.Outward * 1.5f + lateral * 1.5f;
+                _rb.linearVelocity = v;
+                Face(-climb.Outward, dt);
+                return;
             }
-            Vector3 wish = Vector3.ClampMagnitude(right * _move.x + fwd * _move.y, 1f);
 
-            // Leash: only limits steering, so platforms can still carry a player.
-            if (leashPartner != null)
-            {
-                Vector3 d = transform.position - leashPartner.transform.position;
-                d.y = 0f;
-                if (d.magnitude > leashDistance)
-                {
-                    Vector3 away = d.normalized;
-                    float outward = Vector3.Dot(wish, away);
-                    if (outward > 0f) wish -= away * outward;
-                }
-            }
+            float speed = maxSpeed * (IsSubmerged ? underwaterSpeedMultiplier : 1f);
 
             // Horizontal: accelerate relative to whatever we stand on, so platforms carry us.
             Vector3 groundH = IsGrounded ? new Vector3(GroundVelocity.x, 0f, GroundVelocity.z) : Vector3.zero;
@@ -132,11 +149,10 @@ namespace Coop3D
             float accel = IsGrounded
                 ? (wish.sqrMagnitude > 0.0001f ? groundAcceleration : groundDeceleration)
                 : airAcceleration;
-            relH = Vector3.MoveTowards(relH, wish * maxSpeed, accel * dt);
+            relH = Vector3.MoveTowards(relH, wish * speed, accel * dt);
             Vector3 h = relH + groundH;
             v.x = h.x; v.z = h.z;
 
-            // Jump with coyote time + input buffer.
             bool buffered = Time.time - _lastJumpPressed <= jumpBuffer;
             bool canJump = Time.time - _lastGrounded <= coyoteTime;
             if (buffered && canJump)
@@ -163,8 +179,56 @@ namespace Coop3D
 
             if (wish.sqrMagnitude > 0.01f)
             {
-                var face = Quaternion.LookRotation(wish, Vector3.up);
-                _rb.MoveRotation(Quaternion.RotateTowards(_rb.rotation, face, turnSpeed * dt));
+                Face(wish, dt);
+                if (CanPush && IsGrounded) TryPush(wish);
+            }
+        }
+
+        Vector3 WishDirection()
+        {
+            Vector3 fwd = Vector3.forward, right = Vector3.right;
+            var cam = Camera.main;
+            if (cam != null)
+            {
+                fwd = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized;
+                right = Vector3.ProjectOnPlane(cam.transform.right, Vector3.up).normalized;
+            }
+            Vector3 wish = Vector3.ClampMagnitude(right * _move.x + fwd * _move.y, 1f);
+
+            // Leash: only limits steering, so platforms can still carry a player.
+            if (leashPartner != null)
+            {
+                Vector3 d = transform.position - leashPartner.transform.position;
+                d.y = 0f;
+                if (d.magnitude > leashDistance)
+                {
+                    Vector3 away = d.normalized;
+                    float outward = Vector3.Dot(wish, away);
+                    if (outward > 0f) wish -= away * outward;
+                }
+            }
+            return wish;
+        }
+
+        void Face(Vector3 dir, float dt)
+        {
+            dir.y = 0f;
+            if (dir.sqrMagnitude < 0.0001f) return;
+            var face = Quaternion.LookRotation(dir, Vector3.up);
+            _rb.MoveRotation(Quaternion.RotateTowards(_rb.rotation, face, turnSpeed * dt));
+        }
+
+        void TryPush(Vector3 wish)
+        {
+            // Snap to the dominant world axis: blocks move on a grid.
+            Vector3 dir = Mathf.Abs(wish.x) > Mathf.Abs(wish.z)
+                ? new Vector3(Mathf.Sign(wish.x), 0f, 0f)
+                : new Vector3(0f, 0f, Mathf.Sign(wish.z));
+            Vector3 origin = transform.position + Vector3.down * (HalfHeight * 0.4f);
+            if (Physics.Raycast(origin, dir, out var hit, _col.radius + 0.3f, groundMask, QueryTriggerInteraction.Ignore))
+            {
+                var block = hit.collider.GetComponentInParent<PushBlock>();
+                if (block != null) block.Nudge(dir);
             }
         }
 
@@ -186,7 +250,7 @@ namespace Coop3D
             {
                 var hit = _hits[i];
                 if (hit.collider == _col || hit.distance <= 0f) continue;
-                if (hit.normal.y < minNormalY) continue; // too steep: slide
+                if (hit.normal.y < minNormalY) continue;
                 if (hit.distance >= best) continue;
 
                 Vector3 gv = SurfaceVelocity(hit);
@@ -198,6 +262,20 @@ namespace Coop3D
             }
         }
 
+        void CheckWater()
+        {
+            Vector3 feet = transform.position + Vector3.down * HalfHeight;
+            bool inWater = WaterVolume.TryGetSurface(feet, out float surface) && feet.y < surface - 0.1f;
+            IsSubmerged = inWater && SinksInWater;
+
+            _drownCooldown -= Time.fixedDeltaTime;
+            if (inWater && !SinksInWater && _drownCooldown <= 0f)
+            {
+                _drownCooldown = 0.5f;
+                if (LevelManager.Instance != null) LevelManager.Instance.RespawnPlayer(this);
+            }
+        }
+
         static Vector3 SurfaceVelocity(RaycastHit hit)
         {
             var mover = hit.collider.GetComponentInParent<KinematicMover>();
@@ -205,6 +283,29 @@ namespace Coop3D
             var rb = hit.rigidbody;
             if (rb != null && !rb.isKinematic) return rb.GetPointVelocity(hit.point);
             return Vector3.zero;
+        }
+
+        Climbable ActiveClimbable()
+        {
+            for (int i = _climbables.Count - 1; i >= 0; i--)
+            {
+                var c = _climbables[i];
+                if (c == null) { _climbables.RemoveAt(i); continue; }
+                if (c.IsClimbable) return c;
+            }
+            return null;
+        }
+
+        void OnTriggerEnter(Collider other)
+        {
+            var c = other.GetComponent<Climbable>();
+            if (c != null && !_climbables.Contains(c)) _climbables.Add(c);
+        }
+
+        void OnTriggerExit(Collider other)
+        {
+            var c = other.GetComponent<Climbable>();
+            if (c != null) _climbables.Remove(c);
         }
 
         public void Teleport(Vector3 position)
@@ -238,23 +339,27 @@ namespace Coop3D
             return Vector2.ClampMagnitude(m, 1f);
         }
 
-        bool JumpPressed() => Jump(k => k.wasPressedThisFrame, b => b.wasPressedThisFrame);
-        bool JumpReleased() => Jump(k => k.wasReleasedThisFrame, b => b.wasReleasedThisFrame);
-        bool JumpHeld() => Jump(k => k.isPressed, b => b.isPressed);
+        bool JumpPressed() => Button(true, k => k.wasPressedThisFrame, b => b.wasPressedThisFrame);
+        bool JumpReleased() => Button(true, k => k.wasReleasedThisFrame, b => b.wasReleasedThisFrame);
+        bool JumpHeld() => Button(true, k => k.isPressed, b => b.isPressed);
+        bool ActPressed() => Button(false, k => k.wasPressedThisFrame, b => b.wasPressedThisFrame);
 
-        bool Jump(System.Func<UnityEngine.InputSystem.Controls.KeyControl, bool> key,
-                  System.Func<UnityEngine.InputSystem.Controls.ButtonControl, bool> button)
+        bool Button(bool jump,
+                    System.Func<UnityEngine.InputSystem.Controls.KeyControl, bool> key,
+                    System.Func<UnityEngine.InputSystem.Controls.ButtonControl, bool> button)
         {
             var kb = Keyboard.current;
             bool k = false;
             if (kb != null)
             {
-                k = keyboardScheme == KeyboardScheme.WASD
-                    ? key(kb.spaceKey)
-                    : key(kb.rightShiftKey) || key(kb.enterKey) || key(kb.numpad0Key) || key(kb.numpadEnterKey);
+                if (keyboardScheme == KeyboardScheme.WASD)
+                    k = jump ? key(kb.spaceKey) : key(kb.eKey);
+                else
+                    k = jump ? key(kb.rightShiftKey) || key(kb.numpad0Key)
+                             : key(kb.enterKey) || key(kb.numpadEnterKey) || key(kb.slashKey);
             }
             var pad = Pad;
-            return k || (pad != null && button(pad.buttonSouth));
+            return k || (pad != null && button(jump ? pad.buttonSouth : pad.buttonWest));
         }
     }
 }

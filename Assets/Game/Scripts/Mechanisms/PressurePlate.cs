@@ -4,17 +4,17 @@ using UnityEngine;
 namespace Coop3D
 {
     /// <summary>
-    /// Trigger plate that powers its targets while enough bodies stand on it. Can be limited to one
-    /// player (colour-coded plates) and can accept crates. Cables (LineRenderers) to its targets
-    /// light up while pressed, so players can read what a plate does.
+    /// Trigger plate that powers its targets while enough bodies stand on it. A heavy plate only
+    /// reacts to Stone (or a push block). Cables (LineRenderers) to its targets light up while
+    /// pressed, so players can read what a plate does without any UI.
     /// </summary>
     [RequireComponent(typeof(Collider))]
     public class PressurePlate : MonoBehaviour
     {
         public Activatable[] targets;
-        [Tooltip("-1 = any player, 0 = only player 1, 1 = only player 2.")]
-        public int onlyPlayer = -1;
-        public bool acceptCrates = true;
+        [Tooltip("Heavy plates only react to Stone and push blocks.")]
+        public bool heavy;
+        public bool acceptBlocks = true;
         public int requiredBodies = 1;
 
         [Header("Feedback")]
@@ -58,10 +58,10 @@ namespace Coop3D
 
         bool Accepts(Rigidbody rb)
         {
-            if (rb == null || rb.isKinematic) return false;
+            if (rb == null) return false;
             var player = rb.GetComponent<PlayerController>();
-            if (player != null) return onlyPlayer < 0 || player.playerIndex == onlyPlayer;
-            return acceptCrates && onlyPlayer < 0 && rb.GetComponent<Crate>() != null;
+            if (player != null) return !heavy || player.character == PlayerController.Character.Stone;
+            return acceptBlocks && rb.GetComponent<PushBlock>() != null;
         }
 
         void Refresh()

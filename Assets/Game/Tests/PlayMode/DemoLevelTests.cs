@@ -7,22 +7,21 @@ using UnityEngine.TestTools;
 namespace Coop3D.Tests
 {
     /// <summary>
-    /// Play-mode regression tests for the demo levels. They load each scene and check that its
-    /// mechanics still work: movement, jumping, plates, gates, lifts, planks, coloured gates,
-    /// crates, the powered ferry and level completion. Players are driven through ScriptedMove/
-    /// ScriptedJump, or teleported where only the mechanism is under test.
+    /// Play-mode regression tests for the three demo levels: each character's abilities and limits,
+    /// vines, pillars, water (sinking, drowning, valves, rising water and floaters), push blocks,
+    /// heavy plates and level completion. Players are driven with ScriptedMove/Jump/Act, or
+    /// teleported when only a mechanism is under test.
     /// </summary>
     public class DemoLevelTests
     {
-        const string L1 = "Level01_FirstSteps";
-        const string L2 = "Level02_HoldTheLine";
-        const string L3 = "Level03_Balance";
-        const string L4 = "Level04_YourColorMyColor";
-        const string L5 = "Level05_TheMachine";
-        const float FeetToCenter = 0.85f;
+        const string L1 = "Level01_TwoShapes";
+        const string L2 = "Level02_Riverbed";
+        const string L3 = "Level03_StoneAndStem";
 
-        static PlayerController P(int i) => LevelManager.Instance.Players[i];
+        static PlayerController Stone => LevelManager.Instance.Players[0];
+        static PlayerController Sprout => LevelManager.Instance.Players[1];
         static T Find<T>(string name) where T : Component => GameObject.Find(name).GetComponent<T>();
+        static float Feet(PlayerController p) => p.transform.position.y - p.HalfHeight;
 
         static IEnumerator Load(string scene)
         {
@@ -30,18 +29,23 @@ namespace Coop3D.Tests
             yield return null;
             yield return new WaitForFixedUpdate();
             Assert.IsNotNull(LevelManager.Instance, $"{scene} has no LevelManager");
-            Assert.AreEqual(2, LevelManager.Instance.PlayerCount, $"{scene} should have two players");
+            Assert.AreEqual(PlayerController.Character.Stone, Stone.character);
+            Assert.AreEqual(PlayerController.Character.Sprout, Sprout.character);
         }
 
-        static void Put(PlayerController p, float x, float top, float z) => p.Teleport(new Vector3(x, top + FeetToCenter, z));
+        static void Put(PlayerController p, float x, float floorTop, float z) =>
+            p.Teleport(new Vector3(x, floorTop + p.HalfHeight + 0.02f, z));
 
-        static IEnumerator Run(PlayerController p, Vector2 dir, float seconds, float jumpAt = -1f)
+        /// <summary>Holds a direction for some seconds; optionally presses jump at a time or repeatedly.</summary>
+        static IEnumerator Run(PlayerController p, Vector2 dir, float seconds, float jumpAt = -1f, float jumpEvery = 0f)
         {
             p.ScriptedMove = dir;
             float t = 0f;
             while (t < seconds)
             {
-                p.ScriptedJump = jumpAt >= 0f && t >= jumpAt && t < jumpAt + 0.3f;
+                bool jump = jumpAt >= 0f && t >= jumpAt && t < jumpAt + 0.3f;
+                if (jumpEvery > 0f) jump |= Mathf.Repeat(t, jumpEvery) < jumpEvery * 0.5f;
+                p.ScriptedJump = jump;
                 yield return new WaitForFixedUpdate();
                 t += Time.fixedDeltaTime;
             }
@@ -49,201 +53,228 @@ namespace Coop3D.Tests
             p.ScriptedJump = false;
         }
 
+        static IEnumerator Act(PlayerController p)
+        {
+            p.ScriptedAct = true;
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            p.ScriptedAct = false;
+            yield return null;
+        }
+
         [TearDown]
         public void TearDown()
         {
             if (LevelManager.Instance == null) return;
-            foreach (var p in LevelManager.Instance.Players) { p.ScriptedMove = null; p.ScriptedJump = false; }
+            foreach (var p in LevelManager.Instance.Players)
+            {
+                p.ScriptedMove = null; p.ScriptedJump = false; p.ScriptedAct = false;
+            }
         }
 
-        // ---------------- Level 1 ----------------
+        // ---------------- Level 1: Two Shapes ----------------
 
         [UnityTest]
-        public IEnumerator L1_PlayersStartGroundedAndCanRun()
+        public IEnumerator L1_SproutJumpsTheLedge_StoneCannot()
         {
             yield return Load(L1);
+            Put(Sprout, -3f, 0f, 6.2f);
+            Put(Stone, -5.5f, 0f, 6.2f);
             yield return new WaitForSeconds(0.3f);
-            Assert.IsTrue(P(0).IsGrounded && P(1).IsGrounded, "players should start on the ground");
-            float z0 = P(0).transform.position.z;
-            yield return Run(P(0), Vector2.up, 0.8f);
-            Assert.Greater(P(0).transform.position.z - z0, 3f, "P1 should run forward (camera-relative +Z)");
+            Sprout.ScriptedMove = Vector2.up; Sprout.ScriptedJump = true;
+            yield return Run(Stone, Vector2.up, 1.2f, jumpAt: 0.05f);
+            Sprout.ScriptedMove = Vector2.zero; Sprout.ScriptedJump = false;
+            Assert.Greater(Feet(Sprout), 1.4f, "Sprout should jump up the 1.6 ledge");
+            Assert.Less(Feet(Stone), 0.5f, "Stone should not be able to jump the 1.6 ledge");
         }
 
         [UnityTest]
-        public IEnumerator L1_JumpClearsFirstGapAndStep()
+        public IEnumerator L1_SeedGrowsVineThatStoneClimbs()
         {
             yield return Load(L1);
-            Put(P(0), -1.5f, 0f, 2.5f);
-            Put(P(1), 1.5f, 0f, 2.5f);
-            yield return Run(P(0), Vector2.up, 1.6f, jumpAt: 0.3f);
-            var pos = P(0).transform.position;
-            Assert.Greater(pos.z, 7.5f, "should land on the island past the 2.5 gap");
-            Assert.Greater(pos.y, 0.5f, "should not have fallen");
-
-            Put(P(0), -1.5f, 0f, 13f);
-            Put(P(1), 1.5f, 0f, 12f);
-            yield return Run(P(0), Vector2.up, 1.2f, jumpAt: 0.15f);
-            Assert.Greater(P(0).transform.position.y, 1.2f + 0.6f, "should climb the 1.2 step");
-        }
-
-        [UnityTest]
-        public IEnumerator L1_GateNeedsBothPlates()
-        {
-            yield return Load(L1);
-            var gate = Find<PoweredMover>("Gate");
-            Put(P(0), -2.5f, 1.2f, 20f);
-            yield return new WaitForSeconds(0.6f);
-            Assert.IsFalse(gate.IsActive, "one plate must not open the gate");
-            Put(P(1), 2.5f, 1.2f, 20f);
+            VineGrowth vine = null;
+            foreach (var v in Object.FindObjectsByType<VineGrowth>(FindObjectsSortMode.None))
+                if (vine == null || Vector3.Distance(v.transform.position, new Vector3(3, 0, 8)) <
+                    Vector3.Distance(vine.transform.position, new Vector3(3, 0, 8))) vine = v;
+            Put(Sprout, -1f, 0f, 6.8f);
+            Put(Stone, 3f, 0f, 5.5f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Act(Stone); // wrong character: nothing happens
+            yield return new WaitForSeconds(0.2f);
+            Assert.IsFalse(vine.IsActive, "Stone must not be able to use a seed glyph");
+            Put(Sprout, 2.2f, 0f, 6.8f);
+            yield return Act(Sprout);
             yield return new WaitForSeconds(1.6f);
-            Assert.IsTrue(gate.IsActive, "both plates should open the gate");
-            Assert.Less(gate.transform.position.y, 1.2f, "gate should have sunk into the floor");
+            Assert.IsTrue(vine.IsActive);
+            yield return Run(Stone, Vector2.up, 2.5f);
+            Assert.Greater(Feet(Stone), 1.4f, "Stone should climb the vine onto the terrace");
+            Assert.Greater(Stone.transform.position.z, 8f);
         }
 
         [UnityTest]
-        public IEnumerator L1_GoalCompletesWithBothPlayers()
+        public IEnumerator L1_StoneRaisesPillarUnderSprout()
         {
             yield return Load(L1);
-            Put(P(0), -1f, 1.2f, 31.5f);
+            Put(Sprout, -3.5f, 1.62f, 26f);
+            Put(Stone, 0.5f, 1.6f, 23.5f);
             yield return new WaitForSeconds(0.4f);
-            Assert.IsFalse(LevelManager.Instance.IsComplete, "one player alone must not finish");
-            Put(P(1), 1f, 1.2f, 31.5f);
+            yield return Act(Stone);
+            yield return new WaitForSeconds(2.4f);
+            Assert.Greater(Feet(Sprout), 4.4f, "pillar should lift Sprout to the shelf height");
+            yield return Run(Sprout, Vector2.up, 0.6f);
+            Assert.Greater(Sprout.transform.position.z, 27.2f, "Sprout should step onto the shelf");
+            Assert.Greater(Feet(Sprout), 4.4f);
+        }
+
+        [UnityTest]
+        public IEnumerator L1_GoalNeedsBoth()
+        {
+            yield return Load(L1);
+            Put(Stone, -1f, 4.6f, 31f);
+            yield return new WaitForSeconds(0.4f);
+            Assert.IsFalse(LevelManager.Instance.IsComplete);
+            Put(Sprout, 1f, 4.6f, 31f);
             yield return new WaitForSeconds(0.4f);
             Assert.IsTrue(LevelManager.Instance.IsComplete);
         }
 
-        // ---------------- Level 2 ----------------
+        // ---------------- Level 2: Riverbed ----------------
 
         [UnityTest]
-        public IEnumerator L2_HeldPlateRaisesBridgeToCross()
+        public IEnumerator L2_StoneSinks_SproutRespawnsFromWater()
         {
             yield return Load(L2);
-            Put(P(0), -3.5f, 0f, 3f);
-            Put(P(1), 0f, 0f, 4.5f);
+            Put(Stone, -4f, 0.3f, 7.5f);
+            Put(Sprout, 2f, 0.3f, 7.5f);
             yield return new WaitForSeconds(1.2f);
-            Assert.IsTrue(Find<PoweredMover>("RisingBridge").IsActive);
-            yield return Run(P(1), Vector2.up, 1.8f);
-            Assert.Greater(P(1).transform.position.z, 14.5f, "P2 should walk across the raised bridge");
-            Assert.Greater(P(1).transform.position.y, 0.5f);
+            Assert.Less(Feet(Stone), -1.8f, "Stone should sink to the riverbed");
+            Assert.IsTrue(Stone.IsSubmerged);
+            Assert.Less(Sprout.transform.position.z, 4f, "Sprout should be sent back to the room spawn");
+            Assert.Greater(Feet(Sprout), -0.1f);
         }
 
         [UnityTest]
-        public IEnumerator L2_FerryCarriesPlayer()
+        public IEnumerator L2_UnderwaterValveRaisesLogBridge()
         {
             yield return Load(L2);
-            yield return new WaitUntil(() => GameObject.Find("Ferry").transform.position.z < 25.55f);
-            Put(P(0), 0f, 0f, 25.5f);
-            yield return new WaitForSeconds(4.6f); // pause 1 + travel 2.8 + margin
-            Assert.Greater(P(0).transform.position.z, 31f, "ferry should carry the player across");
-            Assert.Greater(P(0).transform.position.y, 0.5f);
+            var log = Find<PoweredMover>("LogBridge");
+            Put(Stone, -5f, -2f, 6.5f);
+            Put(Sprout, -2f, 0f, 3f);
+            yield return new WaitForSeconds(0.6f);
+            yield return Act(Stone);
+            yield return new WaitForSeconds(1.8f);
+            Assert.IsTrue(log.IsActive);
+            Assert.Greater(log.transform.position.y + 0.2f, -0.05f, "log top should be level with the banks");
+            yield return Run(Sprout, Vector2.up, 2f);
+            Assert.Greater(Sprout.transform.position.z, 11.2f, "Sprout should cross on the log");
+            Assert.Greater(Feet(Sprout), -0.1f);
         }
 
         [UnityTest]
-        public IEnumerator L2_LiftRaisesPartnerToLedge()
+        public IEnumerator L2_StoneClimbsStepsOutOfRiver()
         {
             yield return Load(L2);
-            Put(P(1), -3.5f, 0f, 40.5f);
-            Put(P(0), 3f, 0f, 36.5f);
-            yield return new WaitForSeconds(2.2f);
-            Assert.Greater(P(1).transform.position.y, 3.5f, "lift should raise P2");
-            yield return Run(P(1), Vector2.up, 0.8f);
-            Assert.Greater(P(1).transform.position.z, 42.3f, "P2 should step onto the ledge");
-            Assert.Greater(P(1).transform.position.y, 3.5f);
+            Put(Stone, 5.5f, -2f, 5.5f);
+            Put(Sprout, 3f, 0f, 3f);
+            yield return new WaitForSeconds(0.5f);
+            yield return Run(Stone, Vector2.up, 4f, jumpEvery: 0.6f);
+            Assert.Greater(Stone.transform.position.z, 11f, "Stone should reach the far bank");
+            Assert.Greater(Feet(Stone), -0.2f);
         }
 
-        // ---------------- Level 3 ----------------
+        [UnityTest]
+        public IEnumerator L2_SluiceRaisesWaterAndLilyPads()
+        {
+            yield return Load(L2);
+            var water = GameObject.Find("Water").GetComponent<WaterVolume>();
+            foreach (var w in Object.FindObjectsByType<WaterVolume>(FindObjectsSortMode.None))
+                if (w.raisedSurfaceY > w.surfaceY) water = w;
+            var pad = Object.FindAnyObjectByType<Floater>();
+            Put(Sprout, 0f, 0f, 20f);
+            Put(Stone, -4.5f, -3f, 25f);
+            yield return new WaitForSeconds(0.6f);
+            yield return Act(Stone);
+            yield return new WaitForSeconds(4.5f);
+            Assert.Greater(water.SurfaceY, -0.4f, "water should have risen");
+            Assert.Greater(pad.transform.position.y + 0.15f, -0.4f, "lily pads should float up with it");
+        }
+
+        // ---------------- Level 3: Stone and Stem ----------------
 
         [UnityTest]
-        public IEnumerator L3_PlankTipsAloneAndBalancesTogether()
+        public IEnumerator L3_StonePushesBlockIntoRiver_SproutCannotPush()
         {
             yield return Load(L3);
-            var hinge = Find<HingeJoint>("Plank1");
-            Put(P(0), 2.8f, 0f, 9f);
-            P(1).Teleport(new Vector3(0, 5, -3)); // keep P2 off the plank
-            yield return new WaitForSeconds(1.5f);
-            Assert.Greater(Mathf.Abs(hinge.angle), 15f, "one player at the edge should tip the plank");
+            var block = Object.FindAnyObjectByType<PushBlock>();
+            Vector3 start = block.transform.position;
+            Put(Sprout, 0.75f, 0f, 0.2f);
+            Put(Stone, -3f, 0f, -3f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Run(Sprout, Vector2.up, 1.2f);
+            Assert.Less(Vector3.Distance(start, block.transform.position), 0.01f, "Sprout must not push blocks");
 
+            Put(Sprout, 3f, 0f, -2f);
+            Put(Stone, 0.75f, 0f, 0.1f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Run(Stone, Vector2.up, 4.5f);
+            yield return new WaitForSeconds(0.8f);
+            var p = block.transform.position;
+            Assert.Greater(p.z, 5.2f, "block should have been pushed off the bank");
+            Assert.AreEqual(0f, p.y + 0.75f, 0.05f, "block should rest on the riverbed, top level with the banks");
+        }
+
+        [UnityTest]
+        public IEnumerator L3_HeavyPlateOnlyRespondsToStone()
+        {
             yield return Load(L3);
-            hinge = Find<HingeJoint>("Plank1");
-            Put(P(0), -2.4f, 0f, 9f);
-            Put(P(1), 2.4f, 0f, 9f);
-            yield return new WaitForSeconds(1.5f);
-            Assert.Less(Mathf.Abs(hinge.angle), 8f, "two players on opposite sides should keep it level");
-            Assert.Greater(P(0).transform.position.y, 0.3f);
-            Assert.Greater(P(1).transform.position.y, 0.3f);
-        }
-
-        // ---------------- Level 4 ----------------
-
-        [UnityTest]
-        public IEnumerator L4_ColouredGatesOnlyLetMatchingPlayerThrough()
-        {
-            yield return Load(L4);
-            Put(P(0), -5f, 0f, 3.5f);
-            Put(P(1), -6.5f, 0f, 3.5f);
-            yield return new WaitForSeconds(0.2f);
-            P(0).ScriptedMove = Vector2.up;
-            yield return Run(P(1), Vector2.up, 1f);
-            P(0).ScriptedMove = Vector2.zero;
-            Assert.Greater(P(0).transform.position.z, 6f, "P1 should pass the orange gate");
-            Assert.Less(P(1).transform.position.z, 5.4f, "P2 should be blocked by the orange gate");
+            var gate = Find<PoweredMover>("Gate");
+            Put(Sprout, -4f, 0f, 16f);
+            Put(Stone, 2f, 0f, 14f);
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsFalse(gate.IsActive, "Sprout is too light for the heavy plate");
+            Put(Sprout, 2f, 0f, 18f);
+            Put(Stone, -4f, 0f, 16f);
+            yield return new WaitForSeconds(1.2f);
+            Assert.IsTrue(gate.IsActive);
+            Assert.Less(gate.transform.position.y, 0f, "gate should have sunk");
         }
 
         [UnityTest]
-        public IEnumerator L4_ColouredPlateOnlyReactsToItsPlayer()
+        public IEnumerator L3_VineOverWallLetsStoneThrough()
         {
-            yield return Load(L4);
-            var bridge = Find<PoweredToggle>("BridgeForP1");
-            var col = bridge.GetComponent<Collider>();
-            Assert.IsFalse(col.enabled, "bridge starts as a ghost");
-            Put(P(0), 5f, 0f, 11f); // wrong player on the blue plate
+            yield return Load(L3);
+            Put(Sprout, 4.5f, 0f, 23.2f);
+            Put(Stone, 4.5f, 0f, 19.8f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Act(Sprout);
+            yield return new WaitForSeconds(1.6f);
+            yield return Run(Stone, Vector2.up, 3.5f);
+            Assert.Greater(Stone.transform.position.z, 22f, "Stone should climb over the wall");
+        }
+
+        [UnityTest]
+        public IEnumerator L3_FinalShelfAndGoal()
+        {
+            yield return Load(L3);
+            Put(Sprout, -3.5f, 0.02f, 33f);
+            Put(Stone, 0.5f, 0f, 30.5f);
             yield return new WaitForSeconds(0.4f);
-            Assert.IsFalse(col.enabled, "P1 must not trigger P2's plate");
-            Put(P(0), 0f, 0f, -3f);
-            Put(P(1), 5f, 0f, 11f);
+            yield return Act(Stone);
+            yield return new WaitForSeconds(2.6f);
+            Assert.Greater(Feet(Sprout), 3.3f, "pillar should lift Sprout to the shelf");
+            yield return Run(Sprout, new Vector2(0.4f, 1f).normalized, 0.8f);
+            Put(Sprout, 4.5f, 3.5f, 35.3f);
+            yield return Act(Sprout);
+            Put(Sprout, 0f, 3.5f, 37.5f); // step aside so Stone can climb out
+            yield return new WaitForSeconds(1.6f);
+            Put(Stone, 4.5f, 0f, 32.8f);
+            yield return Run(Stone, Vector2.up, 2.2f); // long enough to climb, short of the shelf's back edge
+            Assert.Greater(Feet(Stone), 3.3f, "Stone should climb the shelf vine");
+            Put(Stone, -1f, 3.5f, 38f);
+            Put(Sprout, 1f, 3.5f, 38f);
             yield return new WaitForSeconds(0.4f);
-            Assert.IsTrue(col.enabled, "P2 on the blue plate should make P1's bridge solid");
-        }
-
-        // ---------------- Level 5 ----------------
-
-        [UnityTest]
-        public IEnumerator L5_CrateOnPlateTurnsBridge()
-        {
-            yield return Load(L5);
-            var bridge = Find<PoweredMover>("TurningBridge");
-            Assert.IsFalse(bridge.IsActive);
-            var crate = Object.FindAnyObjectByType<Crate>();
-            crate.GetComponent<Rigidbody>().position = new Vector3(-4f, 0.65f, 2.5f);
-            yield return new WaitForSeconds(2.2f);
-            Assert.IsTrue(bridge.IsActive, "a crate should hold the plate down");
-            float yaw = Mathf.DeltaAngle(0f, bridge.transform.eulerAngles.y);
-            Assert.Less(Mathf.Abs(yaw), 2f, "bridge should have turned to point along the path");
-        }
-
-        [UnityTest]
-        public IEnumerator L5_FerryOnlyRunsWhilePowered()
-        {
-            yield return Load(L5);
-            var ferry = GameObject.Find("PoweredFerry").transform;
-            Vector3 start = ferry.position;
-            yield return new WaitForSeconds(2f);
-            Assert.Less(Vector3.Distance(start, ferry.position), 0.01f, "unpowered ferry must not move");
-            Put(P(0), -4f, 0f, 38.5f);
-            yield return new WaitForSeconds(2.5f);
-            Assert.Greater(Vector3.Distance(start, ferry.position), 1f, "powered ferry should move");
-        }
-
-        [UnityTest]
-        public IEnumerator AllLevels_FallingRespawnsAtCheckpoint()
-        {
-            foreach (var level in new[] { L1, L2, L3, L4, L5 })
-            {
-                yield return Load(level);
-                P(0).Teleport(new Vector3(0f, -9f, 30f)); // into the kill zone
-                yield return new WaitForSeconds(0.3f);
-                Assert.Greater(P(0).transform.position.y, -1f, $"{level}: falling should respawn the player");
-            }
+            Assert.IsTrue(LevelManager.Instance.IsComplete);
         }
     }
 }
