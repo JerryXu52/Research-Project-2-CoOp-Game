@@ -6,8 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Game/Scenes/Level01_FirstSteps.unity
+    guid: 5d06da63248d043e89648b364bb61b7a
+  - enabled: 1
+    path: Assets/Game/Scenes/Level02_HoldTheLine.unity
+    guid: 982115db76a5d4a21b816b3b8e80ece7
+  - enabled: 1
+    path: Assets/Game/Scenes/Level03_Balance.unity
+    guid: 64a9e097b87374c6f8cbfea98cc4cb0c
+  - enabled: 1
+    path: Assets/Game/Scenes/Level04_YourColorMyColor.unity
+    guid: 3a0a1f4074ae7491794ef95127c28331
+  - enabled: 1
+    path: Assets/Game/Scenes/Level05_TheMachine.unity
+    guid: 977a533697aea4971919ab1b4faaa645
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
