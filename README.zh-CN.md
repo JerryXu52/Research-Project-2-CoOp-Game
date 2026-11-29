@@ -27,7 +27,7 @@
 
 画面和 UI 参考 **Blender 默认深色主题**：灰色视口和红绿网格轴，Polly 是 Blender 橙 `#E87D0D`，Rick 是 Blender 蓝 `#265787`；标题画面是启动画面，选关是工作区标签，状态栏显示截止时钟，暂停是饼菜单。
 
-完整设计（角色、配色与 UI、全局规则、截止时间、五个关卡、能力进度，以及和现有代码的对应关系）见 **[docs/GAME_DESIGN.zh-CN.md](docs/GAME_DESIGN.zh-CN.md)**。角色设定、三个外观版本和 MEOW-MUNCH 标志见 **[docs/CHARACTERS.zh-CN.md](docs/CHARACTERS.zh-CN.md)**，参考图片和署名见 [docs/references](docs/references/README.md)。
+完整设计（角色、配色与 UI、全局规则、截止时间、五个关卡、能力进度，以及和现有代码的对应关系）见 **[docs/GAME_DESIGN.zh-CN.md](docs/GAME_DESIGN.zh-CN.md)**。**正式版关卡设计**（序章、五个关卡各四个房间、尾声，以及每一关的风格概念）见 **[docs/LEVEL_DESIGN.zh-CN.md](docs/LEVEL_DESIGN.zh-CN.md)**。角色设定、三个外观版本和 MEOW-MUNCH 标志见 **[docs/CHARACTERS.zh-CN.md](docs/CHARACTERS.zh-CN.md)**，参考图片和署名见 [docs/references](docs/references/README.md)。
 
 ![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 

@@ -27,7 +27,7 @@ Inside Blender, **Polly** becomes a heavy low-poly **mesh** (solid, casts shadow
 
 The look and UI follow **Blender's default dark theme**: a grey viewport with red and green grid axes, Blender orange `#E87D0D` for Polly and Blender blue `#265787` for Rick, a splash-screen title, workspace tabs as the level select, a status bar with the deadline clock, and a pie-menu pause.
 
-The full design (characters, palette and UI, global rules, the deadline, all five levels, progression, and how it maps onto the current code) is in **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)**. Character sheets, the three look options and the MEOW-MUNCH logo are in **[docs/CHARACTERS.md](docs/CHARACTERS.md)**. Reference images and credits are in [docs/references](docs/references/README.md).
+The full design (characters, palette and UI, global rules, the deadline, all five levels, progression, and how it maps onto the current code) is in **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)**. The **final level design** (prologue, five levels of four rooms each, epilogue, a style concept per level) is in **[docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md)**. Character sheets, the three look options and the MEOW-MUNCH logo are in **[docs/CHARACTERS.md](docs/CHARACTERS.md)**. Reference images and credits are in [docs/references](docs/references/README.md).
 
 ![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 

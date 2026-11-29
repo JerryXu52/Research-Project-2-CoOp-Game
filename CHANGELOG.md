@@ -19,6 +19,13 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.9.0, 2026-11-29: Final level design
+- Added `docs/LEVEL_DESIGN.md` (+ zh-CN), the plan for the official version: a playable prologue, five levels of four rooms each (the fourth is always a deadline run), and an epilogue.
+- Every room's puzzle is a real Blender operation of that pipeline stage and visibly finishes part of the commercial. Examples: the default cube, extruding the cat's legs, the Mirror modifier, weight painting the tail, IK spine, inserting keys, the Graph Editor, the walk cycle, shadow catcher, emission eyes, render passes, denoise, tiles, Bind.
+- A style concept per level (look, light, shapes, audio, a "postcard moment"). The art goes from grey viewport to full colour, and the music adds one instrument per level.
+- A deadline-clock timeline (23:41 → 09:00), optional client sticky-note collectibles, a mechanics and systems table (what the demo already has and what's new), and showcase scope tiers. Tier A (prologue + Level 1 + the finale) is recommended for Dec 15.
+- Docs only; the demo is frozen at v0.8.0.
+
 ## v0.8.0, 2026-11-29: Demo re-skinned as Polly and Rick in the Blender palette
 - Renamed `Character.Stone` / `Character.Sprout` to `Polly` / `Rick` in all code and tests.
 - Renamed the demo levels to `Level01_Blockout`, `Level02_NodePools` and `Level03_MeshAndArmature`. The old scenes were removed.

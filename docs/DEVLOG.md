@@ -15,6 +15,21 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-29: Final level design (v0.9.0)
+**Who:** Jerry (direction), Claude Code (design)
+
+**Did:** stopped changing the demo, which is frozen at v0.8.0 with 12/12 tests passing. Wrote the full level design for the official version (`docs/LEVEL_DESIGN.md`): prologue, 5 levels × 4 rooms, epilogue, and a style concept for each level.
+
+**Decided:**
+- **Rule:** every interaction is a real Blender operation of that pipeline stage, and every solved room visibly finishes part of the commercial.
+- **Room pattern:** intro → interdependence → twist (node layer) → deadline run.
+- **Art direction:** from grey viewport to full colour; the music adds one instrument per level.
+- **Recommended Dec 15 scope:** Tier A, meaning the prologue, all of Level 1 and the Level 5 finale.
+
+**Next:**
+- Jerry picks the character look (A, B or C) and names the cat.
+- Then build Tier A. Assets (characters, the cat, the MEOW-MUNCH can) can be modeled in Blender/Maya once the look is chosen.
+
 ## 2026-11-29: Characters finalised, MEOW-MUNCH, versioning (v0.7.0, v0.8.0)
 **Who:** Jerry (direction), Claude Code (docs, art, code)
 

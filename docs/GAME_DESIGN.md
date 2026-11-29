@@ -113,6 +113,8 @@ The deadline is the only pressure, and it is what can end the world.
 
 ## 4. The five levels
 
+> **The room-by-room plan for the official version, with a style concept per level, is in [LEVEL_DESIGN.md](LEVEL_DESIGN.md) and replaces the sketches below.**
+
 Each level **teaches one new verb per character**, and **each level's output becomes the next level's world**. The commercial's **cat** is in every level:
 
 | Level | The cat appears as |
