@@ -15,6 +15,15 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-29: Rebuild step 3: Animation (v0.12.0)
+**Did:** built Animation around a real keyframe workflow: pose (Polly), key (Rick), change frame, play. Only playback can carry the operator, so the department's deliverable is literally what moves the team forward.
+
+**Problems:**
+- The lift was embedded in the floor slab, so the grab's collision check blocked it; the floor now stops short of the lift.
+- The relay hand-off had no time window, because ping-pong reversed instantly at frame 48. Added a 1-second hold at each end, the same as held keys.
+
+**Next:** department 4, Lighting.
+
 ## 2026-11-29: Rebuild step 2: Rigging (v0.11.0)
 **Did:** built Rigging around posing. The bones are the paths: a spine bridge, a leg ramp, and a tail that swings Polly across via a rig control. Polly's weight frees the shin and shows Rick's islands.
 

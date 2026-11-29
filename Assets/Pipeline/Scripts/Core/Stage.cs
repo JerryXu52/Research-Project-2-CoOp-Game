@@ -105,6 +105,7 @@ namespace Pipeline
             foreach (var kv in _save)
                 if (kv.Key != null && !kv.Key.Locked) kv.Key.Restore(kv.Value);
             foreach (var a in Avatars) RevertAvatar(a, false);
+            Timeline.Current?.Stop();
             Report("Undo: back to autosave");
         }
 

@@ -19,6 +19,17 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.12.0, 2026-11-29: Rebuild step 3: Animation department
+- **Department 3, Animation:** Rick holds Insert Keyframe; Polly holds Grab to pose. Deliverable: the walk's motions, each keyed to its onion-skin ghosts (warm = frame 1, cool = frame 48).
+  - **Timeline:** one shared timeline, frames 1–48 at 24 fps, ping-pong playback with a 1-second hold at each end. Buttons in the scene (go to start / play-pause / go to end) can be used by either artist.
+  - **Keys:** a keyed object follows the timeline on every frame change. An un-keyed pose is lost on the next frame change, as in Blender. Every key leaves an onion-skin ghost.
+  - **Riding:** only playback moves an object with nobody operating it, so it's the only way Polly can ride anything.
+  - **Two Keys:** key a carrier across a 10 m void. Rick rides while Polly poses, hops off to key frame 48, then both ride the playback.
+  - **Lift and Paw:** two motions whose phases must line up. Keys in the wrong phase are rejected.
+  - **Relay:** two paws keyed in opposite phase hand the artists across 18 m.
+- **New systems:** `Timeline`, `Animated` (keys, eased interpolation, onion skins), `TimelineButton`, `KeyCheck`. The HUD shows the frame and play state, and undo resets the timeline.
+- 17 play-mode tests (6 new), all passing.
+
 ## v0.11.0, 2026-11-29: Rebuild step 2: Rigging department
 - **Department 2, Rigging:** Rick holds Rotate (posing bones and rig controls). Polly holds no tools; her weight "assigns" bones so they can deform. Deliverable: the cat rig.
   - **Spine:** one bone stands upright; Rick poses it flat to bridge an 8 m void.

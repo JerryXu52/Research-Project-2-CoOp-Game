@@ -1,0 +1,55 @@
+using UnityEngine;
+
+namespace Pipeline
+{
+    /// <summary>
+    /// Animation deliverable: an object keyed at the first and last frame in the poses its two
+    /// onion-skin ghosts show. When both keys match it locks (no more posing or keying).
+    /// </summary>
+    public class KeyCheck : MonoBehaviour, IDeliverable
+    {
+        public string label = "Motion";
+        public Animated subject;
+        public Vector3 firstPose, lastPose;
+        public float tolerance = 0.35f;
+        public Renderer[] ghost;
+
+        public string Label => label;
+        public bool Done { get; private set; }
+
+        void Start()
+        {
+            subject.Committed += _ => Check();
+            subject.GetComponent<Grabbable>().Committed += _ => Check();
+            Paint();
+        }
+
+        public void Check()
+        {
+            if (Done || Timeline.Current == null) return;
+            var tl = Timeline.Current;
+            if (!subject.TryGetKey(tl.startFrame, out var a) || !subject.TryGetKey(tl.endFrame, out var b)) return;
+            if (Vector3.Distance(a, firstPose) > tolerance || Vector3.Distance(b, lastPose) > tolerance) return;
+            Done = true;
+            subject.InsertKeyAt(tl.startFrame, firstPose);
+            subject.InsertKeyAt(tl.endFrame, lastPose);
+            subject.Locked = true;
+            subject.GetComponent<Grabbable>().Locked = true;
+            Paint();
+            Stage.Current?.Report($"{label} animated");
+        }
+
+        void Paint()
+        {
+            if (ghost == null) return;
+            var mpb = new MaterialPropertyBlock();
+            foreach (var g in ghost)
+            {
+                if (g == null) continue;
+                g.GetPropertyBlock(mpb);
+                mpb.SetColor("_BaseColor", Done ? Palette.GhostDone : Palette.Ghost);
+                g.SetPropertyBlock(mpb);
+            }
+        }
+    }
+}

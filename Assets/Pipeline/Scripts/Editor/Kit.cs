@@ -29,6 +29,7 @@ namespace Pipeline.Building
         public readonly Material Pad = Mat("Pad", Palette.ClayDark, emissive: true);
         public readonly Material BoneMat = Mat("Bone", Palette.Bone, emissive: true);
         public readonly Material KeyMat = Mat("Keyframe", Palette.Keyframe, emissive: true, glow: 0.4f);
+        public readonly Material KeyMatLight = Mat("Animatable", Palette.Hex("EDE3B8"), emissive: true, glow: 0.1f);
         public readonly Material CatFur = Mat("CatFur", Palette.CatFur);
         public readonly Material CatEye = Mat("CatEye", Palette.CatEye, emissive: true, glow: 0.9f);
         public readonly Material Coral = Mat("Coral", Palette.Coral);
@@ -168,6 +169,59 @@ namespace Pipeline.Building
             r.stickAxis = 1;
             r.reach = 4f;
             return r;
+        }
+
+        /// <summary>A platform Polly can pose (Grab) and Rick can key (Insert Keyframe).</summary>
+        public Animated Keyed(string name, Vector3 center, Vector3 size, Vector3 min, Vector3 max, bool x, bool y, bool z, float reach = 3.2f)
+        {
+            var g = Grab(name, center, size, min, max, x, y, z, KeyMatLight);
+            g.reach = reach;
+            var a = g.gameObject.AddComponent<Animated>();
+            a.onionMaterial = Ghost;
+            a.highlight = g.highlight;
+            a.reach = reach;
+            // Keyframe diamond on top so it reads as animatable.
+            Prop(PrimitiveType.Cube, "Diamond", center + Vector3.up * (size.y * 0.5f + 0.25f), Vector3.one * 0.3f, KeyMat, g.transform, Quaternion.Euler(45, 0, 45));
+            return a;
+        }
+
+        /// <summary>Jump-to-start, jump-to-end and play/pause buttons in a row.</summary>
+        public void TimelineButtons(Vector3 floor, Vector3 step)
+        {
+            var actions = new[] { TimelineButton.Action.ToStart, TimelineButton.Action.PlayPause, TimelineButton.Action.ToEnd };
+            for (int i = 0; i < actions.Length; i++)
+            {
+                Vector3 p = floor + step * i;
+                var go = new GameObject("Timeline_" + actions[i]);
+                go.transform.SetParent(_props, false);
+                go.transform.position = p;
+                Prop(PrimitiveType.Cylinder, "Post", p + Vector3.up * 0.45f, new Vector3(0.18f, 0.45f, 0.18f), ClayDark, go.transform);
+                var icon = Prop(actions[i] == TimelineButton.Action.PlayPause ? PrimitiveType.Sphere : PrimitiveType.Cube, "Icon",
+                                p + Vector3.up * 1.05f, new Vector3(0.5f, 0.4f, 0.12f), Icon, go.transform,
+                                actions[i] == TimelineButton.Action.PlayPause ? (Quaternion?)null : Quaternion.Euler(0, 0, 45));
+                var b = go.AddComponent<TimelineButton>();
+                b.action = actions[i];
+                b.icon = icon.GetComponent<Renderer>();
+                b.highlight = new[] { b.icon };
+                b.reach = 1.3f;
+            }
+        }
+
+        public Renderer[] OnionGhosts(Vector3 first, Vector3 last, Vector3 size) => new[]
+        {
+            GhostShape(PrimitiveType.Cube, first, size * 1.01f),
+            GhostShape(PrimitiveType.Cube, last, size * 1.01f),
+        };
+
+        public KeyCheck Check(string label, Animated subject, Vector3 first, Vector3 last, Vector3 size)
+        {
+            var go = new GameObject("KeyCheck_" + label);
+            go.transform.SetParent(_set, false);
+            go.transform.position = first;
+            var c = go.AddComponent<KeyCheck>();
+            c.label = label; c.subject = subject; c.firstPose = first; c.lastPose = last;
+            c.ghost = OnionGhosts(first, last, size);
+            return c;
         }
 
         /// <summary>A rig control widget (a ring on a post) that drives other bones by copying its angle.</summary>

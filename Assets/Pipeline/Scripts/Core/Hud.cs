@@ -63,7 +63,9 @@ namespace Pipeline
             else if (left.Length == 0) left = Palette.Tag("Ctrl+Z / Backspace undo to autosave · R reopen file", Palette.TextDim);
             GUI.Label(new Rect(10 * u, status.y, Screen.width * 0.62f, bar), left, _text);
 
-            string right = $"{s.deliverable}  {s.DoneCount}/{s.Deliverables.Count}      " +
+            var tl = Timeline.Current;
+            string frame = tl != null ? Palette.Tag($"Frame {tl.FrameInt,2} {(tl.Playing ? "playing" : "paused")}      ", Palette.Keyframe) : "";
+            string right = frame + $"{s.deliverable}  {s.DoneCount}/{s.Deliverables.Count}      " +
                            Palette.Tag($"{s.Clock}", s.Remaining < 60f ? Palette.Error : s.Remaining < 180f ? Palette.Warn : Palette.Text) +
                            Palette.Tag($"  ({Mathf.CeilToInt(s.Remaining) / 60}:{Mathf.CeilToInt(s.Remaining) % 60:00} left)", Palette.TextDim);
             _text.normal.textColor = Palette.Text;

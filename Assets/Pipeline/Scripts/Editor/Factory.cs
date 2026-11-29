@@ -22,6 +22,7 @@ namespace Pipeline.Building
         {
             ("1_Modeling", Modeling),
             ("2_Rigging", Rigging),
+            ("3_Animation", Animation),
         };
 
         [MenuItem("Pipeline/Build Departments")]
@@ -170,6 +171,56 @@ namespace Pipeline.Building
             k.Cat(new Vector3(-4.5f, 3, 68f), 1f, 160f);
 
             k.Finish(1, "Rigging", "Cat rig", "01:30", "03:15", 480f, polly: Op.None, rick: Op.Rotate);
+        }
+
+        // =====================================================================================
+        // 3. ANIMATION: Rick holds Insert Keyframe; Polly holds Grab to pose. A shared timeline
+        //    (frames 1-48, ping-pong) drives every keyed object. Only playback moves things with
+        //    nobody operating them, so it's the only way Polly can ride anything.
+        //    Deliverable: the walk's motions, keyed to their onion-skin ghosts
+        //    (warm ghost = frame 1, cool ghost = frame 48).
+        // =====================================================================================
+        static void Animation(Kit k)
+        {
+            new GameObject("Timeline").AddComponent<Timeline>();
+            k.Artists(new Vector3(-1, 0, -3), new Vector3(1, 0, -3));
+            var plate = new Vector3(3, 0.5f, 3);
+
+            // ---- Room 1, "Two Keys": key a platform across a 10 m void, then ride the playback. ----
+            k.Room("TwoKeys", 0, -7, 16, new Vector3(-1, 0, -3), new Vector3(1, 0, -3), yaw: 0f, pitch: 48f);
+            k.Floor("Start", -7, 4);
+            var carrier = k.Keyed("Carrier", new Vector3(0, -0.25f, 5.5f), plate, new Vector3(0, -0.25f, 5.5f), new Vector3(0, -0.25f, 12.5f), false, false, true);
+            k.Check("Carrier", carrier, new Vector3(0, -0.25f, 5.5f), new Vector3(0, -0.25f, 12.5f), plate);
+            k.TimelineButtons(new Vector3(3.6f, 0, 1.2f), new Vector3(1.2f, 0, 0));
+            k.TimelineButtons(new Vector3(3.6f, 0, 16.2f), new Vector3(1.2f, 0, 0));
+
+            // ---- Room 2, "Lift and Paw": two motions whose phases must line up. ----
+            k.Room("LiftAndPaw", 1, 16, 37, new Vector3(-1, 0, 17), new Vector3(1, 0, 17), yaw: 30f, pitch: 38f, maxDistance: 26f);
+            k.Floor("Studio", 14, 24.5f);
+            var liftSize = new Vector3(2.5f, 0.5f, 2.5f);
+            var lift = k.Keyed("Lift", new Vector3(4, -0.25f, 26), liftSize, new Vector3(4, -0.25f, 26), new Vector3(4, 4.75f, 26), false, true, false);
+            k.Check("Lift", lift, new Vector3(4, -0.25f, 26), new Vector3(4, 4.75f, 26), liftSize);
+            k.Block("Shelf", new Vector3(4.5f, 0, 29.5f), new Vector3(5, 10, 3), k.Clay); // top 5, z 28..31
+            var paw = k.Keyed("Paw", new Vector3(4.5f, 4.75f, 35.5f), plate, new Vector3(4.5f, 4.75f, 32.5f), new Vector3(4.5f, 4.75f, 35.5f), false, false, true, reach: 5.5f);
+            k.Check("Paw", paw, new Vector3(4.5f, 4.75f, 35.5f), new Vector3(4.5f, 4.75f, 32.5f), plate);
+            k.TimelineButtons(new Vector3(-4.2f, 0, 22f), new Vector3(1.2f, 0, 0));
+            k.TimelineButtons(new Vector3(2.9f, 5, 30.4f), new Vector3(1.2f, 0, 0));
+
+            // ---- Room 3, "Relay": two paws keyed in opposite phase carry the artists over 18 m. ----
+            k.Room("Relay", 2, 37, 74, new Vector3(-1, 5, 39), new Vector3(1, 5, 39), yaw: -28f, pitch: 46f, maxDistance: 30f, floorY: 5f);
+            k.Block("Deck", new Vector3(0, 0, 40.5f), new Vector3(14, 10, 7), k.Clay);     // top 5, z 37..44
+            k.TimelineButtons(new Vector3(3.6f, 5, 38.4f), new Vector3(1.2f, 0, 0));
+            var pawA = k.Keyed("PawA", new Vector3(-2.5f, 4.75f, 48.5f), plate, new Vector3(-2.5f, 4.75f, 45.5f), new Vector3(-2.5f, 4.75f, 51.5f), false, false, true, reach: 8f);
+            var pawB = k.Keyed("PawB", new Vector3(2.5f, 4.75f, 55f), plate, new Vector3(2.5f, 4.75f, 51.5f), new Vector3(2.5f, 4.75f, 60.5f), false, false, true, reach: 8f);
+            k.Check("PawA", pawA, new Vector3(-2.5f, 4.75f, 45.5f), new Vector3(-2.5f, 4.75f, 51.5f), plate);
+            k.Check("PawB", pawB, new Vector3(2.5f, 4.75f, 60.5f), new Vector3(2.5f, 4.75f, 51.5f), plate);
+            k.Block("FinalDeck", new Vector3(0, 0, 68), new Vector3(14, 10, 12), k.Clay); // top 5, z 62..74
+            k.TimelineButtons(new Vector3(3.6f, 5, 63.4f), new Vector3(1.2f, 0, 0));
+            k.Publish(new Vector3(0, 5, 69));
+            k.Cat(new Vector3(-4.5f, 5, 71f), 1f, 170f);
+            k.Can(new Vector3(4.5f, 5, 71.5f));
+
+            k.Finish(2, "Animation", "Walk cycle", "03:15", "05:00", 540f, polly: Op.Grab, rick: Op.Keyframe);
         }
     }
 }
