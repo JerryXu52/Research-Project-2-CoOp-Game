@@ -19,6 +19,15 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.14.0, 2026-11-29: Rebuild step 5: Rendering department (all five departments playable)
+- **Department 5, Rendering:** only what the render sees is real. Clipped or out-of-frame geometry is culled into ghosts. Polly holds Grab (camera dolly, clip slider, props) and Rick holds Rotate (camera pan, clip dial). Polly is a mesh and shows up in renders; Rick never does. Deliverable: two test renders plus the final frame.
+  - **Clip Range:** only geometry inside a 5 m clip window exists. Polly's slider walks the window forward under Rick; then Rick's dial walks it under Polly (the last control moved wins).
+  - **Frustum:** diagonal tiles exist only inside the dolly camera's frame. A test proves no single dolly/pan setup frames the whole path, but every neighbouring pair can be framed together, so it's hard but solvable.
+  - **Final Frame:** compose the cat, the bowl and the MEOW-MUNCH can in the film camera's safe area, pan onto them, then Polly gets out of the shot. Rick presses Render, and the frame must hold for 4 seconds. If Polly walks in, the render fails.
+- **Game flow:** publishing Rendering saves `MEOW-MUNCH_final.blend`, delivers at 08:59 and returns to the start.
+- **New systems:** `RenderCam` (in-world camera with drawn frustum), `ClipWindow`, `FramedSurface`, `ReachZone`, `RenderShot`.
+- 25 play-mode tests (3 new), all passing.
+
 ## v0.13.0, 2026-11-29: Rebuild step 4: Lighting department
 - **Department 4, Lighting:** only what a lamp lights is real. Lit tiles are solid; unlit tiles are wireframe ghosts that artists fall through. Polly holds Grab (slides lamps along rails), Rick holds Rotate (aims lamps). Light is blocked by geometry and by Polly (a mesh casts shadows), never by Rick (an armature isn't rendered). Deliverable: the lit shot.
   - **Key Light:** Polly slides the lamp to the end of its rail and Rick aims it, which makes a 12 m bridge real. A test checks that aiming from the wrong rail position can never light the whole bridge.

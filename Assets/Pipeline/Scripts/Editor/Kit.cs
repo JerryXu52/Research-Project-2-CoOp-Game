@@ -30,6 +30,8 @@ namespace Pipeline.Building
         public readonly Material BoneMat = Mat("Bone", Palette.Bone, emissive: true);
         public readonly Material KeyMat = Mat("Keyframe", Palette.Keyframe, emissive: true, glow: 0.4f);
         public readonly Material LampMat = Mat("Lamp", Palette.Light, emissive: true, glow: 1f);
+        public readonly Material FrameTileMat = Mat("RenderTile", Palette.Hex("F0E6D8"), emissive: true, glow: 0.1f);
+        public readonly Material LineMat = UnlitMat("FrustumLine", Palette.Frame);
         public readonly Material KeyMatLight = Mat("Animatable", Palette.Hex("EDE3B8"), emissive: true, glow: 0.1f);
         public readonly Material CatFur = Mat("CatFur", Palette.CatFur);
         public readonly Material CatEye = Mat("CatEye", Palette.CatEye, emissive: true, glow: 0.9f);
@@ -293,6 +295,67 @@ namespace Pipeline.Building
             var t = go.AddComponent<LightTarget>();
             t.label = label; t.lamps = lamps; t.glow = glow;
             return t;
+        }
+
+        /// <summary>The film's render camera on a tripod: optional dolly rail along X (Grab) and pan (Rotate).</summary>
+        public RenderCam RenderCamera(string name, Vector3 pos, Vector3 aimAt, float fov, bool dolly = false, float railMin = 0f,
+                                      float railMax = 0f, bool pan = false, float startPan = 0f, float far = 40f)
+        {
+            var go = new GameObject(name);
+            go.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(aimAt - pos));
+            var body = Block("Body", pos - go.transform.forward * 0.35f, new Vector3(0.8f, 0.6f, 1.0f), Dark, go.transform);
+            body.transform.rotation = go.transform.rotation;
+            var lens = Prop(PrimitiveType.Cylinder, "Lens", pos + go.transform.forward * 0.25f, new Vector3(0.4f, 0.2f, 0.4f), ClayDark, go.transform,
+                            go.transform.rotation * Quaternion.Euler(90, 0, 0));
+            var cam = go.AddComponent<Camera>();
+            cam.fieldOfView = fov; cam.nearClipPlane = 0.3f; cam.farClipPlane = far; cam.enabled = false;
+            var lines = go.AddComponent<LineRenderer>();
+            lines.sharedMaterial = LineMat; lines.widthMultiplier = 0.04f; lines.useWorldSpace = true;
+            lines.startColor = lines.endColor = Palette.Frame;
+            lines.shadowCastingMode = ShadowCastingMode.Off;
+            var rc = go.AddComponent<RenderCam>();
+            rc.frustumLines = lines;
+            rc.drawDistance = 12f;
+            if (dolly)
+            {
+                var g = Selectable<Grabbable>(go);
+                g.axisX = true; g.axisY = false; g.axisZ = false;
+                g.boundsMin = new Vector3(railMin, pos.y, pos.z); g.boundsMax = new Vector3(railMax, pos.y, pos.z);
+                Block("DollyTrack", new Vector3((railMin + railMax) * 0.5f, 0.05f, pos.z), new Vector3(railMax - railMin + 1.5f, 0.1f, 0.6f), ClayDark, _set, false);
+            }
+            if (pan)
+            {
+                var r = Selectable<Rotatable>(go);
+                r.axis = Vector3.up; r.minAngle = -120f; r.maxAngle = 120f; r.startAngle = startPan;
+                r.stickAxis = 0; r.label = "Pan camera"; r.snap = 5f; r.speed = 45f;
+            }
+            if (!dolly && !pan) go.transform.SetParent(_props, true);
+            Prop(PrimitiveType.Cylinder, "Tripod", new Vector3(pos.x, pos.y * 0.5f, pos.z), new Vector3(0.15f, pos.y * 0.5f, 0.15f), ClayDark, dolly ? go.transform : null);
+            return rc;
+        }
+
+        public FramedSurface FramedTile(string name, Vector3 center, Vector3 size, ClipWindow clip = null, RenderCam frame = null)
+        {
+            var go = Block(name, center, size, FrameTileMat);
+            var f = go.AddComponent<FramedSurface>();
+            f.clip = clip; f.frame = frame;
+            f.solidCollider = go.GetComponent<Collider>();
+            f.surface = go.GetComponent<Renderer>();
+            f.inMaterial = FrameTileMat; f.outMaterial = Ghost;
+            return f;
+        }
+
+        public ReachZone Checkpoint(string label, Vector3 floorCenter, Vector3 size)
+        {
+            var go = new GameObject("Checkpoint_" + label);
+            go.transform.SetParent(_set, false);
+            go.transform.position = floorCenter + Vector3.up * size.y * 0.5f;
+            var box = go.AddComponent<BoxCollider>();
+            box.size = size;
+            var z = go.AddComponent<ReachZone>();
+            z.label = label;
+            Block("Marker", floorCenter + Vector3.up * 0.02f, new Vector3(size.x, 0.04f, 0.15f), AxisY, go.transform, false);
+            return z;
         }
 
         /// <summary>A rig control widget (a ring on a post) that drives other bones by copying its angle.</summary>
@@ -581,6 +644,20 @@ namespace Pipeline.Building
             m.EnableKeyword("_EMISSION");
             m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
             m.SetColor("_EmissionColor", emissive ? c * glow : Color.black);
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        static Material UnlitMat(string name, Color c)
+        {
+            string path = $"{MatDir}/{name}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            m.SetColor("_BaseColor", c);
             EditorUtility.SetDirty(m);
             return m;
         }

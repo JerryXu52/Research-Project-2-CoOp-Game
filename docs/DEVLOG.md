@@ -15,6 +15,16 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-29: Rebuild step 5: Rendering (v0.14.0)
+**Did:**
+- Built Rendering around Blender camera concepts: the clip range, the camera frame, and the final F12 render.
+- The characters' render traits decide the finale: Polly has to leave the shot she composed, while invisible Rick presses Render.
+- All five departments are now playable in order.
+
+**Problems:** the first frustum layout could be framed entirely from one setup. I narrowed the lens, spread the diagonal, and added a test that checks both "never all at once" and "every neighbouring pair is frameable".
+
+**Next:** rewrite the design docs and READMEs for the new logic; publish releases.
+
 ## 2026-11-29: Rebuild step 4: Lighting (v0.13.0)
 **Did:** built Lighting around "only what's lit is real" plus the characters' render traits. Polly (a mesh) casts a shadow, which is the only thing that can open the exposure door but can also spoil the cat's key light. Rick (an armature) never shadows anything.
 

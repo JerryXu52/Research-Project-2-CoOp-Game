@@ -24,6 +24,7 @@ namespace Pipeline.Building
             ("2_Rigging", Rigging),
             ("3_Animation", Animation),
             ("4_Lighting", Lighting),
+            ("5_Rendering", Rendering),
         };
 
         [MenuItem("Pipeline/Build Departments")]
@@ -273,6 +274,62 @@ namespace Pipeline.Building
             k.Can(new Vector3(1.8f, 0, 52.6f));
 
             k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 540f, polly: Op.Grab, rick: Op.Rotate, dark: true);
+        }
+
+        // =====================================================================================
+        // 5. RENDERING: only what the render sees is real. Clipped or out-of-frame geometry is
+        //    culled. Polly holds Grab (camera dolly, clip slider, props), Rick holds Rotate (camera
+        //    pan, clip dial). Polly is a mesh and shows up in renders; Rick never does.
+        //    Deliverable: two test renders and the final frame.
+        // =====================================================================================
+        static void Rendering(Kit k)
+        {
+            k.Artists(new Vector3(-1, 0, -3), new Vector3(1, 0, -3));
+
+            // ---- Room 1, "Clip Range": a 5 m clip window walks each artist across, run by the other. ----
+            k.Room("ClipRange", 0, -7, 18, new Vector3(-1, 0, -3), new Vector3(1, 0, -3), yaw: 0f, pitch: 52f);
+            k.Floor("Start", -7, 4);
+            var clipGo = new GameObject("ClipWindow");
+            var clip = clipGo.AddComponent<ClipWindow>();
+            for (int i = 0; i < 5; i++)
+                k.FramedTile($"ClipTile{i}", new Vector3(0, -0.2f, 5.2f + i * 2.4f), new Vector3(3f, 0.4f, 2.4f), clip: clip);
+            clip.slider = k.Grab("ClipSlider", new Vector3(-6, 0.4f, 2), Vector3.one * 0.8f, new Vector3(-6, 0.4f, 2), new Vector3(3, 0.4f, 2), x: true, y: false, z: false, mat: k.PollyMat);
+            k.Block("SliderTrack", new Vector3(-1.5f, 0.02f, 2), new Vector3(10, 0.04f, 0.3f), k.ClayDark, null, false);
+            clip.dial = k.Control("ClipDial", new Vector3(4, 0, 17.5f), 0f, 180f, 180f, "Clip start");
+            clip.startMarker = k.Prop(PrimitiveType.Cube, "ClipStartMarker", new Vector3(0, 0.15f, 3), new Vector3(4, 0.05f, 0.08f), k.AxisX).transform;
+            clip.endMarker = k.Prop(PrimitiveType.Cube, "ClipEndMarker", new Vector3(0, 0.15f, 8), new Vector3(4, 0.05f, 0.08f), k.AxisX).transform;
+            k.Checkpoint("Clip test", new Vector3(0, 0, 17.5f), new Vector3(14, 3, 2));
+
+            // ---- Room 2, "Frustum": diagonal tiles exist only inside the camera's frame. ----
+            k.Room("Frustum", 1, 18, 44, new Vector3(-1, 0, 19), new Vector3(1, 0, 19), yaw: 0f, pitch: 55f, maxDistance: 26f);
+            k.Floor("Studio", 16, 26);
+            var cam2 = k.RenderCamera("DollyCam", new Vector3(0, 4, 20), new Vector3(0, 0, 32), 17f, dolly: true, railMin: -6f, railMax: 6f, pan: true, startPan: 0f);
+            for (int i = 0; i < 6; i++)
+                k.FramedTile($"FrameTile{i}", new Vector3(-5f + i * 2f, -0.2f, 27.5f + i * 2.4f), new Vector3(2.6f, 0.4f, 2.6f), frame: cam2);
+            k.Floor("Stage", 40, 74);
+            k.Checkpoint("Camera test", new Vector3(0, 0, 42.5f), new Vector3(14, 3, 2));
+
+            // ---- Room 3, "Final Frame": compose the commercial, keep Polly out of it, render. ----
+            k.Room("FinalFrame", 2, 44, 74, new Vector3(-1, 0, 45.5f), new Vector3(1, 0, 45.5f), yaw: 25f, pitch: 50f, maxDistance: 28f);
+            var cam3 = k.RenderCamera("FilmCam", new Vector3(-5, 2.2f, 47), new Vector3(0, 0.8f, 58), 30f, pan: true, startPan: 35f);
+            var cat = k.Cat(new Vector3(-2.5f, 0, 59), 1f, 200f);
+            var bowl = k.Grab("Bowl", new Vector3(5.5f, 0.15f, 51), new Vector3(0.9f, 0.3f, 0.9f), new Vector3(-6, 0.15f, 49), new Vector3(6, 0.15f, 66), mat: k.Cream);
+            k.Prop(PrimitiveType.Cylinder, "Kibble", new Vector3(5.5f, 0.32f, 51), new Vector3(0.6f, 0.04f, 0.6f), k.Coral, bowl.transform);
+            var can = k.Grab("Can", new Vector3(6, 0.36f, 64), new Vector3(0.55f, 0.7f, 0.55f), new Vector3(-6, 0.36f, 49), new Vector3(6, 0.36f, 66), mat: k.Coral);
+            k.Prop(PrimitiveType.Cube, "Label", new Vector3(6, 0.36f, 64), new Vector3(0.57f, 0.3f, 0.57f), k.Plum, can.transform);
+            var button = new GameObject("RenderButton");
+            button.transform.position = new Vector3(-6.3f, 0, 45.2f);
+            k.Prop(PrimitiveType.Cylinder, "Post", button.transform.position + Vector3.up * 0.45f, new Vector3(0.2f, 0.45f, 0.2f), k.ClayDark, button.transform);
+            var icon = k.Prop(PrimitiveType.Cube, "Icon", button.transform.position + Vector3.up * 1.05f, new Vector3(0.7f, 0.45f, 0.12f), k.Icon, button.transform);
+            var shot = button.AddComponent<RenderShot>();
+            shot.cam = cam3;
+            shot.subjects = new[] { cat.Find("Head"), bowl.transform, can.transform };
+            shot.icon = icon.GetComponent<Renderer>();
+            shot.highlight = new[] { shot.icon };
+            shot.reach = 1.8f;
+            k.Publish(new Vector3(3, 0, 70));
+
+            k.Finish(4, "Rendering", "Final frame", "07:00", "08:59", 600f, polly: Op.Grab, rick: Op.Rotate);
         }
     }
 }

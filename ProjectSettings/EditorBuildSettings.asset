@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Pipeline/Scenes/4_Lighting.unity
     guid: 393dc7b77d44b45aaa3cad08a4946bb5
+  - enabled: 1
+    path: Assets/Pipeline/Scenes/5_Rendering.unity
+    guid: 659e462f687064a689c8257f1c44bc17
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

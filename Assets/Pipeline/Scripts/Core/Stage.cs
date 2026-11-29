@@ -127,8 +127,10 @@ namespace Pipeline
         {
             if (Published || Failed) return;
             Published = true;
-            Report($"Published {deliverable} to the next department");
-            Invoke(nameof(LoadNext), 3f);
+            bool last = SceneManager.GetActiveScene().buildIndex == SceneManager.sceneCountInBuildSettings - 1;
+            Report(last ? "Saved MEOW-MUNCH_final.blend · delivered to the client at 08:59 · you're out!"
+                        : $"Published {deliverable} to the next department");
+            Invoke(nameof(LoadNext), last ? 7f : 3f);
         }
 
         void Fail()
