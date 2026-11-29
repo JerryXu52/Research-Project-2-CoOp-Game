@@ -29,6 +29,7 @@ namespace Pipeline.Building
         public readonly Material Pad = Mat("Pad", Palette.ClayDark, emissive: true);
         public readonly Material BoneMat = Mat("Bone", Palette.Bone, emissive: true);
         public readonly Material KeyMat = Mat("Keyframe", Palette.Keyframe, emissive: true, glow: 0.4f);
+        public readonly Material LampMat = Mat("Lamp", Palette.Light, emissive: true, glow: 1f);
         public readonly Material KeyMatLight = Mat("Animatable", Palette.Hex("EDE3B8"), emissive: true, glow: 0.1f);
         public readonly Material CatFur = Mat("CatFur", Palette.CatFur);
         public readonly Material CatEye = Mat("CatEye", Palette.CatEye, emissive: true, glow: 0.9f);
@@ -222,6 +223,76 @@ namespace Pipeline.Building
             c.label = label; c.subject = subject; c.firstPose = first; c.lastPose = last;
             c.ghost = OnionGhosts(first, last, size);
             return c;
+        }
+
+        /// <summary>
+        /// A spot lamp aimed (at rest) at <paramref name="aimAt"/>. Optionally on a rail along X
+        /// (Polly slides it) and/or yaw-rotatable (Rick aims it), starting <paramref name="startYaw"/> off its rest aim.
+        /// </summary>
+        public StageLamp Lamp(string name, Vector3 pos, Vector3 aimAt, float range, float cone, bool rail = false,
+                              float railMin = 0f, float railMax = 0f, bool aim = false, float startYaw = 0f)
+        {
+            var go = new GameObject(name);
+            go.transform.position = pos;
+            go.transform.rotation = Quaternion.LookRotation(aimAt - pos);
+            var head = Block("Head", pos - go.transform.forward * 0.2f, new Vector3(0.7f, 0.7f, 0.9f), ClayDark, go.transform);
+            head.transform.rotation = go.transform.rotation;
+            var bulb = Prop(PrimitiveType.Sphere, "Bulb", pos + go.transform.forward * 0.25f, Vector3.one * 0.5f, LampMat, go.transform);
+            var lightGo = new GameObject("Spot");
+            lightGo.transform.SetParent(go.transform, false);
+            var spot = lightGo.AddComponent<Light>();
+            spot.type = LightType.Spot;
+            spot.spotAngle = cone; spot.innerSpotAngle = cone * 0.7f;
+            spot.range = range * 1.3f; spot.intensity = 22f;
+            spot.color = Palette.Light; spot.shadows = LightShadows.Soft;
+            var lamp = go.AddComponent<StageLamp>();
+            lamp.range = range; lamp.coneAngle = cone; lamp.spot = spot; lamp.bulb = bulb.GetComponent<Renderer>();
+            lamp.invert = true; // on unless a switch powers it off
+            if (rail)
+            {
+                var g = Selectable<Grabbable>(go);
+                g.axisX = true; g.axisZ = false; g.axisY = false;
+                g.boundsMin = new Vector3(railMin, pos.y, pos.z); g.boundsMax = new Vector3(railMax, pos.y, pos.z);
+                g.snap = 0.5f;
+                Block("Rail", new Vector3((railMin + railMax) * 0.5f, pos.y - 0.6f, pos.z), new Vector3(railMax - railMin + 1f, 0.12f, 0.12f), ClayDark, _set, false);
+            }
+            if (aim)
+            {
+                var r = Selectable<Rotatable>(go);
+                r.axis = Vector3.up; r.minAngle = -180f; r.maxAngle = 180f; r.startAngle = startYaw;
+                r.stickAxis = 0; r.label = "Aim lamp"; r.snap = 7.5f; r.speed = 60f;
+            }
+            if (!rail && !aim) go.transform.SetParent(_props, true);
+            return lamp;
+        }
+
+        public LitSurface LitTile(string name, Vector3 center, Vector3 size)
+        {
+            var go = Block(name, center, size, ClayLight);
+            var lit = go.AddComponent<LitSurface>();
+            lit.solidCollider = go.GetComponent<Collider>();
+            lit.surface = go.GetComponent<Renderer>();
+            lit.litMaterial = ClayLight; lit.darkMaterial = Ghost;
+            return lit;
+        }
+
+        public ShadowSensor Sensor(Vector3 pos, params Powered[] targets)
+        {
+            var eye = Prop(PrimitiveType.Sphere, "ExposureSensor", pos, Vector3.one * 0.5f, LampMat);
+            var s = eye.AddComponent<ShadowSensor>();
+            s.eye = eye.GetComponent<Renderer>();
+            s.targets = targets;
+            return s;
+        }
+
+        public LightTarget LightProbe(string label, Vector3 pos, Renderer[] glow, params StageLamp[] lamps)
+        {
+            var go = new GameObject("LightTarget_" + label);
+            go.transform.SetParent(_set, false);
+            go.transform.position = pos;
+            var t = go.AddComponent<LightTarget>();
+            t.label = label; t.lamps = lamps; t.glow = glow;
+            return t;
         }
 
         /// <summary>A rig control widget (a ring on a post) that drives other bones by copying its angle.</summary>
@@ -422,7 +493,7 @@ namespace Pipeline.Building
 
         // =========================== finish ===========================
 
-        public Stage Finish(int index, string department, string deliverable, string from, string to, float deadline, Op polly, Op rick)
+        public Stage Finish(int index, string department, string deliverable, string from, string to, float deadline, Op polly, Op rick, bool dark = false)
         {
             var voidGo = new GameObject("Void");
             voidGo.transform.position = new Vector3(0, -24, 40);
@@ -450,10 +521,10 @@ namespace Pipeline.Building
             {
                 sun.transform.rotation = Quaternion.Euler(58f, -35f, 0f);
                 sun.shadows = LightShadows.Soft;
-                sun.intensity = 1.7f;
+                sun.intensity = dark ? 0.25f : 1.7f;
             }
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = Palette.Hex("8C8C8C");
+            RenderSettings.ambientLight = dark ? Palette.Hex("4A4A54") : Palette.Hex("8C8C8C");
             ViewportGrid();
             return st;
         }

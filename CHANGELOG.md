@@ -19,6 +19,14 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.13.0, 2026-11-29: Rebuild step 4: Lighting department
+- **Department 4, Lighting:** only what a lamp lights is real. Lit tiles are solid; unlit tiles are wireframe ghosts that artists fall through. Polly holds Grab (slides lamps along rails), Rick holds Rotate (aims lamps). Light is blocked by geometry and by Polly (a mesh casts shadows), never by Rick (an armature isn't rendered). Deliverable: the lit shot.
+  - **Key Light:** Polly slides the lamp to the end of its rail and Rick aims it, which makes a 12 m bridge real. A test checks that aiming from the wrong rail position can never light the whole bridge.
+  - **Exposure:** a door opens only while its sensor is in shadow, so only Polly's shadow works. Rick slips through and switches the lamp off from inside so Polly can follow.
+  - **Three-Point:** key, fill and rim must reach the cat at the same time, with Polly out of the key beam. The fill first lights Rick's stair to the rim lamp's ledge, then must turn to the cat, so the stair goes dark.
+- **New systems:** `StageLamp` (cone, range, shadow rays, switchable), `LitSurface`, `ShadowSensor`, `LightTarget`. The level is dark.
+- 22 play-mode tests (5 new), all passing.
+
 ## v0.12.0, 2026-11-29: Rebuild step 3: Animation department
 - **Department 3, Animation:** Rick holds Insert Keyframe; Polly holds Grab to pose. Deliverable: the walk's motions, each keyed to its onion-skin ghosts (warm = frame 1, cool = frame 48).
   - **Timeline:** one shared timeline, frames 1–48 at 24 fps, ping-pong playback with a 1-second hold at each end. Buttons in the scene (go to start / play-pause / go to end) can be used by either artist.

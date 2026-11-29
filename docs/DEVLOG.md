@@ -15,6 +15,16 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-29: Rebuild step 4: Lighting (v0.13.0)
+**Did:** built Lighting around "only what's lit is real" plus the characters' render traits. Polly (a mesh) casts a shadow, which is the only thing that can open the exposure door but can also spoil the cat's key light. Rick (an armature) never shadows anything.
+
+**Problems:**
+- Tiles must ignore the artists; otherwise Polly, standing on a lit tile, would erase her own floor.
+- The nearest bridge tile sat 0.4° outside the cone, so the cone is now 34°. I added a test that the bridge can't be lit from the wrong rail spot.
+- Every lamp was mounted above Polly's head, so her shadow never mattered for the cat. The key lamp now sits on a low rail.
+
+**Next:** department 5, Rendering.
+
 ## 2026-11-29: Rebuild step 3: Animation (v0.12.0)
 **Did:** built Animation around a real keyframe workflow: pose (Polly), key (Rick), change frame, play. Only playback can carry the operator, so the department's deliverable is literally what moves the team forward.
 

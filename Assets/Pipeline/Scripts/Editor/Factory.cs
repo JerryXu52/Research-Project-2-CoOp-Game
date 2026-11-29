@@ -23,6 +23,7 @@ namespace Pipeline.Building
             ("1_Modeling", Modeling),
             ("2_Rigging", Rigging),
             ("3_Animation", Animation),
+            ("4_Lighting", Lighting),
         };
 
         [MenuItem("Pipeline/Build Departments")]
@@ -221,6 +222,57 @@ namespace Pipeline.Building
             k.Can(new Vector3(4.5f, 5, 71.5f));
 
             k.Finish(2, "Animation", "Walk cycle", "03:15", "05:00", 540f, polly: Op.Grab, rick: Op.Keyframe);
+        }
+
+        // =====================================================================================
+        // 4. LIGHTING: only what a lamp lights is real. Lit tiles are solid; unlit ones are ghosts.
+        //    Polly holds Grab (slide lamps on rails), Rick holds Rotate (aim lamps). Polly is a mesh
+        //    and casts a shadow; Rick, an armature, never does. Deliverable: the lit shot (a key test,
+        //    then key + fill + rim on the cat at once).
+        // =====================================================================================
+        static void Lighting(Kit k)
+        {
+            k.Artists(new Vector3(-1, 0, -3), new Vector3(1, 0, -3));
+
+            // ---- Room 1, "Key Light": slide and aim the lamp to make the bridge real. ----
+            k.Room("KeyLight", 0, -7, 18, new Vector3(-1, 0, -3), new Vector3(1, 0, -3), yaw: 0f, pitch: 50f);
+            k.Floor("Start", -7, 4);
+            for (int i = 0; i < 5; i++)
+                k.LitTile($"Tile{i}", new Vector3(0, -0.2f, 5.2f + i * 2.4f), new Vector3(3f, 0.4f, 2.4f));
+            var key1 = k.Lamp("KeyLamp", new Vector3(-6, 2.6f, 2), new Vector3(-6, 0, 8), 18f, 34f,
+                              rail: true, railMin: -6f, railMax: 0f, aim: true, startYaw: -75f);
+            var probe = k.Prop(PrimitiveType.Sphere, "Probe", new Vector3(0, 0.6f, 11), Vector3.one * 0.35f, k.Ghost);
+            k.LightProbe("Key test", new Vector3(0, 0.6f, 11), new[] { probe.GetComponent<Renderer>() }, key1);
+
+            // ---- Room 2, "Exposure": the door opens only while its sensor is in shadow. ----
+            k.Room("Exposure", 1, 18, 33, new Vector3(-1, 0, 19), new Vector3(1, 0, 19), yaw: 22f, pitch: 44f);
+            k.Floor("Studio", 16, 30);
+            k.Block("WallL", new Vector3(-4.125f, 3, 30.5f), new Vector3(5.75f, 6, 1), k.Clay);
+            k.Block("WallR", new Vector3(4.125f, 3, 30.5f), new Vector3(5.75f, 6, 1), k.Clay);
+            var door = k.Hidden("Door", new Vector3(0, 3, 30.5f), new Vector3(2.5f, 6, 1), startVisible: true);
+            var exposure = k.Lamp("ExposureLamp", new Vector3(-4, 1.2f, 22), new Vector3(-4, 1.0f, 29.7f), 14f, 24f);
+            k.Block("LampStand", new Vector3(-4, 0.4f, 21.8f), new Vector3(0.3f, 0.8f, 0.3f), k.ClayDark);
+            k.Sensor(new Vector3(-4, 1.0f, 29.7f), door);
+            k.Button("LampOff", new Vector3(2.5f, 0, 33.5f), "Lamp off", toggle: true, exposure);
+
+            // ---- Room 3, "Three-Point": key, fill and rim must all reach the cat at once. ----
+            k.Room("ThreePoint", 2, 33, 72, new Vector3(-1, 0, 35), new Vector3(1, 0, 35), yaw: -20f, pitch: 48f, maxDistance: 30f);
+            k.Floor("Set", 31, 72);
+            k.Block("Pedestal", new Vector3(0, 0.5f, 52), new Vector3(2, 1, 2), k.ClayDark);
+            var cat = k.Cat(new Vector3(0, 1, 52), 1f, 180f);
+            Vector3 subject = new Vector3(0, 1.3f, 52.2f);
+            var key = k.Lamp("Key", new Vector3(0, 1.2f, 46), subject, 16f, 30f, rail: true, railMin: -6f, railMax: 6f, aim: true, startYaw: 70f);
+            var fill = k.Lamp("Fill", new Vector3(6.2f, 2.5f, 55), subject, 16f, 30f, aim: true, startYaw: -100f);
+            k.Block("FillStand", new Vector3(6.2f, 1f, 55), new Vector3(0.3f, 2f, 0.3f), k.ClayDark);
+            k.Block("RimLedge", new Vector3(-4.5f, 2, 62), new Vector3(3, 4, 3), k.Clay); // top 4
+            var rim = k.Lamp("Rim", new Vector3(-4.5f, 5.2f, 62), subject, 16f, 30f, aim: true, startYaw: 120f);
+            k.LitTile("StairTile", new Vector3(-4.5f, 1.8f, 57.5f), new Vector3(2.5f, 0.4f, 2f)); // top 2
+            var eyes = new[] { cat.Find("EyeL").GetComponent<Renderer>(), cat.Find("EyeR").GetComponent<Renderer>() };
+            k.LightProbe("Three-point", subject, eyes, key, fill, rim);
+            k.Publish(new Vector3(0, 0, 67));
+            k.Can(new Vector3(1.8f, 0, 52.6f));
+
+            k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 540f, polly: Op.Grab, rick: Op.Rotate, dark: true);
         }
     }
 }
