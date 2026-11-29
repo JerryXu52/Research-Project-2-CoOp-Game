@@ -1,0 +1,71 @@
+# Development log
+
+A running diary of the project: what we did, why, what went wrong and what's next. The newest entry is at the top. Each entry names the version it produced (see [CHANGELOG.md](../CHANGELOG.md)).
+
+**How to add an entry:** copy the template, fill it in, and commit it together with the work it describes.
+
+```markdown
+## YYYY-MM-DD: short title  (vX.Y.Z)
+**Who:** …
+**Did:** …
+**Decided:** … (and why)
+**Problems:** …
+**Next:** …
+```
+
+---
+
+## 2026-11-29: Characters finalised, MEOW-MUNCH, versioning (v0.7.0, v0.8.0)
+**Who:** Jerry (direction), Claude Code (docs, art, code)
+
+**Did:**
+- Fixed the character definitions:
+  - Polly is a female modeler, in Blender orange `#E87D0D`.
+  - Rick is a male rigger and animator, in Blender blue `#265787`.
+- Wrote three look options for Polly and Rick, with a silhouette concept sheet (`docs/CHARACTERS.md`).
+- Designed the **MEOW-MUNCH** wordmark: round strokes, a paw-print O and a toe-bean hyphen.
+- Defined the cat as a small dark grey cat with yellow-amber eyes, in the spirit of the cat from *Flow*.
+- Collected freely licensed reference images (dark and grey cats, the Blender UI, the node editor) with credits.
+- Repository housekeeping:
+  - Deleted the feature branch, so `main` is now the only branch.
+  - Gave every past milestone a version tag (`v0.1.0` to `v0.6.0`) and a GitHub Release.
+  - Added `CHANGELOG.md`, `NOTICE.md` and this log.
+- **v0.8.0:** re-skinned the playable demo with the new characters and Blender palette (details in the CHANGELOG).
+
+**Decided:**
+- **No *Flow* stills in the repo,** because it's public and the film is copyrighted. We link to it instead, and our cat is our own model.
+- **Blender colours yes, Blender logo no.** The colours are fine as homage, but the logo is a trademark.
+- **Recommended look option: B, "Mentor and Rookie".** Big, heavy Polly next to small, light Rick matches the mechanics and reads clearly from the high camera. Waiting on Jerry's pick.
+
+**Problems:**
+- One promising reference photo showed a real cat food brand's cans, so we dropped it.
+- An unescaped `&` broke the concept-sheet SVG; we fixed it by writing "and".
+
+**Next:** Jerry picks look A, B or C, and we name the cat. Then rebuild Level 1 as Modeling and Level 2 as Rigging (design doc, section 7).
+
+## 2026-11-29: Pipeline story, design v1 and v2 (v0.5.0, v0.6.0)
+**Did:**
+- v1: added the backstory. Two animators are pulled into their 3D software, and each pipeline stage (Modeling, Rigging, Animation, Lighting, Rendering) becomes a level. Mesh + rig co-op.
+- v2: set the story in **Blender** with Blender-style UI, made the film a **cat food commercial** starring a cat, and replaced any villain with the **deadline**, shown through a purge wall in "deadline runs". Puzzle rooms stay untimed.
+- Fast-forwarded `main` to the work branch; the old `main` was tagged first.
+
+**Decided:** being caught by the deadline reverts you to the room's autosave, never to game over. The pressure stays in the story without punishing thinking.
+
+## 2026-11-28: Three directions in one night (v0.2.0 → v0.4.0)
+**Did:**
+- Snapshotted the original 2D "Out of Frame" prototype (v0.2.0).
+- Built a *Biped*-style 5-level 3D greybox (v0.3.0). The plank balance never fully worked, and the demo was superseded.
+- Pivoted to a *Pode* / *River Tails*-style 3-level demo (v0.4.0): Stone (heavy, sinks, pushes, raises pillars) and Sprout (high jump, fears water, grows vines). 12 play-mode tests, all passing.
+
+**Problems and lessons:**
+- Unity play mode freezes when the editor isn't focused, so tests set `Application.runInBackground = true`.
+- Injected keyboard events don't reach the game, so `PlayerController` has scripted-input hooks for tests.
+- The camera leash used to zero the player's velocity, which threw players off moving platforms. It now limits only steering.
+
+**Decided:** before every change of direction, tag and push the current state so we can always go back.
+
+## 2026-11-23 → 11-28: Proposal and setup (v0.1.0)
+**Did:**
+- Wrote the project proposal (EN + zh).
+- Pinned Unity 6.3 LTS `6000.3.29f1` for both machines (Jerry on macOS, TongLin on Windows).
+- Created the empty URP project.

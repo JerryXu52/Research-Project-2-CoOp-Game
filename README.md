@@ -6,6 +6,10 @@
 **Engine:** Unity 6.3 LTS (`6000.3.29f1`), 3D (URP), C#
 **Category:** Go somewhere unfamiliar. This is our first full game built in Unity.
 
+> **Notice:** this is a non-commercial student project. It's set inside a Blender-like interface as an homage, but it isn't affiliated with or endorsed by the Blender Foundation. MEOW-MUNCH is a fictional brand. See [NOTICE.md](NOTICE.md).
+>
+> **Current version:** see [Releases](../../releases) and [CHANGELOG.md](CHANGELOG.md). **Dev log:** [docs/DEVLOG.md](docs/DEVLOG.md). All work happens on `main`; every version is tagged and can be restored (see the changelog).
+
 ## Current direction
 A **3D, two-player local co-op puzzle-platformer** seen from a **fixed high angle, close to isometric**. It draws on two references:
 
@@ -15,15 +19,17 @@ A **3D, two-player local co-op puzzle-platformer** seen from a **fixed high angl
 We're studying how these games are built, not copying their content. Characters, levels and story are our own.
 
 ## Story and world
-**Polly** and **Rick** are two animators making a TV commercial for a cat food brand in **Blender**, starring a cat. The night before the client's deadline, Blender freezes and pulls them into the file. To get out, they have to take the unfinished shot through the whole production pipeline from the inside: **Modeling → Rigging → Animation → Lighting → Rendering**, one level per stage. When the final frame renders, it becomes the door home.
+**Polly** (she, the studio's modeler) and **Rick** (he, rigger and animator) are making a TV commercial in **Blender** for **MEOW-MUNCH**, a fictional cat food brand. Its star is a small dark grey cat with yellow-amber eyes, inspired by the cat in *Flow*. The night before the client's deadline, Blender freezes and pulls them into the file. To get out, they have to take the unfinished shot through the whole production pipeline from the inside: **Modeling → Rigging → Animation → Lighting → Rendering**, one level per stage. When the final frame renders, it becomes the door home.
 
 There's no villain, only the **deadline**. If it arrives before they escape, the file closes unsaved, and they and the whole world inside it are gone. Puzzle rooms are untimed, and each level ends with a "deadline run" ahead of a purge wall.
 
 Inside Blender, **Polly** becomes a heavy low-poly **mesh** (solid, casts shadows, sinks into the node layer, extrudes and moves blocks). **Rick** becomes a weightless **armature** (jumps high, draws curves, drives constraints, casts no shadow, invisible in the render). A mesh can't move without an armature, and an armature can't be seen without a mesh, so every room needs both. In the finale they bind into one character.
 
-The look and UI follow **Blender's default dark theme**: a grey viewport with red and green grid axes, orange for Polly, blue for Rick, a splash-screen title, workspace tabs as the level select, a status bar with the deadline clock, and a pie-menu pause.
+The look and UI follow **Blender's default dark theme**: a grey viewport with red and green grid axes, Blender orange `#E87D0D` for Polly and Blender blue `#265787` for Rick, a splash-screen title, workspace tabs as the level select, a status bar with the deadline clock, and a pie-menu pause.
 
-The full design (characters, palette and UI, global rules, the deadline, all five levels, progression, and how it maps onto the current code) is in **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)**.
+The full design (characters, palette and UI, global rules, the deadline, all five levels, progression, and how it maps onto the current code) is in **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)**. Character sheets, the three look options and the MEOW-MUNCH logo are in **[docs/CHARACTERS.md](docs/CHARACTERS.md)**. Reference images and credits are in [docs/references](docs/references/README.md).
+
+![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 
 > The playable demo below predates this story and still uses the placeholder names Stone (= Polly) and Sprout (= Rick). Levels 1 and 2 of the new design are planned as a re-skin of it.
 
@@ -80,15 +86,17 @@ Assets/_Legacy/OutOfFrame2D/   the first 2D prototype, kept for reference
 ```
 
 ## Project history and rollback points
-The direction changed twice, then the story was added on top. Every earlier state is tagged, so any of them can be restored:
+Every milestone is a **version tag** with a **GitHub Release**. The full list, what changed in each version, and how to roll back are in **[CHANGELOG.md](CHANGELOG.md)**.
 
-| Tag | What it is |
+| Version | What it is |
 |---|---|
-| `2d-prototype-final` | The original **"Out of Frame"** 2D side-scroller proposal and prototype (Pico Park-style; an animator trapped in their 3D software). The full proposal is in that tag's README. |
-| `biped-style-demo` | A 3D, *Biped*-inspired 5-level greybox demo (twin plates, tilting planks, colour-coded gates). |
-| `pode-rivertails-demo` | The 3-level *Pode* / *River Tails*-inspired demo (Stone + Sprout), before the pipeline-story design. |
+| `v0.1.0` | Proposal and empty Unity project |
+| `v0.2.0` | The original **"Out of Frame"** 2D prototype (the full proposal is in that version's README) |
+| `v0.3.0` | *Biped*-inspired 5-level greybox demo (superseded) |
+| `v0.4.0` | *Pode* / *River Tails*-inspired 3-level demo (Stone + Sprout) |
+| `v0.5.0`–`v0.7.0` | The pipeline story, Blender setting, characters and MEOW-MUNCH (design docs) |
 
-To inspect one: `git switch --detach <tag>`. To start over from one: `git switch -c <new-branch> <tag>`.
+To look at an old version: `git switch --detach v0.4.0`. To start over from one: `git switch -c <new-branch> v0.4.0`. To undo `main` back to a version safely: `git revert --no-edit <version>..HEAD`.
 
 ## Unity version (both of us must use this exact version)
 We're both on **Unity 6.3 LTS, `6000.3.29f1`** (changeset `96d2fe17529c`). Opening the project in a different editor version can upgrade files and cause merge conflicts, so please install this exact build.

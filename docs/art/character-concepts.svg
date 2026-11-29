@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000">
+<title>Polly and Rick: three concept versions</title>
+<rect x="0" y="0" width="1500" height="1000" rx="0" fill="#232323" />
+<text x="28" y="44" font-family="Inter,Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#E6E6E6" text-anchor="start">Polly &amp; Rick — character concepts (silhouette study)</text>
+<text x="1472" y="44" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#9A9A9A" text-anchor="end">Polly = Blender orange #E87D0D · Rick = Blender blue #265787</text>
+<rect x="12" y="70" width="476" height="910" rx="10" fill="#303030" />
+<text x="250.0" y="110" font-family="Inter,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#E6E6E6" text-anchor="middle">Version A: The Studio Pair</text>
+<text x="250.0" y="136" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#9A9A9A" text-anchor="middle">same age, colleagues, grounded</text>
+<line x1="30" y1="472" x2="470" y2="472" stroke="#444" stroke-width="2"/>
+<rect x="128.88" y="370.0" width="17.16" height="100.0" rx="6" fill="#3A3A3A" />
+<rect x="153.96" y="370.0" width="17.16" height="100.0" rx="6" fill="#3A3A3A" />
+<rect x="126.24000000000001" y="460" width="21.12" height="12" rx="5" fill="#EEEEEE" />
+<rect x="152.64" y="460" width="21.12" height="12" rx="5" fill="#EEEEEE" />
+<rect x="117.0" y="279.0" width="66" height="95.0" rx="14" fill="#E87D0D" />
+<rect x="103.0" y="285.0" width="16" height="85.5" rx="8" fill="#E87D0D" />
+<rect x="181.0" y="285.0" width="16" height="85.5" rx="8" fill="#E87D0D" />
+<circle cx="111.0" cy="369.25" r="8" fill="#F2C9A5" />
+<circle cx="189.0" cy="369.25" r="8" fill="#F2C9A5" />
+<rect x="144.0" y="271.0" width="12" height="12" rx="0" fill="#F2C9A5" />
+<circle cx="150.0" cy="247.5" r="27.5" fill="#F2C9A5" />
+<path d="M118.375 266.75 L117.0 236.5 L136.25 214.5 L166.5 214.5 L183.0 236.5 L181.625 266.75 L172.0 266.75 L169.25 239.25 L130.75 239.25 L128.0 266.75 Z" fill="#2B1B12"/>
+<circle cx="139.55" cy="248.875" r="7.425000000000001" fill="none" stroke="#1D1D1D" stroke-width="2.5"/><circle cx="160.45" cy="248.875" r="7.425000000000001" fill="none" stroke="#1D1D1D" stroke-width="2.5"/>
+<path d="M125.25 283.0 A27.5 16.5 0 0 0 174.75 283.0" fill="none" stroke="#3A3A3A" stroke-width="5"/><rect x="119.75" y="277.0" width="10" height="16" rx="3" fill="#3A3A3A" /><rect x="174.75" y="277.0" width="10" height="16" rx="3" fill="#3A3A3A" />
+<rect x="331.44" y="350.0" width="15.08" height="120.0" rx="6" fill="#3A3A3A" />
+<rect x="353.48" y="350.0" width="15.08" height="120.0" rx="6" fill="#3A3A3A" />
+<rect x="329.12" y="460" width="18.56" height="12" rx="5" fill="#EEEEEE" />
+<rect x="352.32" y="460" width="18.56" height="12" rx="5" fill="#EEEEEE" />
+<rect x="321.0" y="240.0" width="58" height="114.0" rx="14" fill="#265787" />
+<rect x="307.0" y="246.0" width="16" height="102.60000000000001" rx="8" fill="#265787" />
+<rect x="377.0" y="246.0" width="16" height="102.60000000000001" rx="8" fill="#265787" />
+<circle cx="315.0" cy="348.3" r="8" fill="#C98E64" />
+<circle cx="385.0" cy="348.3" r="8" fill="#C98E64" />
+<rect x="344.0" y="232.0" width="12" height="12" rx="0" fill="#C98E64" />
+<circle cx="350.0" cy="203.0" r="33.0" fill="#C98E64" />
+<circle cx="323.6" cy="184.85" r="13.86" fill="#1C120C" /><circle cx="336.8" cy="170.0" r="13.86" fill="#1C120C" /><circle cx="353.3" cy="166.7" r="13.86" fill="#1C120C" /><circle cx="369.8" cy="171.65" r="13.86" fill="#1C120C" /><circle cx="379.7" cy="184.85" r="13.86" fill="#1C120C" />
+<path d="M326.8 246.0 Q350.0 266.0 373.2 246.0" fill="none" stroke="#4D8FD6" stroke-width="9" stroke-linecap="round"/>
+<rect x="381.0" y="328.92" width="12" height="20" rx="3" fill="#9BD15A" stroke="#1D1D1D" stroke-width="1"/>
+<text x="150.0" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#E87D0D" text-anchor="middle">Polly (she/her)</text>
+<text x="350.0" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#4D8FD6" text-anchor="middle">Rick (he/him)</text>
+<text x="36" y="532" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#E87D0D" text-anchor="start">Polly: 27 · senior modeler</text>
+<text x="36" y="550" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9A9A9A" text-anchor="start">faceted bob, round glasses, oversized orange cardigan</text>
+<text x="36" y="576" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#4D8FD6" text-anchor="start">Rick: 26 · rigger/animator</text>
+<text x="36" y="594" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9A9A9A" text-anchor="start">tall, curly hair, navy hoodie, energy drink</text>
+<text x="250.0" y="668" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9A9A9A" text-anchor="middle">inside Blender</text>
+<line x1="30" y1="902" x2="470" y2="902" stroke="#444" stroke-width="2"/>
+<polygon points="124.0,900 134.0,848.0 148.0,848.0 144.0,900" fill="#B8B8B8" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="156.0,900 152.0,848.0 166.0,848.0 176.0,900" fill="#AFAFAF" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="120.0,850.0 116.0,790.0 150.0,778.0 184.0,790.0 180.0,850.0" fill="#C4C4C4" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<line x1="150.0" y1="778.0" x2="150.0" y2="850.0" stroke="#555" stroke-width="1.2"/>
+<line x1="118.0" y1="820.0" x2="182.0" y2="820.0" stroke="#555" stroke-width="1.2"/>
+<polygon points="126.0,772.0 130.0,732.0 170.0,732.0 174.0,772.0 150.0,778.0" fill="#CFCFCF" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="150.0" cy="902" r="4" fill="#E87D0D" />
+<polygon points="350.0,825.0 359.0,811.25 350.0,756.25 341.0,811.25" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="350.0" cy="825.0" r="4.95" fill="#4D8FD6" /><circle cx="350.0" cy="756.25" r="4.05" fill="#4D8FD6" />
+<polygon points="350.0,756.25 357.0,749.45 350.0,722.25 343.0,749.45" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="350.0" cy="756.25" r="3.8500000000000005" fill="#4D8FD6" /><circle cx="350.0" cy="722.25" r="3.15" fill="#4D8FD6" />
+<polygon points="350.0,825.0 340.9320429814542,838.7481691693769 334.0,900 352.66795701854585,841.2518308306231" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="350.0" cy="825.0" r="3.3000000000000003" fill="#4D8FD6" /><circle cx="334.0" cy="900" r="2.7" fill="#4D8FD6" />
+<polygon points="350.0,825.0 347.33204298145415,841.2518308306231 366.0,900 359.0679570185458,838.7481691693769" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="350.0" cy="825.0" r="3.3000000000000003" fill="#4D8FD6" /><circle cx="366.0" cy="900" r="2.7" fill="#4D8FD6" />
+<polygon points="350.0,762.25 338.07317650497504,766.609000036536 307.5,802.25 344.92682349502496,773.890999963464" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="350.0" cy="762.25" r="2.75" fill="#4D8FD6" /><circle cx="307.5" cy="802.25" r="2.25" fill="#4D8FD6" />
+<polygon points="350.0,762.25 355.07317650497504,773.890999963464 392.5,802.25 361.92682349502496,766.609000036536" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="350.0" cy="762.25" r="2.75" fill="#4D8FD6" /><circle cx="392.5" cy="802.25" r="2.25" fill="#4D8FD6" />
+<ellipse cx="350.0" cy="825.0" rx="30.0" ry="9.0" fill="none" stroke="#4D8FD6" stroke-width="2.5"/>
+<circle cx="307.5" cy="802.25" r="9.0" fill="none" stroke="#4D8FD6" stroke-width="2"/>
+<circle cx="392.5" cy="802.25" r="9.0" fill="none" stroke="#4D8FD6" stroke-width="2"/>
+<text x="150.0" y="930" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#E87D0D" text-anchor="middle">mesh</text>
+<text x="350.0" y="930" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#4D8FD6" text-anchor="middle">armature</text>
+<rect x="512" y="70" width="476" height="910" rx="10" fill="#303030" />
+<text x="750.0" y="110" font-family="Inter,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#E6E6E6" text-anchor="middle">Version B: Mentor and Rookie</text>
+<text x="750.0" y="136" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#9A9A9A" text-anchor="middle">big contrast in age and size (recommended)</text>
+<line x1="530" y1="472" x2="970" y2="472" stroke="#444" stroke-width="2"/>
+<rect x="622.48" y="350.0" width="22.36" height="120.0" rx="6" fill="#3A3A3A" />
+<rect x="655.16" y="350.0" width="22.36" height="120.0" rx="6" fill="#3A3A3A" />
+<rect x="619.04" y="460" width="27.52" height="12" rx="5" fill="#EEEEEE" />
+<rect x="653.44" y="460" width="27.52" height="12" rx="5" fill="#EEEEEE" />
+<rect x="607.0" y="240.0" width="86" height="114.0" rx="14" fill="#E87D0D" />
+<rect x="593.0" y="246.0" width="16" height="102.60000000000001" rx="8" fill="#E87D0D" />
+<rect x="691.0" y="246.0" width="16" height="102.60000000000001" rx="8" fill="#E87D0D" />
+<circle cx="601.0" cy="348.3" r="8" fill="#8D5A3B" />
+<circle cx="699.0" cy="348.3" r="8" fill="#8D5A3B" />
+<rect x="644.0" y="232.0" width="12" height="12" rx="0" fill="#8D5A3B" />
+<circle cx="650.0" cy="203.0" r="33.0" fill="#8D5A3B" />
+<circle cx="650.0" cy="165.05" r="16.5" fill="#151010" /><path d="M617.0 203.0 A33.0 33.0 0 0 1 683.0 203.0 L676.4 196.4 L623.6 196.4 Z" fill="#151010"/><line x1="643.4" y1="146.9" x2="666.5" y2="179.9" stroke="#F4D03F" stroke-width="3"/>
+<rect x="617.32" y="291.3" width="24.080000000000002" height="25.080000000000002" rx="4" fill="#B85F00" /><rect x="658.6" y="291.3" width="24.080000000000002" height="25.080000000000002" rx="4" fill="#B85F00" /><line x1="667.2" y1="274.2" x2="667.2" y2="297.0" stroke="#F4D03F" stroke-width="3"/>
+<rect x="832.72" y="383.99999999999994" width="14.040000000000001" height="86.00000000000006" rx="6" fill="#3A3A3A" />
+<rect x="853.24" y="383.99999999999994" width="14.040000000000001" height="86.00000000000006" rx="6" fill="#3A3A3A" />
+<rect x="830.56" y="460" width="17.28" height="12" rx="5" fill="#EEEEEE" />
+<rect x="852.16" y="460" width="17.28" height="12" rx="5" fill="#EEEEEE" />
+<rect x="823.0" y="306.29999999999995" width="54" height="81.7" rx="14" fill="#265787" />
+<rect x="809.0" y="312.29999999999995" width="16" height="73.53" rx="8" fill="#265787" />
+<rect x="875.0" y="312.29999999999995" width="16" height="73.53" rx="8" fill="#265787" />
+<circle cx="817.0" cy="383.91499999999996" r="8" fill="#F2C9A5" />
+<circle cx="883.0" cy="383.91499999999996" r="8" fill="#F2C9A5" />
+<rect x="844.0" y="298.29999999999995" width="12" height="12" rx="0" fill="#F2C9A5" />
+<circle cx="850.0" cy="278.65" r="23.65" fill="#F2C9A5" />
+<path d="M825.1675 276.28499999999997 A24.8325 26.015 0 0 1 874.8325 276.28499999999997 Z" fill="#4D8FD6"/><rect x="823.985" y="272.73749999999995" width="52.03" height="7.568" rx="4" fill="#4D8FD6" /><circle cx="850.0" cy="251.4525" r="7.095" fill="#DDE7F3" />
+<line x1="850.0" y1="310.29999999999995" x2="850.0" y2="383.99999999999994" stroke="#4D8FD6" stroke-width="3"/>
+<text x="650.0" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#E87D0D" text-anchor="middle">Polly (she/her)</text>
+<text x="850.0" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#4D8FD6" text-anchor="middle">Rick (he/him)</text>
+<text x="536" y="532" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#E87D0D" text-anchor="start">Polly: 38 · lead modeler</text>
+<text x="536" y="550" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9A9A9A" text-anchor="start">tall and sturdy, bun with a pencil, tool vest</text>
+<text x="536" y="576" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#4D8FD6" text-anchor="start">Rick: 22 · junior animator</text>
+<text x="536" y="594" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9A9A9A" text-anchor="start">small and bouncy, pom-pom beanie, big jacket</text>
+<text x="750.0" y="668" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9A9A9A" text-anchor="middle">inside Blender</text>
+<line x1="530" y1="902" x2="970" y2="902" stroke="#444" stroke-width="2"/>
+<polygon points="618.8,900 630.8,837.6 647.6,837.6 642.8,900" fill="#B8B8B8" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="657.2,900 652.4,837.6 669.2,837.6 681.2,900" fill="#AFAFAF" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="614.0,840.0 609.2,768.0 650.0,753.6 690.8,768.0 686.0,840.0" fill="#C4C4C4" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<line x1="650.0" y1="753.6" x2="650.0" y2="840.0" stroke="#555" stroke-width="1.2"/>
+<line x1="611.6" y1="804.0" x2="688.4" y2="804.0" stroke="#555" stroke-width="1.2"/>
+<polygon points="621.2,746.4 626.0,698.4 674.0,698.4 678.8,746.4 650.0,753.6" fill="#CFCFCF" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="650.0" cy="902" r="4" fill="#E87D0D" />
+<polygon points="850.0,849.0 859.0,839.65 850.0,802.25 841.0,839.65" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="850.0" cy="849.0" r="4.95" fill="#4D8FD6" /><circle cx="850.0" cy="802.25" r="4.05" fill="#4D8FD6" />
+<polygon points="850.0,802.25 857.0,795.45 850.0,768.25 843.0,795.45" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="850.0" cy="802.25" r="3.8500000000000005" fill="#4D8FD6" /><circle cx="850.0" cy="768.25" r="3.15" fill="#4D8FD6" />
+<polygon points="850.0,849.0 841.0751210744736,857.4039595527761 834.0,900 852.5248789255263,860.996040447224" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="850.0" cy="849.0" r="3.3000000000000003" fill="#4D8FD6" /><circle cx="834.0" cy="900" r="2.7" fill="#4D8FD6" />
+<polygon points="850.0,849.0 847.4751210744737,860.996040447224 866.0,900 858.9248789255264,857.4039595527761" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="850.0" cy="849.0" r="3.3000000000000003" fill="#4D8FD6" /><circle cx="866.0" cy="900" r="2.7" fill="#4D8FD6" />
+<polygon points="850.0,808.25 840.167138278491,813.3218074062098 821.1,848.25 848.272861721509,819.1781925937902" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="850.0" cy="808.25" r="2.75" fill="#4D8FD6" /><circle cx="821.1" cy="848.25" r="2.25" fill="#4D8FD6" />
+<polygon points="850.0,808.25 851.727138278491,819.1781925937902 878.9,848.25 859.832861721509,813.3218074062098" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="850.0" cy="808.25" r="2.75" fill="#4D8FD6" /><circle cx="878.9" cy="848.25" r="2.25" fill="#4D8FD6" />
+<ellipse cx="850.0" cy="849.0" rx="30.0" ry="9.0" fill="none" stroke="#4D8FD6" stroke-width="2.5"/>
+<circle cx="821.1" cy="848.25" r="9.0" fill="none" stroke="#4D8FD6" stroke-width="2"/>
+<circle cx="878.9" cy="848.25" r="9.0" fill="none" stroke="#4D8FD6" stroke-width="2"/>
+<text x="650.0" y="930" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#E87D0D" text-anchor="middle">mesh</text>
+<text x="850.0" y="930" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#4D8FD6" text-anchor="middle">armature</text>
+<rect x="1012" y="70" width="476" height="910" rx="10" fill="#303030" />
+<text x="1250.0" y="110" font-family="Inter,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#E6E6E6" text-anchor="middle">Version C: Toy-Box Stylised</text>
+<text x="1250.0" y="136" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#9A9A9A" text-anchor="middle">chunky, cartoon proportions</text>
+<line x1="1030" y1="472" x2="1470" y2="472" stroke="#444" stroke-width="2"/>
+<rect x="1123.12" y="383.99999999999994" width="21.84" height="86.00000000000006" rx="6" fill="#3A3A3A" />
+<rect x="1155.04" y="383.99999999999994" width="21.84" height="86.00000000000006" rx="6" fill="#3A3A3A" />
+<rect x="1119.76" y="460" width="26.88" height="12" rx="5" fill="#EEEEEE" />
+<rect x="1153.36" y="460" width="26.88" height="12" rx="5" fill="#EEEEEE" />
+<rect x="1108.0" y="306.29999999999995" width="84" height="81.7" rx="14" fill="#E87D0D" />
+<rect x="1094.0" y="312.29999999999995" width="16" height="73.53" rx="8" fill="#E87D0D" />
+<rect x="1190.0" y="312.29999999999995" width="16" height="73.53" rx="8" fill="#E87D0D" />
+<circle cx="1102.0" cy="383.91499999999996" r="8" fill="#F2C9A5" />
+<circle cx="1198.0" cy="383.91499999999996" r="8" fill="#F2C9A5" />
+<rect x="1144.0" y="298.29999999999995" width="12" height="12" rx="0" fill="#F2C9A5" />
+<circle cx="1150.0" cy="278.65" r="23.65" fill="#F2C9A5" />
+<path d="M1125.1675 276.28499999999997 A24.8325 26.015 0 0 1 1174.8325 276.28499999999997 Z" fill="#E87D0D"/><rect x="1123.985" y="272.73749999999995" width="52.03" height="7.568" rx="4" fill="#E87D0D" /><polygon points="1127.5325,264.46 1132.2625,244.3575 1144.0875,256.1825" fill="#E87D0D" /><polygon points="1172.4675,264.46 1167.7375,244.3575 1155.9125,256.1825" fill="#E87D0D" />
+<rect x="1124.8" y="306.29999999999995" width="8" height="40.85" rx="3" fill="#B85F00" /><rect x="1167.2" y="306.29999999999995" width="8" height="40.85" rx="3" fill="#B85F00" /><rect x="1124.8" y="343.06499999999994" width="50.4" height="24.51" rx="6" fill="#B85F00" />
+<path d="M1123.985 278.65 A26.015 28.38 0 0 1 1176.015 278.65" fill="none" stroke="#3A3A3A" stroke-width="5"/><circle cx="1123.985" cy="280.65" r="8.987" fill="#3A3A3A" /><circle cx="1176.015" cy="280.65" r="8.987" fill="#3A3A3A" />
+<rect x="1334.64" y="342.0" width="12.48" height="128.0" rx="6" fill="#3A3A3A" />
+<rect x="1352.88" y="342.0" width="12.48" height="128.0" rx="6" fill="#3A3A3A" />
+<rect x="1332.72" y="460" width="15.36" height="12" rx="5" fill="#EEEEEE" />
+<rect x="1351.92" y="460" width="15.36" height="12" rx="5" fill="#EEEEEE" />
+<rect x="1326.0" y="224.39999999999998" width="48" height="121.6" rx="14" fill="#265787" />
+<rect x="1312.0" y="230.39999999999998" width="16" height="109.44" rx="8" fill="#265787" />
+<rect x="1372.0" y="230.39999999999998" width="16" height="109.44" rx="8" fill="#265787" />
+<circle cx="1320.0" cy="339.91999999999996" r="8" fill="#C98E64" />
+<circle cx="1380.0" cy="339.91999999999996" r="8" fill="#C98E64" />
+<rect x="1344.0" y="216.39999999999998" width="12" height="12" rx="0" fill="#C98E64" />
+<circle cx="1350.0" cy="185.2" r="35.2" fill="#C98E64" />
+<path d="M1313.04 188.72 A36.96000000000001 38.720000000000006 0 0 1 1386.96 185.2 L1381.68 194.0 L1346.48 186.95999999999998 L1325.36 197.51999999999998 Z" fill="#101418"/>
+<path d="M1313.04 178.16 A36.96000000000001 38.720000000000006 0 0 1 1386.96 178.16" fill="none" stroke="#1D1D1D" stroke-width="3"/><circle cx="1386.96" cy="185.2" r="8.8" fill="#1D1D1D" /><path d="M1386.96 188.72 Q1381.68 213.35999999999999 1360.56 211.6" fill="none" stroke="#1D1D1D" stroke-width="2.5"/>
+<line x1="1350.0" y1="228.39999999999998" x2="1350.0" y2="342.0" stroke="#4D8FD6" stroke-width="3"/>
+<text x="1150.0" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#E87D0D" text-anchor="middle">Polly (she/her)</text>
+<text x="1350.0" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#4D8FD6" text-anchor="middle">Rick (he/him)</text>
+<text x="1036" y="532" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#E87D0D" text-anchor="start">Polly: 24 · modeler</text>
+<text x="1036" y="550" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9A9A9A" text-anchor="start">round, cat-ear beanie, overalls, big headphones</text>
+<text x="1036" y="576" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#4D8FD6" text-anchor="start">Rick: 25 · rigger/animator</text>
+<text x="1036" y="594" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9A9A9A" text-anchor="start">noodle-limbed, long fringe, headset mic</text>
+<text x="1250.0" y="668" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9A9A9A" text-anchor="middle">inside Blender</text>
+<line x1="1030" y1="902" x2="1470" y2="902" stroke="#444" stroke-width="2"/>
+<polygon points="1125.3,900 1134.8,850.6 1148.1,850.6 1144.3,900" fill="#B8B8B8" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1155.7,900 1151.9,850.6 1165.2,850.6 1174.7,900" fill="#AFAFAF" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1121.5,852.5 1117.7,795.5 1150.0,784.1 1182.3,795.5 1178.5,852.5" fill="#C4C4C4" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<line x1="1150.0" y1="784.1" x2="1150.0" y2="852.5" stroke="#555" stroke-width="1.2"/>
+<line x1="1119.6" y1="824.0" x2="1180.4" y2="824.0" stroke="#555" stroke-width="1.2"/>
+<polygon points="1127.2,778.4 1131.0,740.4 1169.0,740.4 1172.8,778.4 1150.0,784.1" fill="#CFCFCF" stroke="#E87D0D" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1150.0" cy="902" r="4" fill="#E87D0D" />
+<polygon points="1350.0,816.0 1359.0,800.6 1350.0,739.0 1341.0,800.6" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="1350.0" cy="816.0" r="4.95" fill="#4D8FD6" /><circle cx="1350.0" cy="739.0" r="4.05" fill="#4D8FD6" />
+<polygon points="1350.0,739.0 1357.0,732.2 1350.0,705.0 1343.0,732.2" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="1350.0" cy="739.0" r="3.8500000000000005" fill="#4D8FD6" /><circle cx="1350.0" cy="705.0" r="3.15" fill="#4D8FD6" />
+<polygon points="1350.0,816.0 1340.905968601465,831.67732735266 1334.0,900 1352.694031398535,833.9226726473399" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="1350.0" cy="816.0" r="3.3000000000000003" fill="#4D8FD6" /><circle cx="1334.0" cy="900" r="2.7" fill="#4D8FD6" />
+<polygon points="1350.0,816.0 1347.305968601465,833.9226726473399 1366.0,900 1359.094031398535,831.67732735266" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="1350.0" cy="816.0" r="3.3000000000000003" fill="#4D8FD6" /><circle cx="1366.0" cy="900" r="2.7" fill="#4D8FD6" />
+<polygon points="1350.0,745.0 1337.2632852413012,749.1721094371484 1302.4,785.0 1343.6967147586988,756.8278905628516" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="1350.0" cy="745.0" r="2.75" fill="#4D8FD6" /><circle cx="1302.4" cy="785.0" r="2.25" fill="#4D8FD6" />
+<polygon points="1350.0,745.0 1356.3032852413012,756.8278905628516 1397.6,785.0 1362.7367147586988,749.1721094371484" fill="#265787" stroke="#4D8FD6" stroke-width="1.5"/><circle cx="1350.0" cy="745.0" r="2.75" fill="#4D8FD6" /><circle cx="1397.6" cy="785.0" r="2.25" fill="#4D8FD6" />
+<ellipse cx="1350.0" cy="816.0" rx="30.0" ry="9.0" fill="none" stroke="#4D8FD6" stroke-width="2.5"/>
+<circle cx="1302.4" cy="785.0" r="9.0" fill="none" stroke="#4D8FD6" stroke-width="2"/>
+<circle cx="1397.6" cy="785.0" r="9.0" fill="none" stroke="#4D8FD6" stroke-width="2"/>
+<text x="1150.0" y="930" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#E87D0D" text-anchor="middle">mesh</text>
+<text x="1350.0" y="930" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#4D8FD6" text-anchor="middle">armature</text>
+</svg>

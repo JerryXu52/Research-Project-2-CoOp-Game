@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 300" width="1040" height="300">
+  <title>MEOW-MUNCH logo (concept)</title>
+  <!-- Fictional cat food brand for the in-game commercial. Letters are hand-built from thick round
+       strokes so they read as soft, padded shapes; the O is a paw print and the hyphen is a toe bean. -->
+  <defs>
+    <style>
+      .ink  { fill: none; stroke: #3B2A4D; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+      .pad  { fill: #FF8A6B; }
+      .bean { fill: #FFB59E; }
+    </style>
+    <g id="word">
+      <!-- MEOW -->
+      <path d="M40 210 V110 L80 165 L120 110 V210"/>
+      <path d="M215 110 H160 V210 H215 M160 160 H205"/>
+      <!-- O = paw print (drawn separately) -->
+      <path d="M345 110 L362 210 L387 150 L412 210 L429 110"/>
+      <!-- MUNCH -->
+      <path d="M525 210 V110 L565 165 L605 110 V210"/>
+      <path d="M645 110 V170 A30 30 0 0 0 705 170 V110"/>
+      <path d="M745 210 V110 L800 210 V110"/>
+    </g>
+    <g id="word2">
+      <path d="M885 125 C870 100 830 100 830 160 C830 220 870 220 885 195"/>
+    </g>
+  </defs>
+
+  <rect width="1040" height="300" rx="36" fill="#FFF4E6"/>
+
+  <!-- a small trail of paw prints walking over MUNCH -->
+  <symbol id="paw" viewBox="-20 -24 40 44">
+    <path d="M-9 16 C-17 16 -20 8 -15 2 C-10 -4 -5 -6 0 -6 C5 -6 10 -4 15 2 C20 8 17 16 9 16 C5 16 4 13 0 13 C-4 13 -5 16 -9 16 Z"/>
+    <ellipse cx="-14" cy="-10" rx="4.6" ry="6.2" transform="rotate(-25 -14 -10)"/>
+    <ellipse cx="-5" cy="-18" rx="4.6" ry="6.2" transform="rotate(-8 -5 -18)"/>
+    <ellipse cx="5" cy="-18" rx="4.6" ry="6.2" transform="rotate(8 5 -18)"/>
+    <ellipse cx="14" cy="-10" rx="4.6" ry="6.2" transform="rotate(25 14 -10)"/>
+  </symbol>
+  <g class="bean">
+    <use href="#paw" x="560" y="38" width="34" height="38" transform="rotate(-12 577 57)"/>
+    <use href="#paw" x="660" y="22" width="34" height="38" transform="rotate(8 677 41)"/>
+    <use href="#paw" x="760" y="36" width="34" height="38" transform="rotate(-12 777 55)"/>
+    <use href="#paw" x="860" y="20" width="34" height="38" transform="rotate(8 877 39)"/>
+  </g>
+
+  <g class="ink"><use href="#word"/><use href="#word2"/></g>
+  <!-- H, drawn last so it overlaps nothing -->
+  <path class="ink" d="M925 110 V210 M925 160 H985 M985 110 V210"/>
+
+  <!-- O as a paw print: main pad + four toes -->
+  <g class="pad">
+    <path d="M272 196 C255 196 248 180 258 168 C268 155 280 150 289 150 C298 150 310 155 320 168 C330 180 323 196 306 196 C298 196 296 191 289 191 C282 191 280 196 272 196 Z"/>
+    <ellipse cx="256" cy="134" rx="11" ry="15" transform="rotate(-25 256 134)"/>
+    <ellipse cx="277" cy="116" rx="11" ry="15" transform="rotate(-8 277 116)"/>
+    <ellipse cx="301" cy="116" rx="11" ry="15" transform="rotate(8 301 116)"/>
+    <ellipse cx="322" cy="134" rx="11" ry="15" transform="rotate(25 322 134)"/>
+  </g>
+
+  <!-- hyphen = a single toe bean -->
+  <ellipse class="pad" cx="476" cy="162" rx="20" ry="13"/>
+
+  <!-- tagline -->
+  <text x="520" y="268" text-anchor="middle" font-family="'Arial Rounded MT Bold','Nunito','Varela Round',Arial,sans-serif"
+        font-size="26" font-weight="700" fill="#3B2A4D" letter-spacing="3">EVERY BITE A POUNCE</text>
+</svg>

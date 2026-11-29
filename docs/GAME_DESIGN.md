@@ -2,10 +2,13 @@
 
 **English** | [中文](GAME_DESIGN.zh-CN.md)
 
-Status: design draft v2 (2026-11-29). v2 names the characters Polly and Rick, sets the game inside Blender, replaces any antagonist with a deadline, and makes a cat the star of the short. Level names and the remaining story details are still working titles.
+Status: design draft v3 (2026-11-29).
+- v2 named the characters Polly and Rick, set the game inside Blender, replaced any antagonist with a deadline, and made a cat the star of the short.
+- v3 fixes Polly as a female modeler and Rick as a male rigger and animator, gives them the Blender brand orange and blue, bases the cat's look on the cat from *Flow*, and names the client **MEOW-MUNCH**.
+- Full character sheets, three look options and the logo are in **[CHARACTERS.md](CHARACTERS.md)**.
 
 ## 1. Premise
-**Polly** and **Rick** are two animators at a small studio. They're making a **TV commercial for a cat food brand** in **Blender**, and its star is a cat. The client's deadline is tomorrow morning. Late at night, Blender freezes while Polly is merging the scenes, and the two of them are pulled into the open file.
+**Polly** and **Rick** are two animators at a small studio. Polly is the studio's modeler and Rick is its rigger and animator. They're making a **TV commercial for MEOW-MUNCH**, a cat food brand, in **Blender**, and its star is a small dark grey cat. The client's deadline is tomorrow morning. Late at night, Blender freezes while Polly is merging the scenes, and the two of them are pulled into the open file.
 
 The commercial is still unfinished. The cat is a rough blockout with no armature, no animation and no lights, and not a single frame has been rendered. The only way out is to **take the shot through the whole production pipeline from the inside**:
 
@@ -25,7 +28,8 @@ A mesh without an armature can't move; an armature without a mesh can't be seen.
 
 | | **Polly** (P1), the mesh | **Rick** (P2), the armature |
 |---|---|---|
-| As an animator | The studio's modeler: patient, precise, a perfectionist | Rigger and animator: quick, restless, likes to improvise |
+| As an animator | **She** is the studio's **modeler**: patient, precise, a perfectionist | **He** is the **rigger and animator**: quick, restless, likes to improvise |
+| Colour | **Blender orange `#E87D0D`** | **Blender blue `#265787`** (rim `#4D8FD6`) |
 | In Blender | A chunky low-poly figure, like the default cube that grew limbs. Visible edges, flat shading, an origin dot at the feet. Selected-object **orange outline**. Human traces: the animator's headphones as two extruded cylinders | A skeleton of Blender-style octahedral bones with circular control shapes, in **pose-mode blue**. Human traces: the animator's hoodie hood drawn as a curve |
 | Body | Heavy, slow, small hop | Light, fast, high jump |
 | Physics | **Solid**: collides, weighs down heavy plates, pushes blocks, casts a shadow | **Weightless**: too light for heavy plates, casts **no shadow**, **not shown in the render** (like an armature in Blender) |
@@ -50,8 +54,8 @@ The whole game uses **Blender's default dark theme** as its palette. The world l
 | Viewport background | dark grey gradient `#3D3D3D` → `#2B2B2B` | sky / backdrop |
 | Floor grid | grey lines, **red X axis** `#FF3352` and **green Y axis** `#8BDC00` | the ground of every level |
 | Panels and headers | `#303030` / `#1D1D1D`, text `#E6E6E6` | menus and the in-world UI |
-| Active selection orange | `#FFA028` (outline `#F15800`) | Polly, Polly's tool icons |
-| Pose-mode / accent blue | `#4772B3` (bright `#5680C2`) | Rick, Rick's tool icons, the timeline playhead |
+| Polly orange (Blender brand) | `#E87D0D` (UI selection orange `#FFA028` for highlights) | Polly, Polly's tool icons |
+| Rick blue (Blender brand) | `#265787` (rim/glow `#4D8FD6`; UI accent `#4772B3`) | Rick, Rick's tool icons, the timeline playhead |
 | Gizmo axes | X red, Y green, Z blue `#2890FF` | push directions, the light gizmo |
 | Node socket colours | geometry teal `#00D6A3`, float grey, vector purple `#6363C7`, colour yellow `#C7C729`, shader green `#63C763` | the Node layer and its cables |
 | Keyframes | white / yellow diamonds | animation platforms |
@@ -120,7 +124,7 @@ Each level **teaches one new verb per character**, and **each level's output bec
 | Rendering | the star of the final frame, eating from the food bowl |
 
 ### Level 1: Modeling, "The Blockout"
-- **World:** Blender's grey viewport and floor grid, half-built primitives, unfinished faces, and the cat's blockout in the distance. The client's product (a can of cat food, fictional brand) is also a blockout prop.
+- **World:** Blender's grey viewport and floor grid, half-built primitives, unfinished faces, and the cat's blockout in the distance. The client's product (a MEOW-MUNCH can) is also a blockout prop.
 - **New verbs:**
   - Polly **Extrude**: pulls a floor face up into a pillar or steps.
   - Polly **Move**: pushes blocks along the grid, one unit at a time.
@@ -234,6 +238,6 @@ New systems still to build:
 6. Add tests per mechanic as before, then playtest each level with classmates.
 
 ## 8. Still open
-- The cat's name, breed and colour, and the cat food brand's name (it must be fictional).
-- What Polly and Rick look like as humans (for the opening and ending), and how much of their personalities show in dialogue-free play.
+- Which look for Polly and Rick: version A, B or C in [CHARACTERS.md](CHARACTERS.md) (B recommended).
+- The cat's name.
 - How strict the deadline should feel: confirm that puzzle rooms stay untimed and only deadline runs have a sweeping wall.
