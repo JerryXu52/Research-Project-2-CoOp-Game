@@ -15,13 +15,17 @@ A **3D, two-player local co-op puzzle-platformer** seen from a **fixed high angl
 We're studying how these games are built, not copying their content. Characters, levels and story are our own.
 
 ## Story and world
-Two animators crash their software the night before their short film is due and get pulled inside it. To get out, they have to push the unfinished shot through the whole production pipeline from the inside: **Modeling → Rigging → Animation → Lighting → Rendering**, one level per stage. When the final frame renders, it becomes the door home.
+**Polly** and **Rick** are two animators making a TV commercial for a cat food brand in **Blender**, starring a cat. The night before the client's deadline, Blender freezes and pulls them into the file. To get out, they have to take the unfinished shot through the whole production pipeline from the inside: **Modeling → Rigging → Animation → Lighting → Rendering**, one level per stage. When the final frame renders, it becomes the door home.
 
-Inside the software, one animator becomes **Poly**, a heavy low-poly **mesh** (solid, casts shadows, sinks into the graph layer, extrudes and translates). The other becomes **Rig**, a weightless **skeleton** of joints and control curves (jumps high, draws curves, drives constraints, casts no shadow, invisible to the render camera). A mesh can't move without a rig, and a rig can't be seen without a mesh, so every room needs both. In the finale they bind into one character.
+There's no villain, only the **deadline**. If it arrives before they escape, the file closes unsaved, and they and the whole world inside it are gone. Puzzle rooms are untimed, and each level ends with a "deadline run" ahead of a purge wall.
 
-The full design (characters, global rules, all five levels, progression, and how it maps onto the current code) is in **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)**.
+Inside Blender, **Polly** becomes a heavy low-poly **mesh** (solid, casts shadows, sinks into the node layer, extrudes and moves blocks). **Rick** becomes a weightless **armature** (jumps high, draws curves, drives constraints, casts no shadow, invisible in the render). A mesh can't move without an armature, and an armature can't be seen without a mesh, so every room needs both. In the finale they bind into one character.
 
-> The playable demo below predates this story and still uses the placeholder names Stone (= Poly) and Sprout (= Rig). Levels 1 and 2 of the new design are planned as a re-skin of it.
+The look and UI follow **Blender's default dark theme**: a grey viewport with red and green grid axes, orange for Polly, blue for Rick, a splash-screen title, workspace tabs as the level select, a status bar with the deadline clock, and a pie-menu pause.
+
+The full design (characters, palette and UI, global rules, the deadline, all five levels, progression, and how it maps onto the current code) is in **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)**.
+
+> The playable demo below predates this story and still uses the placeholder names Stone (= Polly) and Sprout (= Rick). Levels 1 and 2 of the new design are planned as a re-skin of it.
 
 ## The playable demo (3 levels, greybox)
 Two placeholder characters with complementary abilities:
