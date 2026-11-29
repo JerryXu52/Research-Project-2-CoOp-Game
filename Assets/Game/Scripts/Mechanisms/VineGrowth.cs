@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Coop3D
 {
     /// <summary>
-    /// A vine that grows up a wall when activated (normally from a seed glyph used by Sprout).
+    /// A vine that grows up a wall when activated (normally from a seed glyph used by Rick).
     /// Once fully grown its <see cref="Climbable"/> volume switches on.
     /// </summary>
     public class VineGrowth : Activatable

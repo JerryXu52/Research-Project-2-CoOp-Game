@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Coop3D
 {
     /// <summary>
-    /// Heavy block only Stone can push. Moves one block-width per push along a world axis, if the
+    /// Heavy block only Polly can push. Moves one block-width per push along a world axis, if the
     /// space is free, then drops if nothing is underneath (e.g. into a river, becoming a stepping stone).
     /// </summary>
     public class PushBlock : KinematicMover
@@ -33,7 +33,7 @@ namespace Coop3D
 
         protected override void Apply(bool active, bool instant) { }
 
-        /// <summary>Called every physics step while Stone walks into this block.</summary>
+        /// <summary>Called every physics step while Polly walks into this block.</summary>
         public void Nudge(Vector3 dir)
         {
             if (IsBusy) return;

@@ -19,6 +19,19 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.8.0, 2026-11-29: Demo re-skinned as Polly and Rick in the Blender palette
+- Renamed `Character.Stone` / `Character.Sprout` to `Polly` / `Rick` in all code and tests.
+- Renamed the demo levels to `Level01_Blockout`, `Level02_NodePools` and `Level03_MeshAndArmature`. The old scenes were removed.
+- Added `BlenderTheme`, one palette for the whole game: viewport greys, grid axes, node socket colours, Polly orange `#E87D0D` and Rick blue `#265787`.
+- Re-skinned the levels:
+  - Solid-shading grey meshes, teal node fluid, floating nodes with headers, blue curves, orange extrude rims.
+  - A move gizmo on push blocks and yellow node cables.
+  - A Blender floor grid with red and green axes below the level.
+  - Placeholders for the cat and a MEOW-MUNCH can at each exit.
+- New Blender-style HUD: a header with workspace tabs (the levels) and a status bar with autosave and "Saved" reports plus controls.
+- All 12 play-mode tests pass. The new look hasn't been checked in screenshots yet.
+- This is the last change to the demo. From here, work moves to the final levels (`docs/LEVEL_DESIGN.md`).
+
 ## v0.7.0, 2026-11-29: Characters, cat and MEOW-MUNCH (design v3)
 - Polly is a female modeler (Blender orange `#E87D0D`), and Rick is a male rigger and animator (Blender blue `#265787`).
 - The commercial's cat is a small dark grey cat with yellow-amber eyes, inspired by the cat in *Flow*, but our own design.

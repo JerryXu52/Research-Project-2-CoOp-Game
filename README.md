@@ -31,44 +31,42 @@ The full design (characters, palette and UI, global rules, the deadline, all fiv
 
 ![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 
-> The playable demo below predates this story and still uses the placeholder names Stone (= Polly) and Sprout (= Rick). Levels 1 and 2 of the new design are planned as a re-skin of it.
+## The playable demo (3 levels, greybox, Blender look)
+The demo is a greybox of the core mechanics, re-skinned in the Blender palette with Polly and Rick. Its rooms will be rebuilt into the five pipeline levels.
 
-## The playable demo (3 levels, greybox)
-Two placeholder characters with complementary abilities:
-
-| | **Stone** (P1) | **Sprout** (P2) |
+| | **Polly** (P1, Blender orange) | **Rick** (P2, Blender blue) |
 |---|---|---|
-| Body | Heavy, slow, small hop (~0.9 m) | Light, fast, high jump (~2 m) |
-| Water | Sinks and walks along the riverbed | Can't touch water (returns to the room start) |
-| Ability (Act) | Stone glyphs: raise pillars, open underwater valves and sluices | Seed glyphs: grow vines up walls |
-| Other | Pushes heavy blocks; weighs down heavy plates | Too light for heavy plates |
+| Body | Heavy orange mesh, slow, small hop (~0.9 m) | Light blue armature with a control circle, fast, high jump (~2 m) |
+| Node fluid (teal pools) | Sinks and walks along the bottom | Can't touch it (reverts to the room's autosave) |
+| Ability (Act) | Orange tool icons: extrude pillars, plug in node sockets that raise bridges and the fluid level | Blue tool icons: draw a curve up a wall |
+| Other | Moves blocks (red/blue move gizmo); weighs down heavy plates | Too light for heavy plates |
 
-Both can climb grown vines. A glyph on the ground **lights up only when the character who can use it is standing close**; that's the only prompt the game gives.
+Both can climb curves. A tool icon on the ground **lights up only when the character who can use it is standing close**; that's the only prompt the game gives. Yellow node cables show what each switch drives. The level select (workspace tabs) is in the header, and autosave and "Saved" reports appear in the status bar. The cat and a MEOW-MUNCH can wait by each exit as placeholders.
 
 | Level | Rooms | What it teaches |
 |---|---|---|
-| 1. Two Shapes | Ledge → Shelf | Sprout jumps where Stone can't; Sprout grows a vine so Stone can climb; Stone raises a pillar under Sprout. |
-| 2. Riverbed | River → Basin | The underwater layer: Stone dives, turns a valve to raise a log bridge, climbs out by stepping stones, then opens a sluice so the water and the lily pads rise for Sprout. |
-| 3. Stone and Stem | Ford → Gate → Shelf | Everything combined: push a block into the river as a stepping stone, hold a heavy plate, grow a vine over a wall, pillar plus vine to the final shelf. |
+| 1. The Blockout | Ledge → Shelf | Rick jumps where Polly can't; Rick draws a curve so Polly can climb; Polly extrudes a pillar under Rick. |
+| 2. Node Pools | Pool → Basin | The node layer: Polly sinks into the fluid and plugs in a socket that raises a bridge, climbs out by steps, then raises the fluid so the floating nodes lift for Rick. |
+| 3. Mesh and Armature | Ford → Gate → Shelf | Everything combined: move a block into the pool as a stepping stone, hold a heavy plate, draw a curve over a wall, then a pillar plus a curve to the final shelf. |
 
-Each room is a diorama with its own camera framing and is also the respawn point.
+Each room is a diorama with its own camera framing and is also the autosave point.
 
 ### Controls
 | | Move | Jump | Act |
 |---|---|---|---|
-| Stone (P1) | WASD | Space | E |
-| Sprout (P2) | Arrow keys | Right Shift | Enter |
+| Polly (P1) | WASD | Space | E |
+| Rick (P2) | Arrow keys | Right Shift | Enter |
 | Gamepad (order = player) | Left stick / D-pad | South (A / Cross) | West (X / Square) |
 
 `R` restarts the level, `N` skips to the next one, and holding `Tab` shows the controls.
 
 ### Running it
 1. Open the project in Unity `6000.3.29f1`.
-2. Open `Assets/Game/Scenes/Level01_TwoShapes.unity` and press Play. Levels advance automatically when both players reach the goal arch.
+2. Open `Assets/Game/Scenes/Level01_Blockout.unity` and press Play. Levels advance automatically when both players reach the exit frame.
 3. To regenerate the levels after changing mechanics, use the menu **Co-op 3D → Build Demo Levels**. Levels are built from code in `Assets/Game/Scripts/Editor/PuzzleLevelBuilder.cs`, so layouts are easy to tweak and review in diffs.
 
 ### Tests
-`Assets/Game/Tests/PlayMode/DemoLevelTests.cs` holds play-mode regression tests for every mechanic: each character's abilities and limits, vines, pillars, sinking and drowning, valves, rising water and floating pads, push blocks, heavy plates and level completion. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Game/Tests/PlayMode/DemoLevelTests.cs` holds play-mode regression tests for every mechanic: each character's abilities and limits, curves, extruded pillars, sinking into and reverting from node fluid, sockets, rising fluid and floating nodes, push blocks, heavy plates and level completion. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -76,9 +74,10 @@ Assets/Game/
   Scripts/            Coop3D.Runtime assembly
     Player/           PlayerController (both characters, input, climbing, water, pushing)
     Camera/           CoopCamera (per-room fixed framing, smooth transitions)
-    Level/            LevelManager, Room, Goal, KillZone
+    Level/            LevelManager (Blender-style header and status bar), Room, Goal, KillZone
     Mechanisms/       AbilitySpot, VineGrowth, Climbable, WaterVolume, Floater,
                       PushBlock, PressurePlate, PoweredMover, KinematicMover, Activatable
+    Theme/            BlenderTheme (the palette: Blender UI colours + Polly orange / Rick blue)
     Editor/           PuzzleLevelBuilder (generates scenes and materials)
   Tests/PlayMode/     DemoLevelTests
   Scenes/, Materials/ generated by the builder

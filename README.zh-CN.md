@@ -31,44 +31,42 @@
 
 ![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 
-> 下面的可玩 Demo 早于这个故事，仍使用占位名 Stone（= Polly）和 Sprout（= Rick）。新设计的第 1、2 关计划在它的基础上换皮完成。
+## 可玩 Demo（3 关，灰盒，Blender 外观）
+这个 Demo 是核心机制的灰盒，已经用 Blender 配色和 Polly、Rick 换了皮。之后会把这些房间重建成五个制作流程关卡。
 
-## 可玩 Demo（3 关，灰盒）
-两个能力互补的占位角色：
-
-| | **Stone**（P1） | **Sprout**（P2） |
+| | **Polly**（P1，Blender 橙） | **Rick**（P2，Blender 蓝） |
 |---|---|---|
-| 身体 | 重、慢、只能小跳（约 0.9 米） | 轻、快、跳得高（约 2 米） |
-| 水 | 会下沉，可以在河床上行走 | 不能碰水（会回到房间起点） |
-| 能力（互动键） | 石头符文：升起石柱、打开水下阀门和水闸 | 种子符文：让藤蔓沿墙生长 |
-| 其他 | 可以推重石块，能压下重型压板 | 太轻，压不动重型压板 |
+| 身体 | 沉重的橙色网格，慢，只能小跳（约 0.9 米） | 轻盈的蓝色骨架，带一个控制圈，快，跳得高（约 2 米） |
+| 节点液（青绿色水池） | 会下沉，可以在池底行走 | 不能碰（会回到房间的自动保存点） |
+| 能力（互动键） | 橙色工具图标：挤出柱子、接通节点接口（升起桥、让节点液上涨） | 蓝色工具图标：沿墙画出一条曲线 |
+| 其他 | 能移动方块（红/蓝移动操纵器），能压下重型压板 | 太轻，压不动重型压板 |
 
-两个角色都能攀爬长好的藤蔓。地上的符文**只有在能使用它的角色站在附近时才会亮起**，这是游戏里唯一的提示。
+两个角色都能攀爬曲线。地上的工具图标**只有在能使用它的角色站在附近时才会亮起**，这是游戏里唯一的提示。黄色的节点连线表示每个开关控制什么。顶部标题栏是选关（工作区标签），底部状态栏显示自动保存和"Saved"提示。每个出口旁边都有占位的猫和一罐 MEOW-MUNCH。
 
 | 关卡 | 房间 | 教会玩家什么 |
 |---|---|---|
-| 1. Two Shapes | 台阶 → 高台 | Sprout 能跳上 Stone 跳不上的地方；Sprout 种出藤蔓让 Stone 爬上去；Stone 升起石柱把 Sprout 托上高台。 |
-| 2. Riverbed | 河流 → 水池 | 水下层：Stone 潜入水中，转动阀门升起原木桥，从踏石爬上岸；然后打开水闸让水位上升，莲叶随之浮起，让 Sprout 过去。 |
-| 3. Stone and Stem | 浅滩 → 闸门 → 高台 | 综合运用：把石块推进河里当踏石，压住重型压板，让藤蔓翻过墙，再用石柱加藤蔓登上最后的高台。 |
+| 1. The Blockout（粗模） | 台阶 → 高台 | Rick 能跳上 Polly 跳不上的地方；Rick 画一条曲线让 Polly 爬上去；Polly 在 Rick 脚下挤出柱子。 |
+| 2. Node Pools（节点池） | 水池 → 大池 | 节点层：Polly 沉进节点液，接通接口升起一座桥，从台阶爬上岸；然后让节点液上涨，漂浮的节点随之升起，让 Rick 过去。 |
+| 3. Mesh and Armature（网格与骨架） | 浅滩 → 闸门 → 高台 | 综合运用：把方块推进池里当踏石，压住重型压板，画曲线翻过墙，再用柱子加曲线登上最后的高台。 |
 
-每个房间都是一个箱庭，有自己的镜头构图，同时也是复活点。
+每个房间都是一个箱庭，有自己的镜头构图，同时也是自动保存点。
 
 ### 操作
 | | 移动 | 跳跃 | 互动 |
 |---|---|---|---|
-| Stone（P1） | WASD | 空格 | E |
-| Sprout（P2） | 方向键 | 右 Shift | 回车 |
+| Polly（P1） | WASD | 空格 | E |
+| Rick（P2） | 方向键 | 右 Shift | 回车 |
 | 手柄（按连接顺序对应玩家） | 左摇杆 / 十字键 | 下键（A / ×） | 左键（X / □） |
 
 `R` 重开本关，`N` 跳到下一关，按住 `Tab` 显示操作说明。
 
 ### 运行
 1. 用 Unity `6000.3.29f1` 打开项目。
-2. 打开 `Assets/Game/Scenes/Level01_TwoShapes.unity` 并点击 Play。两个玩家都到达终点拱门后会自动进入下一关。
+2. 打开 `Assets/Game/Scenes/Level01_Blockout.unity` 并点击 Play。两个玩家都到达出口框后会自动进入下一关。
 3. 修改机制后如果要重新生成关卡，使用菜单 **Co-op 3D → Build Demo Levels**。关卡由 `Assets/Game/Scripts/Editor/PuzzleLevelBuilder.cs` 中的代码生成，所以布局很容易调整，也方便在 diff 里审阅。
 
 ### 测试
-`Assets/Game/Tests/PlayMode/DemoLevelTests.cs` 里是每个机制的 Play Mode 回归测试：每个角色的能力和限制、藤蔓、石柱、下沉和落水、阀门、水位上升和漂浮的莲叶、推石块、重型压板以及过关判定。推送代码前请在 **Window → General → Test Runner → PlayMode** 中运行。
+`Assets/Game/Tests/PlayMode/DemoLevelTests.cs` 里是每个机制的 Play Mode 回归测试：每个角色的能力和限制、曲线、挤出的柱子、沉入节点液和回退、接口、节点液上涨和漂浮的节点、推方块、重型压板以及过关判定。推送代码前请在 **Window → General → Test Runner → PlayMode** 中运行。
 
 ### 项目结构
 ```
@@ -76,9 +74,10 @@ Assets/Game/
   Scripts/            Coop3D.Runtime 程序集
     Player/           PlayerController（两个角色、输入、攀爬、水、推动）
     Camera/           CoopCamera（每个房间的固定构图，平滑过渡）
-    Level/            LevelManager、Room、Goal、KillZone
+    Level/            LevelManager（Blender 风格标题栏和状态栏）、Room、Goal、KillZone
     Mechanisms/       AbilitySpot、VineGrowth、Climbable、WaterVolume、Floater、
                       PushBlock、PressurePlate、PoweredMover、KinematicMover、Activatable
+    Theme/            BlenderTheme（配色：Blender 界面色 + Polly 橙 / Rick 蓝）
     Editor/           PuzzleLevelBuilder（生成场景和材质）
   Tests/PlayMode/     DemoLevelTests
   Scenes/、Materials/ 由生成器创建

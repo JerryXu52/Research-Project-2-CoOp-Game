@@ -4,8 +4,8 @@ using UnityEngine;
 namespace Coop3D
 {
     /// <summary>
-    /// A body of water: a box from <see cref="bedY"/> up to the current surface. Stone sinks and walks
-    /// along the bed; Sprout respawns on contact. When activated the surface rises to
+    /// A body of water: a box from <see cref="bedY"/> up to the current surface. Polly sinks and walks
+    /// along the bed; Rick respawns on contact. When activated the surface rises to
     /// <see cref="raisedSurfaceY"/> (an underwater valve), lifting any <see cref="Floater"/>s.
     /// The object's X/Z scale is the water's footprint.
     /// </summary>

@@ -10,7 +10,7 @@ namespace Coop3D
     /// </summary>
     public class AbilitySpot : MonoBehaviour
     {
-        public PlayerController.Character user = PlayerController.Character.Stone;
+        public PlayerController.Character user = PlayerController.Character.Polly;
         public Activatable[] targets;
         public float radius = 1.6f;
         [Tooltip("Toggle on/off with each use. Off = one-shot (stays on).")]

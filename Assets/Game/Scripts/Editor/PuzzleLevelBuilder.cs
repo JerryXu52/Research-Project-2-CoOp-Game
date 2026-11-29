@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using Character = Coop3D.PlayerController.Character;
+using T = Coop3D.BlenderTheme;
 
 namespace Coop3D.EditorTools
 {
@@ -15,11 +16,11 @@ namespace Coop3D.EditorTools
     /// can be rebuilt whenever the mechanics change. Placeholder primitives only.
     ///
     /// Design pillars (studied from Pode and River Tails: Stronger Together, not copied):
-    ///  - Complementary characters. Stone is heavy: it sinks, walks riverbeds, pushes blocks and raises
-    ///    pillars. Sprout is light: it jumps high, fears water and grows vines that Stone can climb.
+    ///  - Complementary characters. Polly is heavy: it sinks, walks riverbeds, pushes blocks and raises
+    ///    pillars. Rick is light: it jumps high, fears water and grows vines that Polly can climb.
     ///  - Each room is a self-contained diorama with its own fixed high-angle framing. The camera
     ///    glides between rooms.
-    ///  - Two layers: above and below water. Underwater mechanisms are Stone's job.
+    ///  - Two layers: above and below water. Underwater mechanisms are Polly's job.
     ///  - No UI prompts. Glyphs on the ground light up for the character who can use them.
     /// </summary>
     public static class PuzzleLevelBuilder
@@ -39,9 +40,9 @@ namespace Coop3D.EditorTools
 
             var scenes = new List<string>
             {
-                Build("Level01_TwoShapes", "Two Shapes", Level1),
-                Build("Level02_Riverbed", "Riverbed", Level2),
-                Build("Level03_StoneAndStem", "Stone and Stem", Level3),
+                Build("Level01_Blockout", "The Blockout", Level1),
+                Build("Level02_NodePools", "Node Pools", Level2),
+                Build("Level03_MeshAndArmature", "Mesh and Armature", Level3),
             };
             EditorBuildSettings.scenes = scenes.Select(p => new EditorBuildSettingsScene(p, true)).ToArray();
             EditorSceneManager.OpenScene(scenes[0]);
@@ -61,37 +62,37 @@ namespace Coop3D.EditorTools
 
         // =====================================================================================
         // Levels. Rooms run along +Z, the camera looks along +Z from above.
-        // Stone: hop ~0.9 high, ~2.4 far.  Sprout: jump ~2.0 high, ~4.7 far.
+        // Polly: hop ~0.9 high, ~2.4 far.  Rick: jump ~2.0 high, ~4.7 far.
         // =====================================================================================
 
-        // 1. Meet the pair: Sprout's high jump vs Stone's vines, then Stone's pillar vs Sprout's height.
+        // 1. Meet the pair: Rick's high jump vs Polly's vines, then Polly's pillar vs Rick's height.
         static void Level1(Kit k)
         {
-            k.Players(stoneFeet: new Vector3(-1, 0, -4), sproutFeet: new Vector3(1, 0, -4));
+            k.Players(pollyFeet: new Vector3(-1, 0, -4), rickFeet: new Vector3(1, 0, -4));
 
-            // Room A: a 1.6 ledge. Sprout jumps it; Sprout grows a vine so Stone can climb it.
+            // Room A: a 1.6 ledge. Rick jumps it; Rick grows a vine so Polly can climb it.
             k.Room("A_Ledge", -7, 8, 0f, new Vector3(0, 0, -3), yaw: 0f);
             k.Floor("Meadow", 0, 0.5f, 14, 15);
             k.Floor("Terrace", 0, 20.5f, 14, 25, top: 1.6f, thickness: 3.6f);
             var vine1 = k.Vine(x: 3f, faceZ: 8f, outward: -1, bottom: 0f, top: 1.6f);
-            k.Spot(Character.Sprout, new Vector3(3, 0, 6.8f), toggle: false, vine1);
+            k.Spot(Character.Rick, new Vector3(3, 0, 6.8f), toggle: false, vine1);
 
-            // Room B: a 4.6 shelf. Stone raises a pillar under Sprout, Sprout grows a vine for Stone.
+            // Room B: a 4.6 shelf. Polly raises a pillar under Rick, Rick grows a vine for Polly.
             k.Room("B_Shelf", 8, 34, 1.6f, new Vector3(0, 1.6f, 11), yaw: 12f);
             k.Box("Shelf", new Vector3(0, 3.1f, 30), new Vector3(14, 3, 6), k.Rock);
             var pillar = k.Pillar(new Vector3(-3.5f, 1.62f, 26), 3f);
-            k.Spot(Character.Stone, new Vector3(0.5f, 1.6f, 23.5f), toggle: true, pillar);
+            k.Spot(Character.Polly, new Vector3(0.5f, 1.6f, 23.5f), toggle: true, pillar);
             var vine2 = k.Vine(x: 3.5f, faceZ: 27f, outward: -1, bottom: 1.6f, top: 4.6f);
-            k.Spot(Character.Sprout, new Vector3(3.5f, 4.6f, 28.3f), toggle: false, vine2);
+            k.Spot(Character.Rick, new Vector3(3.5f, 4.6f, 28.3f), toggle: false, vine2);
             k.Goal(new Vector3(0, 4.6f, 31f));
         }
 
-        // 2. Two layers: Stone walks the riverbed and works the mechanisms below the surface.
+        // 2. Two layers: Polly walks the riverbed and works the mechanisms below the surface.
         static void Level2(Kit k)
         {
-            k.Players(stoneFeet: new Vector3(-1, 0, -3), sproutFeet: new Vector3(1, 0, -3));
+            k.Players(pollyFeet: new Vector3(-1, 0, -3), rickFeet: new Vector3(1, 0, -3));
 
-            // Room A: a river. Stone dives and turns a valve that raises a log bridge for Sprout,
+            // Room A: a river. Polly dives and turns a valve that raises a log bridge for Rick,
             // then climbs out by the stepping stones on the far side.
             k.Room("A_River", -7, 11.5f, 0f, new Vector3(0, 0, -3), yaw: 0f);
             k.Floor("NearBank", 0, -1.5f, 14, 11);
@@ -100,20 +101,20 @@ namespace Coop3D.EditorTools
             k.Floor("FarBank", 0, 16.5f, 14, 11, thickness: 3f);
             k.Steps(x: 5.5f, width: 3f, nearZ: 7.4f, farZ: 11f, fromTop: -2f, stepHeight: 0.6f, count: 3);
             var log = k.Mover("LogBridge", new Vector3(-2, -1.8f, 7.5f), new Vector3(2, 0.4f, 7), k.Wood, new Vector3(0, 1.6f, 0), 1.4f);
-            k.Spot(Character.Stone, new Vector3(-5, -2, 6.5f), toggle: true, log);
+            k.Spot(Character.Polly, new Vector3(-5, -2, 6.5f), toggle: true, log);
 
-            // Room B: a basin. Stone opens the sluice, the water rises and lifts lily pads for Sprout,
-            // and Sprout grows a vine down the far wall so Stone can climb out.
+            // Room B: a basin. Polly opens the sluice, the water rises and lifts lily pads for Rick,
+            // and Rick grows a vine down the far wall so Polly can climb out.
             k.Room("B_Basin", 11.5f, 42, 0f, new Vector3(0, 0, 15), yaw: -12f);
             k.Floor("BasinBed", 0, 28, 14, 12, top: -3f);
             var water = k.Water(new Vector3(0, 0, 28), new Vector2(14, 12), bed: -3f, surface: -2.6f, raised: -0.3f);
             k.Floater(water, new Vector3(-3, 0, 24.5f));
             k.Floater(water, new Vector3(0, 0, 28f));
             k.Floater(water, new Vector3(3, 0, 31.5f));
-            k.Spot(Character.Stone, new Vector3(-4.5f, -3, 25), toggle: false, water);
+            k.Spot(Character.Polly, new Vector3(-4.5f, -3, 25), toggle: false, water);
             k.Floor("HighBank", 0, 38, 14, 8, top: 1.5f, thickness: 4.5f);
             var vine = k.Vine(x: 4.5f, faceZ: 34f, outward: -1, bottom: -3f, top: 1.5f);
-            k.Spot(Character.Sprout, new Vector3(4.5f, 1.5f, 35.3f), toggle: false, vine);
+            k.Spot(Character.Rick, new Vector3(4.5f, 1.5f, 35.3f), toggle: false, vine);
             k.Goal(new Vector3(0, 1.5f, 39f));
         }
 
@@ -121,9 +122,9 @@ namespace Coop3D.EditorTools
         //    pillar to a shelf.
         static void Level3(Kit k)
         {
-            k.Players(stoneFeet: new Vector3(-1, 0, -4), sproutFeet: new Vector3(2, 0, -4));
+            k.Players(pollyFeet: new Vector3(-1, 0, -4), rickFeet: new Vector3(2, 0, -4));
 
-            // Room A: Stone pushes the block into the river; it becomes Sprout's stepping stone.
+            // Room A: Polly pushes the block into the river; it becomes Rick's stepping stone.
             k.Room("A_Ford", -7, 10.5f, 0f, new Vector3(0, 0, -3), yaw: 0f);
             k.Floor("Bank", 0, -1, 14, 12);
             k.Floor("RiverBed", 0, 7.75f, 14, 5.5f, top: -1.5f);
@@ -132,7 +133,7 @@ namespace Coop3D.EditorTools
             k.Steps(x: 5.5f, width: 3f, nearZ: 7.9f, farZ: 10.5f, fromTop: -1.5f, stepHeight: 0.5f, count: 2);
             k.Floor("FarBank", 0, 15.75f, 14, 10.5f);
 
-            // Room B: Stone holds the heavy plate so Sprout gets through the gate; Sprout grows a vine
+            // Room B: Polly holds the heavy plate so Rick gets through the gate; Rick grows a vine
             // over the wall from the other side.
             k.Room("B_Gate", 10.5f, 22f, 0f, new Vector3(0, 0, 13), yaw: 10f);
             var gate = k.Mover("Gate", new Vector3(0, 1.5f, 21.5f), new Vector3(2.5f, 3, 0.8f), k.Gate, new Vector3(0, -3.05f, 0), 0.8f);
@@ -140,16 +141,16 @@ namespace Coop3D.EditorTools
             k.Box("WallR", new Vector3(4.125f, 1.5f, 21.5f), new Vector3(5.75f, 3, 1), k.Rock);
             k.Plate(new Vector3(-4, 0, 16), heavy: true, gate);
             var wallVine = k.Vine(x: 4.5f, faceZ: 21f, outward: -1, bottom: 0f, top: 3f);
-            k.Spot(Character.Sprout, new Vector3(4.5f, 0, 23.2f), toggle: false, wallVine);
+            k.Spot(Character.Rick, new Vector3(4.5f, 0, 23.2f), toggle: false, wallVine);
 
             // Room C: pillar and vine together reach the final shelf.
             k.Room("C_Shelf", 22f, 41f, 0f, new Vector3(0, 0, 24), yaw: -10f);
             k.Floor("Court", 0, 31.5f, 14, 21);
             k.Box("Shelf", new Vector3(0, 1.75f, 37), new Vector3(14, 3.5f, 6), k.Rock);
             var pillar = k.Pillar(new Vector3(-3.5f, 0.02f, 33), 3.5f);
-            k.Spot(Character.Stone, new Vector3(0.5f, 0, 30.5f), toggle: true, pillar);
+            k.Spot(Character.Polly, new Vector3(0.5f, 0, 30.5f), toggle: true, pillar);
             var shelfVine = k.Vine(x: 4.5f, faceZ: 34f, outward: -1, bottom: 0f, top: 3.5f);
-            k.Spot(Character.Sprout, new Vector3(4.5f, 3.5f, 35.3f), toggle: false, shelfVine);
+            k.Spot(Character.Rick, new Vector3(4.5f, 3.5f, 35.3f), toggle: false, shelfVine);
             k.Goal(new Vector3(0, 3.5f, 38f));
         }
 
@@ -159,23 +160,34 @@ namespace Coop3D.EditorTools
 
         class Kit
         {
-            public readonly Material Ground = Mat("Ground", new Color(0.56f, 0.62f, 0.5f));
-            public readonly Material Rock = Mat("Rock", new Color(0.52f, 0.52f, 0.56f));
-            public readonly Material PillarMat = Mat("Pillar", new Color(0.72f, 0.68f, 0.6f));
-            public readonly Material Wood = Mat("Wood", new Color(0.55f, 0.38f, 0.22f));
-            public readonly Material Gate = Mat("Gate", new Color(0.6f, 0.36f, 0.3f));
-            public readonly Material BlockMat = Mat("Block", new Color(0.62f, 0.58f, 0.52f));
-            public readonly Material Leaf = Mat("LilyPad", new Color(0.32f, 0.72f, 0.38f));
-            public readonly Material VineMat = Mat("Vine", new Color(0.25f, 0.68f, 0.3f));
-            public readonly Material RootMat = Mat("Root", new Color(0.42f, 0.3f, 0.2f));
-            public readonly Material WaterMat = Mat("Water", new Color(0.2f, 0.5f, 0.85f, 0.45f), transparent: true);
-            public readonly Material StoneGlyph = Mat("GlyphStone", new Color(0.45f, 0.45f, 0.5f), emission: true);
-            public readonly Material SeedGlyph = Mat("GlyphSeed", new Color(0.3f, 0.6f, 0.3f), emission: true);
+            // Blender "Solid" viewport look: light grey meshes on the dark grey viewport.
+            public readonly Material Ground = Mat("Ground", T.SolidMesh);
+            public readonly Material Rock = Mat("Rock", T.SolidMeshDark);
+            public readonly Material PillarMat = Mat("Extrude", T.Hex("D6D6D6"));
+            public readonly Material Wood = Mat("Frame", T.Hex("E6E6E6"));
+            public readonly Material Gate = Mat("Gate", T.Hex("6E6E6E"));
+            public readonly Material BlockMat = Mat("Block", T.Hex("CFCFCF"));
+            public readonly Material Leaf = Mat("NodeBody", T.NodeBody);
+            public readonly Material NodeHeader = Mat("NodeHeader", T.SocketGeometry, emission: true, emit: 0.35f);
+            public readonly Material VineMat = Mat("Curve", T.RickBlueLight, emission: true, emit: 0.4f);
+            public readonly Material RootMat = Mat("CurveHandle", T.RickBlue);
+            public readonly Material WaterMat = Mat("NodeFluid", T.SocketGeometry.WithAlpha(0.38f), transparent: true);
+            public readonly Material PollyGlyph = Mat("GlyphPolly", T.PollyOrangeDim, emission: true);
+            public readonly Material RickGlyph = Mat("GlyphRick", T.RickBlueDim, emission: true);
             public readonly Material PlateMat = Mat("Plate", Color.white);
-            public readonly Material StoneBody = Mat("StoneBody", new Color(0.6f, 0.58f, 0.55f));
-            public readonly Material SproutBody = Mat("SproutBody", new Color(0.45f, 0.85f, 0.4f));
-            public readonly Material Dark = Mat("Eyes", new Color(0.1f, 0.1f, 0.12f));
-            public readonly Material GoalMat = Mat("Goal", new Color(1f, 0.9f, 0.5f, 0.3f), transparent: true);
+            public readonly Material PollyBody = Mat("PollyBody", T.PollyOrange);
+            public readonly Material RickBody = Mat("RickBody", T.RickBlue);
+            public readonly Material RickRing = Mat("RickControl", T.RickBlueLight, emission: true, emit: 0.6f);
+            public readonly Material Dark = Mat("Eyes", T.Wire);
+            public readonly Material GoalMat = Mat("Goal", T.MeowMunchCream.WithAlpha(0.28f), transparent: true);
+            public readonly Material AxisXMat = Mat("AxisX", T.AxisX, emission: true, emit: 0.8f);
+            public readonly Material AxisYMat = Mat("AxisY", T.AxisY, emission: true, emit: 0.8f);
+            public readonly Material AxisZMat = Mat("AxisZ", T.AxisZ, emission: true, emit: 0.8f);
+            public readonly Material CatFur = Mat("CatFur", T.CatFur);
+            public readonly Material CatEye = Mat("CatEye", T.CatEye, emission: true, emit: 0.9f);
+            public readonly Material CanCoral = Mat("MeowMunchCan", T.MeowMunchCoral);
+            public readonly Material CanPlum = Mat("MeowMunchBand", T.MeowMunchPlum);
+            public readonly Material GridMat = GridMaterial();
             public readonly Material CableMat = CableMaterial();
 
             readonly Transform _level = new GameObject("Level").transform;
@@ -252,7 +264,7 @@ namespace Coop3D.EditorTools
             {
                 var m = Mover("Pillar", topCenter + Vector3.down * 1f, new Vector3(2, 2, 2), PillarMat, Vector3.up * rise, 1.8f);
                 // Socket rim so the pillar reads as "something rises here".
-                Box("PillarRim", topCenter + new Vector3(0, -0.01f, 0), new Vector3(2.3f, 0.04f, 2.3f), Rock, _level, false);
+                Box("ExtrudeRim", topCenter + new Vector3(0, -0.01f, 0), new Vector3(2.3f, 0.04f, 2.3f), PollyGlyph, _level, false);
                 return m;
             }
 
@@ -274,6 +286,7 @@ namespace Coop3D.EditorTools
                 var go = Box("LilyPad", new Vector3(xz.x, y, xz.z), new Vector3(1.8f, 0.3f, 1.8f), Leaf, _mech);
                 go.AddComponent<Rigidbody>().isKinematic = true;
                 go.AddComponent<Floater>().water = water;
+                Box("NodeHeader", new Vector3(xz.x, y + 0.17f, xz.z + 0.6f), new Vector3(1.8f, 0.05f, 0.6f), NodeHeader, go.transform, false);
             }
 
             public void PushBlock(Vector3 center, float size)
@@ -281,8 +294,10 @@ namespace Coop3D.EditorTools
                 var go = Box("PushBlock", center, Vector3.one * size, BlockMat, _mech);
                 go.AddComponent<Rigidbody>().isKinematic = true;
                 go.AddComponent<PushBlock>();
-                // Grooves so it reads as movable.
-                Box("Groove", center + new Vector3(0, 0, -size * 0.5f - 0.01f), new Vector3(size * 0.8f, 0.08f, 0.02f), Dark, go.transform, false);
+                // Move gizmo on top so it reads as "Polly can move this, along X and along Z".
+                float top = center.y + size * 0.5f + 0.03f;
+                Box("GizmoX", new Vector3(center.x, top, center.z), new Vector3(size * 0.75f, 0.05f, 0.08f), AxisXMat, go.transform, false);
+                Box("GizmoZ", new Vector3(center.x, top + 0.01f, center.z), new Vector3(0.08f, 0.05f, size * 0.75f), AxisZMat, go.transform, false);
             }
 
             /// <summary>A vine that grows up a wall face at z = faceZ, facing -Z when outward = -1.</summary>
@@ -318,13 +333,13 @@ namespace Coop3D.EditorTools
             /// <summary>Ground glyph only <paramref name="user"/> can activate (Act button).</summary>
             public AbilitySpot Spot(Character user, Vector3 surface, bool toggle, params Activatable[] targets)
             {
-                bool stone = user == Character.Stone;
-                var go = new GameObject(stone ? "StoneGlyph" : "SeedGlyph");
+                bool polly = user == Character.Polly;
+                var go = new GameObject(polly ? "PollyGlyph" : "RickGlyph");
                 go.transform.SetParent(_mech);
                 go.transform.position = surface;
                 GameObject glyph;
-                if (stone)
-                    glyph = Box("Glyph", surface + Vector3.up * 0.03f, new Vector3(1.1f, 0.06f, 1.1f), StoneGlyph, go.transform, false);
+                if (polly)
+                    glyph = Box("Glyph", surface + Vector3.up * 0.03f, new Vector3(1.1f, 0.06f, 1.1f), PollyGlyph, go.transform, false);
                 else
                 {
                     glyph = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -333,16 +348,16 @@ namespace Coop3D.EditorTools
                     glyph.transform.SetParent(go.transform);
                     glyph.transform.position = surface + Vector3.up * 0.03f;
                     glyph.transform.localScale = new Vector3(1.1f, 0.03f, 1.1f);
-                    glyph.GetComponent<Renderer>().sharedMaterial = SeedGlyph;
+                    glyph.GetComponent<Renderer>().sharedMaterial = RickGlyph;
                 }
                 var spot = go.AddComponent<AbilitySpot>();
                 spot.user = user;
                 spot.toggle = toggle;
                 spot.targets = targets;
                 spot.glyph = glyph.GetComponent<Renderer>();
-                spot.idleColor = stone ? new Color(0.45f, 0.45f, 0.5f) : new Color(0.3f, 0.6f, 0.3f);
-                spot.readyColor = stone ? new Color(0.95f, 0.95f, 1f) : new Color(0.75f, 1f, 0.6f);
-                spot.onColor = stone ? new Color(0.75f, 0.72f, 0.6f) : new Color(0.45f, 0.9f, 0.4f);
+                spot.idleColor = polly ? T.PollyOrangeDim : T.RickBlueDim;
+                spot.readyColor = polly ? T.PollyOrangeLight : T.RickBlueLight;
+                spot.onColor = polly ? T.PollyOrange : T.RickBlue;
                 Cables(go.transform, surface, targets);
                 return spot;
             }
@@ -361,7 +376,7 @@ namespace Coop3D.EditorTools
                 plate.targets = targets;
                 plate.heavy = heavy;
                 plate.plateRenderer = visual.GetComponent<Renderer>();
-                plate.idleColor = heavy ? new Color(0.4f, 0.4f, 0.45f) : new Color(0.95f, 0.8f, 0.25f);
+                plate.idleColor = heavy ? T.Hex("555555") : T.SocketColor;
                 plate.pressedColor = Color.Lerp(plate.idleColor, Color.white, 0.6f);
                 plate.cables = Cables(go.transform, surface, targets);
                 return plate;
@@ -385,7 +400,7 @@ namespace Coop3D.EditorTools
                     b.y = Mathf.Min(b.y, a.y + 0.5f);
                     c.positionCount = 3;
                     c.SetPositions(new[] { a, new Vector3(b.x, a.y, a.z), new Vector3(b.x, a.y, b.z) });
-                    c.startColor = c.endColor = new Color(0.9f, 0.85f, 0.6f, 0.6f);
+                    c.startColor = c.endColor = T.SocketColor.WithAlpha(0.6f);
                     list.Add(c);
                 }
                 return list.ToArray();
@@ -400,23 +415,73 @@ namespace Coop3D.EditorTools
                 Box("GoalPostL", floorCenter + new Vector3(-2, 1.5f, 0), new Vector3(0.3f, 3, 0.3f), Wood, _level, false);
                 Box("GoalPostR", floorCenter + new Vector3(2, 1.5f, 0), new Vector3(0.3f, 3, 0.3f), Wood, _level, false);
                 Box("GoalLintel", floorCenter + new Vector3(0, 3.1f, 0), new Vector3(4.5f, 0.3f, 0.3f), Wood, _level, false);
+                Cat(floorCenter + new Vector3(-3.1f, 0, 0.6f));
+                Can(floorCenter + new Vector3(3.0f, 0, 0.4f));
+            }
+
+            /// <summary>Placeholder for the commercial's cat: slim, dark grey, big yellow eyes.</summary>
+            void Cat(Vector3 feet)
+            {
+                var root = new GameObject("Cat (placeholder)").transform;
+                root.SetParent(_level);
+                root.position = feet;
+                Box("Body", feet + new Vector3(0, 0.55f, 0), new Vector3(0.45f, 0.45f, 1.1f), CatFur, root, false);
+                Box("LegFL", feet + new Vector3(-0.15f, 0.18f, 0.4f), new Vector3(0.1f, 0.36f, 0.1f), CatFur, root, false);
+                Box("LegFR", feet + new Vector3(0.15f, 0.18f, 0.4f), new Vector3(0.1f, 0.36f, 0.1f), CatFur, root, false);
+                Box("LegBL", feet + new Vector3(-0.15f, 0.18f, -0.4f), new Vector3(0.1f, 0.36f, 0.1f), CatFur, root, false);
+                Box("LegBR", feet + new Vector3(0.15f, 0.18f, -0.4f), new Vector3(0.1f, 0.36f, 0.1f), CatFur, root, false);
+                Box("Head", feet + new Vector3(0, 0.98f, 0.62f), new Vector3(0.5f, 0.42f, 0.42f), CatFur, root, false);
+                var earL = Box("EarL", feet + new Vector3(-0.15f, 1.25f, 0.62f), new Vector3(0.14f, 0.2f, 0.06f), CatFur, root, false);
+                var earR = Box("EarR", feet + new Vector3(0.15f, 1.25f, 0.62f), new Vector3(0.14f, 0.2f, 0.06f), CatFur, root, false);
+                earL.transform.rotation = Quaternion.Euler(0, 0, 20);
+                earR.transform.rotation = Quaternion.Euler(0, 0, -20);
+                Box("EyeL", feet + new Vector3(-0.11f, 1.02f, 0.84f), new Vector3(0.12f, 0.12f, 0.02f), CatEye, root, false);
+                Box("EyeR", feet + new Vector3(0.11f, 1.02f, 0.84f), new Vector3(0.12f, 0.12f, 0.02f), CatEye, root, false);
+                var tail = Box("Tail", feet + new Vector3(0, 0.85f, -0.75f), new Vector3(0.07f, 0.7f, 0.07f), CatFur, root, false);
+                tail.transform.rotation = Quaternion.Euler(-25, 0, 0);
+                root.rotation = Quaternion.Euler(0, 200f, 0);
+            }
+
+            /// <summary>Placeholder MEOW-MUNCH can, the client's product.</summary>
+            void Can(Vector3 feet)
+            {
+                var can = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                can.name = "MEOW-MUNCH can";
+                can.transform.SetParent(_level);
+                can.transform.position = feet + Vector3.up * 0.4f;
+                can.transform.localScale = new Vector3(0.7f, 0.4f, 0.7f);
+                can.GetComponent<Renderer>().sharedMaterial = CanCoral;
+                Object.DestroyImmediate(can.GetComponent<Collider>());
+                var band = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                band.name = "Label";
+                Object.DestroyImmediate(band.GetComponent<Collider>());
+                band.transform.SetParent(can.transform, false);
+                band.transform.localScale = new Vector3(1.02f, 0.35f, 1.02f);
+                band.GetComponent<Renderer>().sharedMaterial = CanPlum;
             }
 
             // ---------- players ----------
 
-            public void Players(Vector3 stoneFeet, Vector3 sproutFeet)
+            public void Players(Vector3 pollyFeet, Vector3 rickFeet)
             {
-                _players.Add(MakeStone(stoneFeet));
-                _players.Add(MakeSprout(sproutFeet));
+                _players.Add(MakePolly(pollyFeet));
+                _players.Add(MakeRick(rickFeet));
             }
 
-            PlayerController MakeStone(Vector3 feet)
+            PlayerController MakePolly(Vector3 feet)
             {
-                var pc = BasePlayer("Stone", feet, radius: 0.5f, height: 1.3f, mass: 3f);
-                var body = Box("Body", feet + Vector3.up * 0.65f, new Vector3(1f, 1.25f, 1f), StoneBody, pc.transform, false);
+                var pc = BasePlayer("Polly", feet, radius: 0.5f, height: 1.3f, mass: 3f);
+                var body = Box("Body", feet + Vector3.up * 0.65f, new Vector3(1f, 1.25f, 1f), PollyBody, pc.transform, false);
                 Box("EyeL", feet + new Vector3(-0.22f, 0.9f, 0.51f), new Vector3(0.14f, 0.14f, 0.04f), Dark, pc.transform, false);
                 Box("EyeR", feet + new Vector3(0.22f, 0.9f, 0.51f), new Vector3(0.14f, 0.14f, 0.04f), Dark, pc.transform, false);
-                pc.character = Character.Stone;
+                var origin = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                origin.name = "Origin";
+                Object.DestroyImmediate(origin.GetComponent<Collider>());
+                origin.transform.SetParent(pc.transform, false);
+                origin.transform.position = feet + Vector3.up * 0.04f;
+                origin.transform.localScale = Vector3.one * 0.16f;
+                origin.GetComponent<Renderer>().sharedMaterial = PollyGlyph;
+                pc.character = Character.Polly;
                 pc.playerIndex = 0;
                 pc.keyboardScheme = PlayerController.KeyboardScheme.WASD;
                 pc.maxSpeed = 4.5f;
@@ -424,20 +489,27 @@ namespace Coop3D.EditorTools
                 return pc;
             }
 
-            PlayerController MakeSprout(Vector3 feet)
+            PlayerController MakeRick(Vector3 feet)
             {
-                var pc = BasePlayer("Sprout", feet, radius: 0.35f, height: 1.1f, mass: 1f);
+                var pc = BasePlayer("Rick", feet, radius: 0.35f, height: 1.1f, mass: 1f);
                 var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
                 body.name = "Body";
                 Object.DestroyImmediate(body.GetComponent<Collider>());
                 body.transform.SetParent(pc.transform, false);
                 body.transform.localScale = new Vector3(0.7f, 0.55f, 0.7f);
-                body.GetComponent<Renderer>().sharedMaterial = SproutBody;
-                var leaf = Box("Leaf", feet + new Vector3(0.15f, 1.25f, 0), new Vector3(0.5f, 0.06f, 0.25f), VineMat, pc.transform, false);
-                leaf.transform.rotation = Quaternion.Euler(0, 0, 25);
+                body.GetComponent<Renderer>().sharedMaterial = RickBody;
+                var ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                ring.name = "ControlCircle";
+                Object.DestroyImmediate(ring.GetComponent<Collider>());
+                ring.transform.SetParent(pc.transform, false);
+                ring.transform.position = feet + Vector3.up * 0.45f;
+                ring.transform.localScale = new Vector3(1.05f, 0.012f, 1.05f);
+                ring.GetComponent<Renderer>().sharedMaterial = RickRing;
+                var headBone = Box("HeadBone", feet + new Vector3(0, 1.22f, 0), new Vector3(0.16f, 0.16f, 0.16f), RickRing, pc.transform, false);
+                headBone.transform.rotation = Quaternion.Euler(45, 0, 45);
                 Box("EyeL", feet + new Vector3(-0.12f, 0.75f, 0.33f), new Vector3(0.1f, 0.1f, 0.04f), Dark, pc.transform, false);
                 Box("EyeR", feet + new Vector3(0.12f, 0.75f, 0.33f), new Vector3(0.1f, 0.1f, 0.04f), Dark, pc.transform, false);
-                pc.character = Character.Sprout;
+                pc.character = Character.Rick;
                 pc.playerIndex = 1;
                 pc.keyboardScheme = PlayerController.KeyboardScheme.Arrows;
                 pc.maxSpeed = 6f;
@@ -477,7 +549,7 @@ namespace Coop3D.EditorTools
 
                 var cam = Camera.main;
                 cam.clearFlags = CameraClearFlags.SolidColor;
-                cam.backgroundColor = new Color(0.86f, 0.9f, 0.84f);
+                cam.backgroundColor = T.ViewportBackground;
                 cam.fieldOfView = 40f;
                 cam.farClipPlane = 300f;
                 cam.gameObject.AddComponent<CoopCamera>().players = _players.ToArray();
@@ -491,12 +563,31 @@ namespace Coop3D.EditorTools
                     light.intensity = 1.25f;
                 }
                 RenderSettings.ambientMode = AmbientMode.Flat;
-                RenderSettings.ambientLight = new Color(0.58f, 0.62f, 0.66f);
+                RenderSettings.ambientLight = T.Hex("8A8A8A");
+                ViewportGrid();
+            }
+
+            /// <summary>Blender's floor grid with red X / green Y axes, below the playable level.</summary>
+            void ViewportGrid()
+            {
+                const float y = -6f;
+                var grid = GameObject.CreatePrimitive(PrimitiveType.Plane);
+                grid.name = "ViewportGrid";
+                Object.DestroyImmediate(grid.GetComponent<Collider>());
+                grid.transform.position = new Vector3(0, y, 20);
+                grid.transform.localScale = new Vector3(40, 1, 40); // 400 x 400 m
+                var r = grid.GetComponent<Renderer>();
+                r.sharedMaterial = GridMat;
+                r.shadowCastingMode = ShadowCastingMode.Off;
+                Box("AxisX (red)", new Vector3(0, y + 0.02f, 0), new Vector3(400, 0.04f, 0.12f), AxisXMat, _level, false)
+                    .GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+                Box("AxisY (green)", new Vector3(0, y + 0.02f, 20), new Vector3(0.12f, 0.04f, 400), AxisYMat, _level, false)
+                    .GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
             }
 
             // ---------- assets ----------
 
-            static Material Mat(string name, Color color, bool transparent = false, bool emission = false)
+            static Material Mat(string name, Color color, bool transparent = false, bool emission = false, float emit = 0f)
             {
                 string path = $"{MatDir}/{name}.mat";
                 var m = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -523,10 +614,42 @@ namespace Coop3D.EditorTools
                 if (emission)
                 {
                     m.EnableKeyword("_EMISSION");
-                    m.SetColor("_EmissionColor", Color.black);
+                    m.SetColor("_EmissionColor", color * emit);
                     m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
                 }
                 EditorUtility.SetDirty(m);
+                return m;
+            }
+
+            static Material GridMaterial()
+            {
+                const string texPath = MatDir + "/ViewportGrid.png";
+                if (!File.Exists(texPath))
+                {
+                    // 1 m cells with a brighter line every 10 m (one texture tile = 10 m).
+                    const int size = 500;
+                    var tex = new Texture2D(size, size, TextureFormat.RGB24, true);
+                    var px = new Color[size * size];
+                    for (int yy = 0; yy < size; yy++)
+                    for (int xx = 0; xx < size; xx++)
+                    {
+                        bool major = xx < 3 || yy < 3;
+                        bool minor = xx % 50 < 2 || yy % 50 < 2;
+                        px[yy * size + xx] = major ? T.GridLineMajor : minor ? T.GridLine : T.ViewportBackground;
+                    }
+                    tex.SetPixels(px);
+                    File.WriteAllBytes(texPath, tex.EncodeToPNG());
+                    Object.DestroyImmediate(tex);
+                    AssetDatabase.ImportAsset(texPath);
+                    var imp = (TextureImporter)AssetImporter.GetAtPath(texPath);
+                    imp.wrapMode = TextureWrapMode.Repeat;
+                    imp.anisoLevel = 8;
+                    imp.SaveAndReimport();
+                }
+                var m = Mat("ViewportGrid", Color.white);
+                m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(texPath));
+                m.SetTextureScale("_BaseMap", new Vector2(40, 40));
+                m.SetFloat("_Smoothness", 0f);
                 return m;
             }
 

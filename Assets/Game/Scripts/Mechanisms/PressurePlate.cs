@@ -5,14 +5,14 @@ namespace Coop3D
 {
     /// <summary>
     /// Trigger plate that powers its targets while enough bodies stand on it. A heavy plate only
-    /// reacts to Stone (or a push block). Cables (LineRenderers) to its targets light up while
+    /// reacts to Polly (or a push block). Cables (LineRenderers) to its targets light up while
     /// pressed, so players can read what a plate does without any UI.
     /// </summary>
     [RequireComponent(typeof(Collider))]
     public class PressurePlate : MonoBehaviour
     {
         public Activatable[] targets;
-        [Tooltip("Heavy plates only react to Stone and push blocks.")]
+        [Tooltip("Heavy plates only react to Polly and push blocks.")]
         public bool heavy;
         public bool acceptBlocks = true;
         public int requiredBodies = 1;
@@ -60,7 +60,7 @@ namespace Coop3D
         {
             if (rb == null) return false;
             var player = rb.GetComponent<PlayerController>();
-            if (player != null) return !heavy || player.character == PlayerController.Character.Stone;
+            if (player != null) return !heavy || player.character == PlayerController.Character.Polly;
             return acceptBlocks && rb.GetComponent<PushBlock>() != null;
         }
 

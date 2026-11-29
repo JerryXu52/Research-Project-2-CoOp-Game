@@ -6,20 +6,20 @@ namespace Coop3D
 {
     /// <summary>
     /// 3D co-op platformer controller with two complementary characters:
-    ///   Stone  - heavy, small hop, sinks and walks along riverbeds, pushes blocks, uses stone glyphs.
-    ///   Sprout - light, high jump, can't touch water, uses seed glyphs (grows vines).
+    ///   Polly  - heavy, small hop, sinks and walks along riverbeds, pushes blocks, uses stone glyphs.
+    ///   Rick - light, high jump, can't touch water, uses seed glyphs (grows vines).
     /// Both can climb grown vines. Movement is camera-relative.
-    /// P1 (Stone): WASD move, Space jump, E act.  P2 (Sprout): Arrows move, Right Shift jump, Enter act.
+    /// P1 (Polly): WASD move, Space jump, E act.  P2 (Rick): Arrows move, Right Shift jump, Enter act.
     /// Gamepads: left stick, South = jump, West = act (pad order = player order).
     /// </summary>
     [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
     public class PlayerController : MonoBehaviour
     {
-        public enum Character { Stone, Sprout }
+        public enum Character { Polly, Rick }
         public enum KeyboardScheme { WASD, Arrows }
 
         [Header("Identity")]
-        public Character character = Character.Stone;
+        public Character character = Character.Polly;
         [Tooltip("0 = player 1, 1 = player 2. Also selects which gamepad this player uses.")]
         public int playerIndex;
         public KeyboardScheme keyboardScheme = KeyboardScheme.WASD;
@@ -41,7 +41,7 @@ namespace Coop3D
         public float maxFallSpeed = 25f;
 
         [Header("Water")]
-        [Tooltip("Stone: speed multiplier on the riverbed. Sprout ignores this (water respawns it).")]
+        [Tooltip("Polly: speed multiplier on the riverbed. Rick ignores this (water respawns it).")]
         public float underwaterSpeedMultiplier = 0.65f;
 
         [Header("Climbing")]
@@ -63,8 +63,8 @@ namespace Coop3D
         public Vector3 GroundVelocity { get; private set; }
         public Rigidbody Body => _rb;
         public Collider Collider => _col;
-        public bool CanPush => character == Character.Stone;
-        public bool SinksInWater => character == Character.Stone;
+        public bool CanPush => character == Character.Polly;
+        public bool SinksInWater => character == Character.Polly;
 
         /// <summary>Drives this player without devices (automated play-tests, cutscenes). Null = read devices.</summary>
         public Vector2? ScriptedMove { get; set; }
