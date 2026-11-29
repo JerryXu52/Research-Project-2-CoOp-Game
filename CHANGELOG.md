@@ -19,6 +19,36 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.10.0, 2026-11-29: Rebuild from scratch, step 1: new core + Modeling department
+The old demo and its *Pode*-derived logic (ability glyphs, vines, stone pillars, water layer) are removed. They remain available in v0.9.0. Everything is written new under `Assets/Pipeline`.
+
+- **New core logic, "department hand-off":**
+  - Each level is one department of the pipeline, and the department's owner holds its tools.
+  - Tools work like Blender's modal transforms: select an object, drive it live with the stick, then press Act to confirm or Jump to cancel.
+  - While operating, an artist stands still, can't operate what they stand on, and the other artist has to move through the changing scene.
+- **Deliverables:**
+  - Every room adds part of the department's real deliverable.
+  - A ghost target (slot) checks the pose, snaps it, locks it and shows the part on a preview.
+  - A level is published only when the deliverable is complete and both artists stand on the publish pad.
+- **Harder rules:**
+  - A real per-department deadline: when time runs out, Blender closes without saving and the department restarts.
+  - Tighter jumps (Polly 1.25 m, Rick 2.4 m).
+  - Puzzles that require the hand-off.
+- **Fairer logic:**
+  - Undo (Ctrl+Z / Backspace / pad View) returns every unfinished object and both artists to the last autosave, so nothing can soft-lock.
+  - Falling reverts only that artist.
+- **New camera:**
+  - Frames both artists plus the object being operated, and zooms to fit them.
+  - Looks ahead in the direction of movement and is clamped to the room.
+  - Angle, focus and zoom are all critically damped.
+- **New HUD:** a Blender-style top bar (workspace tab per department) and a status bar with live operation readouts (e.g. "Move X +2.00"), deliverable progress and the deadline clock.
+- **Department 1, Modeling:**
+  - Polly holds Grab, Scale and Extrude; Rick holds nothing.
+  - Head: grab the block into its slot.
+  - Body: resize it so Rick can reach the wall, where he shows Polly's steps.
+  - Tail: extrude a column out of the void; Rick shows the ledge, then the tail is set to its final height from the exit.
+- 6 play-mode tests, all passing.
+
 ## v0.9.0, 2026-11-29: Final level design
 - Added `docs/LEVEL_DESIGN.md` (+ zh-CN), the plan for the official version: a playable prologue, five levels of four rooms each (the fourth is always a deadline run), and an epilogue.
 - Every room's puzzle is a real Blender operation of that pipeline stage and visibly finishes part of the commercial. Examples: the default cube, extruding the cat's legs, the Mirror modifier, weight painting the tail, IK spine, inserting keys, the Graph Editor, the walk cycle, shadow catcher, emission eyes, render passes, denoise, tiles, Bind.

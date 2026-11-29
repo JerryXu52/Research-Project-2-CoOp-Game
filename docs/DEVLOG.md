@@ -15,6 +15,25 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-29: Rebuild from scratch, step 1: core + Modeling (v0.10.0)
+**Who:** Jerry (direction), Claude Code (code)
+
+**Asked:** recreate the levels strictly as the five pipeline stages, each a separate step; better camera and puzzle/completion logic; harder. Then: reuse nothing and drop the *Pode*-derived approach.
+
+**Did:**
+- Deleted the old game code and the old 2D prototype from `main` (both kept in v0.9.0).
+- Wrote a new core: `Avatar`, `ToolBelt` with modal tools (`Grabbable`, `Scalable`, `Extrudable`, `Rotatable`), `Motion` (riding moving and scaling objects), `Slot` deliverables, `Stage` (deadline, autosave, undo, publish), `ShotCamera`, a Blender-style `Hud`, and a new level `Factory`.
+- Built department 1 (Modeling) with 6 passing tests.
+
+**Decided:**
+- The department's owner holds the tools, and the other artist traverses the scene.
+- Operating freezes the operator, and you can't operate what you stand on, which forces the hand-off.
+- Deadline failure restarts the department.
+
+**Problems:** test leaps needed timing fixes, and the tail column's reach was 0.1 m too short from the exit edge, so it's now 5 m.
+
+**Next:** department 2, Rigging.
+
 ## 2026-11-29: Final level design (v0.9.0)
 **Who:** Jerry (direction), Claude Code (design)
 

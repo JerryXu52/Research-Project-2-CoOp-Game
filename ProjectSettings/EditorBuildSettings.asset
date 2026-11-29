@@ -6,14 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Game/Scenes/Level01_Blockout.unity
-    guid: 97f1cf2bdd71a4c039b8a24a2597e8d0
-  - enabled: 1
-    path: Assets/Game/Scenes/Level02_NodePools.unity
-    guid: b834089ddf3c841c9b87ac3ce4ec8606
-  - enabled: 1
-    path: Assets/Game/Scenes/Level03_MeshAndArmature.unity
-    guid: 70392be7e1fd54066bef5607fbbf121e
+    path: Assets/Pipeline/Scenes/1_Modeling.unity
+    guid: 265aacaec332141b19f8e37149ac84ab
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

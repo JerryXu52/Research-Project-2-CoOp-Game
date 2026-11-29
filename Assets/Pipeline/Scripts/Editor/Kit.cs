@@ -1,0 +1,464 @@
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Pipeline.Building
+{
+    /// <summary>
+    /// Building blocks for the department scenes. Everything is placeholder geometry in Blender's
+    /// viewport look (clay grey on the dark grid), so layouts stay readable and easy to change.
+    /// Rooms run along +Z; the floor's top is y = 0 unless noted.
+    /// </summary>
+    public class Kit
+    {
+        public const string Root = "Assets/Pipeline";
+        public const string MatDir = Root + "/Materials";
+
+        public readonly Material Clay = Mat("Clay", Palette.Clay);
+        public readonly Material ClayDark = Mat("ClayDark", Palette.ClayDark);
+        public readonly Material ClayLight = Mat("ClayLight", Palette.ClayLight, emissive: true, glow: 0.12f);
+        public readonly Material Ghost = Mat("Ghost", Palette.Ghost, transparent: true);
+        public readonly Material PollyMat = Mat("Polly", Palette.Polly);
+        public readonly Material RickMat = Mat("Rick", Palette.Rick);
+        public readonly Material RickGlow = Mat("RickGlow", Palette.RickBright, emissive: true, glow: 0.5f);
+        public readonly Material Dark = Mat("Wire", Palette.Wire);
+        public readonly Material Icon = Mat("Icon", Palette.ClayDark, emissive: true);
+        public readonly Material Pin = Mat("Pin", Palette.Polly, emissive: true);
+        public readonly Material Pad = Mat("Pad", Palette.ClayDark, emissive: true);
+        public readonly Material BoneMat = Mat("Bone", Palette.Bone, emissive: true);
+        public readonly Material KeyMat = Mat("Keyframe", Palette.Keyframe, emissive: true, glow: 0.4f);
+        public readonly Material CatFur = Mat("CatFur", Palette.CatFur);
+        public readonly Material CatEye = Mat("CatEye", Palette.CatEye, emissive: true, glow: 0.9f);
+        public readonly Material Coral = Mat("Coral", Palette.Coral);
+        public readonly Material Plum = Mat("Plum", Palette.Plum);
+        public readonly Material Cream = Mat("Cream", Palette.Cream);
+        public readonly Material AxisX = Mat("AxisX", Palette.AxisX, emissive: true, glow: 0.8f);
+        public readonly Material AxisY = Mat("AxisY", Palette.AxisY, emissive: true, glow: 0.8f);
+
+        readonly Transform _set = new GameObject("Set").transform;
+        readonly Transform _props = new GameObject("Props").transform;
+        readonly Transform _rooms = new GameObject("Rooms").transform;
+        readonly List<Avatar> _avatars = new List<Avatar>();
+
+        public Transform Set => _set;
+
+        // =========================== geometry ===========================
+
+        public GameObject Block(string name, Vector3 center, Vector3 size, Material mat, Transform parent = null, bool collider = true)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.transform.SetParent(parent != null ? parent : _set, false);
+            go.transform.position = center;
+            go.transform.localScale = size;
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+            if (!collider) Object.DestroyImmediate(go.GetComponent<Collider>());
+            return go;
+        }
+
+        /// <summary>Floor slab spanning x = ±halfWidth, z = [z0, z1], top at y = top.</summary>
+        public GameObject Floor(string name, float z0, float z1, float top = 0f, float halfWidth = 7f, float x = 0f, float thickness = 2f) =>
+            Block(name, new Vector3(x, top - thickness * 0.5f, (z0 + z1) * 0.5f), new Vector3(halfWidth * 2f, thickness, z1 - z0), Clay);
+
+        public GameObject Prop(PrimitiveType type, string name, Vector3 center, Vector3 size, Material mat, Transform parent = null, Quaternion? rot = null)
+        {
+            var go = GameObject.CreatePrimitive(type);
+            go.name = name;
+            Object.DestroyImmediate(go.GetComponent<Collider>());
+            go.transform.SetParent(parent != null ? parent : _props, false);
+            go.transform.position = center;
+            go.transform.rotation = rot ?? Quaternion.identity;
+            go.transform.localScale = size;
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+            return go;
+        }
+
+        // =========================== rooms ===========================
+
+        public Room Room(string name, int order, float z0, float z1, Vector3 pollySpawn, Vector3 rickSpawn,
+                         float yaw = 0f, float pitch = 48f, float minDistance = 12f, float maxDistance = 24f, float floorY = 0f)
+        {
+            var go = new GameObject("Room_" + name);
+            go.transform.SetParent(_rooms, false);
+            go.transform.position = new Vector3(0, floorY + 4f, (z0 + z1) * 0.5f);
+            var box = go.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.size = new Vector3(20f, 22f, z1 - z0);
+            var r = go.AddComponent<Room>();
+            r.order = order; r.yaw = yaw; r.pitch = pitch; r.minDistance = minDistance; r.maxDistance = maxDistance;
+            r.pollySpawn = Marker("PollySpawn", pollySpawn, go.transform);
+            r.rickSpawn = Marker("RickSpawn", rickSpawn, go.transform);
+            return r;
+        }
+
+        static Transform Marker(string name, Vector3 p, Transform parent)
+        {
+            var t = new GameObject(name).transform;
+            t.SetParent(parent, false);
+            t.position = p;
+            return t;
+        }
+
+        // =========================== selectables ===========================
+
+        T Selectable<T>(GameObject go, bool moving = true) where T : Selectable
+        {
+            go.transform.SetParent(_props, true);
+            if (moving)
+            {
+                if (!go.TryGetComponent<Rigidbody>(out var rb)) rb = go.AddComponent<Rigidbody>();
+                rb.isKinematic = true;
+                if (!go.TryGetComponent<Motion>(out _)) go.AddComponent<Motion>();
+            }
+            var s = go.AddComponent<T>();
+            s.highlight = go.GetComponentsInChildren<Renderer>();
+            return s;
+        }
+
+        public Grabbable Grab(string name, Vector3 center, Vector3 size, Vector3 min, Vector3 max, bool x = true, bool y = false, bool z = true, Material mat = null)
+        {
+            var go = Block(name, center, size, mat ?? ClayLight);
+            var g = Selectable<Grabbable>(go);
+            g.axisX = x; g.axisY = y; g.axisZ = z;
+            g.boundsMin = min; g.boundsMax = max;
+            GizmoArrows(go.transform, center, size, x, y, z);
+            return g;
+        }
+
+        void GizmoArrows(Transform parent, Vector3 c, Vector3 size, bool x, bool y, bool z)
+        {
+            float top = c.y + size.y * 0.5f + 0.03f;
+            if (x) Prop(PrimitiveType.Cube, "GizmoX", new Vector3(c.x, top, c.z), new Vector3(size.x * 0.7f, 0.04f, 0.08f), AxisX, parent);
+            if (z) Prop(PrimitiveType.Cube, "GizmoY", new Vector3(c.x, top + 0.005f, c.z), new Vector3(0.08f, 0.04f, size.z * 0.7f), AxisY, parent);
+        }
+
+        public Scalable ScaleBox(string name, Vector3 baseCenter, float unit, float factor, float min, float max)
+        {
+            var go = Block(name, baseCenter + Vector3.up * unit * factor * 0.5f, Vector3.one * unit * factor, ClayLight);
+            var s = Selectable<Scalable>(go);
+            s.unitSize = Vector3.one * unit; s.minScale = min; s.maxScale = max;
+            return s;
+        }
+
+        public Extrudable Column(string name, Vector3 baseCenter, Vector2 footprint, float height, float min, float max, float reach = 3.2f)
+        {
+            var go = Block(name, baseCenter + Vector3.up * height * 0.5f, new Vector3(footprint.x, height, footprint.y), ClayLight);
+            var e = Selectable<Extrudable>(go);
+            e.minHeight = min; e.maxHeight = max; e.reach = reach;
+            return e;
+        }
+
+        /// <summary>A bone: a pivot with a platform slab extending along +localZ, rotating about <paramref name="axis"/>.</summary>
+        public Rotatable Bone(string name, Vector3 pivot, Quaternion rest, float length, float width, Vector3 axis,
+                              float minAngle, float maxAngle, Motion follow = null, string label = "Rotate bone")
+        {
+            var go = new GameObject(name);
+            go.transform.position = pivot;
+            go.transform.rotation = rest;
+            Block("Slab", pivot + rest * new Vector3(0, -0.25f, length * 0.5f), new Vector3(width, 0.5f, length), BoneMat, go.transform)
+                .transform.rotation = rest;
+            Prop(PrimitiveType.Sphere, "Joint", pivot, Vector3.one * 0.9f, BoneMat, go.transform);
+            go.AddComponent<Rigidbody>().isKinematic = true;
+            var m = go.AddComponent<Motion>();
+            m.follow = follow;
+            var r = Selectable<Rotatable>(go);
+            r.axis = axis; r.minAngle = minAngle; r.maxAngle = maxAngle; r.label = label;
+            r.stickAxis = 1;
+            r.reach = 4f;
+            return r;
+        }
+
+        public Switch Button(string name, Vector3 floor, string label, bool toggle, params Powered[] targets)
+        {
+            var go = new GameObject(name);
+            go.transform.position = floor;
+            Prop(PrimitiveType.Cylinder, "Post", floor + Vector3.up * 0.45f, new Vector3(0.18f, 0.45f, 0.18f), ClayDark, go.transform);
+            var icon = Prop(PrimitiveType.Cube, "Icon", floor + Vector3.up * 1.05f, new Vector3(0.7f, 0.45f, 0.12f), Icon, go.transform);
+            var sw = Selectable<Switch>(go, moving: false);
+            sw.icon = icon.GetComponent<Renderer>();
+            sw.highlight = new[] { sw.icon };
+            sw.label = label; sw.toggle = toggle; sw.targets = targets;
+            sw.reach = 1.8f;
+            return sw;
+        }
+
+        // =========================== world ===========================
+
+        /// <summary>Geometry that only exists while its Visibility is on (the Outliner eye).</summary>
+        public Visibility Hidden(string name, Vector3 center, Vector3 size, bool startVisible = false)
+        {
+            var root = new GameObject(name).transform;
+            root.SetParent(_set, false);
+            var solid = Block("Solid", center, size, Clay, root);
+            var ghost = Block("Ghost", center, size, Ghost, root, false);
+            ghost.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            var v = root.gameObject.AddComponent<Visibility>();
+            v.solid = solid; v.ghost = ghost.GetComponent<Renderer>();
+            v.invert = startVisible;
+            return v;
+        }
+
+        public Renderer GhostShape(PrimitiveType type, Vector3 center, Vector3 size, Quaternion? rot = null)
+        {
+            var g = Prop(type, "Ghost", center, size, Ghost, null, rot);
+            var r = g.GetComponent<Renderer>();
+            r.shadowCastingMode = ShadowCastingMode.Off;
+            return r;
+        }
+
+        public Slot Slot(string label, Renderer[] ghosts, bool lockOnMatch, params Slot.Requirement[] reqs)
+        {
+            var go = new GameObject("Slot_" + label);
+            go.transform.SetParent(_set, false);
+            if (ghosts.Length > 0 && ghosts[0] != null) go.transform.position = ghosts[0].transform.position;
+            var s = go.AddComponent<Slot>();
+            s.label = label;
+            s.ghost = ghosts;
+            s.lockOnMatch = lockOnMatch;
+            s.requirements.AddRange(reqs);
+            return s;
+        }
+
+        public static Slot.Requirement At(Selectable s, Vector3 p, float tol = 0.3f) =>
+            new Slot.Requirement { subject = s, kind = Pipeline.Slot.Kind.Position, position = p, tolerance = tol };
+        public static Slot.Requirement Value(Selectable s, Slot.Kind kind, float v, float tol) =>
+            new Slot.Requirement { subject = s, kind = kind, value = v, tolerance = tol };
+
+        public WeightPlate Plate(Vector3 floor, params Powered[] targets)
+        {
+            var go = new GameObject("PinPlate");
+            go.transform.SetParent(_set, false);
+            go.transform.position = floor;
+            var box = go.AddComponent<BoxCollider>();
+            box.isTrigger = true; box.center = new Vector3(0, 0.5f, 0); box.size = new Vector3(1.6f, 1f, 1.6f);
+            var visual = Block("Plate", floor + Vector3.up * 0.04f, new Vector3(1.7f, 0.08f, 1.7f), Pin, go.transform, false);
+            var p = go.AddComponent<WeightPlate>();
+            p.plate = visual.GetComponent<Renderer>();
+            p.targets = targets;
+            return p;
+        }
+
+        public PublishPad Publish(Vector3 floor)
+        {
+            var go = new GameObject("Publish");
+            go.transform.SetParent(_set, false);
+            go.transform.position = floor;
+            var box = go.AddComponent<BoxCollider>();
+            box.isTrigger = true; box.center = new Vector3(0, 1f, 0); box.size = new Vector3(4f, 2f, 3f);
+            var visual = Block("Pad", floor + Vector3.up * 0.05f, new Vector3(4.2f, 0.1f, 3.2f), Pad, go.transform, false);
+            Block("FrameL", floor + new Vector3(-2.1f, 1.4f, 0), new Vector3(0.15f, 2.8f, 0.15f), ClayDark, go.transform, false);
+            Block("FrameR", floor + new Vector3(2.1f, 1.4f, 0), new Vector3(0.15f, 2.8f, 0.15f), ClayDark, go.transform, false);
+            Block("FrameTop", floor + new Vector3(0, 2.8f, 0), new Vector3(4.35f, 0.15f, 0.15f), ClayDark, go.transform, false);
+            var p = go.AddComponent<PublishPad>();
+            p.pad = visual.GetComponent<Renderer>();
+            return p;
+        }
+
+        // =========================== the artists ===========================
+
+        public void Artists(Vector3 pollyFeet, Vector3 rickFeet)
+        {
+            _avatars.Add(MakePolly(pollyFeet));
+            _avatars.Add(MakeRick(rickFeet));
+        }
+
+        Avatar Base(string name, Vector3 feet, float radius, float height, float mass)
+        {
+            var go = new GameObject(name);
+            go.transform.position = feet + Vector3.up * height * 0.5f;
+            var col = go.AddComponent<CapsuleCollider>();
+            col.radius = radius; col.height = height;
+            col.sharedMaterial = Slippery();
+            var rb = go.AddComponent<Rigidbody>();
+            rb.mass = mass;
+            var a = go.AddComponent<Avatar>();
+            go.AddComponent<ToolBelt>();
+            return a;
+        }
+
+        Avatar MakePolly(Vector3 feet)
+        {
+            var a = Base("Polly", feet, 0.5f, 1.4f, 3f);
+            a.artist = Artist.Polly; a.slot = 0;
+            a.runSpeed = 4.6f; a.jumpHeight = 1.25f;
+            // A chunky low-poly figure: block body, block head, headphone cylinders.
+            Prop(PrimitiveType.Cube, "Body", feet + new Vector3(0, 0.55f, 0), new Vector3(0.95f, 0.9f, 0.75f), PollyMat, a.transform);
+            Prop(PrimitiveType.Cube, "Head", feet + new Vector3(0, 1.2f, 0), new Vector3(0.62f, 0.45f, 0.58f), PollyMat, a.transform);
+            Prop(PrimitiveType.Cylinder, "PhoneL", feet + new Vector3(-0.36f, 1.22f, 0), new Vector3(0.18f, 0.06f, 0.18f), Dark, a.transform, Quaternion.Euler(0, 0, 90));
+            Prop(PrimitiveType.Cylinder, "PhoneR", feet + new Vector3(0.36f, 1.22f, 0), new Vector3(0.18f, 0.06f, 0.18f), Dark, a.transform, Quaternion.Euler(0, 0, 90));
+            Prop(PrimitiveType.Cube, "Visor", feet + new Vector3(0, 1.24f, 0.3f), new Vector3(0.45f, 0.1f, 0.04f), Dark, a.transform);
+            return a;
+        }
+
+        Avatar MakeRick(Vector3 feet)
+        {
+            var a = Base("Rick", feet, 0.32f, 1.2f, 1f);
+            a.artist = Artist.Rick; a.slot = 1;
+            a.runSpeed = 6f; a.jumpHeight = 2.4f;
+            // An armature: thin bones with a glowing control circle; no shadows (it never renders).
+            var parts = new List<GameObject>
+            {
+                Prop(PrimitiveType.Cube, "Spine", feet + new Vector3(0, 0.75f, 0), new Vector3(0.16f, 0.7f, 0.16f), RickMat, a.transform),
+                Prop(PrimitiveType.Cube, "Skull", feet + new Vector3(0, 1.18f, 0), new Vector3(0.3f, 0.3f, 0.3f), RickMat, a.transform, Quaternion.Euler(45, 0, 45)),
+                Prop(PrimitiveType.Cube, "LegL", feet + new Vector3(-0.12f, 0.2f, 0), new Vector3(0.1f, 0.42f, 0.1f), RickMat, a.transform),
+                Prop(PrimitiveType.Cube, "LegR", feet + new Vector3(0.12f, 0.2f, 0), new Vector3(0.1f, 0.42f, 0.1f), RickMat, a.transform),
+                Prop(PrimitiveType.Cube, "Arms", feet + new Vector3(0, 0.95f, 0), new Vector3(0.85f, 0.08f, 0.08f), RickMat, a.transform),
+                Prop(PrimitiveType.Cylinder, "Control", feet + new Vector3(0, 0.5f, 0), new Vector3(1.0f, 0.01f, 1.0f), RickGlow, a.transform),
+            };
+            foreach (var p in parts) p.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            return a;
+        }
+
+        // =========================== the commercial ===========================
+
+        public Transform Cat(Vector3 feet, float scale = 1f, float yaw = 180f)
+        {
+            var root = new GameObject("Cat").transform;
+            root.SetParent(_props, false);
+            root.position = feet;
+            Vector3 P(float x, float y, float z) => feet + new Vector3(x, y, z) * scale;
+            Vector3 S(float x, float y, float z) => new Vector3(x, y, z) * scale;
+            Prop(PrimitiveType.Capsule, "Body", P(0, 0.55f, 0), S(0.42f, 0.55f, 0.42f), CatFur, root, Quaternion.Euler(90, 0, 0));
+            foreach (var (n, x, z) in new[] { ("LegFL", -0.13f, 0.35f), ("LegFR", 0.13f, 0.35f), ("LegBL", -0.13f, -0.35f), ("LegBR", 0.13f, -0.35f) })
+                Prop(PrimitiveType.Cube, n, P(x, 0.2f, z), S(0.09f, 0.4f, 0.09f), CatFur, root);
+            Prop(PrimitiveType.Sphere, "Head", P(0, 0.95f, 0.55f), S(0.42f, 0.38f, 0.38f), CatFur, root);
+            Prop(PrimitiveType.Cube, "EarL", P(-0.12f, 1.17f, 0.55f), S(0.1f, 0.16f, 0.05f), CatFur, root, Quaternion.Euler(0, 0, 18));
+            Prop(PrimitiveType.Cube, "EarR", P(0.12f, 1.17f, 0.55f), S(0.1f, 0.16f, 0.05f), CatFur, root, Quaternion.Euler(0, 0, -18));
+            Prop(PrimitiveType.Sphere, "EyeL", P(-0.09f, 0.98f, 0.73f), S(0.11f, 0.11f, 0.05f), CatEye, root);
+            Prop(PrimitiveType.Sphere, "EyeR", P(0.09f, 0.98f, 0.73f), S(0.11f, 0.11f, 0.05f), CatEye, root);
+            Prop(PrimitiveType.Cube, "Tail", P(0, 0.85f, -0.62f), S(0.06f, 0.6f, 0.06f), CatFur, root, Quaternion.Euler(-30, 0, 0));
+            root.rotation = Quaternion.Euler(0, yaw, 0);
+            return root;
+        }
+
+        public Transform Can(Vector3 feet, float scale = 1f)
+        {
+            var can = Prop(PrimitiveType.Cylinder, "MEOW-MUNCH can", feet + Vector3.up * 0.35f * scale, new Vector3(0.6f, 0.35f, 0.6f) * scale, Coral);
+            Prop(PrimitiveType.Cylinder, "Label", feet + Vector3.up * 0.35f * scale, new Vector3(0.62f, 0.16f, 0.62f) * scale, Plum, can.transform);
+            return can.transform;
+        }
+
+        // =========================== finish ===========================
+
+        public Stage Finish(int index, string department, string deliverable, string from, string to, float deadline, Op polly, Op rick)
+        {
+            var voidGo = new GameObject("Void");
+            voidGo.transform.position = new Vector3(0, -24, 40);
+            var vc = voidGo.AddComponent<BoxCollider>();
+            vc.isTrigger = true; vc.size = new Vector3(600, 4, 600);
+            voidGo.AddComponent<Void>();
+
+            var stageGo = new GameObject("Stage");
+            var st = stageGo.AddComponent<Stage>();
+            st.index = index; st.department = department; st.deliverable = deliverable;
+            st.clockFrom = from; st.clockTo = to; st.deadline = deadline;
+            st.pollyTools = polly; st.rickTools = rick;
+            stageGo.AddComponent<Hud>();
+
+            var cam = Camera.main;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = Palette.Viewport;
+            cam.fieldOfView = 38f;
+            cam.farClipPlane = 400f;
+            cam.gameObject.AddComponent<ShotCamera>();
+            cam.transform.SetPositionAndRotation(new Vector3(0, 14, -14), Quaternion.Euler(48, 0, 0));
+
+            var sun = Object.FindAnyObjectByType<Light>();
+            if (sun != null)
+            {
+                sun.transform.rotation = Quaternion.Euler(58f, -35f, 0f);
+                sun.shadows = LightShadows.Soft;
+                sun.intensity = 1.7f;
+            }
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientLight = Palette.Hex("8C8C8C");
+            ViewportGrid();
+            return st;
+        }
+
+        void ViewportGrid()
+        {
+            var grid = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            grid.name = "ViewportGrid";
+            Object.DestroyImmediate(grid.GetComponent<Collider>());
+            grid.transform.position = new Vector3(0, -10f, 40);
+            grid.transform.localScale = new Vector3(50, 1, 50);
+            var r = grid.GetComponent<Renderer>();
+            r.sharedMaterial = GridMaterial();
+            r.shadowCastingMode = ShadowCastingMode.Off;
+            Prop(PrimitiveType.Cube, "AxisX", new Vector3(0, -9.98f, 0), new Vector3(500, 0.03f, 0.1f), AxisX);
+            Prop(PrimitiveType.Cube, "AxisY", new Vector3(0, -9.98f, 40), new Vector3(0.1f, 0.03f, 500), AxisY);
+        }
+
+        // =========================== assets ===========================
+
+        static PhysicsMaterial Slippery()
+        {
+            string path = MatDir + "/Slippery.physicMaterial";
+            var m = AssetDatabase.LoadAssetAtPath<PhysicsMaterial>(path);
+            if (m != null) return m;
+            m = new PhysicsMaterial("Slippery") { dynamicFriction = 0, staticFriction = 0, frictionCombine = PhysicsMaterialCombine.Minimum };
+            AssetDatabase.CreateAsset(m, path);
+            return m;
+        }
+
+        public static Material Mat(string name, Color c, bool transparent = false, bool emissive = false, float glow = 0f)
+        {
+            string path = $"{MatDir}/{name}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            m.SetColor("_BaseColor", c);
+            m.SetFloat("_Smoothness", 0.15f);
+            if (transparent)
+            {
+                m.SetFloat("_Surface", 1f);
+                m.SetFloat("_Blend", 0f);
+                m.SetOverrideTag("RenderType", "Transparent");
+                m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+                m.SetFloat("_ZWrite", 0f);
+                m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                m.renderQueue = (int)RenderQueue.Transparent;
+            }
+            // Every material can glow so selection highlights (emission) work on it.
+            m.EnableKeyword("_EMISSION");
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            m.SetColor("_EmissionColor", emissive ? c * glow : Color.black);
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        static Material GridMaterial()
+        {
+            string texPath = MatDir + "/Grid.png";
+            if (!File.Exists(texPath))
+            {
+                const int n = 400;
+                var tex = new Texture2D(n, n, TextureFormat.RGB24, true);
+                var px = new Color[n * n];
+                for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                    px[y * n + x] = x < 3 || y < 3 ? Palette.GridMajor : x % 40 < 2 || y % 40 < 2 ? Palette.GridMinor : Palette.Viewport;
+                tex.SetPixels(px);
+                File.WriteAllBytes(texPath, tex.EncodeToPNG());
+                Object.DestroyImmediate(tex);
+                AssetDatabase.ImportAsset(texPath);
+                var imp = (TextureImporter)AssetImporter.GetAtPath(texPath);
+                imp.wrapMode = TextureWrapMode.Repeat;
+                imp.anisoLevel = 8;
+                imp.SaveAndReimport();
+            }
+            var m = Mat("Grid", Color.white);
+            m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(texPath));
+            m.SetTextureScale("_BaseMap", new Vector2(50, 50));
+            m.SetFloat("_Smoothness", 0f);
+            return m;
+        }
+    }
+}
