@@ -3,8 +3,26 @@
 **English** | [中文](README.zh-CN.md)
 
 **Team:** Jerry Xu & TongLin
-**Engine:** Unity (2D, C#)
+**Engine:** Unity 6.3 LTS (`6000.3.29f1`), 2D, C#
 **Category:** Go somewhere unfamiliar. This is our first full game built in Unity.
+
+## Unity version (both of us must use this exact version)
+We're both on **Unity 6.3 LTS, `6000.3.29f1`** (changeset `96d2fe17529c`). Opening the project in a different editor version can upgrade files and cause merge conflicts, so please install this exact build.
+
+| | Link |
+|---|---|
+| Release page (all platforms and modules) | https://unity.com/releases/editor/whats-new/6000.3.29f1 |
+| **Windows: install through Unity Hub (recommended)** | [unityhub://6000.3.29f1/96d2fe17529c](unityhub://6000.3.29f1/96d2fe17529c) |
+| Windows: standalone editor installer (~4.2 GB) | https://download.unity3d.com/download_unity/96d2fe17529c/Windows64EditorInstaller/UnitySetup64-6000.3.29f1.exe |
+| Unity Hub download | https://unity.com/download |
+
+**Windows setup:**
+1. Install Unity Hub from https://unity.com/download and sign in.
+2. Click the `unityhub://` link above (or copy it into your browser's address bar). Hub opens and installs `6000.3.29f1`. GitHub may not make it clickable; if so, go to the release page and click **Install with Unity Hub**.
+3. When Hub asks which modules to add, the defaults are enough. Windows builds are already included with the Windows editor.
+4. Clone this repo and open it from Hub with **Add → Add project from disk**.
+
+(Jerry is on macOS. To make a Windows `.exe` from a Mac, add the **Windows Build Support (Mono)** module in Hub.)
 
 ## The project in one sentence
 A 2D side-scrolling, two-player co-op puzzle-platformer in Unity, inspired by *Pico Park* and *Picnic Adventure*, where an animator gets sucked inside their own 3D software and has to clear one level for each stage of the animation pipeline (Modeling → Rigging → Animation → Lighting → Rendering) to finish the film.

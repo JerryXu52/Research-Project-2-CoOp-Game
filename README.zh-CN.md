@@ -3,8 +3,26 @@
 [English](README.md) | **中文**
 
 **团队：** Jerry Xu & TongLin
-**引擎：** Unity（2D，C#）
+**引擎：** Unity 6.3 LTS（`6000.3.29f1`），2D，C#
 **方向：** 去一个陌生的领域。这是我们第一次用 Unity 做一款完整的游戏。
+
+## Unity 版本（两人必须使用完全相同的版本）
+我们统一使用 **Unity 6.3 LTS，`6000.3.29f1`**（changeset `96d2fe17529c`）。用其他版本打开项目可能会升级文件、导致合并冲突，所以请安装这个版本。
+
+| | 链接 |
+|---|---|
+| 版本发布页（所有平台和模块） | https://unity.com/releases/editor/whats-new/6000.3.29f1 |
+| **Windows：通过 Unity Hub 安装（推荐）** | [unityhub://6000.3.29f1/96d2fe17529c](unityhub://6000.3.29f1/96d2fe17529c) |
+| Windows：独立编辑器安装包（约 4.2 GB） | https://download.unity3d.com/download_unity/96d2fe17529c/Windows64EditorInstaller/UnitySetup64-6000.3.29f1.exe |
+| Unity Hub 下载 | https://unity.com/download |
+
+**Windows 安装步骤：**
+1. 从 https://unity.com/download 安装 Unity Hub 并登录。
+2. 点击上面的 `unityhub://` 链接（或复制到浏览器地址栏），Hub 会自动安装 `6000.3.29f1`。如果 GitHub 上点不了，请打开版本发布页，点击 **Install with Unity Hub**。
+3. Hub 询问要添加哪些模块时，默认选项即可。Windows 版编辑器已自带 Windows 打包功能。
+4. 克隆本仓库，在 Hub 中用 **Add → Add project from disk** 打开项目。
+
+（Jerry 使用 macOS。若要在 Mac 上打包 Windows `.exe`，需要在 Hub 中添加 **Windows Build Support (Mono)** 模块。）
 
 ## 一句话介绍项目
 一款用 Unity 制作的 2D 横版双人合作解谜平台游戏，玩法灵感来自 *Pico Park* 和 *Picnic Adventure*。一名动画师在工作时意外被吸进了自己的 3D 软件里，必须闯过动画制作流程中的每一个环节（建模 → 绑定 → 动画 → 灯光 → 渲染），每个环节一关，才能完成整部动画。
