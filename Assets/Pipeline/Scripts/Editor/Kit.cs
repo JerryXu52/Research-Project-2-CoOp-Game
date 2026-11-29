@@ -170,6 +170,32 @@ namespace Pipeline.Building
             return r;
         }
 
+        /// <summary>A rig control widget (a ring on a post) that drives other bones by copying its angle.</summary>
+        public Rotatable Control(string name, Vector3 floor, float minAngle, float maxAngle, float startAngle, string label, params Rotatable[] drives)
+        {
+            var go = new GameObject(name);
+            go.transform.position = floor + Vector3.up * 1.1f;
+            Prop(PrimitiveType.Cylinder, "Post", floor + Vector3.up * 0.5f, new Vector3(0.2f, 0.5f, 0.2f), ClayDark).transform.SetParent(_set, true);
+            Prop(PrimitiveType.Cylinder, "Ring", go.transform.position, new Vector3(1.3f, 0.03f, 1.3f), RickGlow, go.transform);
+            Prop(PrimitiveType.Cube, "Pointer", go.transform.position + new Vector3(0, 0.05f, 0.45f), new Vector3(0.12f, 0.08f, 0.6f), RickGlow, go.transform);
+            go.AddComponent<Rigidbody>().isKinematic = true;
+            go.AddComponent<Motion>();
+            var r = Selectable<Rotatable>(go);
+            r.axis = Vector3.up; r.minAngle = minAngle; r.maxAngle = maxAngle; r.startAngle = startAngle;
+            r.label = label; r.stickAxis = 0; r.reach = 2.2f; r.drives = drives;
+            return r;
+        }
+
+        /// <summary>Locks a selectable until something powers it; shows a small red/orange lamp.</summary>
+        public Constraint Lock(Selectable target, Vector3 lampPos)
+        {
+            var lamp = Prop(PrimitiveType.Sphere, "WeightLamp", lampPos, Vector3.one * 0.35f, Icon);
+            var c = lamp.AddComponent<Constraint>();
+            c.target = target;
+            c.indicator = lamp.GetComponent<Renderer>();
+            return c;
+        }
+
         public Switch Button(string name, Vector3 floor, string label, bool toggle, params Powered[] targets)
         {
             var go = new GameObject(name);

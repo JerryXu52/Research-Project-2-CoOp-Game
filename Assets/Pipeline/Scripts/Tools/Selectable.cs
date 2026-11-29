@@ -34,6 +34,8 @@ namespace Pipeline
         public abstract Op Operation { get; }
         public virtual bool IsModal => true;
         public bool Locked { get; set; }
+        [Tooltip("Blocked by a constraint until something powers it (e.g. a bone without weights).")]
+        public bool Constrained { get; set; }
         public Avatar Operator { get; private set; }
         public bool Hovered => _hoveredBy != null;
 
@@ -61,7 +63,7 @@ namespace Pipeline
             }
         }
 
-        public virtual bool CanSelect(Avatar a) => !Locked && Operator == null && isActiveAndEnabled;
+        public virtual bool CanSelect(Avatar a) => !Locked && !Constrained && Operator == null && isActiveAndEnabled;
 
         public bool Begin(Avatar a)
         {

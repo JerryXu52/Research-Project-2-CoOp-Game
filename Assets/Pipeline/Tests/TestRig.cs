@@ -106,6 +106,15 @@ namespace Pipeline.Tests
             yield return new WaitForFixedUpdate();
         }
 
+        /// <summary>One jump: place the artist, run and jump in a world direction, then let them land.</summary>
+        public static IEnumerator Leap(Avatar a, Vector3 from, Vector3 dir, float run)
+        {
+            a.Revert(from + Vector3.up * (a.HalfHeight + 0.02f));
+            yield return new WaitForSeconds(0.15f);
+            yield return Go(a, dir, run, jumpAt: 0.02f);
+            yield return new WaitForSeconds(0.35f);
+        }
+
         /// <summary>Starts an operation on whatever the artist targets, drives it, then confirms.</summary>
         public static IEnumerator Operate(Avatar a, Vector2 stick, float seconds)
         {

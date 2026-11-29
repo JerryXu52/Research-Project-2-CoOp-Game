@@ -19,6 +19,15 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.11.0, 2026-11-29: Rebuild step 2: Rigging department
+- **Department 2, Rigging:** Rick holds Rotate (posing bones and rig controls). Polly holds no tools; her weight "assigns" bones so they can deform. Deliverable: the cat rig.
+  - **Spine:** one bone stands upright; Rick poses it flat to bridge an 8 m void.
+  - **Leg:** a thigh and shin chain (the shin follows the thigh) becomes a ramp to a 3 m shelf. The shin is constrained until Polly stands on its weight pin. Rick alone can shortcut from the thigh tip, but Polly needs the full pose.
+  - **Tail:** Rick swings the tail remotely through a rig control (copy rotation), carrying Polly across. Her weight on the landing shows islands that only Rick can jump.
+- **New systems:** bone chains (`Motion.follow`), `Constraint` (needs weights), control widgets that drive bones, start poses.
+- **Fixes:** rest poses initialize on first use (a control could drive a bone before it had started).
+- 11 play-mode tests (5 new), all passing.
+
 ## v0.10.0, 2026-11-29: Rebuild from scratch, step 1: new core + Modeling department
 The old demo and its *Pode*-derived logic (ability glyphs, vines, stone pillars, water layer) are removed. They remain available in v0.9.0. Everything is written new under `Assets/Pipeline`.
 

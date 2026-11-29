@@ -15,6 +15,16 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-29: Rebuild step 2: Rigging (v0.11.0)
+**Did:** built Rigging around posing. The bones are the paths: a spine bridge, a leg ramp, and a tail that swings Polly across via a rig control. Polly's weight frees the shin and shows Rick's islands.
+
+**Problems:**
+- A control could drive its bone before the bone had captured its rest pose, which produced an invalid quaternion. Fixed by initializing the rest pose on first use.
+- `GameObject.Find("Spine")` found Rick's own spine mesh, so the bones were renamed.
+- The separation limit pushed Polly sideways off the ramp when the test left Rick far behind. It's working as designed, so the test now keeps Rick near.
+
+**Next:** department 3, Animation.
+
 ## 2026-11-29: Rebuild from scratch, step 1: core + Modeling (v0.10.0)
 **Who:** Jerry (direction), Claude Code (code)
 

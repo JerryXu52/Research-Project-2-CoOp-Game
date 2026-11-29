@@ -21,6 +21,7 @@ namespace Pipeline.Building
         static readonly (string file, System.Action<Kit> build)[] Departments =
         {
             ("1_Modeling", Modeling),
+            ("2_Rigging", Rigging),
         };
 
         [MenuItem("Pipeline/Build Departments")]
@@ -118,6 +119,57 @@ namespace Pipeline.Building
 
             k.Finish(0, "Modeling", "Cat blockout", "23:47", "01:30", 420f,
                      polly: Op.Grab | Op.Scale | Op.Extrude, rick: Op.None);
+        }
+
+        // =====================================================================================
+        // 2. RIGGING: Rick holds Rotate (posing bones and rig controls). Polly holds no tools;
+        //    her weight "assigns" bones so they can deform, and shows Rick's path. Deliverable:
+        //    the cat rig (spine, leg, tail) posed to its ghosts.
+        // =====================================================================================
+        static void Rigging(Kit k)
+        {
+            k.Artists(new Vector3(-1, 0, -3), new Vector3(1, 0, -3));
+
+            // ---- Room 1, "Spine": one bone stands straight up; pose it flat to bridge the void. ----
+            k.Room("Spine", 0, -7, 12, new Vector3(-1, 0, -3), new Vector3(1, 0, -3), yaw: 0f, pitch: 46f);
+            k.Floor("Start", -7, 4);
+            var spine = k.Bone("SpineBone", new Vector3(0, 0, 4), Quaternion.identity, 8f, 3f, Vector3.right, -90f, 0f, label: "Pose spine");
+            spine.startAngle = -90f;
+            var spineGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(0, -0.25f, 8), new Vector3(3.05f, 0.55f, 8.05f));
+            k.Slot("Spine", new[] { spineGhost }, true, Value(spine, Slot.Kind.Angle, 0f, 4f));
+
+            // ---- Room 2, "Leg": thigh + shin chain makes a ramp up to a 3 m shelf. ----
+            k.Room("Leg", 1, 12, 34, new Vector3(-1, 0, 13.5f), new Vector3(1, 0, 13.5f), yaw: 28f, pitch: 40f, maxDistance: 25f);
+            k.Floor("Yard", 12, 26);
+            var thigh = k.Bone("Thigh", new Vector3(-3, 0, 26), Quaternion.identity, 5f, 2.5f, Vector3.right, -45f, 0f, label: "Pose thigh");
+            var shin = k.Bone("Shin", new Vector3(-3, 0, 31), Quaternion.identity, 4f, 2.5f, Vector3.right, 0f, 90f,
+                              follow: thigh.GetComponent<Motion>(), label: "Pose shin");
+            shin.startAngle = 60f;
+            var shinLock = k.Lock(shin, new Vector3(3, 1.4f, 22));
+            k.Plate(new Vector3(3, 0, 22), shinLock);
+            var legGhostA = k.GhostShape(PrimitiveType.Cube, new Vector3(-3, 1.25f - 0.22f, 28.17f), new Vector3(2.55f, 0.5f, 5f), Quaternion.Euler(-30, 0, 0));
+            var legGhostB = k.GhostShape(PrimitiveType.Cube, new Vector3(-3, 2.25f, 32.33f), new Vector3(2.55f, 0.5f, 4f));
+            k.Slot("Leg", new[] { legGhostA, legGhostB }, true,
+                   Value(thigh, Slot.Kind.Angle, -30f, 4f), Value(shin, Slot.Kind.Angle, 30f, 4f));
+            k.Block("Shelf", new Vector3(0, -2, 39), new Vector3(14, 10, 10), k.Clay); // top 3, z 34..44
+
+            // ---- Room 3, "Tail": a rig control swings the tail and carries Polly; her weight shows Rick's islands. ----
+            k.Room("Tail", 2, 34, 72, new Vector3(-1, 3, 36), new Vector3(1, 3, 36), yaw: -32f, pitch: 50f, maxDistance: 28f, floorY: 3f);
+            k.Block("TailPost", new Vector3(0, -2.3f, 51), new Vector3(1, 9.5f, 1), k.ClayDark);
+            var tail = k.Bone("TailBone", new Vector3(0, 3, 51), Quaternion.identity, 6f, 2.5f, Vector3.up, 0f, 180f, label: "Pose tail");
+            tail.startAngle = 180f;
+            tail.reach = 0f; // only posed through its control
+            var tailCtl = k.Control("TailControl", new Vector3(5, 3, 42), 0f, 180f, 180f, "Tail control", tail);
+            var tailGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(0, 2.75f, 54), new Vector3(2.55f, 0.55f, 6.05f));
+            k.Slot("Tail", new[] { tailGhost }, true, Value(tailCtl, Slot.Kind.Angle, 0f, 4f));
+            k.Block("Landing", new Vector3(0, -2, 65), new Vector3(14, 10, 14), k.Clay); // top 3, z 58..72
+            var i1 = k.Hidden("Island1", new Vector3(-5, 1.5f, 48), new Vector3(1.6f, 3f, 2f));
+            var i2 = k.Hidden("Island2", new Vector3(-5, 1.5f, 53), new Vector3(1.6f, 3f, 2f));
+            k.Plate(new Vector3(-3, 3, 61), i1, i2);
+            k.Publish(new Vector3(2, 3, 66));
+            k.Cat(new Vector3(-4.5f, 3, 68f), 1f, 160f);
+
+            k.Finish(1, "Rigging", "Cat rig", "01:30", "03:15", 480f, polly: Op.None, rick: Op.Rotate);
         }
     }
 }
