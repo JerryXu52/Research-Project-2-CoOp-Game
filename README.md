@@ -12,7 +12,16 @@ A **3D, two-player local co-op puzzle-platformer** seen from a **fixed high angl
 - ***Pode***: two characters with opposite natures who **transform the environment for each other** (symbiotic co-op). Each room is a self-contained **diorama** whose layout is the whole puzzle. The camera moves smoothly between rooms, and there are **no UI prompts**, only visual cues.
 - ***River Tails: Stronger Together***: a **fixed, high-angle tracking camera**, **complementary traits and sizes**, and a **two-layer space above and below water**. One character fears water while the other can reach and trigger things underwater.
 
-We're studying how these games are built, not copying their content. Characters, levels and story are our own, and the world and narrative will be adapted to our setting as the project develops.
+We're studying how these games are built, not copying their content. Characters, levels and story are our own.
+
+## Story and world
+Two animators crash their software the night before their short film is due and get pulled inside it. To get out, they have to push the unfinished shot through the whole production pipeline from the inside: **Modeling → Rigging → Animation → Lighting → Rendering**, one level per stage. When the final frame renders, it becomes the door home.
+
+Inside the software, one animator becomes **Poly**, a heavy low-poly **mesh** (solid, casts shadows, sinks into the graph layer, extrudes and translates). The other becomes **Rig**, a weightless **skeleton** of joints and control curves (jumps high, draws curves, drives constraints, casts no shadow, invisible to the render camera). A mesh can't move without a rig, and a rig can't be seen without a mesh, so every room needs both. In the finale they bind into one character.
+
+The full design (characters, global rules, all five levels, progression, and how it maps onto the current code) is in **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)**.
+
+> The playable demo below predates this story and still uses the placeholder names Stone (= Poly) and Sprout (= Rig). Levels 1 and 2 of the new design are planned as a re-skin of it.
 
 ## The playable demo (3 levels, greybox)
 Two placeholder characters with complementary abilities:
@@ -67,12 +76,13 @@ Assets/_Legacy/OutOfFrame2D/   the first 2D prototype, kept for reference
 ```
 
 ## Project history and rollback points
-The direction changed twice. Every earlier state is tagged, so any of them can be restored:
+The direction changed twice, then the story was added on top. Every earlier state is tagged, so any of them can be restored:
 
 | Tag | What it is |
 |---|---|
 | `2d-prototype-final` | The original **"Out of Frame"** 2D side-scroller proposal and prototype (Pico Park-style; an animator trapped in their 3D software). The full proposal is in that tag's README. |
 | `biped-style-demo` | A 3D, *Biped*-inspired 5-level greybox demo (twin plates, tilting planks, colour-coded gates). |
+| `pode-rivertails-demo` | The 3-level *Pode* / *River Tails*-inspired demo (Stone + Sprout), before the pipeline-story design. |
 
 To inspect one: `git switch --detach <tag>`. To start over from one: `git switch -c <new-branch> <tag>`.
 
@@ -97,7 +107,8 @@ We're both on **Unity 6.3 LTS, `6000.3.29f1`** (changeset `96d2fe17529c`). Openi
 The editor package **MCP for Unity** (used to drive the editor from Claude Code) is pinned to a fixed commit in `Packages/manifest.json`, so both machines resolve the same version.
 
 ## Next steps
-- Adapt the characters, rooms and mechanics to our own world and story.
+- Re-skin the demo as Level 1 (Modeling) and Level 2 (Rigging), then build Animation, Lighting and Rendering (build order in the design doc, section 7).
+- Decide the open story questions (design doc, section 8).
 - Replace the placeholder primitives with real models (Maya/Blender) and add animation.
 - Playtest the three rooms with classmates and tune jump heights, gaps and timings.
 - Title screen, level select, sound and a standalone build.
