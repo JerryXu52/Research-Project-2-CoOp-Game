@@ -19,6 +19,21 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.16.0, 2026-11-29: Getting Started tutorial and in-game guidance
+- **Department 0, Getting Started** (`0_GettingStarted`, first in the build): a practice file with no deadline. Polly holds Grab and Rick holds Rotate. Four rooms:
+  - **Moving:** moving and jumping; only Rick reaches the ledge with the door button.
+  - **Selecting:** select, drive, confirm and cancel by putting a block into its ghost.
+  - **Hand-off:** Polly ferries Rick; Rick lowers a bridge for Polly. You can't operate what you stand on.
+  - **Publish:** undo, the deadline and the publish pad.
+- **Guidance in every room of every department:**
+  - **Room panel:** goal plus tips that escalate after about 40 s and 80 s if unsolved, and show "done" when finished. H toggles it.
+  - **Floating prompts:** over usable objects (`E · move`) and over the object being operated (live readout plus drive, confirm and cancel keys).
+  - **Name tags** with each artist's keys.
+  - **Feedback bubbles** explaining why a press did nothing (wrong artist's tool, standing on it, no weights, already done, nothing in reach).
+  - **Controls card:** hold Tab or F1.
+- **Fixes:** checkpoints remember each artist once reached, so partners can arrive separately.
+- 30 play-mode tests (5 new), all passing.
+
 ## v0.15.0, 2026-11-29: Docs for the rebuilt game
 - `docs/GAME_DESIGN.md` v4 (+zh-CN) describes the new logic: the department hand-off, modal tools, deliverables and publishing, the characters' mesh/armature traits, fairness and difficulty, the camera, the interface, the look per department, the clock and a code map.
 - `docs/LEVEL_DESIGN.md` v2 (+zh-CN) covers all 15 rooms as built: goal, solution and why only co-op works.

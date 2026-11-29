@@ -15,6 +15,21 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-29: Tutorial and guidance (v0.16.0)
+**Asked:** add introductory levels and dynamic or text guidance inside the main levels, because the controls were hard to grasp.
+
+**Did:**
+- Added Getting Started, a practice department with no deadline (4 rooms).
+- Added the guidance layer: room panels with escalating hints, floating key prompts, name tags, "why it didn't work" bubbles and a controls card.
+- Wrote guide text for all 15 department rooms.
+
+**Problems:**
+- The tutorial's landing floor briefly filled the practice gap.
+- The warm-up checkpoint needed both artists inside at once, which is now fixed: each artist only has to reach it once.
+- Unity was left in play mode and refused a build, so the build script now has to leave play mode first.
+
+**Next:** hand-playtest with new players and tune hint timings and text.
+
 ## 2026-11-29: Docs for the rebuild (v0.15.0)
 **Did:** rewrote the game design and level design to match the rebuilt game (nothing from the old approach is described as current any more), refreshed both READMEs and the character abilities, and created GitHub Releases for v0.10.0 to v0.15.0.
 

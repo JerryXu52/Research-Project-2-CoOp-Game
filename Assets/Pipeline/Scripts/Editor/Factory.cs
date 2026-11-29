@@ -20,6 +20,7 @@ namespace Pipeline.Building
 
         static readonly (string file, System.Action<Kit> build)[] Departments =
         {
+            ("0_GettingStarted", GettingStarted),
             ("1_Modeling", Modeling),
             ("2_Rigging", Rigging),
             ("3_Animation", Animation),
@@ -120,6 +121,17 @@ namespace Pipeline.Building
             k.Cat(new Vector3(-4.5f, 3, 53f), 0.8f);
             k.Can(new Vector3(5f, 3, 52f));
 
+            k.Guide("Head", "Head", "Close the 6 m gap: the head block belongs in its ghost.",
+                "Polly holds Move, Resize and Extrude here; Rick has no tools. Polly: walk to the bright block, E to select, WASD to drive it, E to confirm (Space cancels).",
+                "Drive it right, then forward, until it sits inside the white ghost in the middle of the gap. It snaps in and turns green.");
+            k.Guide("Body", "Body", "Get both of you onto the 4 m wall.",
+                "Polly: resize the body box (E, then W/S) until it matches its ghost. Rick can jump from its top onto the wall.",
+                "Up on the wall, Rick: press the button (Enter) to show the hidden steps for Polly.",
+                "The box must be exactly ghost size. Overshot? Resize back down, or Ctrl+Z to undo the room.");
+            k.Guide("Tail", "Tail", "Reach the exit platform. The tail must end 2 m above the floor.",
+                "Polly: extrude the tail column out of the void (E, then W) to make a stepping stone about 1 m high.",
+                "Rick can jump from the column up to the exit. Then Rick: press the button there to show a ledge for Polly.",
+                "From the exit, Polly: extrude the tail up to its ghost to finish the blockout. Then both stand on the green pad.");
             k.Finish(0, "Modeling", "Cat blockout", "23:47", "01:30", 420f,
                      polly: Op.Grab | Op.Scale | Op.Extrude, rick: Op.None);
         }
@@ -172,6 +184,17 @@ namespace Pipeline.Building
             k.Publish(new Vector3(2, 3, 66));
             k.Cat(new Vector3(-4.5f, 3, 68f), 1f, 160f);
 
+            k.Guide("Spine", "Spine", "Bridge the 8 m void with the spine.",
+                "Rick owns Rigging. Rick: walk to the upright bone's joint, press Enter, then the up/down arrows to pose it. Polly has no tools here.",
+                "Lay it flat like its ghost, confirm with Enter, then cross together.");
+            k.Guide("Leg", "Leg", "Turn the leg into a ramp up to the 3 m shelf.",
+                "Rick: raise the thigh (pose it about 30° up). The shin's red lamp means it has no weights yet.",
+                "Polly: stand on the orange weight pin. The lamp turns orange, and Rick can pose the shin flat.",
+                "Rick: stand on the thigh near the knee to reach the shin. Match both ghosts, then walk up the ramp.");
+            k.Guide("Tail", "Tail", "Cross 14 m to the landing.",
+                "Polly: step onto the tail (it points at you). Rick: turn the blue tail-control ring with left/right to swing her across.",
+                "On the landing, Polly: stand on the weight pin. Two islands appear that only Rick can jump.",
+                "Leave the tail control at 0° (its ghost) to finish the rig, then publish together.");
             k.Finish(1, "Rigging", "Cat rig", "01:30", "03:15", 480f, polly: Op.None, rick: Op.Rotate);
         }
 
@@ -222,6 +245,18 @@ namespace Pipeline.Building
             k.Cat(new Vector3(-4.5f, 5, 71f), 1f, 170f);
             k.Can(new Vector3(4.5f, 5, 71.5f));
 
+            k.Guide("TwoKeys", "Two Keys", "Key the carrier across the 10 m void and ride it.",
+                "Polly poses objects (Move); Rick inserts keyframes (Enter at an object). The three buttons are the timeline: go to start, play/pause, go to end. The frame is shown bottom right.",
+                "Rick: key the carrier at frame 1. Press 'go to end' (frame 48). Ride it while Polly slides it across, hop off, key it again.",
+                "Press play: keyed objects follow the timeline. Polly can only cross by riding the playback.");
+            k.Guide("LiftAndPaw", "Lift and Paw", "Climb to the shelf and cross the 6 m gap.",
+                "Same workflow: pose, key frame 1, go to end, pose, key frame 48, play.",
+                "Ghosts are colour-coded: warm = frame 1, cool = frame 48. Lift: low at 1, high at 48. Paw: by the exit at 1, by the shelf at 48.",
+                "Rick reaches poses far away by riding what Polly moves, then keying from where he lands.");
+            k.Guide("Relay", "Relay", "Cross 18 m on two paws keyed in opposite phase.",
+                "Paw A: frame 1 at this deck, frame 48 in the middle. Paw B: frame 48 in the middle, frame 1 at the far deck.",
+                "Playback rests for a second at each end: hop sideways from A to B at frame 48.",
+                "Here you can select the paws from up to 8 m away.");
             k.Finish(2, "Animation", "Walk cycle", "03:15", "05:00", 540f, polly: Op.Grab, rick: Op.Keyframe);
         }
 
@@ -273,6 +308,18 @@ namespace Pipeline.Building
             k.Publish(new Vector3(0, 0, 67));
             k.Can(new Vector3(1.8f, 0, 52.6f));
 
+            k.Guide("KeyLight", "Key Light", "Make the light-only bridge real.",
+                "Only lit geometry exists. Polly slides lamps on rails (Move); Rick aims them (Rotate, left/right).",
+                "Polly: slide the lamp to the end of its rail first. Rick: then aim it straight down the bridge.",
+                "Lit tiles turn solid white; ghost tiles can't hold you.");
+            k.Guide("Exposure", "Exposure", "Get through the door.",
+                "The door only opens while its sensor (the glowing ball) is in shadow. Rick casts no shadow; Polly does.",
+                "Polly: stand in the beam between the lamp and the sensor. Rick: go through the open door.",
+                "Inside, Rick: press 'Lamp off'. The sensor stays dark and the door stays open for Polly.");
+            k.Guide("ThreePoint", "Three-Point", "Light the cat with key, fill and rim at the same time.",
+                "Rick: aim the fill at the white stair tile to climb up to the rim lamp, then aim the rim at the cat.",
+                "Then turn the fill to the cat too (the stair vanishes; jump down). Polly slides the low key lamp; Rick aims it.",
+                "Polly: stay out of the key beam, or your shadow spoils the shot. The cat's eyes glow when it's approved.");
             k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 540f, polly: Op.Grab, rick: Op.Rotate, dark: true);
         }
 
@@ -329,7 +376,81 @@ namespace Pipeline.Building
             shot.reach = 1.8f;
             k.Publish(new Vector3(3, 0, 70));
 
+            k.Guide("ClipRange", "Clip Range", "Cross where only a 5 m clip range exists.",
+                "Only geometry between the red clip lines is rendered. Polly's orange slider (Move) and Rick's dial (Rotate) both move it.",
+                "Polly: walk the clip range forward under Rick as he crosses. Then Rick: turn the dial on the far side to walk it back under Polly.",
+                "Whoever moves the window can't cross at the same time: take turns.");
+            k.Guide("Frustum", "Frustum", "Cross the diagonal path that exists only inside the camera's frame.",
+                "The white lines show what the dolly camera sees. Polly moves the dolly (Move); Rick pans (Rotate).",
+                "No single setup frames the whole path. Frame a few tiles, cross them, then re-frame.",
+                "While Rick walks, Polly dollies; while Polly walks, Rick pans.");
+            k.Guide("FinalFrame", "Final Frame", "Render the commercial's final frame.",
+                "Polly: move the bowl and the MEOW-MUNCH can next to the cat. Rick: pan the film camera until all three are inside the frame lines.",
+                "Polly shows up in renders: walk behind the camera before Rick presses Render.",
+                "The render takes 4 seconds, and Polly must not walk into the shot meanwhile. Then publish together.");
             k.Finish(4, "Rendering", "Final frame", "07:00", "08:59", 600f, polly: Op.Grab, rick: Op.Rotate);
+        }
+
+        // =====================================================================================
+        // 0. GETTING STARTED: a practice file with no deadline. Teaches moving and jumping, the
+        //    difference between the artists, buttons, selecting/driving/confirming/cancelling,
+        //    the hand-off (you can't operate what you stand on), Rick's Rotate, undo and publishing.
+        // =====================================================================================
+        static void GettingStarted(Kit k)
+        {
+            k.Artists(new Vector3(-1, 0, -3), new Vector3(1, 0, -3));
+
+            // ---- Room 1, "Moving": walk, jump a step; only Rick reaches the ledge with the door button. ----
+            k.Room("Moving", 0, -7, 15.5f, new Vector3(-1, 0, -3), new Vector3(1, 0, -3), yaw: 0f, pitch: 48f);
+            k.Floor("Start", -7, 4);
+            k.Floor("Step", 4, 8, top: 1f, thickness: 3f);
+            k.Floor("Landing", 8, 20, top: 1f, thickness: 3f);
+            k.Block("HighLedge", new Vector3(5, 1, 10.5f), new Vector3(4, 4, 3), k.Clay); // top 3
+            var door = k.Hidden("DoorWall", new Vector3(0, 3, 14.5f), new Vector3(14, 4, 1), startVisible: true);
+            k.Button("OpenDoor", new Vector3(5, 3, 11), "Open door", toggle: false, door);
+            k.Checkpoint("Warm-up", new Vector3(0, 1, 15.2f), new Vector3(14, 3, 0.6f));
+            k.Guide("Moving", "1 · Moving", "Get both artists through the door.",
+                "Polly: WASD to move, Space to jump. Rick: arrow keys to move, Right Shift to jump. (Gamepad: left stick + A.) Jump onto the 1 m step.",
+                "The door opens with the button on the high ledge to the right. Polly jumps about 1 m; Rick jumps about 2.4 m, so only Rick gets up there.",
+                "Rick: from the step, jump onto the ledge, walk up to the button and press Enter (Rick's act key).");
+
+            // ---- Room 2, "Selecting": Polly drives a block into its ghost. ----
+            k.Room("Selecting", 1, 15.5f, 30, new Vector3(-1, 1, 17), new Vector3(1, 1, 17), yaw: 0f, pitch: 50f);
+            var block = k.Grab("PracticeBlock", new Vector3(-3, 0.5f, 21), new Vector3(2, 1, 2), new Vector3(-3, 0.5f, 21), new Vector3(3, 0.5f, 25));
+            var ghost = k.GhostShape(PrimitiveType.Cube, new Vector3(0, 0.5f, 23), new Vector3(2, 1, 2));
+            k.Slot("Practice block", new[] { ghost }, true, At(block, new Vector3(0, 0.5f, 23)));
+            k.Floor("Far", 26, 34, top: 1f, thickness: 3f);
+            k.Guide("Selecting", "2 · Selecting and moving", "Fill the gap: put the block into its white ghost.",
+                "Polly: walk up to the bright block until a prompt appears, then press E to select it. Now WASD drives the block, not you. Press E again to confirm, Space to cancel.",
+                "Line the block up with the ghost in the middle of the gap and confirm: it snaps in and turns green.",
+                "Only Polly can move blocks. In each department, its owner holds the tools and the other artist gets across.");
+
+            // ---- Room 3, "Hand-off": Polly ferries Rick; Rick lowers the bridge for Polly. ----
+            k.Room("HandOff", 2, 30, 46, new Vector3(-1, 1, 31), new Vector3(1, 1, 31), yaw: 15f, pitch: 46f, maxDistance: 26f);
+            k.Grab("Ferry", new Vector3(0, 0.75f, 35.5f), new Vector3(3, 0.5f, 3), new Vector3(0, 0.75f, 35.5f), new Vector3(0, 0.75f, 42.5f), x: false, y: false, z: true);
+            var bridge = k.Bone("BridgeBone", new Vector3(3.5f, 1, 44), Quaternion.Euler(0, 180, 0), 10f, 2.5f, Vector3.right, 0f, 90f, label: "Pose bridge");
+            bridge.startAngle = 90f;
+            var bridgeGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(3.5f, 0.75f, 39), new Vector3(2.55f, 0.55f, 10.05f));
+            k.Slot("Bridge", new[] { bridgeGhost }, true, Value(bridge, Slot.Kind.Angle, 0f, 4f));
+            k.Floor("Island", 44, 66, top: 1f, thickness: 3f);
+            k.Guide("HandOff", "3 · Hand-off", "Cross the 10 m void together.",
+                "Rick: stand on the platform. Polly: select it and drive it across, and Rick rides along.",
+                "Nobody can operate what they stand on, so Polly can't ferry herself. Rick holds Rotate: on the far side, walk to the raised bridge's joint, press Enter, then the up/down arrows to lower it, Enter to confirm.",
+                "Lower the bridge until it matches its flat ghost. Then Polly walks across.");
+
+            // ---- Room 4, "Publish": a last part, undo, and the publish pad. ----
+            k.Room("Publish", 3, 46, 66, new Vector3(-1, 1, 47), new Vector3(1, 1, 47), yaw: -12f, pitch: 48f);
+            var cube = k.Grab("DefaultCube", new Vector3(-4, 1.5f, 52), Vector3.one, new Vector3(-5, 1.5f, 48), new Vector3(5, 1.5f, 60));
+            var cubeGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(2, 1.5f, 56), Vector3.one);
+            k.Slot("Cube", new[] { cubeGhost }, true, At(cube, new Vector3(2, 1.5f, 56)));
+            k.Publish(new Vector3(0, 1, 62));
+            k.Cat(new Vector3(-4.5f, 1, 63), 0.8f, 160f);
+            k.Guide("Publish", "4 · Undo and publish", "Put the cube into its ghost, then both step onto the publish pad.",
+                "Every department ends by publishing its deliverable: fill every ghost (progress is bottom right), then stand on the pad together. It glows green when it's ready.",
+                "Made a mess? Ctrl+Z or Backspace (pad: View) puts the room back the way it was when you entered. R reopens the whole file.",
+                "In the real departments a clock runs (bottom right). If it reaches the deadline, Blender closes without saving and the department restarts.");
+
+            k.Finish(-1, "Getting Started", "Practice file", "23:30", "23:47", 0f, polly: Op.Grab, rick: Op.Rotate, tutorial: true);
         }
     }
 }

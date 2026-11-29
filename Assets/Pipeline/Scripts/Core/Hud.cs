@@ -9,7 +9,7 @@ namespace Pipeline
     /// </summary>
     public class Hud : MonoBehaviour
     {
-        static readonly string[] Workspaces = { "Modeling", "Rigging", "Animation", "Lighting", "Rendering" };
+        static readonly string[] Workspaces = { "Getting Started", "Modeling", "Rigging", "Animation", "Lighting", "Rendering" };
 
         GUIStyle _text, _tab, _title, _sub;
         Texture2D _white;
@@ -38,8 +38,9 @@ namespace Pipeline
             {
                 float w = (Workspaces[i].Length * 8f + 24f) * u;
                 var r = new Rect(x, 3 * u, w, bar - 3 * u);
-                if (i == s.index) Fill(r, Palette.Tab);
-                _tab.normal.textColor = i == s.index ? Palette.Text : i < s.index ? Palette.TextDim : Palette.TextDim * 0.6f;
+                int current = s.index + 1;
+                if (i == current) Fill(r, Palette.Tab);
+                _tab.normal.textColor = i == current ? Palette.Text : i < current ? Palette.TextDim : Palette.TextDim * 0.6f;
                 GUI.Label(r, Workspaces[i], _tab);
                 x += w + 2 * u;
             }
@@ -65,9 +66,10 @@ namespace Pipeline
 
             var tl = Timeline.Current;
             string frame = tl != null ? Palette.Tag($"Frame {tl.FrameInt,2} {(tl.Playing ? "playing" : "paused")}      ", Palette.Keyframe) : "";
-            string right = frame + $"{s.deliverable}  {s.DoneCount}/{s.Deliverables.Count}      " +
-                           Palette.Tag($"{s.Clock}", s.Remaining < 60f ? Palette.Error : s.Remaining < 180f ? Palette.Warn : Palette.Text) +
-                           Palette.Tag($"  ({Mathf.CeilToInt(s.Remaining) / 60}:{Mathf.CeilToInt(s.Remaining) % 60:00} left)", Palette.TextDim);
+            string clock = !s.HasDeadline ? Palette.Tag("no deadline (practice)", Palette.TextDim)
+                : Palette.Tag($"{s.Clock}", s.Remaining < 60f ? Palette.Error : s.Remaining < 180f ? Palette.Warn : Palette.Text) +
+                  Palette.Tag($"  ({Mathf.CeilToInt(s.Remaining) / 60}:{Mathf.CeilToInt(s.Remaining) % 60:00} left)", Palette.TextDim);
+            string right = frame + $"{s.deliverable}  {s.DoneCount}/{s.Deliverables.Count}      " + clock;
             _text.normal.textColor = Palette.Text;
             var size = _text.CalcSize(new GUIContent(right));
             GUI.Label(new Rect(Screen.width - size.x - 12 * u, status.y, size.x + 4, bar), right, _text);
@@ -79,11 +81,11 @@ namespace Pipeline
             {
                 float t = Time.timeSinceLevelLoad;
                 float alpha = Mathf.Clamp01(t / 0.5f) * Mathf.Clamp01((4f - t) / 1f);
-                if (alpha > 0f) Card(s.department, $"Deliver: {s.deliverable}   ·   due {s.clockTo}", Palette.Text, alpha);
+                if (alpha > 0f) Card(s.department, s.HasDeadline ? $"Deliver: {s.deliverable}   ·   due {s.clockTo}" : $"Deliver: {s.deliverable}   ·   take your time", Palette.Text, alpha);
             }
         }
 
-        static string Verb(Selectable s) => s.Operation switch
+        public static string Verb(Selectable s) => s.Operation switch
         {
             Op.Grab => "move",
             Op.Scale => "resize",

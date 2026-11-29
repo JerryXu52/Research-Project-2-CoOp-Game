@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Pipeline
 {
-    /// <summary>A test-render checkpoint: done once both artists have reached it.</summary>
+    /// <summary>A checkpoint: done once both artists have reached it (not necessarily at the same time).</summary>
     [RequireComponent(typeof(Collider))]
     public class ReachZone : MonoBehaviour, IDeliverable
     {
@@ -27,10 +27,5 @@ namespace Pipeline
             }
         }
 
-        void OnTriggerExit(Collider c)
-        {
-            var a = c.attachedRigidbody != null ? c.attachedRigidbody.GetComponent<Avatar>() : null;
-            if (a != null && !Done) _in.Remove(a);
-        }
     }
 }

@@ -29,6 +29,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 
 | # | Department | Polly holds | Rick holds | Deliverable | Rooms |
 |---|---|---|---|---|---|
+| 0 | **Getting Started** (practice, no deadline) | Grab | Rotate | practice file | Moving · Selecting · Hand-off · Publish |
 | 1 | Modeling | Grab, Scale, Extrude | (traverses) | cat blockout | Head · Body · Tail |
 | 2 | Rigging | (her weight) | Rotate bones / controls | cat rig | Spine · Leg · Tail |
 | 3 | Animation | Grab (pose) | Insert Keyframe | walk motions | Two Keys · Lift and Paw · Relay |
@@ -49,17 +50,19 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 | Rick (P2) | Arrow keys | Right Shift | Enter |
 | Gamepad (order = player) | Left stick / D-pad | South (A / Cross) | West (X / Square) |
 
+- **Hold Tab or F1**: the controls card (both artists' keys and this department's tools). **H**: show or hide the room tips.
+- Every room shows its goal top left, with hints that get more direct if you're stuck. Prompts float over whatever you can use, and if a press does nothing, a bubble says why.
 - **Ctrl+Z**, **Backspace** or the pad's **View** button: undo to the last autosave.
 - **R**: reopen the file (restart the department).
 - **Shift+N**: skip the department (debug).
 
 ### Running it
 1. Open the project in Unity `6000.3.29f1`.
-2. Open `Assets/Pipeline/Scenes/1_Modeling.unity` and press Play. Publishing a department loads the next one, and publishing Rendering delivers the commercial.
+2. Open `Assets/Pipeline/Scenes/0_GettingStarted.unity` (the practice file) and press Play. Publishing a department loads the next one, and publishing Rendering delivers the commercial. To jump straight in, open `1_Modeling.unity` instead.
 3. Scenes are generated from code. After changing anything in `Assets/Pipeline/Scripts/Editor/Factory.cs` or `Kit.cs`, run **Pipeline ▸ Build Departments**.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 25 play-mode tests: each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline and publishing. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 30 play-mode tests: each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -88,6 +91,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.4.0` | *Pode* / *River Tails*-inspired 3-level demo (Stone + Sprout) |
 | `v0.5.0`–`v0.9.0` | The pipeline story, Blender setting, characters, MEOW-MUNCH and the first level design (docs; the demo was re-skinned in v0.8.0) |
 | `v0.10.0`–`v0.14.0` | **The rebuild from scratch**, one department per version: core + Modeling, Rigging, Animation, Lighting, Rendering |
+| `v0.16.0` | Getting Started tutorial + in-game guidance (tips, prompts, feedback, controls card) |
 
 To look at an old version: `git switch --detach v0.4.0`. To start over from one: `git switch -c <new-branch> v0.4.0`. To undo `main` back to a version safely: `git revert --no-edit <version>..HEAD`.
 

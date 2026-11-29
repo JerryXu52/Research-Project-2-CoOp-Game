@@ -36,7 +36,8 @@ namespace Pipeline
         public List<IDeliverable> Deliverables { get; private set; }
         public bool DeliverableDone => Deliverables.Count > 0 && Deliverables.All(d => d.Done);
         public int DoneCount => Deliverables.Count(d => d.Done);
-        public float Remaining => Mathf.Max(0f, deadline - _elapsed);
+        public bool HasDeadline => deadline > 0f;
+        public float Remaining => HasDeadline ? Mathf.Max(0f, deadline - _elapsed) : float.PositiveInfinity;
         public bool Published { get; private set; }
         public bool Failed { get; private set; }
         public string Message { get; private set; }
@@ -75,7 +76,7 @@ namespace Pipeline
             if (!Published && !Failed)
             {
                 _elapsed += Time.deltaTime;
-                if (_elapsed >= deadline) Fail();
+                if (HasDeadline && _elapsed >= deadline) Fail();
             }
 
             // Autosave when both artists have moved on to a later room.
@@ -156,7 +157,8 @@ namespace Pipeline
             {
                 int from = Minutes(clockFrom), to = Minutes(clockTo);
                 if (to < from) to += 24 * 60;
-                int m = Mathf.FloorToInt(Mathf.Lerp(from, to, Mathf.Clamp01(_elapsed / deadline))) % (24 * 60);
+                float t = HasDeadline ? Mathf.Clamp01(_elapsed / deadline) : 0f;
+                int m = Mathf.FloorToInt(Mathf.Lerp(from, to, t)) % (24 * 60);
                 return $"{m / 60:00}:{m % 60:00}";
             }
         }

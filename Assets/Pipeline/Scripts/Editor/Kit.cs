@@ -45,6 +45,7 @@ namespace Pipeline.Building
         readonly Transform _props = new GameObject("Props").transform;
         readonly Transform _rooms = new GameObject("Rooms").transform;
         readonly List<Avatar> _avatars = new List<Avatar>();
+        readonly Dictionary<string, Room> _roomsByName = new Dictionary<string, Room>();
 
         public Transform Set => _set;
 
@@ -94,7 +95,16 @@ namespace Pipeline.Building
             r.order = order; r.yaw = yaw; r.pitch = pitch; r.minDistance = minDistance; r.maxDistance = maxDistance;
             r.pollySpawn = Marker("PollySpawn", pollySpawn, go.transform);
             r.rickSpawn = Marker("RickSpawn", rickSpawn, go.transform);
+            _roomsByName[name] = r;
             return r;
+        }
+
+        /// <summary>Text guidance for a room: goal, first tip, and two escalating hints.</summary>
+        public RoomGuide Guide(string room, string title, string goal, string tip1, string tip2 = "", string tip3 = "")
+        {
+            var g = _roomsByName[room].gameObject.AddComponent<RoomGuide>();
+            g.title = title; g.goal = goal; g.tip1 = tip1; g.tip2 = tip2; g.tip3 = tip3;
+            return g;
         }
 
         static Transform Marker(string name, Vector3 p, Transform parent)
@@ -556,7 +566,8 @@ namespace Pipeline.Building
 
         // =========================== finish ===========================
 
-        public Stage Finish(int index, string department, string deliverable, string from, string to, float deadline, Op polly, Op rick, bool dark = false)
+        public Stage Finish(int index, string department, string deliverable, string from, string to, float deadline, Op polly, Op rick,
+                            bool dark = false, bool tutorial = false)
         {
             var voidGo = new GameObject("Void");
             voidGo.transform.position = new Vector3(0, -24, 40);
@@ -570,6 +581,7 @@ namespace Pipeline.Building
             st.clockFrom = from; st.clockTo = to; st.deadline = deadline;
             st.pollyTools = polly; st.rickTools = rick;
             stageGo.AddComponent<Hud>();
+            stageGo.AddComponent<Guide>().tutorial = tutorial;
 
             var cam = Camera.main;
             cam.clearFlags = CameraClearFlags.SolidColor;

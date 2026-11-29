@@ -4,11 +4,21 @@
 
 Status: v2 (2026-11-29), matching the built scenes in `Assets/Pipeline/Scenes`. Rules and traits are in [GAME_DESIGN.md](GAME_DESIGN.md).
 
-Each department is a separate scene and a separate step of the production, played in order. Each room asks for one piece of the department's deliverable. Every solution below is exercised by a play-mode test.
+Each department is a separate scene and a separate step of the production, played in order after the Getting Started practice file. Each room asks for one piece of the department's deliverable and has a guide panel with its goal and escalating hints. Every solution below is exercised by a play-mode test.
 
 Reach used for layout: Polly jumps ~1.25 m up and ~2.7 m across; Rick jumps ~2.4 m up and ~5 m across.
 
 ---
+
+## 0. Getting Started (`0_GettingStarted`): practice file
+No deadline. Polly holds Grab and Rick holds Rotate, so each learns their basic tool before the real departments. Every room's panel teaches one thing with exact keys.
+
+| Room | Teaches | Solution |
+|---|---|---|
+| **1 · Moving** | Moving, jumping, the two jump heights, buttons | Both hop onto a 1 m step. Only Rick can reach the high ledge, where he presses the button that opens the door. |
+| **2 · Selecting and moving** | Select, drive, confirm, cancel, ghosts | Polly drives the practice block into its ghost to close the gap. |
+| **3 · Hand-off** | You can't operate what you stand on; Rick's Rotate | Polly ferries Rick across a 10 m void; Rick lowers a raised bridge for Polly. |
+| **4 · Undo and publish** | Deliverable progress, undo, deadline, publish pad | Polly puts the cube into its ghost; both stand on the pad. |
 
 ## 1. Modeling (`1_Modeling`): cat blockout
 Polly holds **Grab, Scale, Extrude**; Rick holds nothing. Deadline 7:00 (23:47 → 01:30). Each finished part appears on a small cat blockout preview at the exit.

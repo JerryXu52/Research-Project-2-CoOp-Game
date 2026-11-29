@@ -79,6 +79,24 @@ Blender's dark interface:
   - the story clock with the time left, which turns amber, then red.
 - **Title card** at the start of each department: its name, the deliverable and the due time.
 
+### Guidance
+Players are never left guessing what to press:
+- **Getting Started** is a practice department with no deadline. It's played before Modeling.
+- **Room panel** (top left, H toggles it):
+  - Shows the room's goal and a first tip.
+  - Escalates: a second, more direct hint after about 40 s and a third after about 80 s if the room isn't solved.
+  - Shows "done" when the room's deliverables are finished.
+- **Floating prompts:**
+  - Above the object an artist can use, with their key (e.g. `E · move`).
+  - Above an object being operated: the live readout plus which keys drive, confirm and cancel.
+  - Name tags with each artist's keys, for the first 20 s of a level (always in the tutorial).
+- **Why it didn't work:** pressing Act without a valid target shows a short explanation above the artist:
+  - "Only Polly can move in this department."
+  - "You can't operate what you're standing on."
+  - "This bone has no weights yet."
+  - "That part is finished."
+- **Controls card:** shown while Tab or F1 is held, and at the start of the tutorial. It lists both artists' keys and the tools each holds in this department.
+
 ## 7. Look per department
 Placeholder art follows the pipeline from grey to finished:
 
@@ -118,4 +136,5 @@ Publishing Rendering delivers the commercial at 08:59.
 | Rendering | `Rendering/RenderCam.cs`, `ClipWindow.cs`, `FramedSurface.cs` |
 | Camera, UI | `Core/ShotCamera.cs`, `Core/Hud.cs`, `Core/Palette.cs` |
 | Level building | `Editor/Kit.cs`, `Editor/Factory.cs` (menu **Pipeline ▸ Build Departments**) |
-| Tests | `Assets/Pipeline/Tests` (25 play-mode tests) |
+| Guidance | `Core/Guide.cs` (panel, prompts, feedback, controls card), `Core/RoomGuide.cs` (per-room text) |
+| Tests | `Assets/Pipeline/Tests` (30 play-mode tests) |
