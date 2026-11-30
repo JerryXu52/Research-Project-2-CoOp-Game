@@ -50,8 +50,14 @@ These traits are the puzzle levers in the later departments:
 - In the final frame Polly must leave the shot she composed, while invisible Rick presses Render.
 
 ## 4. Fairness and difficulty
-- **Undo** (Ctrl+Z, Backspace or the pad's View button) returns every unfinished object and both artists to the last autosave, so a room can never soft-lock.
-- An autosave happens when both artists enter a later room. Falling into the void reverts only that artist.
+- **Undo** (Ctrl+Z, Backspace or the pad's View button) returns the room to the last autosave:
+  - It **reopens** anything finished since then (unlocks it and puts it back).
+  - It restores every unfinished object and puts both artists at the room's start.
+  - So a room can never soft-lock.
+- An autosave happens when both artists enter a later room.
+- **Falling** into the void puts only that artist back where they **last stood safely**: solid ground that doesn't move by itself, checked to still be there. If there's none, they go to the room's start.
+  - Someone who has already crossed is never sent back behind a finished, locked part.
+  - The status bar points to Undo after a fall.
 - **Harder than the earlier demo:**
   - Tight jumps.
   - Real deadlines (7–10 minutes per department).
@@ -139,4 +145,4 @@ Publishing Rendering delivers the commercial at 08:59.
 | Camera, UI | `Core/ShotCamera.cs`, `Core/Hud.cs`, `Core/Palette.cs` |
 | Level building | `Editor/Kit.cs`, `Editor/Factory.cs` (menu **Pipeline ▸ Build Departments**) |
 | Guidance | `Core/Guide.cs` (panel, prompts, feedback, controls card), `Core/RoomGuide.cs` (per-room text) |
-| Tests | `Assets/Pipeline/Tests` (37 play-mode tests) |
+| Tests | `Assets/Pipeline/Tests` (40 play-mode tests) |

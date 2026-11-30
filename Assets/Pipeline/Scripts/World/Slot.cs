@@ -11,13 +11,19 @@ namespace Pipeline
         bool Done { get; }
     }
 
+    /// <summary>A finished deliverable that undo can put back to unfinished (unlocks its parts).</summary>
+    public interface IReopenable
+    {
+        void Reopen();
+    }
+
     /// <summary>
     /// A ghost of what the artists must make: one or more objects in a required pose (position,
     /// size, height or angle). When every requirement matches after an operation is confirmed, the
     /// objects snap exactly into place and lock, the ghost turns green, and the slot powers its
     /// targets (e.g. it shows the next stretch of path).
     /// </summary>
-    public class Slot : MonoBehaviour, IDeliverable
+    public class Slot : MonoBehaviour, IDeliverable, IReopenable
     {
         public enum Kind { Position, Scale, Height, Angle }
 
@@ -92,6 +98,19 @@ namespace Pipeline
             Paint();
             Completed?.Invoke(this);
             Stage.Current?.Report($"{label} done");
+        }
+
+        /// <summary>Undo: back to unfinished. Unlocks its parts and withdraws the power it gave.</summary>
+        public void Reopen()
+        {
+            if (!Done) return;
+            Done = false;
+            foreach (var r in requirements)
+                if (lockOnMatch && r.subject != null) r.subject.Locked = false;
+            if (targets != null)
+                foreach (var t in targets)
+                    if (t != null) t.AddPower(false);
+            Paint();
         }
 
         void Paint()

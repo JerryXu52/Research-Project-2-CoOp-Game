@@ -12,8 +12,10 @@ namespace Pipeline
     ///
     /// Deadline: every department has a time budget. If it runs out, Blender closes without saving,
     /// the file is lost and the department starts over from its beginning.
-    /// Undo (Ctrl+Z / Backspace / pad View): restores every unfinished object to the last autosave
-    /// and puts both artists back at the room's start, so a puzzle can never get stuck.
+    /// Undo (Ctrl+Z / Backspace / pad View): reopens anything finished since the last autosave, restores
+    /// every unfinished object to that autosave and puts both artists back at the room's start, so a
+    /// puzzle can never get stuck (PLAYTEST #2: a finished, locked part used to survive undo).
+    /// Falling into the void puts only that artist back where they last stood safely.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class Stage : MonoBehaviour
@@ -45,6 +47,7 @@ namespace Pipeline
 
         float _elapsed;
         Dictionary<Selectable, object> _save = new Dictionary<Selectable, object>();
+        HashSet<IDeliverable> _doneAtSave = new HashSet<IDeliverable>();
 
         void Awake()
         {
@@ -97,25 +100,37 @@ namespace Pipeline
         {
             if (room != null) CurrentRoom = room;
             _save = Selectable.All.Where(s => !s.Locked).ToDictionary(s => s, s => s.Capture());
+            _doneAtSave = new HashSet<IDeliverable>(Deliverables.Where(d => d.Done));
             if (room != null && _elapsed > 0.5f) Report($"Autosave: {room.name.Replace("Room_", "")}");
         }
 
         public void Undo()
         {
             foreach (var a in Avatars) a.GetComponent<ToolBelt>()?.Abort();
+            var reopened = new List<string>();
+            foreach (var d in Deliverables)
+                if (d.Done && !_doneAtSave.Contains(d) && d is IReopenable r) { r.Reopen(); reopened.Add(d.Label); }
             foreach (var kv in _save)
                 if (kv.Key != null && !kv.Key.Locked) kv.Key.Restore(kv.Value);
-            foreach (var a in Avatars) RevertAvatar(a, false);
+            foreach (var a in Avatars) { a.ForgetSafeSpot(); RevertAvatar(a, false, toSafeSpot: false); }
             Timeline.Current?.Stop();
-            Report("Undo: back to autosave");
+            Report(reopened.Count > 0 ? $"Undo: back to autosave (reopened {string.Join(", ", reopened)})" : "Undo: back to autosave");
         }
 
-        public void RevertAvatar(Avatar a, bool report = true)
+        /// <summary>
+        /// Puts an artist back on solid ground: where they last stood safely if that ground still exists
+        /// (so someone who already crossed isn't sent back behind a finished part), else the room start.
+        /// </summary>
+        public void RevertAvatar(Avatar a, bool report = true, bool toSafeSpot = true)
         {
             a.GetComponent<ToolBelt>()?.Abort();
-            Vector3 p = CurrentRoom != null ? CurrentRoom.SpawnFor(a) : transform.position;
+            Vector3 p = default;
+            bool safe = toSafeSpot && a.TrySafeSpot(out p);
+            if (!safe) p = CurrentRoom != null ? CurrentRoom.SpawnFor(a) : transform.position;
             a.Revert(p + Vector3.up * (a.HalfHeight + 0.05f));
-            if (report) Report($"{a.artist}: reverted");
+            if (report)
+                Report(safe ? $"{a.artist} fell: back on solid ground · stuck? Ctrl+Z / Backspace undoes the room"
+                            : $"{a.artist} fell: back to the room start · stuck? Ctrl+Z / Backspace undoes the room");
         }
 
         public void Report(string msg)

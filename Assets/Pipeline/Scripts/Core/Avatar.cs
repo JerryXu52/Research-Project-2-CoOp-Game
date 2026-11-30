@@ -107,6 +107,7 @@ namespace Pipeline
             float dt = Time.fixedDeltaTime;
             ProbeGround();
             if (Grounded) _groundedAt = Time.time;
+            RememberSafeSpot();
 
             Vector3 v = Body.linearVelocity;
             Vector3 wish = Operating ? Vector3.zero : StickToWorld(MoveInput);
@@ -150,6 +151,42 @@ namespace Pipeline
                 Body.MoveRotation(Quaternion.RotateTowards(Body.rotation, Quaternion.LookRotation(wish), 900f * dt));
         }
 
+        Vector3? _safeSpot;
+
+        /// <summary>Remember solid, non-moving ground with the artist's centre over it.</summary>
+        void RememberSafeSpot()
+        {
+            if (!Grounded || StandingOn == null || !IsStill(StandingOn)) return;
+            if (Physics.Raycast(transform.position, Vector3.down, out var h, HalfHeight + 0.4f, ~0, QueryTriggerInteraction.Ignore)
+                && h.collider == StandingOn && h.normal.y > 0.65f)
+                _safeSpot = h.point;
+        }
+
+        /// <summary>Ground that won't move by itself: static, or a part that's finished and locked.</summary>
+        static bool IsStill(Collider c)
+        {
+            if (c.GetComponentInParent<Animated>() != null) return false; // keyed things play back
+            var m = c.GetComponentInParent<Motion>();
+            if (m == null) return c.attachedRigidbody == null || c.attachedRigidbody.isKinematic;
+            var s = c.GetComponentInParent<Selectable>();
+            return s != null && s.Locked;
+        }
+
+        /// <summary>The last safe footing, if there is still solid ground there.</summary>
+        public bool TrySafeSpot(out Vector3 spot)
+        {
+            spot = default;
+            if (!_safeSpot.HasValue) return false;
+            var from = _safeSpot.Value + Vector3.up * 1f;
+            if (!Physics.Raycast(from, Vector3.down, out var h, 1.6f, ~0, QueryTriggerInteraction.Ignore)) return false;
+            if (h.normal.y < 0.65f || (h.rigidbody != null && h.rigidbody.GetComponent<Avatar>() != null)) return false;
+            if (!IsStill(h.collider)) return false;
+            spot = h.point;
+            return true;
+        }
+
+        public void ForgetSafeSpot() => _safeSpot = null;
+
         void ProbeGround()
         {
             Grounded = false;
@@ -180,6 +217,7 @@ namespace Pipeline
             Body.position = position;
             transform.position = position;
             Body.linearVelocity = Vector3.zero;
+            _safeSpot = null; // a teleport forgets the old footing; the next solid ground sets it again
         }
 
         // ---------- devices ----------

@@ -6,7 +6,7 @@ namespace Pipeline
     /// Animation deliverable: an object keyed at the first and last frame in the poses its two
     /// onion-skin ghosts show. When both keys match it locks (no more posing or keying).
     /// </summary>
-    public class KeyCheck : MonoBehaviour, IDeliverable
+    public class KeyCheck : MonoBehaviour, IDeliverable, IReopenable
     {
         public string label = "Motion";
         public Animated subject;
@@ -37,6 +37,16 @@ namespace Pipeline
             subject.GetComponent<Grabbable>().Locked = true;
             Paint();
             Stage.Current?.Report($"{label} animated");
+        }
+
+        /// <summary>Undo: back to unfinished, so the object can be posed and keyed again.</summary>
+        public void Reopen()
+        {
+            if (!Done) return;
+            Done = false;
+            subject.Locked = false;
+            subject.GetComponent<Grabbable>().Locked = false;
+            Paint();
         }
 
         void Paint()

@@ -436,8 +436,7 @@ namespace Pipeline.Building
             solid.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
             var v = root.gameObject.AddComponent<Visibility>();
             v.solid = solid;
-            v.invert = true; // on (solid) until powered
-            v.latch = true;
+            v.invert = true; // on (solid) until powered (and again if undo reopens the slot)
             return v;
         }
 

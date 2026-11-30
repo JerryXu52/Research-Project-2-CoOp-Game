@@ -63,7 +63,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 3. Scenes are generated from code. After changing anything in `Assets/Pipeline/Scripts/Editor/Factory.cs` or `Kit.cs`, run **Pipeline ▸ Build Departments**.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 37 play-mode tests: the camera (both artists in view in every room), each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 40 play-mode tests: the camera (both artists in view in every room), each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -95,6 +95,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.16.0` | Getting Started tutorial + in-game guidance (tips, prompts, feedback, controls card) |
 | `v0.17.0` | TongLin's character models and animation; camera fix for PLAYTEST #1 (perspective, fits both artists, see-through occluders) |
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
+| `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 
 To look at an old version: `git switch --detach v0.4.0`. To start over from one: `git switch -c <new-branch> v0.4.0`. To undo `main` back to a version safely: `git revert --no-edit <version>..HEAD`.
 

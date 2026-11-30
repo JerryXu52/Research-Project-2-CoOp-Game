@@ -19,6 +19,13 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.19.0, 2026-11-30: fix PLAYTEST #2 (stranded behind a finished part)
+- **Falls return you to safe footing:** the place you last stood on solid ground that doesn't move by itself (static, or a finished and locked part), checked to still exist. The room start is only a fallback. Any teleport forgets the old footing.
+- **Undo really undoes:** deliverables finished since the autosave (`Slot`, `KeyCheck`, via the new `IReopenable`) are reopened, unlocked and restored, and their powered targets switch back. Parts finished before the autosave stay finished.
+- The status bar tells a fallen artist that Ctrl+Z / Backspace undoes the room.
+- The spine barrier no longer latches, so it comes back if undo reopens the spine.
+- **Tests:** 40 (3 new for PLAYTEST #2 and undo).
+
 ## v0.18.0, 2026-11-30: spine shortcut closed, camera tested in every room
 - **Rigging ▸ Spine:** jumping off a half-posed spine into the Leg room (the route behind PLAYTEST #1) is blocked.
   - A see-through barrier (`Kit.Barrier`) at the far edge clears only when the spine matches its ghost.

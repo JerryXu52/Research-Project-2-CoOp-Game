@@ -15,6 +15,19 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-30: Never stranded behind a finished part (v0.19.0)
+**Asked:** fix TongLin's PLAYTEST #2 (Rigging ▸ Tail locked after it's done, stranding Polly).
+
+**Did:**
+- Falls now return the artist to their last safe footing instead of the room start.
+- Undo reopens deliverables finished since the autosave.
+
+**Decided:**
+- Undo, not "unlock when someone is stranded": undo is what the design already promises ("a room can never soft-lock").
+- Safe footing deals with the common case without the player losing any work.
+
+**Problems:** the first version kept a stale safe spot across teleports, which the stricter test caught. Now any teleport forgets it.
+
 ## 2026-11-30: Spine shortcut closed, camera sweep (v0.18.0)
 **Asked:** block the shortcut, and test every camera so the player can always see Polly and Rick at the same time.
 

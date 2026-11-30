@@ -107,6 +107,97 @@ namespace Pipeline.Tests
             Assert.Less(Feet(Polly), 2.5f, "the islands are too far apart for Polly");
         }
 
+        /// <summary>
+        /// PLAYTEST #2 (TongLin), case 1: Polly has crossed on the tail and then falls off the landing.
+        /// She used to be sent back to the room start, behind the finished (locked) tail, and was stranded.
+        /// Now she comes back where she last stood safely: the landing.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest2_FallAfterCrossing_ReturnsToTheLandingNotTheStart()
+        {
+            yield return Load(Scene);
+            Put(Polly, 0f, 3f, 48f);
+            Put(Rick, 5f, 3f, 40.6f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Operate(Rick, Vector2.left, 180f / 70f + 0.15f);
+            Assert.IsTrue(SlotNamed("Tail").Done);
+            yield return new WaitForSeconds(0.3f);
+            yield return Go(Polly, Vector3.forward, 2f, jumpAt: 0.02f, until: () => Polly.transform.position.z > 59.5f);
+            Put(Polly, -3f, 3f, 61f); // as in the tail test: on the landing
+            yield return new WaitForSeconds(0.5f);
+            Assert.Greater(Polly.transform.position.z, 58f, $"Polly is on the landing (room {Level.CurrentRoom?.name}, msg {Level.Message})");
+
+            // She walks off the side of the landing into the void.
+            Rick.Revert(new Vector3(0f, 3f + Rick.HalfHeight + 0.02f, 52f)); // keep the leash slack
+            yield return Go(Polly, Vector3.left, 4f, until: () => Feet(Polly) < -1f);
+            Assert.Less(Feet(Polly), 2f, "repro: Polly fell off the landing");
+            yield return new WaitForSeconds(3f);
+            Assert.Greater(Polly.transform.position.z, 58f, "back on the landing, not behind the locked tail");
+            Assert.AreEqual(3f, Feet(Polly), 0.2f);
+        }
+
+        /// <summary>
+        /// PLAYTEST #2 (TongLin), case 2: Polly falls off before reaching the landing, but the tail is
+        /// finished and locks. Undo used to keep finished parts locked, so the room was stuck for good.
+        /// Now undo reopens what was finished since the autosave, and the room can be solved again.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest2_StrandedBehindLockedTail_UndoReopensTheRoom()
+        {
+            yield return Load(Scene);
+            var tail = Find<Rotatable>("TailBone");
+            var control = Find<Rotatable>("TailControl");
+            Put(Polly, 0f, 3f, 48f);
+            Put(Rick, 5f, 3f, 40.6f);
+            yield return new WaitForSeconds(0.3f); // both in the Tail room: autosave
+
+            yield return Operate(Rick, Vector2.left, 180f / 70f + 0.15f);
+            Assert.IsTrue(SlotNamed("Tail").Done);
+            Assert.IsTrue(control.Locked);
+
+            // Polly drops into the void before stepping off the tail: she goes back to the room start.
+            Polly.Revert(new Vector3(-6f, -2f, 50f));
+            yield return new WaitForSeconds(2f);
+            Assert.That(Polly.transform.position.z, Is.InRange(34f, 44f), $"repro: Polly is back on the start shelf (room {Level.CurrentRoom?.name})");
+            yield return Act(Rick);
+            StringAssert.Contains("locked", Belt(Rick).Feedback, "repro: the finished tail can't be swung back");
+
+            Level.Undo();
+            yield return new WaitForFixedUpdate();
+            Assert.IsFalse(SlotNamed("Tail").Done, "undo reopens the tail finished since the autosave");
+            Assert.IsFalse(control.Locked);
+            Assert.AreEqual(180f, tail.Angle, 0.01f, "the tail swings back to its autosaved pose");
+            StringAssert.Contains("reopened", Level.Message);
+
+            // The room can be solved again.
+            Put(Polly, 0f, 3f, 48f);
+            Put(Rick, 5f, 3f, 40.6f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Operate(Rick, Vector2.left, 180f / 70f + 0.15f);
+            Assert.IsTrue(SlotNamed("Tail").Done);
+            yield return new WaitForSeconds(0.3f);
+            Assert.Greater(Polly.transform.position.z, 51.5f, "the tail carries Polly across again");
+        }
+
+        /// <summary>A part finished before the autosave stays finished: undo only rewinds to the autosave.</summary>
+        [UnityTest]
+        public IEnumerator UndoKeepsPartsFinishedBeforeTheAutosave()
+        {
+            yield return Load(Scene);
+            var spine = Find<Rotatable>("SpineBone");
+            Put(Rick, -1.5f, 0f, 2f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Operate(Rick, Vector2.up, 90f / 70f + 0.1f);
+            Assert.IsTrue(SlotNamed("Spine").Done);
+            Put(Polly, -1f, 0f, 14f);
+            Put(Rick, 1f, 0f, 14f);
+            yield return new WaitForSeconds(0.3f); // both in the Leg room: autosave
+            Level.Undo();
+            yield return new WaitForFixedUpdate();
+            Assert.IsTrue(SlotNamed("Spine").Done, "the spine was finished before this autosave");
+            Assert.IsTrue(spine.Locked);
+        }
+
         [UnityTest]
         public IEnumerator UndoRestoresBoneChain()
         {
