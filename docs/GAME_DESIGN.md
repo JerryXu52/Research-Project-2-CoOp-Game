@@ -65,7 +65,9 @@ One shared viewport camera (`ShotCamera`):
 - frames both artists **and** whatever is being operated;
 - zooms to fit them, within each room's minimum and maximum distance;
 - looks slightly ahead of where they're moving and keeps its focus inside the current room;
-- blends angle, focus and zoom with critically damped smoothing, so room changes are one smooth move.
+- blends angle, focus and zoom with critically damped smoothing, so room changes are one smooth move;
+- never loses an artist: if they split across rooms it frames both rooms, and it zooms past the room's preferred distance when that's needed;
+- draws anything between the camera and an artist shadows-only, so walls and raised bones can't hide anyone.
 
 Each room sets its own yaw and pitch, so every room reads as a deliberate shot. The artists can't split up further than 17 m, which keeps both in view.
 
@@ -137,4 +139,4 @@ Publishing Rendering delivers the commercial at 08:59.
 | Camera, UI | `Core/ShotCamera.cs`, `Core/Hud.cs`, `Core/Palette.cs` |
 | Level building | `Editor/Kit.cs`, `Editor/Factory.cs` (menu **Pipeline ▸ Build Departments**) |
 | Guidance | `Core/Guide.cs` (panel, prompts, feedback, controls card), `Core/RoomGuide.cs` (per-room text) |
-| Tests | `Assets/Pipeline/Tests` (30 play-mode tests) |
+| Tests | `Assets/Pipeline/Tests` (32 play-mode tests) |

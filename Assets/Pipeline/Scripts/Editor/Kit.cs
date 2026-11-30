@@ -586,6 +586,7 @@ namespace Pipeline.Building
             var cam = Camera.main;
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = Palette.Viewport;
+            cam.orthographic = false; // the project began from the 2D template, whose camera is orthographic
             cam.fieldOfView = 38f;
             cam.farClipPlane = 400f;
             cam.gameObject.AddComponent<ShotCamera>();

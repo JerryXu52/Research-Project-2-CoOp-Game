@@ -63,7 +63,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 3. Scenes are generated from code. After changing anything in `Assets/Pipeline/Scripts/Editor/Factory.cs` or `Kit.cs`, run **Pipeline ▸ Build Departments**.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 30 play-mode tests: each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 32 play-mode tests: the camera, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -93,6 +93,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.5.0`–`v0.9.0` | The pipeline story, Blender setting, characters, MEOW-MUNCH and the first level design (docs; the demo was re-skinned in v0.8.0) |
 | `v0.10.0`–`v0.14.0` | **The rebuild from scratch**, one department per version: core + Modeling, Rigging, Animation, Lighting, Rendering |
 | `v0.16.0` | Getting Started tutorial + in-game guidance (tips, prompts, feedback, controls card) |
+| `v0.17.0` | TongLin's character models and animation; camera fix for PLAYTEST #1 (perspective, fits both artists, see-through occluders) |
 
 To look at an old version: `git switch --detach v0.4.0`. To start over from one: `git switch -c <new-branch> v0.4.0`. To undo `main` back to a version safely: `git revert --no-edit <version>..HEAD`.
 

@@ -11,6 +11,10 @@ namespace Pipeline
     /// - Keeps its focus inside the current room, so the shot never drifts into empty space.
     /// - Each room has its own angle; angle, focus and zoom are all critically damped, so room changes
     ///   are a single smooth move with no snapping or overshoot.
+    /// - Never loses an artist: when they split across rooms the focus may sit between those rooms, and
+    ///   the zoom goes past the room's preferred maximum whenever that's what it takes to fit both.
+    /// - Anything between the camera and an artist is drawn shadows-only (it stays solid), so walls and
+    ///   raised bones can't hide the players.
     /// </summary>
     [RequireComponent(typeof(Camera))]
     public class ShotCamera : MonoBehaviour
@@ -20,13 +24,24 @@ namespace Pipeline
         public float angleTime = 0.7f;
         public float lookAhead = 0.35f;
         public float margin = 2.2f;
+        [Tooltip("Hard ceiling on zoom-out when fitting both artists overrides the room's maximum.")]
+        public float fitCeiling = 48f;
 
         Camera _cam;
         Vector3 _focus, _focusVel;
         float _dist, _distVel, _yaw, _yawVel, _pitch, _pitchVel;
         readonly List<Vector3> _points = new List<Vector3>();
+        readonly Dictionary<Renderer, UnityEngine.Rendering.ShadowCastingMode> _faded = new Dictionary<Renderer, UnityEngine.Rendering.ShadowCastingMode>();
+        readonly HashSet<Renderer> _occluding = new HashSet<Renderer>();
+        readonly RaycastHit[] _hits = new RaycastHit[32];
 
-        void Awake() => _cam = GetComponent<Camera>();
+        void Awake()
+        {
+            _cam = GetComponent<Camera>();
+            // Zoom-to-fit only works in perspective. (The 2D project template's camera is orthographic,
+            // which froze the view at a fixed size: PLAYTEST #1.)
+            _cam.orthographic = false;
+        }
 
         void Start()
         {
@@ -44,7 +59,54 @@ namespace Pipeline
             _yaw = Mathf.SmoothDampAngle(_yaw, yaw, ref _yawVel, angleTime, Mathf.Infinity, dt);
             _pitch = Mathf.SmoothDampAngle(_pitch, pitch, ref _pitchVel, angleTime, Mathf.Infinity, dt);
             Place();
+            FadeOccluders();
         }
+
+        void OnDisable()
+        {
+            foreach (var kv in _faded) if (kv.Key != null) kv.Key.shadowCastingMode = kv.Value;
+            _faded.Clear();
+        }
+
+        /// <summary>Renderers between the camera and either artist go shadows-only until they're clear.</summary>
+        void FadeOccluders()
+        {
+            _occluding.Clear();
+            var stage = Stage.Current;
+            if (stage != null)
+                foreach (var a in stage.Avatars)
+                {
+                    Vector3 from = transform.position, to = a.transform.position;
+                    Vector3 d = to - from;
+                    float len = d.magnitude - 0.8f;
+                    if (len <= 0f) continue;
+                    int n = Physics.SphereCastNonAlloc(from, 0.35f, d / d.magnitude, _hits, len, ~0, QueryTriggerInteraction.Ignore);
+                    for (int i = 0; i < n; i++)
+                    {
+                        var c = _hits[i].collider;
+                        if (c.attachedRigidbody != null && c.attachedRigidbody.GetComponent<Avatar>() != null) continue;
+                        if (a.StandingOn != null && c == a.StandingOn) continue;
+                        foreach (var r in c.GetComponentsInChildren<Renderer>()) _occluding.Add(r);
+                    }
+                }
+            foreach (var r in _occluding)
+                if (r != null && !_faded.ContainsKey(r))
+                {
+                    _faded[r] = r.shadowCastingMode;
+                    r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+                }
+            _restore.Clear();
+            foreach (var kv in _faded) if (kv.Key == null || !_occluding.Contains(kv.Key)) _restore.Add(kv.Key);
+            foreach (var r in _restore)
+            {
+                if (r != null) r.shadowCastingMode = _faded[r];
+                _faded.Remove(r);
+            }
+        }
+        readonly List<Renderer> _restore = new List<Renderer>();
+
+        /// <summary>True if a renderer is currently faded because it hides an artist (for tests).</summary>
+        public bool IsFaded(Renderer r) => _faded.ContainsKey(r);
 
         void Place()
         {
@@ -82,7 +144,11 @@ namespace Pipeline
             focus = mid + vel * lookAhead;
             if (room != null)
             {
+                // Split across rooms: allow the focus anywhere over the rooms the artists are in.
                 Bounds b = room.Bounds;
+                if (stage != null)
+                    foreach (var a in stage.Avatars)
+                        if (Room.At(a.transform.position) is Room r && r != room) b.Encapsulate(r.Bounds);
                 b.Expand(-2f);
                 focus.x = Mathf.Clamp(focus.x, b.min.x, Mathf.Max(b.min.x, b.max.x));
                 focus.z = Mathf.Clamp(focus.z, b.min.z, Mathf.Max(b.min.z, b.max.z));
@@ -90,17 +156,22 @@ namespace Pipeline
 
             // Distance that fits every point inside the view, with a margin.
             var rot = Quaternion.Euler(pitch, yaw, 0f);
-            Vector3 right = rot * Vector3.right, up = rot * Vector3.up;
-            float halfV = Mathf.Tan(_cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
-            float halfH = halfV * _cam.aspect;
+            Vector3 right = rot * Vector3.right, up = rot * Vector3.up, fwd = rot * Vector3.forward;
+            // Read the real frustum from the projection (correct for physical cameras and gate fit too).
+            var proj = _cam.projectionMatrix;
+            float halfV = 1f / Mathf.Max(0.01f, proj.m11);
+            float halfH = 1f / Mathf.Max(0.01f, proj.m00);
             float need = 0f;
             foreach (var p in _points)
             {
+                // Perspective: a point nearer the camera (negative depth) needs more distance to fit.
                 Vector3 d = p - focus;
-                need = Mathf.Max(need, (Mathf.Abs(Vector3.Dot(d, right)) + margin) / halfH);
-                need = Mathf.Max(need, (Mathf.Abs(Vector3.Dot(d, up)) + margin) / halfV);
+                float depth = Vector3.Dot(d, fwd);
+                need = Mathf.Max(need, (Mathf.Abs(Vector3.Dot(d, right)) + margin) / halfH - depth);
+                need = Mathf.Max(need, (Mathf.Abs(Vector3.Dot(d, up)) + margin) / halfV - depth);
             }
-            dist = Mathf.Clamp(need, minD, maxD);
+            // The room's maximum is a preference; keeping both artists in frame wins.
+            dist = Mathf.Clamp(need, minD, Mathf.Max(maxD, Mathf.Min(need, fitCeiling)));
         }
     }
 }

@@ -63,7 +63,7 @@
 3. 场景由代码生成。修改 `Assets/Pipeline/Scripts/Editor/Factory.cs` 或 `Kit.cs` 后，运行菜单 **Pipeline ▸ Build Departments**。
 
 ### 测试
-`Assets/Pipeline/Tests` 里有 30 个 Play Mode 测试：每个部门的工具和限制、每个房间的解法、必须保持不可能的捷径、撤销、截止时间、发布、入门关和引导系统。推送代码前请在 **Window → General → Test Runner → PlayMode** 中运行。
+`Assets/Pipeline/Tests` 里有 32 个 Play Mode 测试：镜头、每个部门的工具和限制、每个房间的解法、必须保持不可能的捷径、撤销、截止时间、发布、入门关和引导系统。推送代码前请在 **Window → General → Test Runner → PlayMode** 中运行。
 
 ### 项目结构
 ```
@@ -93,6 +93,7 @@ docs/                     设计、关卡设计、角色、参考资料、开发
 | `v0.5.0`–`v0.9.0` | 制作流程故事、Blender 设定、角色、MEOW-MUNCH 和第一版关卡设计（文档；v0.8.0 给 Demo 换了皮） |
 | `v0.10.0`–`v0.14.0` | **从零重建**，每个版本一个部门：核心 + 建模、绑定、动画、灯光、渲染 |
 | `v0.16.0` | 入门教学关 + 游戏内引导（提示、浮动提示、反馈、操作卡） |
+| `v0.17.0` | TongLin 的角色模型与动画；修复试玩问题 #1 的镜头（透视、始终框住两人、遮挡物透明） |
 
 查看旧版本：`git switch --detach v0.4.0`。从某个版本重新开始：`git switch -c <新分支> v0.4.0`。安全地把 `main` 退回到某个版本：`git revert --no-edit <版本>..HEAD`。
 
