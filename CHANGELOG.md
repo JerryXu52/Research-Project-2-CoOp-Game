@@ -19,6 +19,19 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.18.0, 2026-11-30: spine shortcut closed, camera tested in every room
+- **Rigging ▸ Spine:** jumping off a half-posed spine into the Leg room (the route behind PLAYTEST #1) is blocked.
+  - A see-through barrier (`Kit.Barrier`) at the far edge clears only when the spine matches its ghost.
+  - The room's guide text explains it.
+- **Camera tests for every room:** `CameraTests` runs one sweep per department (6 tests).
+  - It samples walkable spots on a 2 m grid in every room and pairs each with the farthest spots the 17 m leash allows in 8 directions, including spots in neighbouring rooms.
+  - With Polly and Rick both ways round, it checks that both are fully on screen, clear of the HUD bars and not hidden behind un-faded geometry.
+  - That's about 18,400 placements, all passing.
+  - A deliberately broken camera fails it with exact positions.
+- `ShotCamera.SnapNow()` jumps straight to the settled framing (used by the sweep).
+- The PLAYTEST #1 replay test now checks that the shortcut is blocked at three part-poses and that the intended solution still works.
+- **Tests:** 37.
+
 ## v0.17.0, 2026-11-30: camera fix for PLAYTEST #1, plus TongLin's characters
 - **Includes TongLin's work** (previously unreleased): Polly and Rick models, procedural animation and the playtest log (entry below).
 - **Fixed PLAYTEST #1:** both artists could leave the screen and the room couldn't be continued.

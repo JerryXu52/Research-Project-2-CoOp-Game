@@ -62,6 +62,16 @@ namespace Pipeline
             FadeOccluders();
         }
 
+        /// <summary>Jumps straight to the settled framing (no smoothing), including occluder fading.</summary>
+        public void SnapNow()
+        {
+            if (_cam == null) Awake();
+            Compute(out _focus, out _dist, out _yaw, out _pitch);
+            _focusVel = Vector3.zero; _distVel = _yawVel = _pitchVel = 0f;
+            Place();
+            FadeOccluders();
+        }
+
         void OnDisable()
         {
             foreach (var kv in _faded) if (kv.Key != null) kv.Key.shadowCastingMode = kv.Value;

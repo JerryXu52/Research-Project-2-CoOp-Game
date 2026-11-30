@@ -15,6 +15,17 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-30: Spine shortcut closed, camera sweep (v0.18.0)
+**Asked:** block the shortcut, and test every camera so the player can always see Polly and Rick at the same time.
+
+**Did:**
+- Added a see-through barrier at the far edge of Rigging ▸ Spine that clears when the spine is posed.
+- Added a camera sweep for all 6 departments: about 18,400 placements of the two artists up to the leash apart, in every room and across room borders. Every placement shows both artists, fully on screen and unhidden.
+
+**Decided:** to gate the room on the deliverable instead of tweaking jump physics. Any part-pose of the spine makes a ramp, so no slope limit could close the route on its own.
+
+**Checked:** with a mutant camera (zoom-to-fit disabled), the sweep fails 1,645 placements, so it really catches framing bugs.
+
 ## 2026-11-30: TongLin's characters and the camera fix (v0.17.0)
 **Who:** TongLin (models, animation, playtest), Jerry with Claude (fix).
 

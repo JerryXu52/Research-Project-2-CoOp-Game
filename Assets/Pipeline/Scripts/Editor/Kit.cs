@@ -424,6 +424,23 @@ namespace Pipeline.Building
             return v;
         }
 
+        /// <summary>
+        /// A translucent barrier that stays solid until something powers it (e.g. a slot finishing), then
+        /// disappears completely. Closes routes that would skip a room's deliverable.
+        /// </summary>
+        public Visibility Barrier(string name, Vector3 center, Vector3 size)
+        {
+            var root = new GameObject(name).transform;
+            root.SetParent(_set, false);
+            var solid = Block("Solid", center, size, Ghost, root);
+            solid.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            var v = root.gameObject.AddComponent<Visibility>();
+            v.solid = solid;
+            v.invert = true; // on (solid) until powered
+            v.latch = true;
+            return v;
+        }
+
         public Renderer GhostShape(PrimitiveType type, Vector3 center, Vector3 size, Quaternion? rot = null)
         {
             var g = Prop(type, "Ghost", center, size, Ghost, null, rot);

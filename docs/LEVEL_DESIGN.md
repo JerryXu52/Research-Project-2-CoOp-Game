@@ -34,7 +34,7 @@ Rick holds **Rotate** (bones and rig controls); Polly holds nothing, but her wei
 
 | Room | Goal | Solution | Why only together |
 |---|---|---|---|
-| **Spine** | Bridge an 8 m void. | The spine bone stands upright. Rick poses it flat (its ghost), and both walk across. | Teaches posing. |
+| **Spine** | Bridge an 8 m void. | The spine bone stands upright. Rick poses it flat (its ghost), and both walk across. A see-through barrier on the far edge clears only when the spine matches. | Teaches posing. The barrier stops anyone jumping off a half-posed spine into the next room. |
 | **Leg** | Reach a 3 m shelf. | Rick raises the thigh to −30°. The shin is **constrained** (no weights) until Polly stands on its orange weight pin; then Rick poses it +30° so the chain becomes a ramp with a flat end. | Rick alone can shortcut from the thigh tip, but Polly needs the full pose, and the pose needs her weight. |
 | **Tail** | Cross a 14 m void. | Polly steps onto the tail. Rick turns the **tail control** widget, a copy-rotation constraint, swinging the tail 180° and carrying Polly across. On the landing, Polly's weight on a pin shows two islands, which only Rick can jump. | Rick can't ride what he operates, and the islands only exist while Polly stands on her pin. |
 

@@ -19,6 +19,9 @@ Problems found while playing. Add new ones at the top of the table, with a scree
   - Anything between the camera and an artist is drawn shadows-only, so walls and raised bones can't hide them.
 - **Tests:** `RiggingTests.Playtest1_SplitAcrossRooms_BothStayInViewAndSpineStillPoses` replays this case, and `CameraTests` checks every department's camera.
 - Undo (Ctrl+Z / Backspace) still puts a room back if it's ever left in a bad state.
+- **v0.18.0 follow-up:**
+  - **Shortcut closed:** the shortcut that caused it (jumping off a half-posed spine into the next room) is closed. A see-through barrier at the far edge clears only when the spine matches its ghost.
+  - **Wider camera test:** `CameraTests` now sweeps every room of every department. It places the two artists at about 18,000 pairs of walkable spots up to the 17 m leash apart, and checks that both are fully on screen and not hidden.
 
 ## How to report
 

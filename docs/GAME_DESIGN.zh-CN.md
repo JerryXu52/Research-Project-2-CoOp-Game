@@ -139,4 +139,4 @@ Blender 的深色界面：
 | 镜头、界面 | `Core/ShotCamera.cs`、`Core/Hud.cs`、`Core/Palette.cs` |
 | 关卡生成 | `Editor/Kit.cs`、`Editor/Factory.cs`（菜单 **Pipeline ▸ Build Departments**） |
 | 引导 | `Core/Guide.cs`（面板、提示、反馈、操作卡）、`Core/RoomGuide.cs`（每个房间的文字） |
-| 测试 | `Assets/Pipeline/Tests`（32 个 Play Mode 测试） |
+| 测试 | `Assets/Pipeline/Tests`（37 个 Play Mode 测试） |

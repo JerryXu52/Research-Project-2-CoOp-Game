@@ -151,7 +151,10 @@ namespace Pipeline.Building
             var spine = k.Bone("SpineBone", new Vector3(0, 0, 4), Quaternion.identity, 8f, 3f, Vector3.right, -90f, 0f, label: "Pose spine");
             spine.startAngle = -90f;
             var spineGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(0, -0.25f, 8), new Vector3(3.05f, 0.55f, 8.05f));
-            k.Slot("Spine", new[] { spineGhost }, true, Value(spine, Slot.Kind.Angle, 0f, 4f));
+            var spineSlot = k.Slot("Spine", new[] { spineGhost }, true, Value(spine, Slot.Kind.Angle, 0f, 4f));
+            // PLAYTEST #1 follow-up: a half-posed spine is a ramp Polly could jump off into the next room.
+            // The far edge stays closed until the spine matches its ghost.
+            spineSlot.targets = new Powered[] { k.Barrier("SpineBarrier", new Vector3(0, 4f, 12.4f), new Vector3(20f, 22f, 0.4f)) };
 
             // ---- Room 2, "Leg": thigh + shin chain makes a ramp up to a 3 m shelf. ----
             k.Room("Leg", 1, 12, 34, new Vector3(-1, 0, 13.5f), new Vector3(1, 0, 13.5f), yaw: 28f, pitch: 40f, maxDistance: 25f);
@@ -186,7 +189,8 @@ namespace Pipeline.Building
 
             k.Guide("Spine", "Spine", "Bridge the 8 m void with the spine.",
                 "Rick owns Rigging. Rick: walk to the upright bone's joint, press Enter, then the up/down arrows to pose it. Polly has no tools here.",
-                "Lay it flat like its ghost, confirm with Enter, then cross together.");
+                "Lay it flat like its ghost and confirm with Enter. The see-through wall on the far side only clears when the spine matches, so jumping off a half-posed spine won't work.",
+                "Both cross together once the ghost turns green.");
             k.Guide("Leg", "Leg", "Turn the leg into a ramp up to the 3 m shelf.",
                 "Rick: raise the thigh (pose it about 30° up). The shin's red lamp means it has no weights yet.",
                 "Polly: stand on the orange weight pin. The lamp turns orange, and Rick can pose the shin flat.",

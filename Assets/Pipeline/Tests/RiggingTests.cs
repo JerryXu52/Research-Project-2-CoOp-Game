@@ -141,32 +141,58 @@ namespace Pipeline.Tests
         }
 
         /// <summary>
-        /// PLAYTEST #1 (TongLin): Rick half-poses the spine, Polly runs up it and jumps off the tip into
-        /// the next room. Both artists used to leave the frame. Now the camera keeps both in view with
-        /// nothing hiding them, and Rick can still pose the spine flat.
+        /// PLAYTEST #1 (TongLin): Rick half-poses the spine, Polly runs up it and tries to jump off the tip
+        /// into the next room. That shortcut is now closed by a barrier that only clears when the spine
+        /// matches its ghost; both artists stay in view throughout, and the intended solution still works.
         /// </summary>
         [UnityTest]
-        public IEnumerator Playtest1_SplitAcrossRooms_BothStayInViewAndSpineStillPoses()
+        public IEnumerator Playtest1_HalfPosedSpineShortcutIsBlocked_BothStayInView()
         {
             yield return Load(Scene);
             var spine = Find<Rotatable>("SpineBone");
+            var barrier = GameObject.Find("SpineBarrier");
+            Assert.IsNotNull(barrier, "spine barrier exists");
             Put(Rick, -1.5f, 0f, 2f);
             Put(Polly, 1.5f, 0f, 2f);
             yield return new WaitForSeconds(0.2f);
             yield return Operate(Rick, Vector2.up, 50f / 70f);
             Assert.AreEqual(-45f, spine.Angle, 0.01f, "half-posed spine");
 
-            yield return Go(Polly, Vector3.forward, 5f, jumpEvery: 0.8f);
-            yield return new WaitForSeconds(2f); // let the camera settle
-            Assert.Greater(Polly.transform.position.z, 12f, "repro: Polly jumped off the tip into the next room");
-            AssertVisible(Polly);
-            AssertVisible(Rick);
+            // Try the shortcut at several part-poses: run up and keep jumping toward the far side.
+            foreach (float extra in new[] { 0f, 15f, 30f })
+            {
+                if (extra > 0f) yield return Operate(Rick, Vector2.up, 15f / 70f);
+                Put(Polly, 1.5f, 0f, 2f);
+                yield return new WaitForSeconds(0.2f);
+                float furthest = 0f;
+                yield return Go(Polly, Vector3.forward, 5f, jumpEvery: 0.8f, until: () =>
+                {
+                    furthest = Mathf.Max(furthest, Polly.transform.position.z);
+                    return false;
+                });
+                yield return new WaitForSeconds(1f);
+                Assert.Less(furthest, 12.4f, $"Polly must not get past the barrier with the spine at {spine.Angle}°");
+                Assert.Less(Polly.transform.position.z, 12.2f, "Polly is still on the Spine side");
+                AssertVisible(Polly);
+                AssertVisible(Rick);
+            }
 
-            yield return Operate(Rick, Vector2.up, 45f / 70f + 0.1f);
+            Assert.AreNotEqual(0f, spine.Angle, "not posed yet");
+            Assert.IsFalse(SlotNamed("Spine").Done);
+            Put(Polly, 1.5f, 0f, 2f);
+            Put(Rick, -1.5f, 0f, 2f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Operate(Rick, Vector2.up, 90f / 70f);
             Assert.AreEqual(0f, spine.Angle, 0.01f);
             Assert.IsTrue(SlotNamed("Spine").Done);
+            yield return null;
+            Assert.IsFalse(barrier.GetComponent<Visibility>().solid.activeSelf, "barrier clears once the spine matches");
+            yield return Go(Polly, Vector3.forward, 4f, until: () => Polly.transform.position.z > 13f);
+            Assert.Greater(Polly.transform.position.z, 12.5f, "Polly crosses the posed spine");
             yield return Go(Rick, Vector3.forward, 4f, until: () => Rick.transform.position.z > 13f);
-            Assert.Greater(Rick.transform.position.z, 12.5f, "Rick follows across the posed spine");
+            Assert.Greater(Rick.transform.position.z, 12.5f, "Rick follows");
+            AssertVisible(Polly);
+            AssertVisible(Rick);
         }
 
         static void AssertVisible(Avatar a)
