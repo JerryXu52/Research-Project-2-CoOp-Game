@@ -85,6 +85,66 @@ public class PollyAnimator : MonoBehaviour
     Vector3 _lastVel;
     // current face values
     float _browLift, _browTilt = 1f, _eyeW = 1f, _eyeH = 1f, _mouthW, _mouthH;
+    // celebration (after publishing): hops in place facing the camera, arms up, a high five with the partner
+    float _celT = -1f, _celDur, _celY, _celVy, _celWait;
+    Vector3 _celBase;
+    Transform _celPartner;
+    public bool Celebrating => _celT >= 0f;
+    public static readonly Vector2 HighFive = new Vector2(1.25f, 2.0f);   // seconds into the celebration
+
+    public void Celebrate(float duration, Transform partner)
+    {
+        if (_celT >= 0f) return;
+        _celT = 0f; _celDur = duration; _celPartner = partner;
+        _celBase = transform.localPosition; _celY = 0f; _celVy = 0f; _celWait = 0.2f;
+    }
+
+    // a virtual hop: returns the fake velocity and whether the feet are down, so the normal jump code reacts
+    bool CelebrationHop(float dt, ref Vector3 v)
+    {
+        _celT += dt;
+        if (_celT >= _celDur)
+        {
+            _celT = -1f;
+            transform.localPosition = _celBase;
+            transform.localRotation = Quaternion.identity;
+            return true;
+        }
+        bool hi5 = _celT > HighFive.x - 0.25f && _celT < HighFive.y;
+        if (_celY <= 0f && _celVy <= 0f)
+        {
+            _celWait -= dt;
+            if (_celWait <= 0f && !hi5) { _celVy = 3.8f; _celWait = 0.16f; }
+        }
+        _celVy -= 15f * dt;
+        _celY += _celVy * dt;
+        if (_celY <= 0f) { _celY = 0f; if (_celVy < 0f) _celVy = 0f; }
+        v = new Vector3(0f, _celVy, 0f);
+        return _celY <= 0.0001f && _celVy <= 0f;
+    }
+
+    void ApplyCelebration(float dt)
+    {
+        transform.localPosition = _celBase + Vector3.up * _celY;
+        var cam = Camera.main;
+        if (cam != null)
+        {
+            var d = cam.transform.position - transform.position; d.y = 0;
+            if (d.sqrMagnitude > 0.01f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(d), 1f - Mathf.Exp(-8f * dt));
+        }
+        bool hi5 = _celT > HighFive.x - 0.25f && _celT < HighFive.y;
+        float partnerSide = 1f;
+        if (_celPartner != null) partnerSide = Mathf.Sign(transform.InverseTransformPoint(_celPartner.position).x + 1e-4f);
+        foreach (var (arm, b) in new[] { (_armL, _armLBase), (_armR, _armRBase) })
+        {
+            if (arm == null) continue;
+            float side = Mathf.Sign(arm.localPosition.x + 1e-4f);
+            Quaternion r;
+            if (hi5) r = side == partnerSide ? Quaternion.Euler(-10f, 0, side * 150f) : Quaternion.Euler(0, 0, side * 12f);   // high five / hand on hip
+            else r = Quaternion.Euler(0, 0, side * (145f + 18f * Mathf.Sin(_celT * 13f + side)));                       // arms up in a V, waving
+            arm.localRotation = Quaternion.Slerp(arm.localRotation, r * b, Mathf.Clamp01(_celT / 0.2f));
+        }
+    }
 
     void Awake()
     {
@@ -246,6 +306,7 @@ public class PollyAnimator : MonoBehaviour
         float speed = new Vector3(v.x, 0, v.z).magnitude;
         bool grounded = _avatar == null || _avatar.Grounded;
         float run = _avatar != null ? _avatar.runSpeed : 4.6f;
+        if (_celT >= 0f) { grounded = CelebrationHop(dt, ref v); speed = 0f; }
 
         // take-off and landing events
         if (_wasGrounded && !grounded && v.y > 0.5f)
@@ -306,11 +367,13 @@ public class PollyAnimator : MonoBehaviour
 
         Expression e = _landTimer > 0 ? Expression.Land : !grounded ? (v.y > 0 ? Expression.Rise : Expression.Fall)
                      : _op > 0.5f ? Expression.Think : Expression.Normal;
+        if (_celT >= 0f) e = _landTimer > 0 ? Expression.Land : Expression.Rise;     // all smiles
         Face(e, 1f - Mathf.Exp(-expressionSpeed * dt));
         _expr = e;
         if ((_blinkTimer -= dt) <= 0f) { _blinkT = 0f; _blinkTimer = Random.Range(blinkEvery.x, blinkEvery.y); }
         _blinkT += dt;
         Blink(_blinkT < 0.14f ? Mathf.Sin(Mathf.PI * _blinkT / 0.14f) : 0f);
+        if (_celT >= 0f) ApplyCelebration(dt);
     }
 
     /// <summary>Adds the idle layer on top of the current pose. fidget 0 = tap foot, 1 = look around. Returns extra hair motion.</summary>
