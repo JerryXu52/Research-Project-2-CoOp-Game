@@ -15,7 +15,7 @@ Both colours come from the official Blender logo palette (orange PMS 716 `#E87D0
 
 ## In-Blender look: TongLin's sketches (in the game now)
 
-TongLin's sketches set the look of the two artists **inside Blender**, the form the players control. The small figures at the top are their human forms for the intro and ending flashbacks.
+TongLin's sketches set the look of the two artists **inside Blender**, the form the players control. The two small figures at the top are other sketches.
 
 ![Character sketches by TongLin](art/character-sketches.png)
 

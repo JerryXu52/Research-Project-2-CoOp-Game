@@ -15,7 +15,7 @@
 
 ## Blender 里的样子：TongLin 的草图（已放进游戏）
 
-TongLin 的草图定下了两位动画师**在 Blender 里**的样子，也就是玩家操作的形态。上方的小人是他们的人类形态，用于开场和结局的闪回。
+TongLin 的草图定下了两位动画师**在 Blender 里**的样子，也就是玩家操作的形态。上方的两个小人是其他草图。
 
 ![TongLin 的角色草图](art/character-sketches.png)
 
