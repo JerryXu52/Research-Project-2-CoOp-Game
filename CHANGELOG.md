@@ -31,6 +31,16 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 - `ShotCamera.SnapNow()` jumps straight to the settled framing (used by the sweep).
 - The PLAYTEST #1 replay test now checks that the shortcut is blocked at three part-poses and that the intended solution still works.
 - **Tests:** 37.
+- **Includes TongLin's work** (entry below): the cat model, coloured levels, poster backdrop and publish celebration.
+
+## TongLin: the cat, coloured levels, poster backdrop and the publish celebration (released in v0.18.0)
+- **The MEOW-MUNCH cat** from TongLin's sketch (`Assets/Art/Props/Cat`): a slim grey cat with almond amber eyes, a pale ruff and pale toe tips, built as one smooth body skinned to a 27-bone skeleton (spine, neck, head, ears, three joints per leg, six tail bones), ready for animation.
+  - `CatSkin` swaps the kit's placeholder cats for it at runtime; in Modeling it shows as a grey clay blockout. Its eyes still glow when the Lighting shot is approved.
+- **Coloured grey boxes** (`LevelDressing`, runtime only): walkable tops cream, sides lavender, dark details plum, operable objects coral pink. A little self-light keeps the colours readable, except on the Lighting set. Polly, Rick and the cat get the same lift so they don't look dull.
+- **Poster backdrop** (`LevelBackdrop`): the dark grid under the levels becomes a flat MEOW-MUNCH poster (plum stripes, halftone, paw prints, fish bones, sparkles), with trails of paw prints walking across it.
+  - The cat walks through the background, more finished in each department: clay in Modeling, see-through with blue bones in Rigging, in colour but stepped in Animation, a dark shape with glowing eyes in Lighting, and the finished cat (smooth, often, stopping to look at you) in Rendering.
+- **Publish celebration** (`Celebration`): when a department is published, Polly and Rick turn to the camera and hop with their arms up, high-five (with a sparkle), and confetti with little paws bursts over them. Rendering gets a longer finale. Preview it in Play mode with *Tools > Characters > Preview Celebration*.
+- Nothing in `Assets/Pipeline` was changed: all of it is applied at runtime, so *Pipeline > Build Departments* still regenerates the levels.
 
 ## v0.17.0, 2026-11-30: camera fix for PLAYTEST #1, plus TongLin's characters
 - **Includes TongLin's work** (previously unreleased): Polly and Rick models, procedural animation and the playtest log (entry below).

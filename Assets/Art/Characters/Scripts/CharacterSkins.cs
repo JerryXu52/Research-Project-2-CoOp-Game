@@ -54,6 +54,7 @@ public static class CharacterSkins
             model.transform.localRotation = Quaternion.identity;
             model.transform.localScale = Vector3.one * skin.scale;
             if (skin.motion != null) model.AddComponent(skin.motion);
+            LevelDressing.Brighten(model);
         }
     }
 }

@@ -93,6 +93,62 @@ public class RickAnimator : MonoBehaviour
     Vector3 _lastVel;
     // current face values
     float _eyeW = 1, _eyeH = 1, _browLift, _browTilt, _pupil, _mouthW, _mouthH, _pupilUp, _shake, _browAsym, _pupilSide;
+    // celebration (after publishing): spin-hops facing the camera, arms up, a high five with the partner
+    float _celT = -1f, _celDur, _celY, _celVy, _celWait;
+    Vector3 _celBase;
+    Transform _celPartner;
+    public bool Celebrating => _celT >= 0f;
+
+    public void Celebrate(float duration, Transform partner)
+    {
+        if (_celT >= 0f) return;
+        _celT = 0f; _celDur = duration; _celPartner = partner;
+        _celBase = transform.localPosition; _celY = 0f; _celVy = 0f; _celWait = 0.05f;
+    }
+
+    bool CelebrationHop(float dt, ref Vector3 v)
+    {
+        _celT += dt;
+        if (_celT >= _celDur)
+        {
+            _celT = -1f;
+            transform.localPosition = _celBase;
+            transform.localRotation = Quaternion.identity;
+            return true;
+        }
+        bool hi5 = _celT > PollyAnimator.HighFive.x - 0.25f && _celT < PollyAnimator.HighFive.y;
+        if (_celY <= 0f && _celVy <= 0f)
+        {
+            _celWait -= dt;
+            if (_celWait <= 0f && !hi5) { _celVy = 4.6f; _celWait = 0.1f; }    // Rick jumps higher and sooner
+        }
+        _celVy -= 15f * dt;
+        _celY += _celVy * dt;
+        if (_celY <= 0f) { _celY = 0f; if (_celVy < 0f) _celVy = 0f; }
+        v = new Vector3(0f, _celVy, 0f);
+        return _celY <= 0.0001f && _celVy <= 0f;
+    }
+
+    void ApplyCelebration(float dt)
+    {
+        transform.localPosition = _celBase + Vector3.up * _celY;
+        var cam = Camera.main;
+        if (cam != null)
+        {
+            var d = cam.transform.position - transform.position; d.y = 0;
+            if (d.sqrMagnitude > 0.01f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(d), 1f - Mathf.Exp(-8f * dt));
+        }
+        bool hi5 = _celT > PollyAnimator.HighFive.x - 0.25f && _celT < PollyAnimator.HighFive.y;
+        float partnerSide = 1f;
+        if (_celPartner != null) partnerSide = Mathf.Sign(transform.InverseTransformPoint(_celPartner.position).x + 1e-4f);
+        foreach (var (pivot, side) in _arms)
+        {
+            Quaternion r;
+            if (hi5) r = side == partnerSide ? Quaternion.Euler(-10f, 0, side * 150f) : Quaternion.Euler(0, 0, side * 15f);
+            else r = Quaternion.Euler(0, 0, side * (armsUp + 25f + 25f * Mathf.Sin(_celT * 16f + side * 2f)));    // big V, waving fast
+            pivot.localRotation = Quaternion.Slerp(pivot.localRotation, r, Mathf.Clamp01(_celT / 0.15f));
+        }
+    }
 
     void Awake()
     {
@@ -333,6 +389,7 @@ public class RickAnimator : MonoBehaviour
         float speed = new Vector3(v.x, 0, v.z).magnitude;
         bool grounded = _avatar == null || _avatar.Grounded;
         float run = _avatar != null ? _avatar.runSpeed : 6f;
+        if (_celT >= 0f) { grounded = CelebrationHop(dt, ref v); speed = 0f; }
 
         // take-off and landing
         if (_wasGrounded && !grounded && v.y > 0.5f)
@@ -395,6 +452,7 @@ public class RickAnimator : MonoBehaviour
         ApplySkill(dt, Time.time);
         Expression e = _landTimer > 0 ? Expression.Land : !grounded ? (v.y > 0 ? Expression.Rise : Expression.Fall)
                      : _op > 0.5f ? Expression.Think : Expression.Normal;
+        if (_celT >= 0f) e = _landTimer > 0 ? Expression.Land : Expression.Rise;     // thrilled the whole time
         Face(e, 1f - Mathf.Exp(-expressionSpeed * dt), Time.time);
         _expr = e;
         if ((_blinkTimer -= dt) <= 0f)
@@ -405,6 +463,7 @@ public class RickAnimator : MonoBehaviour
         }
         _blinkT += dt;
         Blink(_blinkT < 0.12f ? Mathf.Sin(Mathf.PI * _blinkT / 0.12f) : 0f);
+        if (_celT >= 0f) ApplyCelebration(dt);
     }
 
     /// <summary>Adds the idle layer. fidget 0 = spin hop, 1 = wave. Returns extra beanie motion; raises hopY by the bounce.</summary>

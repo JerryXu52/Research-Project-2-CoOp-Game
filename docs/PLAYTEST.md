@@ -6,6 +6,7 @@ Problems found while playing. Add new ones at the top of the table, with a scree
 
 | # | Found | Tested on | Where | What happened | Expected | Screenshot | Status |
 |---|---|---|---|---|---|---|---|
+| 2 | 2026-11-30, TongLin | v0.17.0 + TongLin's unreleased art (local) | Rigging ▸ Tail (the room after Spine; the tail Rick swings with the blue control ring) | After the tail swing was finished (*Tail (done)*), **Polly accidentally fell off**. Rick then tried to swing the tail back for her, but the game said **"That part is finished and locked."**, so Polly had no way back across and the level was **stuck**. | A finished part shouldn't strand an artist: either the tail can still be swung back while an artist is left behind, or falling puts Polly back on a reachable spot. (Not yet checked whether Undo, Ctrl+Z / Backspace, brings the room back.) | [02-tail-locked.png](playtest/02-tail-locked.png) | Open |
 | 1 | 2026-11-29, TongLin | v0.12.0 (local) | The room in the screenshot (a bridge Rick poses) | After Polly climbed up, **neither artist could be seen** on screen, and **Rick could not pose the bridge back**, so the room could not be continued. | Both artists stay in frame, and Rick can still pose the bridge (or undo brings the room back). | [01-bridge.png](playtest/01-bridge.png) | **Fixed in v0.17.0.** See the note below. |
 
 ## Notes on fixed issues
