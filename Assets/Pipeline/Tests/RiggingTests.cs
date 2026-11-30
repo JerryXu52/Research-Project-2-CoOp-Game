@@ -139,5 +139,50 @@ namespace Pipeline.Tests
             yield return new WaitForSeconds(0.5f);
             Assert.IsTrue(Level.Published);
         }
+
+        /// <summary>
+        /// PLAYTEST #1 (TongLin): Rick half-poses the spine, Polly runs up it and jumps off the tip into
+        /// the next room. Both artists used to leave the frame. Now the camera keeps both in view with
+        /// nothing hiding them, and Rick can still pose the spine flat.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest1_SplitAcrossRooms_BothStayInViewAndSpineStillPoses()
+        {
+            yield return Load(Scene);
+            var spine = Find<Rotatable>("SpineBone");
+            Put(Rick, -1.5f, 0f, 2f);
+            Put(Polly, 1.5f, 0f, 2f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Operate(Rick, Vector2.up, 50f / 70f);
+            Assert.AreEqual(-45f, spine.Angle, 0.01f, "half-posed spine");
+
+            yield return Go(Polly, Vector3.forward, 5f, jumpEvery: 0.8f);
+            yield return new WaitForSeconds(2f); // let the camera settle
+            Assert.Greater(Polly.transform.position.z, 12f, "repro: Polly jumped off the tip into the next room");
+            AssertVisible(Polly);
+            AssertVisible(Rick);
+
+            yield return Operate(Rick, Vector2.up, 45f / 70f + 0.1f);
+            Assert.AreEqual(0f, spine.Angle, 0.01f);
+            Assert.IsTrue(SlotNamed("Spine").Done);
+            yield return Go(Rick, Vector3.forward, 4f, until: () => Rick.transform.position.z > 13f);
+            Assert.Greater(Rick.transform.position.z, 12.5f, "Rick follows across the posed spine");
+        }
+
+        static void AssertVisible(Avatar a)
+        {
+            var cam = Camera.main;
+            Vector3 v = cam.WorldToViewportPoint(a.transform.position);
+            Assert.IsTrue(v.z > 0 && v.x > 0.02f && v.x < 0.98f && v.y > 0.02f && v.y < 0.98f,
+                          $"{a.artist} is off-screen (viewport {v})");
+            var shot = cam.GetComponent<ShotCamera>();
+            Vector3 from = cam.transform.position, d = a.transform.position - from;
+            foreach (var h in Physics.RaycastAll(from, d.normalized, d.magnitude - 0.8f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                if (h.rigidbody != null && h.rigidbody.GetComponent<Avatar>() != null) continue;
+                foreach (var r in h.collider.GetComponentsInChildren<Renderer>())
+                    Assert.IsTrue(!r.enabled || shot.IsFaded(r), $"{h.collider.name} hides {a.artist}");
+            }
+        }
     }
 }

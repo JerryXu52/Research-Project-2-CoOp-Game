@@ -15,6 +15,20 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-30: TongLin's characters and the camera fix (v0.17.0)
+**Who:** TongLin (models, animation, playtest), Jerry with Claude (fix).
+
+**Did:**
+- Pulled TongLin's Polly and Rick models, animators and the new playtest log.
+- Reproduced PLAYTEST #1 with a test: Polly can run up a half-posed spine and jump into the next room, and then both artists were off-screen.
+- Found the cause and fixed it: the camera had been orthographic all along (the 2D template default), so zoom-to-fit never worked.
+- Made the camera perspective, with a frustum-correct fit and framing across rooms, and made occluders draw shadows-only.
+
+**Problems:**
+- Unity re-serializes some of TongLin's FX materials on import (a URP material upgrade). These changes were left out of this commit.
+
+**Next:** playtest again with the new camera; tune room distances now that zoom really works.
+
 ## 2026-11-29: Tutorial and guidance (v0.16.0)
 **Asked:** add introductory levels and dynamic or text guidance inside the main levels, because the controls were hard to grasp.
 

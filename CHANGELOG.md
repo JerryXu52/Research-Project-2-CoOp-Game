@@ -19,7 +19,17 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
-## Unreleased (TongLin): character models, animation and playtest notes
+## v0.17.0, 2026-11-30: camera fix for PLAYTEST #1, plus TongLin's characters
+- **Includes TongLin's work** (previously unreleased): Polly and Rick models, procedural animation and the playtest log (entry below).
+- **Fixed PLAYTEST #1:** both artists could leave the screen and the room couldn't be continued.
+  - **Cause:** the camera was orthographic (inherited from the 2D project template), so zoom-to-fit never worked.
+  - The camera is now perspective, and its zoom is computed from the real frustum, including depth.
+  - It frames both rooms when the artists split up.
+  - Objects that hide an artist are drawn shadows-only.
+  - Scenes rebuilt.
+- **Tests:** 32 (new: the PLAYTEST #1 replay, and a perspective-camera check for every department).
+
+## TongLin: character models, animation and playtest notes (released in v0.17.0)
 - **Polly and Rick models** from TongLin's sketches, with a black outline (`Assets/Art/Characters`). See [docs/CHARACTERS.md](docs/CHARACTERS.md).
 - **Hooked up without touching the Pipeline code or scenes:**
   - `CharacterSkins` attaches the models at runtime and hides the placeholder props.

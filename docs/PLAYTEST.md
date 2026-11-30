@@ -6,7 +6,19 @@ Problems found while playing. Add new ones at the top of the table, with a scree
 
 | # | Found | Tested on | Where | What happened | Expected | Screenshot | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | 2026-11-29, TongLin | v0.12.0 (local) | The room in the screenshot (a bridge Rick poses) | After Polly climbed up, **neither artist could be seen** on screen, and **Rick could not pose the bridge back**, so the room could not be continued. | Both artists stay in frame, and Rick can still pose the bridge (or undo brings the room back). | [01-bridge.png](playtest/01-bridge.png) | **Open.** Found on v0.12.0, so please check whether v0.13–v0.16 already fix it. |
+| 1 | 2026-11-29, TongLin | v0.12.0 (local) | The room in the screenshot (a bridge Rick poses) | After Polly climbed up, **neither artist could be seen** on screen, and **Rick could not pose the bridge back**, so the room could not be continued. | Both artists stay in frame, and Rick can still pose the bridge (or undo brings the room back). | [01-bridge.png](playtest/01-bridge.png) | **Fixed in v0.17.0.** See the note below. |
+
+## Notes on fixed issues
+
+**#1 (Rigging ▸ Spine).** Reproduced with an automated test. Rick half-poses the spine (about 45°), Polly runs up it, jumps off the tip and lands in the next room, about 17 m from Rick.
+- **Cause:** the game camera was **orthographic**. The project began from Unity's 2D template, whose camera is orthographic, and the level builder never switched it to perspective. The view was stuck at about 10 m tall, so the camera's zoom-to-fit did nothing, and once the artists split that far apart both left the screen. Rick could still pose the bone; he just couldn't be seen to walk back to its joint. This affected every department, not only v0.12.0.
+- **Fix:**
+  - The camera is perspective again (forced at start as well as in the level builder).
+  - Its zoom uses the real frustum, including depth.
+  - When the artists split across rooms, it frames both rooms.
+  - Anything between the camera and an artist is drawn shadows-only, so walls and raised bones can't hide them.
+- **Tests:** `RiggingTests.Playtest1_SplitAcrossRooms_BothStayInViewAndSpineStillPoses` replays this case, and `CameraTests` checks every department's camera.
+- Undo (Ctrl+Z / Backspace) still puts a room back if it's ever left in a bad state.
 
 ## How to report
 
