@@ -40,6 +40,7 @@
 - 每个房间及其解法：**[docs/LEVEL_DESIGN.zh-CN.md](docs/LEVEL_DESIGN.zh-CN.md)**。
 - 角色、猫和 MEOW-MUNCH 标志：**[docs/CHARACTERS.zh-CN.md](docs/CHARACTERS.zh-CN.md)**。
 - 参考图片和署名：[docs/references](docs/references/README.md)。
+- 试玩记录与已知问题：**[docs/PLAYTEST.zh-CN.md](docs/PLAYTEST.zh-CN.md)**。
 
 ![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 

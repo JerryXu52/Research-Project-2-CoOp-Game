@@ -19,6 +19,14 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## Unreleased (TongLin): character models, animation and playtest notes
+- **Polly and Rick models** from TongLin's sketches, with a black outline (`Assets/Art/Characters`). See [docs/CHARACTERS.md](docs/CHARACTERS.md).
+- **Hooked up without touching the Pipeline code or scenes:**
+  - `CharacterSkins` attaches the models at runtime and hides the placeholder props.
+  - An editor preview shows them in edit mode without saving them into the scenes.
+- **Procedural animation** (`PollyAnimator`, `RickAnimator`): idle, walk, jump, facial expressions and skill effects. Polly's skill is a spinning pencil, an orange beam and symbols; Rick's is a flashing blue light bulb and symbols.
+- **Playtest log:** [docs/PLAYTEST.md](docs/PLAYTEST.md) records issues found while playing, with the first one reported.
+
 ## v0.16.0, 2026-11-29: Getting Started tutorial and in-game guidance
 - **Department 0, Getting Started** (`0_GettingStarted`, first in the build): a practice file with no deadline. Polly holds Grab and Rick holds Rotate. Four rooms:
   - **Moving:** moving and jumping; only Rick reaches the ledge with the door button.

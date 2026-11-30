@@ -13,6 +13,39 @@
 
 Both colours come from the official Blender logo palette (orange PMS 716 `#E87D0D`, blue PMS 647 `#265787`, see [blender.org/about/logo](https://www.blender.org/about/logo/)). They are used only as character colours; the game never uses the Blender logo itself.
 
+## In-Blender look: TongLin's sketches (in the game now)
+
+TongLin's sketches set the look of the two artists **inside Blender**, the form the players control. The small figures at the top are their human forms for the intro and ending flashbacks.
+
+![Character sketches by TongLin](art/character-sketches.png)
+
+- **Polly** is a white box with stubby arms and legs, a cloud of hair with a pencil stuck through it, half-rim glasses, fierce brows, tall striped eyes and orange overalls with a cat on the bib. The overall straps cross on her back.
+- **Rick** is an egg with a blue jacket (turned-down collar and zip), a striped beanie with a cat badge and a pompom, ring eyes, crescent brows, puffy sleeves and long thin limbs that end in rounded sticks.
+- Both have a black outline so they read like the line art from the high camera.
+
+| Polly (front, 3/4, back) | Rick (front, 3/4, back) |
+|---|---|
+| ![Polly model](art/polly-model.png) | ![Rick model](art/rick-model.png) |
+
+**How they are hooked up in Unity.** None of Jerry's scenes or `Assets/Pipeline` code was changed.
+- Models are under `Assets/Art/Characters/<Name>/Resources/` (`PollyModel.prefab`, `RickModel.prefab`).
+- `Assets/Art/Characters/Scripts/CharacterSkins.cs` attaches them to the Polly and Rick avatars when the game runs, so **Pipeline ▸ Build Departments** can still regenerate the levels. It hides the old placeholder props and keeps the colliders, physics and controls as they are.
+- An editor-only preview (`Assets/Art/Characters/Editor/CharacterSkinsPreview.cs`) shows the models in edit mode without saving them into the scenes.
+
+**Animation (procedural, tweakable in the Inspector while playing).**
+- `PollyAnimator.cs` (steady and a bit impatient):
+  - **Idle:** breathing, blinking, foot tapping, looking around.
+  - **Walk:** arm swing, body rock, springy hair with a pencil that lags behind.
+  - **Jump:** stretch, flapping arms, squash on landing.
+  - **Faces:** excited going up, worried coming down, eyes shut on landing.
+  - **Skill:** the pencil floats and spins over her hand, with an orange beam to the selected object, floating symbols and a focused face.
+- `RickAnimator.cs` (livelier, bigger amplitudes):
+  - **Idle:** bouncing to a beat, blinks and double blinks, spin hops, waving.
+  - **Walk:** a hop on every step.
+  - **Jump:** a 360° spin, arms waving overhead, flailing and pedalling on the way down, the beanie lifting off, a big squash and bounce.
+  - **Faces:** a mouth and pupils appear only for strong expressions.
+  - **Skill:** a big flashing light bulb with blue rays and a real blue light, floating symbols and a thinking pose.
+
 ## The cat (star of the commercial)
 - **Look:** a small, slim, short-haired **dark grey cat** with **large yellow-amber eyes**, long legs, big expressive ears and a thin tail. Natural, almost wild proportions rather than a cartoon mascot. The mood and the wordless, observant personality take inspiration from the cat in ***Flow*** (Gints Zilbalodis, 2024), a feature film made entirely in Blender, which fits a story set inside Blender.
 - **Ours, not theirs:** we model our own cat from real-cat references and our own sketches. We don't copy *Flow*'s model, textures or shots, and no stills from the film are stored in this public repo (see [references](references/README.md) for links only).

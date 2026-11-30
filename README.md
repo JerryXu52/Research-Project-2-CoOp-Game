@@ -40,6 +40,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 - Every room and its solution: **[docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md)**.
 - Characters, the cat and the MEOW-MUNCH logo: **[docs/CHARACTERS.md](docs/CHARACTERS.md)**.
 - Reference images and credits: [docs/references](docs/references/README.md).
+- Playtest notes and known issues: **[docs/PLAYTEST.md](docs/PLAYTEST.md)**.
 
 ![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 
