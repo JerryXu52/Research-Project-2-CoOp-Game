@@ -141,6 +141,14 @@ namespace Pipeline.Tests
                     if (r.enabled && r.gameObject.activeInHierarchy && !shot.IsFaded(r))
                         return $"{a.artist} hidden behind {h.collider.name}";
             }
+            // Set dressing has no colliders: check its bounds against the same line of sight.
+            var ray = new Ray(from, dir.normalized);
+            foreach (var r in Decor.Renderers)
+            {
+                if (r == null || !r.enabled) continue;
+                if (r.bounds.IntersectRay(ray, out float t) && t < dir.magnitude - 0.8f && !shot.IsFaded(r))
+                    return $"{a.artist} hidden behind decor {r.transform.parent?.name}";
+            }
             return null;
         }
     }

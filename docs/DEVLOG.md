@@ -15,6 +15,15 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-01: Iteration 4: set dressing (v0.25.0)
+**Did:**
+- Added a floor print, undersides and themed props in every department.
+- Iterated three times on screenshots: the props first sat outside the frame and the floor print didn't tile.
+
+**Problems:** a decorative prop named "Can" broke the Final Frame test, which finds the real can by name. Prefixing dressing fixed it.
+
+**Summary of the four iterations** (scores in `docs/QUALITY.md`): puzzles, sound, meta flow and environment all moved up. The remaining gap to commercial quality needs human playtesting, hand-made art and real audio.
+
 ## 2026-12-01: Iteration 3: title, chapters, pause, progress (v0.24.0)
 **Did:** built the game around the levels: title screen, chapter select, pause menu, saved progress and settings, fade transitions. Reviewed everything in play screenshots.
 

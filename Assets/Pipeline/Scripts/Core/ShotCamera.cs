@@ -98,6 +98,15 @@ namespace Pipeline
                         if (a.StandingOn != null && c == a.StandingOn) continue;
                         foreach (var r in c.GetComponentsInChildren<Renderer>()) _occluding.Add(r);
                     }
+                    // Decor has no colliders: test its bounds against the same segment.
+                    var ray = new Ray(from, d / d.magnitude);
+                    foreach (var r in Decor.Renderers)
+                    {
+                        if (r == null || !r.enabled) continue;
+                        var b = r.bounds;
+                        b.Expand(0.7f);
+                        if (b.IntersectRay(ray, out float hitDist) && hitDist < len) _occluding.Add(r);
+                    }
                 }
             foreach (var r in _occluding)
                 if (r != null && !_faded.ContainsKey(r))

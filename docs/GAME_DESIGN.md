@@ -126,6 +126,15 @@ Everything sits in one flat, outlined illustration with the poster backdrop and 
 
 ![Before and after](art/style-before-after.png)
 
+**Set dressing** (`Core/Decor.cs`):
+- a halftone-dot print on walkable floors;
+- stepped undersides below platforms;
+- department-themed floating props with a slow bob and spin.
+
+It has no colliders, so it never changes a puzzle, and the camera fades it like any occluder.
+
+![Set dressing](art/set-dressing.png)
+
 Placeholder art still follows the pipeline from blockout to finished:
 
 | Department | Look |

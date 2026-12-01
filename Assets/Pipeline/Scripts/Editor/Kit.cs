@@ -49,6 +49,7 @@ namespace Pipeline.Building
         readonly Transform _props = new GameObject("Props").transform;
         readonly Transform _rooms = new GameObject("Rooms").transform;
         readonly List<Avatar> _avatars = new List<Avatar>();
+        readonly List<GameObject> _slabs = new List<GameObject>();   // walkable slabs, for undersides
         readonly Dictionary<string, Room> _roomsByName = new Dictionary<string, Room>();
 
         public Transform Set => _set;
@@ -65,6 +66,7 @@ namespace Pipeline.Building
             go.GetComponent<Renderer>().sharedMaterial = mat;
             if (!collider) Object.DestroyImmediate(go.GetComponent<Collider>());
             Outline(go);
+            if (collider && parent == null && mat == Clay && size.x >= 3f && size.z >= 2f) _slabs.Add(go);
             return go;
         }
 
@@ -640,11 +642,254 @@ namespace Pipeline.Building
             return can.transform;
         }
 
+        // =========================== set dressing ===========================
+
+        Transform _decor;
+        Transform DecorRoot => _decor != null ? _decor : (_decor = new GameObject("Decor").transform);
+
+        GameObject DecorProp(string name, Vector3 pos, Quaternion rot, float bob, float spin, float phase)
+        {
+            var go = new GameObject("Decor_" + name); // never shadow a gameplay object's name
+            go.transform.SetParent(DecorRoot, false);
+            go.transform.SetPositionAndRotation(pos, rot);
+            var d = go.AddComponent<Decor>();
+            d.bob = bob; d.spin = spin; d.phase = phase; d.bobSpeed = 0.5f + (phase % 1f) * 0.3f;
+            return go;
+        }
+
+        GameObject Part(PrimitiveType t, GameObject root, Vector3 local, Vector3 size, Material m, Quaternion? rot = null)
+        {
+            var p = Prop(t, t.ToString(), root.transform.TransformPoint(local), size, m, root.transform, root.transform.rotation * (rot ?? Quaternion.identity));
+            return p;
+        }
+
+        /// <summary>Stepped undersides below walkable slabs, so platforms read as solid pieces of the set.</summary>
+        void Undersides()
+        {
+            foreach (var slab in _slabs)
+            {
+                if (slab == null) continue;
+                var b = slab.GetComponent<Renderer>().bounds;
+                // skip if another slab sits right below this one (it would poke through)
+                bool covered = false;
+                foreach (var other in _slabs)
+                {
+                    if (other == null || other == slab) continue;
+                    var o = other.GetComponent<Renderer>().bounds;
+                    if (o.max.y <= b.min.y + 0.1f && o.max.y > b.min.y - 4f &&
+                        o.min.x < b.max.x && o.max.x > b.min.x && o.min.z < b.max.z && o.max.z > b.min.z) { covered = true; break; }
+                }
+                if (covered) continue;
+                float y = b.min.y;
+                var tiers = new[] { (0.82f, 1.1f, Clay), (0.58f, 1.1f, ClayDark), (0.32f, 0.9f, ClayDark) };
+                foreach (var (k, h, m) in tiers)
+                {
+                    var size = new Vector3(Mathf.Max(0.6f, b.size.x * k), h, Mathf.Max(0.6f, b.size.z * k));
+                    Block("Underside", new Vector3(b.center.x, y - h * 0.5f, b.center.z), size, m, DecorRoot, false);
+                    y -= h;
+                }
+            }
+        }
+
+        /// <summary>
+        /// A faint halftone-dot print on walkable floors (like the poster's dots), as a decal just above
+        /// the top face: no collider, so it never changes a puzzle.
+        /// </summary>
+        void FloorPrints()
+        {
+            var mat = DotsMaterial();
+            foreach (var slab in _slabs)
+            {
+                if (slab == null) continue;
+                var b = slab.GetComponent<Renderer>().bounds;
+                if (b.size.x < 3f || b.size.z < 3f) continue;
+                // A quad whose UVs repeat every 2.4 m, so the dots keep their size on any floor.
+                float w = b.size.x - 0.4f, d = b.size.z - 0.4f;
+                var mesh = new Mesh { name = "FloorPrintMesh" };
+                mesh.vertices = new[] { new Vector3(-w / 2, 0, -d / 2), new Vector3(w / 2, 0, -d / 2), new Vector3(-w / 2, 0, d / 2), new Vector3(w / 2, 0, d / 2) };
+                mesh.uv = new[] { Vector2.zero, new Vector2(w / 2.4f, 0), new Vector2(0, d / 2.4f), new Vector2(w / 2.4f, d / 2.4f) };
+                mesh.triangles = new[] { 0, 2, 1, 2, 3, 1 };
+                mesh.RecalculateNormals();
+                mesh.RecalculateBounds();
+                var q = new GameObject("FloorPrint");
+                q.transform.SetParent(DecorRoot, false);
+                q.transform.position = new Vector3(b.center.x, b.max.y + 0.012f, b.center.z);
+                q.AddComponent<MeshFilter>().sharedMesh = mesh;
+                var r = q.AddComponent<MeshRenderer>();
+                r.sharedMaterial = mat;
+                r.shadowCastingMode = ShadowCastingMode.Off;
+                r.receiveShadows = false;
+            }
+        }
+
+        Material DotsMaterial()
+        {
+            const string texPath = MatDir + "/FloorDots.png";
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
+            if (tex == null)
+            {
+                const int n = 128;
+                var t = new Texture2D(n, n, TextureFormat.RGBA32, false);
+                for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    // a staggered halftone: two dots per cell, soft edges
+                    float d1 = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(n * 0.25f, n * 0.25f));
+                    float d2 = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(n * 0.75f, n * 0.75f));
+                    float a = Mathf.Clamp01(7.5f - Mathf.Min(d1, d2)) * 0.55f;
+                    t.SetPixel(x, y, new Color(1, 1, 1, a));
+                }
+                t.Apply();
+                File.WriteAllBytes(texPath, t.EncodeToPNG());
+                AssetDatabase.ImportAsset(texPath);
+                var imp = (TextureImporter)AssetImporter.GetAtPath(texPath);
+                imp.alphaIsTransparency = true; imp.wrapMode = TextureWrapMode.Repeat; imp.mipmapEnabled = true;
+                imp.SaveAndReimport();
+                tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
+            }
+            var m = UnlitMat("FloorDots", Palette.WithAlpha(Palette.Lavender, 0.55f));
+            m.SetTexture("_BaseMap", tex);
+            m.SetFloat("_Surface", 1f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            m.SetFloat("_ZWrite", 0f);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)RenderQueue.Transparent - 10;
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        /// <summary>Department-themed props floating beyond both sides of every room.</summary>
+        void Dress(string department)
+        {
+            var rng = new System.Random(department.GetHashCode() & 0x7fffffff);
+            float R(float a, float b) => a + (float)rng.NextDouble() * (b - a);
+            foreach (var room in _roomsByName.Values)
+            {
+                var box = room.GetComponent<BoxCollider>();
+                float z0 = room.transform.position.z + box.center.z - box.size.z * 0.5f;
+                float z1 = z0 + box.size.z;
+                int i = 0;
+                for (float z = z0 + 3f; z < z1 - 1f; z += R(7f, 10f), i++)
+                {
+                    float side = i % 2 == 0 ? -1f : 1f;
+                    var pos = new Vector3(side * R(8.6f, 11f), R(-1f, 3.5f), z);
+                    float phase = R(0f, 6.28f);
+                    switch (department)
+                    {
+                        case "Modeling":  (i % 3 == 0 ? (System.Action<Vector3, float, float>)Pencil : i % 3 == 1 ? ClayBlob : Gizmo)(pos, side, phase); break;
+                        case "Rigging":   (i % 2 == 0 ? (System.Action<Vector3, float, float>)BoneProp : RingProp)(pos, side, phase); break;
+                        case "Animation": (i % 2 == 0 ? (System.Action<Vector3, float, float>)FilmStrip : KeyDiamond)(pos, side, phase); break;
+                        case "Lighting":  LampStandProp(pos, side, phase); break;
+                        case "Rendering": (i % 3 == 0 ? (System.Action<Vector3, float, float>)Reel : i % 3 == 1 ? CanProp : Clapper)(pos, side, phase); break;
+                        default:          (i % 2 == 0 ? (System.Action<Vector3, float, float>)Pencil : KeyDiamond)(pos, side, phase); break;
+                    }
+                }
+            }
+        }
+
+        void Pencil(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("Pencil", p, Quaternion.Euler(0, side * 20f, side * 35f), 0.35f, 0f, ph);
+            Part(PrimitiveType.Cylinder, root, Vector3.zero, new Vector3(0.6f, 2.2f, 0.6f), KeyMat);
+            Part(PrimitiveType.Cylinder, root, new Vector3(0, 2.35f, 0), new Vector3(0.62f, 0.18f, 0.62f), Plum);
+            Part(PrimitiveType.Cylinder, root, new Vector3(0, 2.75f, 0), new Vector3(0.6f, 0.25f, 0.6f), Coral);
+            Part(PrimitiveType.Capsule, root, new Vector3(0, -2.45f, 0), new Vector3(0.45f, 0.5f, 0.45f), Cream);
+            Part(PrimitiveType.Sphere, root, new Vector3(0, -2.85f, 0), Vector3.one * 0.18f, Plum);
+        }
+
+        void ClayBlob(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("ClayBlob", p, Quaternion.Euler(0, ph * 40f, 0), 0.25f, 6f, ph);
+            Part(PrimitiveType.Sphere, root, Vector3.zero, new Vector3(2.2f, 1.6f, 1.9f), Clay);
+            Part(PrimitiveType.Sphere, root, new Vector3(0.7f, 0.6f, 0.2f), new Vector3(1.1f, 0.9f, 1f), Clay);
+        }
+
+        void Gizmo(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("Gizmo", p, Quaternion.Euler(0, ph * 30f, 0), 0.3f, 10f, ph);
+            Part(PrimitiveType.Sphere, root, Vector3.zero, Vector3.one * 0.5f, Cream);
+            Part(PrimitiveType.Cube, root, new Vector3(0.9f, 0, 0), new Vector3(1.6f, 0.16f, 0.16f), AxisX);
+            Part(PrimitiveType.Cube, root, new Vector3(1.8f, 0, 0), Vector3.one * 0.38f, AxisX, Quaternion.Euler(45, 0, 45));
+            Part(PrimitiveType.Cube, root, new Vector3(0, 0, 0.9f), new Vector3(0.16f, 0.16f, 1.6f), AxisY);
+            Part(PrimitiveType.Cube, root, new Vector3(0, 0, 1.8f), Vector3.one * 0.38f, AxisY, Quaternion.Euler(45, 0, 45));
+            Part(PrimitiveType.Cube, root, new Vector3(0, 0.9f, 0), new Vector3(0.16f, 1.6f, 0.16f), RickGlow);
+            Part(PrimitiveType.Cube, root, new Vector3(0, 1.8f, 0), Vector3.one * 0.38f, RickGlow, Quaternion.Euler(45, 0, 45));
+        }
+
+        void BoneProp(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("Bone", p, Quaternion.Euler(0, side * 25f, 70f), 0.3f, 0f, ph);
+            Part(PrimitiveType.Capsule, root, Vector3.zero, new Vector3(0.55f, 1.6f, 0.55f), BoneMat);
+            Part(PrimitiveType.Sphere, root, new Vector3(0, 1.7f, 0), Vector3.one * 0.85f, BoneMat);
+            Part(PrimitiveType.Sphere, root, new Vector3(0, -1.7f, 0), Vector3.one * 0.85f, BoneMat);
+        }
+
+        void RingProp(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("ControlRing", p, Quaternion.Euler(20f, 0, side * 15f), 0.35f, 18f, ph);
+            Part(PrimitiveType.Cylinder, root, Vector3.zero, new Vector3(2.4f, 0.05f, 2.4f), RickGlow);
+            Part(PrimitiveType.Cube, root, new Vector3(0, 0.08f, 0.8f), new Vector3(0.22f, 0.12f, 1.1f), RickGlow);
+        }
+
+        void FilmStrip(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("FilmStrip", p, Quaternion.Euler(0, side * 15f, side * 12f), 0.3f, 0f, ph);
+            Part(PrimitiveType.Cube, root, Vector3.zero, new Vector3(0.2f, 1.6f, 6f), Plum);
+            for (int k = 0; k < 4; k++)
+                Part(PrimitiveType.Cube, root, new Vector3(-side * 0.08f, 0, -2.1f + k * 1.4f), new Vector3(0.12f, 1.05f, 1.1f), k == 1 ? KeyMat : Cream);
+        }
+
+        void KeyDiamond(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("Keyframe", p, Quaternion.identity, 0.4f, 25f, ph);
+            Part(PrimitiveType.Cube, root, Vector3.zero, Vector3.one * 1.1f, KeyMat, Quaternion.Euler(45, 0, 45));
+        }
+
+        void LampStandProp(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("LampStand", new Vector3(p.x, -4f, p.z), Quaternion.Euler(0, side > 0 ? -90 : 90, 0), 0f, 0f, ph);
+            Part(PrimitiveType.Cylinder, root, new Vector3(0, 2.5f, 0), new Vector3(0.18f, 2.5f, 0.18f), Plum);
+            Part(PrimitiveType.Cube, root, new Vector3(0, 5.2f, 0.2f), new Vector3(0.9f, 0.8f, 1.1f), Plum);
+            Part(PrimitiveType.Sphere, root, new Vector3(0, 5.2f, 0.75f), Vector3.one * 0.5f, LampMat);
+        }
+
+        void Reel(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("FilmReel", p, Quaternion.Euler(0, 0, 90f), 0.3f, 12f, ph);
+            Part(PrimitiveType.Cylinder, root, Vector3.zero, new Vector3(2.6f, 0.12f, 2.6f), Plum);
+            for (int k = 0; k < 5; k++)
+            {
+                float a = k * Mathf.PI * 2f / 5f;
+                Part(PrimitiveType.Cylinder, root, new Vector3(Mathf.Cos(a) * 0.75f, 0.03f, Mathf.Sin(a) * 0.75f), new Vector3(0.55f, 0.1f, 0.55f), Cream);
+            }
+        }
+
+        void CanProp(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("Can", p, Quaternion.Euler(side * 12f, 0, side * 18f), 0.3f, 8f, ph);
+            Part(PrimitiveType.Cylinder, root, Vector3.zero, new Vector3(1.6f, 1f, 1.6f), Coral);
+            Part(PrimitiveType.Cylinder, root, Vector3.zero, new Vector3(1.64f, 0.45f, 1.64f), Plum);
+            Part(PrimitiveType.Cylinder, root, new Vector3(0, 1.02f, 0), new Vector3(1.5f, 0.04f, 1.5f), Cream);
+        }
+
+        void Clapper(Vector3 p, float side, float ph)
+        {
+            var root = DecorProp("Clapperboard", p, Quaternion.Euler(0, side * 25f, side * 8f), 0.3f, 0f, ph);
+            Part(PrimitiveType.Cube, root, Vector3.zero, new Vector3(0.2f, 1.6f, 2.2f), Plum);
+            for (int k = 0; k < 4; k++)
+                Part(PrimitiveType.Cube, root, new Vector3(0, 1f, -0.83f + k * 0.55f), new Vector3(0.22f, 0.3f, 0.5f), k % 2 == 0 ? Cream : Plum);
+        }
+
         // =========================== finish ===========================
 
         public Stage Finish(int index, string department, string deliverable, string from, string to, float deadline, Op polly, Op rick,
                             bool dark = false, bool tutorial = false)
         {
+            Undersides();
+            FloorPrints();
+            Dress(department);
             var voidGo = new GameObject("Void");
             voidGo.transform.position = new Vector3(0, -24, 40);
             var vc = voidGo.AddComponent<BoxCollider>();
