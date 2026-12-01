@@ -96,6 +96,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.17.0` | TongLin's character models and animation; camera fix for PLAYTEST #1 (perspective, fits both artists, see-through occluders) |
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
+| `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
 
 To look at an old version: `git switch --detach v0.4.0`. To start over from one: `git switch -c <new-branch> v0.4.0`. To undo `main` back to a version safely: `git revert --no-edit <version>..HEAD`.
 

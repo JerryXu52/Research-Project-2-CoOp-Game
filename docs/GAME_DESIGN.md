@@ -78,14 +78,17 @@ One shared viewport camera (`ShotCamera`):
 Each room sets its own yaw and pitch, so every room reads as a deliberate shot. The artists can't split up further than 17 m, which keeps both in view.
 
 ## 6. Interface
-Blender's dark interface:
-- **Top bar:** the file name, then one workspace tab per department. The current one is highlighted.
+Blender's layout wearing a **MEOW-MUNCH theme**, in the colours of the poster backdrop: deep plum bars and cards, cream text, lavender for secondary text, a coral highlight, mint for "done" and butter-yellow for keyframes and warnings. Everything is rounded and flat, like the poster.
+- **Top bar:** a paw and the file name, then one rounded workspace tab per department. The current one is a coral pill; finished ones are plum.
 - **Status bar:**
   - what each artist is targeting or operating, with their keys;
   - autosave and undo messages;
-  - the timeline frame (in Animation) and the deliverable's progress (e.g. `Cat rig 2/3`);
-  - the story clock with the time left, which turns amber, then red.
-- **Title card** at the start of each department: its name, the deliverable and the due time.
+  - the timeline frame (in Animation) as a pill that turns butter-yellow while playing;
+  - the deliverable's progress as paw prints that fill in coral (e.g. `Cat rig 2/3` with two coral paws);
+  - the story clock in a pill, which turns butter-yellow, then red.
+- **Title card** at the start of each department: a plum card with a coral rim and paws, showing its name, the deliverable and the due time.
+
+![Title card](art/style-title-card.png)
 
 ### Guidance
 Players are never left guessing what to press:
@@ -105,16 +108,27 @@ Players are never left guessing what to press:
   - "That part is finished."
 - **Controls card:** shown while Tab or F1 is held, and at the start of the tutorial. It lists both artists' keys and the tools each holds in this department.
 
-## 7. Look per department
-Placeholder art follows the pipeline from grey to finished:
+## 7. Look
+Everything sits in one flat, outlined illustration with the poster backdrop and the characters:
+- **Palette** (`Core/Palette.cs`) is sampled from the poster:
+  - set: lavender walls with cream tops, plum posts and rails, and coral for anything you can operate;
+  - ghosts: translucent cream, turning mint when done.
+- **Ink outlines:** solid pieces of the set get a plum outline (`Core/InkOutline.cs`), drawn like the characters' outlines.
+  - The thickness stays constant while pieces are scaled or extruded.
+  - Outlines hide with their object, so ghosts never look solid.
+- **Light:** a warm print light, a warm-neutral fill so cream stays cream, and soft shadows. Coloured props have a little self-light so they read as print.
+
+![Before and after](art/style-before-after.png)
+
+Placeholder art still follows the pipeline from blockout to finished:
 
 | Department | Look |
 |---|---|
-| Modeling | clay-grey solid shading on Blender's dark grid; editable objects bright, with move-gizmo arrows; ghosts translucent white |
+| Modeling | lavender-and-cream blockout; editable objects coral, with coral/mint move-gizmo arrows; ghosts translucent cream |
 | Rigging | blue-grey bones with joint spheres; glowing blue rig-control rings; orange weight pins with red/orange lamps |
 | Animation | cream animatable platforms with a yellow keyframe diamond; onion-skin ghosts (warm = frame 1, cool = frame 48) |
 | Lighting | a dark stage; warm spot lamps; lit tiles solid, unlit tiles ghosts; the cat's eyes glow when the shot is approved |
-| Rendering | white frustum lines from the film camera; warm render-tile geometry; the MEOW-MUNCH palette (coral, plum, cream) on the bowl and can |
+| Rendering | cream frustum lines from a plum film camera with a coral lens; cream render tiles; the MEOW-MUNCH palette on the bowl and can |
 
 ## 8. Story beats in the clock
 The status-bar clock runs over each department's budget:
@@ -142,7 +156,7 @@ Publishing Rendering delivers the commercial at 08:59.
 | Animation | `Animation/Timeline.cs`, `Animated.cs`, `TimelineButton.cs` |
 | Lighting | `Lighting/StageLamp.cs`, `LitSurface.cs`, `ShadowSensor.cs` |
 | Rendering | `Rendering/RenderCam.cs`, `ClipWindow.cs`, `FramedSurface.cs` |
-| Camera, UI | `Core/ShotCamera.cs`, `Core/Hud.cs`, `Core/Palette.cs` |
+| Camera, UI | `Core/ShotCamera.cs`, `Core/Hud.cs`, `Core/Palette.cs`, `Core/UiSkin.cs` (rounded cards, pills, paw icon), `Core/InkOutline.cs` |
 | Level building | `Editor/Kit.cs`, `Editor/Factory.cs` (menu **Pipeline ▸ Build Departments**) |
 | Guidance | `Core/Guide.cs` (panel, prompts, feedback, controls card), `Core/RoomGuide.cs` (per-room text) |
 | Tests | `Assets/Pipeline/Tests` (40 play-mode tests) |

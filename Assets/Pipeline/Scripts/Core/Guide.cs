@@ -23,8 +23,7 @@ namespace Pipeline
 
         Room _room;
         float _enteredAt;
-        GUIStyle _panelTitle, _panelText, _bubble, _card;
-        Texture2D _white;
+        GUIStyle _panelTitle, _panelText, _bubble, _card, _badge, _hint;
 
         public static (string move, string jump, string act) Keys(Avatar a)
         {
@@ -70,18 +69,30 @@ namespace Pipeline
         {
             float t = SecondsInRoom;
             int tier = g.TierAfter(t);
-            string body = (string.IsNullOrEmpty(g.goal) ? "" : g.goal + "\n") + g.TipsAfter(t);
-            float w = 360 * u;
-            float h = _panelText.CalcHeight(new GUIContent(body), w - 20 * u) + 44 * u;
-            var r = new Rect(12 * u, 36 * u, w, h);
-            Fill(r, new Color(0.12f, 0.12f, 0.12f, 0.82f));
-            Fill(new Rect(r.x, r.y, 4 * u, r.height), g.Solved ? Palette.AxisY : tier >= 3 ? Palette.Warn : Palette.RickBright);
-            string head = g.title + (g.Solved ? "  (done)" : tier > 1 ? $"   (hint {tier})" : "");
-            GUI.Label(new Rect(r.x + 12 * u, r.y + 6 * u, w - 20 * u, 22 * u), head, _panelTitle);
-            GUI.Label(new Rect(r.x + 12 * u, r.y + 30 * u, w - 20 * u, h - 34 * u), body, _panelText);
-            _panelText.normal.textColor = Palette.TextDim;
-            GUI.Label(new Rect(r.x, r.yMax + 2 * u, w, 18 * u), "  H hide tips · hold Tab for controls", _panelText);
-            _panelText.normal.textColor = Palette.Text;
+            string body = (string.IsNullOrEmpty(g.goal) ? "" : $"<b>{g.goal}</b>\n") + g.TipsAfter(t);
+            float w = 390 * u, pad = 14 * u;
+            float h = _panelText.CalcHeight(new GUIContent(body), w - 2 * pad) + 52 * u;
+            var r = new Rect(12 * u, 42 * u, w, h);
+            UiSkin.Round(r, Palette.WithAlpha(Palette.PlumDeep, 0.93f), 16 * u);
+
+            // header: paw + room title, and a badge for the hint tier or "done"
+            Color accent = g.Solved ? Palette.Mint : tier >= 3 ? Palette.Coral : tier == 2 ? Palette.Butter : Palette.Lavender;
+            UiSkin.Icon(new Rect(r.x + pad, r.y + 11 * u, 18 * u, 18 * u), UiSkin.Paw, accent);
+            GUI.Label(new Rect(r.x + pad + 24 * u, r.y + 8 * u, w - 140 * u, 24 * u), g.title, _panelTitle);
+            string badge = g.Solved ? "done" : tier > 1 ? $"hint {tier}" : "";
+            if (badge.Length > 0)
+            {
+                _badge.fontSize = Mathf.RoundToInt(12 * u);
+                float bw = _badge.CalcSize(new GUIContent(badge)).x + 20 * u;
+                var br = new Rect(r.xMax - pad - bw, r.y + 10 * u, bw, 20 * u);
+                UiSkin.Pill(br, accent);
+                GUI.Label(br, badge, _badge);
+            }
+            UiSkin.Fill(new Rect(r.x + pad, r.y + 38 * u, w - 2 * pad, 1.5f * u), Palette.WithAlpha(Palette.Lavender, 0.35f));
+            GUI.Label(new Rect(r.x + pad, r.y + 44 * u, w - 2 * pad, h - 48 * u), body, _panelText);
+
+            _hint.fontSize = Mathf.RoundToInt(12 * u);
+            GUI.Label(new Rect(r.x + 6 * u, r.yMax + 4 * u, w, 18 * u), "H hide tips · hold Tab for controls", _hint);
         }
 
         // ---------------- floating prompts ----------------
@@ -103,26 +114,34 @@ namespace Pipeline
             }
 
             if (belt != null && Time.time - belt.FeedbackTime < 3f && !string.IsNullOrEmpty(belt.Feedback))
-                Bubble(a.transform.position + Vector3.up * 2.1f, belt.Feedback, Palette.Warn, u);
+                Bubble(a.transform.position + Vector3.up * 2.1f, belt.Feedback, Palette.Warn, u, warn: true);
             else if (tutorial || Time.timeSinceLevelLoad < nameTagSeconds)
                 Bubble(a.transform.position + Vector3.up * (a.slot == 0 ? 1.6f : 2.5f),
-                       $"<b>{a.artist}</b>  {keys.move} · {keys.jump} jump · {keys.act} act", c, u, small: true);
+                       $"<b>{a.artist}</b>  {keys.move} · {keys.jump} jump · {keys.act} act", a.artist == Artist.Polly ? Palette.Polly : Palette.Rick, u, small: true, tag: true);
         }
 
-        void Bubble(Vector3 world, string text, Color accent, float u, bool small = false)
+        /// <summary>
+        /// A sticker over a point in the world: a cream pill with a rim in the artist's colour and a
+        /// small dot pointing down at what it's about. Feedback bubbles are butter-yellow.
+        /// </summary>
+        void Bubble(Vector3 world, string text, Color accent, float u, bool small = false, bool warn = false, bool tag = false)
         {
             var cam = Camera.main;
             if (cam == null) return;
             Vector3 sp = cam.WorldToScreenPoint(world);
             if (sp.z <= 0f) return;
-            _bubble.fontSize = Mathf.RoundToInt((small ? 11 : 13) * u);
+            _bubble.fontSize = Mathf.RoundToInt((small ? 12 : 14) * u);
+            _bubble.normal.textColor = UiSkin.Ui(tag ? Palette.Cream : Palette.Ink);
             var content = new GUIContent(text);
-            Vector2 size = _bubble.CalcSize(content) + new Vector2(14, 8) * u;
-            var r = new Rect(sp.x - size.x * 0.5f, Screen.height - sp.y - size.y, size.x, size.y);
-            r.x = Mathf.Clamp(r.x, 4, Screen.width - r.width - 4);
-            r.y = Mathf.Clamp(r.y, 30 * u, Screen.height - r.height - 30 * u);
-            Fill(r, new Color(0.1f, 0.1f, 0.1f, 0.85f));
-            Fill(new Rect(r.x, r.yMax - 2 * u, r.width, 2 * u), accent);
+            Vector2 size = _bubble.CalcSize(content) + new Vector2(22, 10) * u;
+            var r = new Rect(sp.x - size.x * 0.5f, Screen.height - sp.y - size.y - 6 * u, size.x, size.y);
+            r.x = Mathf.Clamp(r.x, 6, Screen.width - r.width - 6);
+            r.y = Mathf.Clamp(r.y, 40 * u, Screen.height - r.height - 40 * u);
+            float rim = 2.5f * u;
+            if (tag) UiSkin.Sticker(r, accent, Palette.Ink, rim);
+            else UiSkin.Sticker(r, warn ? Palette.Butter : Palette.WithAlpha(Palette.Cream, 0.97f), warn ? Palette.Coral : accent, rim);
+            float d = 7 * u;
+            UiSkin.Pill(new Rect(r.center.x - d * 0.5f, r.yMax + rim + 1 * u, d, d), tag ? Palette.Ink : warn ? Palette.Coral : accent);
             GUI.Label(r, text, _bubble);
         }
 
@@ -130,7 +149,7 @@ namespace Pipeline
 
         void DrawControlsCard(Stage s, float u)
         {
-            string text = "<b>Controls</b>\n\n";
+            string text = $"<size={Mathf.RoundToInt(20 * u)}><b>Controls</b></size>\n\n";
             foreach (var a in s.Avatars)
             {
                 var k = Keys(a);
@@ -142,11 +161,13 @@ namespace Pipeline
             text += "\n<b>Using a tool</b>: stand next to it, press act to select. Your move keys now drive it.\n" +
                     "Press act again to confirm, jump to cancel. You can't operate what you stand on.\n\n" +
                     "Ctrl+Z / Backspace: undo to the room's autosave · R: reopen the file · H: tips on/off";
-            float w = 620 * u;
-            float h = _card.CalcHeight(new GUIContent(text), w - 30 * u) + 30 * u;
+            float w = 640 * u, pad = 22 * u;
+            float h = _card.CalcHeight(new GUIContent(text), w - 2 * pad) + 2 * pad;
             var r = new Rect((Screen.width - w) * 0.5f, (Screen.height - h) * 0.5f, w, h);
-            Fill(r, new Color(0.1f, 0.1f, 0.1f, 0.93f));
-            GUI.Label(new Rect(r.x + 15 * u, r.y + 15 * u, w - 30 * u, h - 30 * u), text, _card);
+            UiSkin.Round(new Rect(r.x - 4 * u, r.y - 4 * u, r.width + 8 * u, r.height + 8 * u), Palette.Coral, 24 * u);
+            UiSkin.Round(r, Palette.WithAlpha(Palette.PlumDeep, 0.97f), 20 * u);
+            UiSkin.Icon(new Rect(r.xMax - pad - 26 * u, r.y + pad - 2 * u, 26 * u, 26 * u), UiSkin.Paw, Palette.Coral);
+            GUI.Label(new Rect(r.x + pad, r.y + pad, w - 2 * pad, h - 2 * pad), text, _card);
         }
 
         static string Tools(Op tools)
@@ -165,23 +186,18 @@ namespace Pipeline
 
         void Styles(float u)
         {
-            _white ??= Texture2D.whiteTexture;
-            _panelTitle ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, richText = true };
+            _panelTitle ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, richText = true, alignment = TextAnchor.MiddleLeft };
             _panelText ??= new GUIStyle(GUI.skin.label) { wordWrap = true, richText = true };
             _bubble ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, richText = true };
             _card ??= new GUIStyle(GUI.skin.label) { wordWrap = true, richText = true };
-            _panelTitle.fontSize = Mathf.RoundToInt(15 * u);
-            _panelText.fontSize = Mathf.RoundToInt(13 * u);
-            _card.fontSize = Mathf.RoundToInt(14 * u);
-            _panelTitle.normal.textColor = _panelText.normal.textColor = _bubble.normal.textColor = _card.normal.textColor = Palette.Text;
-        }
-
-        void Fill(Rect r, Color c)
-        {
-            var old = GUI.color;
-            GUI.color = c;
-            GUI.DrawTexture(r, _white);
-            GUI.color = old;
+            _badge ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+            _hint ??= new GUIStyle(GUI.skin.label) { richText = true };
+            _panelTitle.fontSize = Mathf.RoundToInt(17 * u);
+            _panelText.fontSize = Mathf.RoundToInt(14 * u);
+            _card.fontSize = Mathf.RoundToInt(15 * u);
+            _panelTitle.normal.textColor = _panelText.normal.textColor = _card.normal.textColor = UiSkin.Ui(Palette.Cream);
+            _badge.normal.textColor = UiSkin.Ui(Palette.Ink);
+            _hint.normal.textColor = UiSkin.Ui(Palette.TextDim);
         }
     }
 }

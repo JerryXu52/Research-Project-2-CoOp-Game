@@ -19,6 +19,25 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.20.0, 2026-11-30: everything in the poster's style
+- **Palette re-themed** from the MEOW-MUNCH poster backdrop (plum, lavender, cream, coral, plus mint and butter). Blender's layout stays; its greys are gone. Polly's orange and Rick's blue stay.
+- **Ink outlines** (`InkOutline`) on solid set pieces, like the characters' outlines:
+  - constant thickness while scaling or extruding;
+  - hidden whenever the piece is hidden or shown as a ghost.
+- **Props:** no more near-black lamps, buttons or cameras (now plum with coral and cream), lime markers became mint, and flat discs get rims. Coloured materials have a little self-light, as in TongLin's level dressing.
+- **Light:** a warm print light and a warm-neutral fill, so cream tops read as cream.
+- **Interface:**
+  - rounded plum cards and pills (`UiSkin`);
+  - a coral current-tab and paw-print progress pips;
+  - a clock and frame in pills;
+  - sticker-style name tags and prompts, and butter-yellow "why it didn't work" bubbles;
+  - a title card with a coral rim and paws, and a themed controls card;
+  - bigger text;
+  - the title card draws above the prompts.
+- **Fixed washed-out UI colours:** the project renders in linear colour space, and IMGUI was gamma-encoding the UI colours (plum #21162E showed as #6C5B7B; the old grey UI was too light for the same reason).
+- **Docs:** GAME_DESIGN Interface and Look sections, before/after images.
+- **Tests:** 40/40.
+
 ## v0.19.0, 2026-11-30: fix PLAYTEST #2 (stranded behind a finished part)
 - **Falls return you to safe footing:** the place you last stood on solid ground that doesn't move by itself (static, or a finished and locked part), checked to still exist. The room start is only a fallback. Any teleport forgets the old footing.
 - **Undo really undoes:** deliverables finished since the autosave (`Slot`, `KeyCheck`, via the new `IReopenable`) are reopened, unlocked and restored, and their powered targets switch back. Parts finished before the autosave stay finished.

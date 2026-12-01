@@ -61,7 +61,7 @@ namespace Pipeline
             r.sharedMaterial = onionMaterial;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var mpb = new MaterialPropertyBlock();
-            mpb.SetColor("_BaseColor", frame <= 24 ? Palette.Hex("FF7A5C", 0.28f) : Palette.Hex("5CB8FF", 0.28f));
+            mpb.SetColor("_BaseColor", Palette.WithAlpha(frame <= 24 ? Palette.OnionFirst : Palette.OnionLast, 0.3f));
             r.SetPropertyBlock(mpb);
             _onion[frame] = g;
         }

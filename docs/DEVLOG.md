@@ -15,6 +15,24 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-11-30: One illustration: set, props and UI in the poster's style (v0.20.0)
+**Asked:** make every component match the background's visual style.
+
+**Did:**
+- Screenshotted every room of every department before changing anything.
+- Re-themed `Palette` from the poster and rebuilt the scenes in it.
+- Added ink outlines to the set and restyled the whole interface.
+- Iterated on screenshots until it read as one picture.
+
+**Decided:**
+- Change colours at the source (Palette and Kit) instead of patching at runtime, so built scenes and the editor match. TongLin's runtime dressing still layers on top without conflict.
+- Keep Blender's layout (tabs, status bar) for the story, but drop its greys.
+
+**Problems:**
+- The UI came out washed out because IMGUI gamma-encodes colours in a linear project. The colours are now converted first.
+- Lavender ambient light turned the cream tops mauve, so the fill is now warm-neutral.
+- Name tags covered the title card, so the HUD now draws on top.
+
 ## 2026-11-30: Never stranded behind a finished part (v0.19.0)
 **Asked:** fix TongLin's PLAYTEST #2 (Rigging ▸ Tail locked after it's done, stranding Polly).
 

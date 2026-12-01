@@ -7,8 +7,9 @@ using UnityEngine.Rendering;
 namespace Pipeline.Building
 {
     /// <summary>
-    /// Building blocks for the department scenes. Everything is placeholder geometry in Blender's
-    /// viewport look (clay grey on the dark grid), so layouts stay readable and easy to change.
+    /// Building blocks for the department scenes. Placeholder geometry in the MEOW-MUNCH poster style
+    /// (flat colours from <see cref="Palette"/>, plum ink outlines), so layouts stay readable and easy
+    /// to change and still sit in the same illustration as the backdrop and the characters.
     /// Rooms run along +Z; the floor's top is y = 0 unless noted.
     /// </summary>
     public class Kit
@@ -16,30 +17,33 @@ namespace Pipeline.Building
         public const string Root = "Assets/Pipeline";
         public const string MatDir = Root + "/Materials";
 
+        // Flat poster colours. A little self-light ("glow") keeps them reading as print rather than as
+        // lit plastic, matching the backdrop; the set's own Clay family is dressed at runtime.
         public readonly Material Clay = Mat("Clay", Palette.Clay);
-        public readonly Material ClayDark = Mat("ClayDark", Palette.ClayDark);
-        public readonly Material ClayLight = Mat("ClayLight", Palette.ClayLight, emissive: true, glow: 0.12f);
+        public readonly Material ClayDark = Mat("ClayDark", Palette.ClayDark, emissive: true, glow: 0.2f);
+        public readonly Material ClayLight = Mat("ClayLight", Palette.ClayLight, emissive: true, glow: 0.18f);
         public readonly Material Ghost = Mat("Ghost", Palette.Ghost, transparent: true);
-        public readonly Material PollyMat = Mat("Polly", Palette.Polly);
-        public readonly Material RickMat = Mat("Rick", Palette.Rick);
+        public readonly Material PollyMat = Mat("Polly", Palette.Polly, emissive: true, glow: 0.3f);
+        public readonly Material RickMat = Mat("Rick", Palette.RickBright, emissive: true, glow: 0.25f);
         public readonly Material RickGlow = Mat("RickGlow", Palette.RickBright, emissive: true, glow: 0.5f);
-        public readonly Material Dark = Mat("Wire", Palette.Wire);
-        public readonly Material Icon = Mat("Icon", Palette.ClayDark, emissive: true);
-        public readonly Material Pin = Mat("Pin", Palette.Polly, emissive: true);
-        public readonly Material Pad = Mat("Pad", Palette.ClayDark, emissive: true);
-        public readonly Material BoneMat = Mat("Bone", Palette.Bone, emissive: true);
-        public readonly Material KeyMat = Mat("Keyframe", Palette.Keyframe, emissive: true, glow: 0.4f);
+        public readonly Material Dark = Mat("Wire", Palette.Wire, emissive: true, glow: 0.25f);
+        public readonly Material Icon = Mat("Icon", Palette.Cream, emissive: true, glow: 0.25f);
+        public readonly Material Pin = Mat("Pin", Palette.Polly, emissive: true, glow: 0.3f);
+        public readonly Material Pad = Mat("Pad", Palette.Plum, emissive: true, glow: 0.25f);
+        public readonly Material BoneMat = Mat("Bone", Palette.Bone, emissive: true, glow: 0.3f);
+        public readonly Material KeyMat = Mat("Keyframe", Palette.Keyframe, emissive: true, glow: 0.45f);
         public readonly Material LampMat = Mat("Lamp", Palette.Light, emissive: true, glow: 1f);
-        public readonly Material FrameTileMat = Mat("RenderTile", Palette.Hex("F0E6D8"), emissive: true, glow: 0.1f);
+        public readonly Material FrameTileMat = Mat("RenderTile", Palette.Cream, emissive: true, glow: 0.15f);
         public readonly Material LineMat = UnlitMat("FrustumLine", Palette.Frame);
-        public readonly Material KeyMatLight = Mat("Animatable", Palette.Hex("EDE3B8"), emissive: true, glow: 0.1f);
+        public readonly Material KeyMatLight = Mat("Animatable", Palette.Hex("FFE6A6"), emissive: true, glow: 0.18f);
         public readonly Material CatFur = Mat("CatFur", Palette.CatFur);
         public readonly Material CatEye = Mat("CatEye", Palette.CatEye, emissive: true, glow: 0.9f);
-        public readonly Material Coral = Mat("Coral", Palette.Coral);
-        public readonly Material Plum = Mat("Plum", Palette.Plum);
-        public readonly Material Cream = Mat("Cream", Palette.Cream);
-        public readonly Material AxisX = Mat("AxisX", Palette.AxisX, emissive: true, glow: 0.8f);
-        public readonly Material AxisY = Mat("AxisY", Palette.AxisY, emissive: true, glow: 0.8f);
+        public readonly Material Coral = Mat("Coral", Palette.Coral, emissive: true, glow: 0.2f);
+        public readonly Material Plum = Mat("Plum", Palette.Plum, emissive: true, glow: 0.2f);
+        public readonly Material Cream = Mat("Cream", Palette.Cream, emissive: true, glow: 0.2f);
+        public readonly Material AxisX = Mat("AxisX", Palette.AxisX, emissive: true, glow: 0.6f);
+        public readonly Material AxisY = Mat("AxisY", Palette.AxisY, emissive: true, glow: 0.6f);
+        public readonly Material Ink = InkMat();
 
         readonly Transform _set = new GameObject("Set").transform;
         readonly Transform _props = new GameObject("Props").transform;
@@ -60,6 +64,7 @@ namespace Pipeline.Building
             go.transform.localScale = size;
             go.GetComponent<Renderer>().sharedMaterial = mat;
             if (!collider) Object.DestroyImmediate(go.GetComponent<Collider>());
+            Outline(go);
             return go;
         }
 
@@ -77,7 +82,38 @@ namespace Pipeline.Building
             go.transform.rotation = rot ?? Quaternion.identity;
             go.transform.localScale = size;
             go.GetComponent<Renderer>().sharedMaterial = mat;
+            Outline(go);
             return go;
+        }
+
+        static readonly string[] NoOutline = { "Ghost", "Marker", "GizmoX", "GizmoY", "AxisX", "AxisY", "DressCap" };
+
+        /// <summary>
+        /// Gives a solid piece of the set a plum ink outline like the characters'. Skips ghosts, flat
+        /// markers, very thin parts and the placeholder artists (they get their own models).
+        /// </summary>
+        public void Outline(GameObject go, float thickness = 0.05f)
+        {
+            var r = go.GetComponent<MeshRenderer>();
+            var mf = go.GetComponent<MeshFilter>();
+            if (r == null || mf == null || r.sharedMaterial == null || r.sharedMaterial.renderQueue >= 2900) return;
+            if (System.Array.IndexOf(NoOutline, go.name) >= 0 || go.GetComponentInParent<Avatar>() != null) return;
+            Vector3 world = Vector3.Scale(mf.sharedMesh.bounds.size, go.transform.lossyScale);
+            // Skip slivers (strips, rods); flat discs and plates still get a rim.
+            float a = Mathf.Abs(world.x), b = Mathf.Abs(world.y), c = Mathf.Abs(world.z);
+            float min = Mathf.Min(a, b, c), mid = a + b + c - min - Mathf.Max(a, b, c);
+            if (min < 0.035f || mid < 0.12f) return;
+
+            var hull = new GameObject("Outline");
+            hull.transform.SetParent(go.transform, false);
+            hull.AddComponent<MeshFilter>().sharedMesh = mf.sharedMesh;
+            var hr = hull.AddComponent<MeshRenderer>();
+            hr.sharedMaterial = Ink;
+            hr.shadowCastingMode = ShadowCastingMode.Off;
+            hr.receiveShadows = false;
+            var ink = hull.AddComponent<InkOutline>();
+            ink.thickness = thickness;
+            ink.source = r;
         }
 
         // =========================== rooms ===========================
@@ -315,7 +351,7 @@ namespace Pipeline.Building
             go.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(aimAt - pos));
             var body = Block("Body", pos - go.transform.forward * 0.35f, new Vector3(0.8f, 0.6f, 1.0f), Dark, go.transform);
             body.transform.rotation = go.transform.rotation;
-            var lens = Prop(PrimitiveType.Cylinder, "Lens", pos + go.transform.forward * 0.25f, new Vector3(0.4f, 0.2f, 0.4f), ClayDark, go.transform,
+            var lens = Prop(PrimitiveType.Cylinder, "Lens", pos + go.transform.forward * 0.25f, new Vector3(0.4f, 0.2f, 0.4f), Coral, go.transform,
                             go.transform.rotation * Quaternion.Euler(90, 0, 0));
             var cam = go.AddComponent<Camera>();
             cam.fieldOfView = fov; cam.nearClipPlane = 0.3f; cam.farClipPlane = far; cam.enabled = false;
@@ -613,10 +649,12 @@ namespace Pipeline.Building
             {
                 sun.transform.rotation = Quaternion.Euler(58f, -35f, 0f);
                 sun.shadows = LightShadows.Soft;
-                sun.intensity = dark ? 0.25f : 1.7f;
+                sun.intensity = dark ? 0.25f : 1.6f;
+                sun.color = dark ? Palette.Hex("C9C0E0") : Palette.Hex("FFF6EC"); // warm print light
+                sun.shadowStrength = 0.55f;                                         // soft, poster-like shadows
             }
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = dark ? Palette.Hex("4A4A54") : Palette.Hex("8C8C8C");
+            RenderSettings.ambientLight = dark ? Palette.Hex("3E3450") : Palette.Hex("BDB4AE"); // warm neutral: cream stays cream
             ViewportGrid();
             return st;
         }
@@ -673,6 +711,15 @@ namespace Pipeline.Building
             m.EnableKeyword("_EMISSION");
             m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
             m.SetColor("_EmissionColor", emissive ? c * glow : Color.black);
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        /// <summary>Unlit plum, front faces culled: the inside-out hull that reads as an ink line.</summary>
+        static Material InkMat()
+        {
+            var m = UnlitMat("Ink", Palette.Ink);
+            m.SetFloat("_Cull", (float)CullMode.Front);
             EditorUtility.SetDirty(m);
             return m;
         }

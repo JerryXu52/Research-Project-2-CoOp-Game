@@ -3,8 +3,11 @@ using UnityEngine;
 namespace Pipeline
 {
     /// <summary>
-    /// Colours of the game, taken from Blender's default dark interface and the Blender brand
-    /// orange/blue that identify Polly and Rick. Used by the HUD, the level factory and feedback.
+    /// Colours of the game: Blender's interface wearing a MEOW-MUNCH theme. The values come from the
+    /// commercial's poster backdrop (plum stripes, lavender paws, coral fishbones, cream sparkles), so
+    /// the set, the props and the interface read as one flat, outlined illustration. Polly and Rick
+    /// keep the Blender brand orange and blue. Names stay Blender-flavoured (Clay, Axis…) because they
+    /// say what a colour is for; the values say how it looks.
     /// </summary>
     public static class Palette
     {
@@ -13,38 +16,55 @@ namespace Pipeline
         public static readonly Color Rick = Hex("265787");
         public static readonly Color RickBright = Hex("5C9CE6");
 
-        public static readonly Color Viewport = Hex("3D3D3D");
-        public static readonly Color GridMinor = Hex("484848");
-        public static readonly Color GridMajor = Hex("575757");
-        public static readonly Color AxisX = Hex("FF3352");
-        public static readonly Color AxisY = Hex("8BDC00");
-        public static readonly Color AxisZ = Hex("2890FF");
+        // ---- poster colours (sampled from the backdrop) ----
+        public static readonly Color Ink = Hex("21162E");        // outlines, deepest plum
+        public static readonly Color Plum = Hex("4A3560");
+        public static readonly Color PlumDeep = Hex("2A1D3A");   // the poster's sky
+        public static readonly Color Lavender = Hex("A58ED0");
+        public static readonly Color LavenderSoft = Hex("B9A6DC");
+        public static readonly Color Cream = Hex("FFF0DC");
+        public static readonly Color Coral = Hex("FF7A85");
+        public static readonly Color Mint = Hex("7EE0B5");       // success / done
+        public static readonly Color Butter = Hex("FFD36E");     // keyframes, warnings
+        public static readonly Color Periwinkle = Hex("8FB8FF"); // cool accents
 
-        public static readonly Color Clay = Hex("8E8E8E");
-        public static readonly Color ClayDark = Hex("666666");
-        public static readonly Color ClayLight = Hex("E4E4E4");
-        public static readonly Color Ghost = Hex("FFFFFF", 0.3f);
-        public static readonly Color GhostDone = Hex("8BDC00", 0.35f);
-        public static readonly Color Wire = Hex("161616");
+        // ---- viewport ----
+        public static readonly Color Viewport = PlumDeep;
+        public static readonly Color GridMinor = Hex("33254A");
+        public static readonly Color GridMajor = Hex("3D2D55");
+        public static readonly Color AxisX = Coral;
+        public static readonly Color AxisY = Mint;
+        public static readonly Color AxisZ = Periwinkle;
 
-        public static readonly Color Panel = Hex("303030");
-        public static readonly Color PanelDark = Hex("1F1F1F");
-        public static readonly Color Tab = Hex("4A4A4A");
-        public static readonly Color Text = Hex("E6E6E6");
-        public static readonly Color TextDim = Hex("999999");
-        public static readonly Color Warn = Hex("E5A03D");
-        public static readonly Color Error = Hex("E5463D");
+        // ---- set ----
+        public static readonly Color Clay = Lavender;            // walls and slabs (tops are dressed cream)
+        public static readonly Color ClayDark = Plum;            // posts, rails, frames, lamp heads
+        public static readonly Color ClayLight = Coral;          // things you can operate, lit tiles
+        public static readonly Color Ghost = Hex("FFF0DC", 0.32f);
+        public static readonly Color GhostDone = Hex("7EE0B5", 0.45f);
+        public static readonly Color Wire = PlumDeep;
 
-        public static readonly Color Bone = Hex("9FB7D6");
-        public static readonly Color Keyframe = Hex("F2D64B");
-        public static readonly Color Light = Hex("FFD9A0");
-        public static readonly Color Frame = Hex("FFFFFF");
+        // ---- interface ----
+        public static readonly Color Panel = PlumDeep;
+        public static readonly Color PanelDark = Ink;
+        public static readonly Color Tab = Coral;
+        public static readonly Color Text = Cream;
+        public static readonly Color TextDim = LavenderSoft;
+        public static readonly Color Warn = Butter;
+        public static readonly Color Error = Hex("FF5A6A");
+
+        // ---- departments ----
+        public static readonly Color Bone = Hex("B7C8EE");
+        public static readonly Color Keyframe = Butter;
+        public static readonly Color Light = Hex("FFE2B0");
+        public static readonly Color Frame = Cream;
+        public static readonly Color OnionFirst = Coral;
+        public static readonly Color OnionLast = Periwinkle;
 
         public static readonly Color CatFur = Hex("3A3B40");
         public static readonly Color CatEye = Hex("E8B830");
-        public static readonly Color Coral = Hex("FF8A6B");
-        public static readonly Color Plum = Hex("3B2A4D");
-        public static readonly Color Cream = Hex("FFF4E6");
+
+        public static Color WithAlpha(Color c, float a) { c.a = a; return c; }
 
         public static Color Hex(string rgb, float a = 1f)
         {
@@ -53,6 +73,7 @@ namespace Pipeline
             return c;
         }
 
-        public static string Tag(string text, Color c) => $"<color=#{ColorUtility.ToHtmlStringRGB(c)}>{text}</color>";
+        /// <summary>Rich-text colour for interface labels (corrected like <see cref="UiSkin.Ui"/>).</summary>
+        public static string Tag(string text, Color c) => $"<color=#{ColorUtility.ToHtmlStringRGB(UiSkin.Ui(c))}>{text}</color>";
     }
 }
