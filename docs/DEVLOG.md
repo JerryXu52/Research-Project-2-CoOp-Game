@@ -15,6 +15,15 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-01: Iteration 3: title, chapters, pause, progress (v0.24.0)
+**Did:** built the game around the levels: title screen, chapter select, pause menu, saved progress and settings, fade transitions. Reviewed everything in play screenshots.
+
+**Problems:**
+- Unity's test runner appends its own scene to the build list, so "last scene" was wrong under tests. The check now uses scene paths.
+- The project enters play mode without a domain reload, so the tests' save prefix would have survived into normal play. All such statics now reset when play starts.
+- The title poster was washed out by IMGUI in linear space.
+- A screenshot script of mine failed silently on an ambiguous `Object`, which first looked like a missing pause menu.
+
 ## 2026-12-01: Iteration 2: sound and feedback (v0.23.0)
 **Did:**
 - Synthesised all sound effects and music in code, so the public repo has no licensing questions.

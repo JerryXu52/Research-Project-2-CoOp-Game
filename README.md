@@ -60,11 +60,11 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 
 ### Running it
 1. Open the project in Unity `6000.3.29f1`.
-2. Open `Assets/Pipeline/Scenes/0_GettingStarted.unity` (the practice file) and press Play. Publishing a department loads the next one, and publishing Rendering delivers the commercial. To jump straight in, open `1_Modeling.unity` instead.
+2. Open `Assets/Pipeline/Scenes/00_Title.unity` and press Play, then choose **New game** (or **Chapters**). Publishing a department fades to the next one; publishing Rendering delivers the commercial and returns to the title. Esc pauses. You can also open any department scene directly.
 3. Scenes are generated from code. After changing anything in `Assets/Pipeline/Scripts/Editor/Factory.cs` or `Kit.cs`, run **Pipeline ▸ Build Departments**.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 55 play-mode tests: the camera (both artists in view in every room), each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 59 play-mode tests: the camera (both artists in view in every room), each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -98,6 +98,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.24.0` | Title screen, chapter select with unlocks and best times, pause menu, saved progress and settings, fade transitions |
 | `v0.23.0` | Sound and feedback: synthesised sound effects for every action, a music loop per department, particle bursts |
 | `v0.22.0` | Harder puzzles: a review room per department (Turnaround, Pounce, Cycle, Golden Hour, Turntable); quality benchmark doc |
 | `v0.21.0` | Reach measured to the nearest part of an object (fixes "get closer" next to the bridge); controlled objects turn orange (Polly) / blue (Rick) |

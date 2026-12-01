@@ -29,6 +29,8 @@ namespace Pipeline.Tests
 
         public static IEnumerator Load(string scene)
         {
+            Progress.Prefix = "PipelineTest."; // tests never touch a player's saved progress
+            Time.timeScale = 1f;
             SceneManager.LoadScene(scene);
             yield return null;
             yield return new WaitForFixedUpdate();

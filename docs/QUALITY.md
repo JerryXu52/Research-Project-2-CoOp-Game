@@ -30,7 +30,7 @@ Scale: 1 = missing, 3 = solid prototype, 5 = commercial quality. Scores are my o
 | 5 | UI and onboarding | 3 | 3 | Themed HUD, tutorial, room hints, prompts, explanations. Drawn with Unity's immediate-mode GUI (IMGUI). |
 | 6 | Game feel | 2 | 3 | v0.23: a sound and particles for every action; operator colours; hover glow. |
 | 7 | Camera | 3.5 | 3.5 | Always frames both players (swept across about 18,000 positions); occluders fade. |
-| 8 | Flow and meta | 1.5 | 1.5 | No title screen, pause menu, chapter select, saved progress or settings. |
+| 8 | Flow and meta | 1.5 | 3.5 | v0.24: title screen, chapter select with unlocks and best times, pause menu, saved progress and settings, fade transitions. |
 | 9 | Robustness | 4 | 4 | 52 tests; undo can reset any room; falls return to safe footing. |
 | 10 | Audio | 0 | 2.5 | v0.23: synthesised sound effects for every action and a music loop per department. Measured, not yet listened to by a person. |
 
@@ -60,6 +60,16 @@ Scale: 1 = missing, 3 = solid prototype, 5 = commercial quality. Scores are my o
   - gameplay hooks fire;
   - spectrograms checked for structure and noise.
 - Nobody has listened to it yet.
+
+### Iteration 3 (v0.24.0): the game around the levels
+- **Title screen:** continue, new game, chapter select (unlocks and best delivery times), settings, quit.
+- **Pause menu** that freezes the world and the deadline.
+- **Saved progress and volumes.**
+- **Fade transitions;** the game returns to the title after the last department.
+- **Self-test found:**
+  - The "last department" check broke under Unity's test runner (it appends a scene to the build). It now checks scene paths.
+  - With domain reload disabled, statics (like the test save prefix) survived between play sessions. They now reset at the start of every session.
+  - The title's poster texture was washed out by IMGUI in linear space, so it's now tinted to match the game.
 
 ### Next iterations (planned, lowest scores first)
 - **Audio:** sound effects for every action; per-department music beds.

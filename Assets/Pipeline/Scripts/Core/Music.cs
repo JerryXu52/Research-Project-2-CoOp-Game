@@ -38,6 +38,8 @@ namespace Pipeline
         void Awake()
         {
             Current = this;
+            Volume = Progress.MusicVolume;
+            Sfx.Volume = Progress.SfxVolume;
             _src = GetComponent<AudioSource>();
             _src.loop = true;
             _src.playOnAwake = false;
@@ -58,8 +60,12 @@ namespace Pipeline
             if (kb != null)
             {
                 if (kb.mKey.wasPressedThisFrame) SetMuted(!Sfx.Muted);
-                if (kb.minusKey.wasPressedThisFrame) { Volume = Mathf.Clamp01(Volume - 0.1f); Sfx.Volume = Mathf.Clamp01(Sfx.Volume - 0.1f); }
-                if (kb.equalsKey.wasPressedThisFrame) { Volume = Mathf.Clamp01(Volume + 0.1f); Sfx.Volume = Mathf.Clamp01(Sfx.Volume + 0.1f); }
+                if (kb.minusKey.wasPressedThisFrame || kb.equalsKey.wasPressedThisFrame)
+                {
+                    float d = kb.equalsKey.wasPressedThisFrame ? 0.1f : -0.1f;
+                    Volume = Mathf.Clamp(Volume + d * 0.7f, 0f, 0.7f); Sfx.Volume = Mathf.Clamp01(Sfx.Volume + d);
+                    Progress.MusicVolume = Volume; Progress.SfxVolume = Sfx.Volume;
+                }
             }
             _src.volume = Sfx.Muted ? 0f : Volume;
 

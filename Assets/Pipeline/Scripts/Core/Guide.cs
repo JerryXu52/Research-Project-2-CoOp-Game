@@ -61,6 +61,13 @@ namespace Pipeline
             if (s == null) return;
             float u = Screen.height / 720f;
             Styles(u);
+            if (PauseMenu.ShowControls)
+            {
+                GUI.depth = -60; // above the pause menu's dimmer
+                DrawControlsCard(s, u);
+                return;
+            }
+            GUI.depth = 0;
 
             foreach (var a in s.Avatars) DrawAvatarHelp(a, u);
             if (PanelVisible && CurrentGuide != null) DrawPanel(CurrentGuide, u);

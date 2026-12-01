@@ -136,6 +136,23 @@ Placeholder art still follows the pipeline from blockout to finished:
 | Lighting | a dark stage; warm spot lamps; lit tiles solid, unlit tiles ghosts; the cat's eyes glow when the shot is approved |
 | Rendering | cream frustum lines from a plum film camera with a coral lens; cream render tiles; the MEOW-MUNCH palette on the bowl and can |
 
+## 6b. Title, pause and progress
+- **Title screen** (`00_Title`):
+  - The file's name over the drifting MEOW-MUNCH poster.
+  - **Continue** (the first unpublished department), **New game**, **Chapters**, **Settings**, **Quit**.
+- **Chapters:** each department is a chapter.
+  - A chapter opens once the previous one is published.
+  - Finished chapters show a coral paw and the best clock time they were delivered at.
+  - Shift+U unlocks every chapter, for playtesting.
+- **Pause** (Esc or the gamepad's Start/Menu button):
+  - The world and the deadline clock freeze.
+  - Options: resume, undo to the room's start, restart the department, controls, settings (music and sound-effect volume, mute), title screen.
+- **Progress and settings** are saved (`Core/Progress.cs`). Tests use a separate save prefix.
+- **Transitions:** scenes fade through plum with a spinning paw. After the last department the game returns to the title.
+- **Menus** work with either player's keys, any gamepad or the mouse.
+
+![Chapters and pause](art/menus.png)
+
 ## 7b. Sound
 All audio is synthesised in code (`Core/Sfx.cs`, `Core/Music.cs`), so there are no audio files to license.
 - **Sound effects** in the music's pentatonic key, for:
@@ -180,4 +197,4 @@ Publishing Rendering delivers the commercial at 08:59.
 | Camera, UI | `Core/ShotCamera.cs`, `Core/Hud.cs`, `Core/Palette.cs`, `Core/UiSkin.cs` (rounded cards, pills, paw icon), `Core/InkOutline.cs` |
 | Level building | `Editor/Kit.cs`, `Editor/Factory.cs` (menu **Pipeline ▸ Build Departments**) |
 | Guidance | `Core/Guide.cs` (panel, prompts, feedback, controls card), `Core/RoomGuide.cs` (per-room text) |
-| Tests | `Assets/Pipeline/Tests` (55 play-mode tests) |
+| Tests | `Assets/Pipeline/Tests` (59 play-mode tests) |

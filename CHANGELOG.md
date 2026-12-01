@@ -19,6 +19,19 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.24.0, 2026-12-01: title screen, chapters, pause, saved progress (iteration 3)
+- **`00_Title`** (build index 0): the file's name over the drifting poster. Continue, New game, Chapters, Settings, Quit.
+- **Chapter select:** unlocks in order; finished chapters show a paw and the best delivery clock. Shift+U unlocks all.
+- **`PauseMenu`** (Esc / Start): freezes the world and the clock. Resume, undo, restart, controls, settings (volumes, mute), title.
+- **`Progress`:** saved chapters, best times and volumes (PlayerPrefs). Tests use a separate prefix.
+- **`Transition`:** a plum fade with a spinning paw for every scene change. After Rendering the game returns to the title.
+- **`MenuUi`:** shared menus for keyboard, gamepad and mouse.
+- **Fixes:**
+  - The last-department check now uses scene paths.
+  - Statics reset at the start of play (the project disables domain reload).
+  - The departments never start frozen.
+- **Tests:** 59 (new `MetaTests`).
+
 ## v0.23.0, 2026-12-01: sound and feedback (iteration 2)
 - **`Sfx`:** 18 synthesised sound effects (no audio files), in one pentatonic key, for:
   - jump and land;

@@ -33,7 +33,7 @@ namespace Pipeline.Building
         {
             EnsureFolders();
             EnsureForwardRenderer();
-            var paths = new List<string>();
+            var paths = new List<string> { BuildTitle() };
             foreach (var (file, build) in Departments)
             {
                 var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
@@ -44,8 +44,24 @@ namespace Pipeline.Building
             }
             EditorBuildSettings.scenes = paths.Select(p => new EditorBuildSettingsScene(p, true)).ToArray();
             AssetDatabase.SaveAssets();
-            EditorSceneManager.OpenScene(paths[0]);
+            EditorSceneManager.OpenScene(paths[1]);
             Debug.Log($"[Pipeline] Built {paths.Count} department scene(s).");
+        }
+
+        /// <summary>The title screen (build index 0): poster, file name, menu, chapter select, settings.</summary>
+        static string BuildTitle()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+            var cam = Camera.main;
+            cam.orthographic = false;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = Palette.PlumDeep;
+            var title = new GameObject("Title");
+            title.AddComponent<TitleScreen>();
+            title.AddComponent<Music>();
+            string path = $"{SceneDir}/00_Title.unity";
+            EditorSceneManager.SaveScene(scene, path);
+            return path;
         }
 
         static void EnsureFolders()

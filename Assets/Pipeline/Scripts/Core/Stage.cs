@@ -52,6 +52,7 @@ namespace Pipeline
         void Awake()
         {
             Current = this;
+            Time.timeScale = 1f; // never start a department frozen
             Avatars = FindObjectsByType<Avatar>(FindObjectsSortMode.None).OrderBy(a => a.slot).ToArray();
             foreach (var a in Avatars)
             {
@@ -62,6 +63,7 @@ namespace Pipeline
             Deliverables = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<IDeliverable>()
                 .OrderBy(d => ((MonoBehaviour)d).transform.position.z).ToList();
             if (GetComponent<Music>() == null) gameObject.AddComponent<Music>();
+            if (GetComponent<PauseMenu>() == null) gameObject.AddComponent<PauseMenu>();
         }
 
         void Start() => Autosave(Room.At(Midpoint()));
@@ -92,8 +94,8 @@ namespace Pipeline
             bool undo = kb != null && ((kb.zKey.wasPressedThisFrame && (kb.leftCtrlKey.isPressed || kb.leftCommandKey.isPressed))
                                        || kb.backspaceKey.wasPressedThisFrame);
             foreach (var pad in Gamepad.all) undo |= pad.selectButton.wasPressedThisFrame;
-            if (undo) Undo();
-            if (kb != null && kb.rKey.wasPressedThisFrame && !kb.leftCtrlKey.isPressed) Restart();
+            if (undo && Time.timeScale > 0f) Undo();
+            if (kb != null && kb.rKey.wasPressedThisFrame && !kb.leftCtrlKey.isPressed && Time.timeScale > 0f) Restart();
             if (kb != null && kb.nKey.wasPressedThisFrame && kb.leftShiftKey.isPressed) LoadNext(); // debug skip
         }
 
@@ -146,10 +148,11 @@ namespace Pipeline
         {
             if (Published || Failed) return;
             Published = true;
+            Progress.Complete(SceneManager.GetActiveScene().buildIndex, Clock, HasDeadline ? Remaining : 0f);
             Sfx.Play(Sfx.Cue.Publish);
             foreach (var a in Avatars) Fx.Confetti(a.transform.position);
             if (Music.Current != null) Music.Current.FadeOut(2.5f);
-            bool last = SceneManager.GetActiveScene().buildIndex == SceneManager.sceneCountInBuildSettings - 1;
+            bool last = !IsDepartment(SceneManager.GetActiveScene().buildIndex + 1);
             Report(last ? "Saved MEOW-MUNCH_final.blend · delivered to the client at 08:59 · you're out!"
                         : $"Published {deliverable} to the next department");
             Invoke(nameof(LoadNext), last ? 7f : 3f);
@@ -165,12 +168,21 @@ namespace Pipeline
             Invoke(nameof(Restart), 3f);
         }
 
-        public void Restart() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        public void Restart() => Transition.Load(SceneManager.GetActiveScene().buildIndex);
 
+        /// <summary>The next department (after the last one, back to the title screen).</summary>
         void LoadNext()
         {
             int next = SceneManager.GetActiveScene().buildIndex + 1;
-            SceneManager.LoadScene(next < SceneManager.sceneCountInBuildSettings ? next : 0);
+            Transition.Load(IsDepartment(next) ? next : 0);
+        }
+
+        /// <summary>Is the build entry at <paramref name="buildIndex"/> one of the game's department scenes?</summary>
+        public static bool IsDepartment(int buildIndex)
+        {
+            if (buildIndex < 1 || buildIndex >= SceneManager.sceneCountInBuildSettings) return false;
+            string path = SceneUtility.GetScenePathByBuildIndex(buildIndex);
+            return path.StartsWith("Assets/Pipeline/Scenes/") && !path.EndsWith("00_Title.unity");
         }
 
         /// <summary>The story clock shown in the status bar, from clockFrom to clockTo over the budget.</summary>
