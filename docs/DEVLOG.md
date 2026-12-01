@@ -15,6 +15,13 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-01: Clean platform tops (v0.25.1)
+**Who:** Jerry (with Claude)
+**Did:** Removed the coral/mint gizmo strips that crossed the top of every movable platform.
+**Decided:** The strips read as stray lines in the poster style, and the highlight, prompt and operator tint already tell players a block can move.
+**Problems:** None. All 59 tests pass; screenshots checked in Getting Started and Modeling.
+**Next:** Structured playtest.
+
 ## 2026-12-01: Iteration 4: set dressing (v0.25.0)
 **Did:**
 - Added a floor print, undersides and themed props in every department.

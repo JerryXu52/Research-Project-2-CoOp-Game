@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &998397807
+--- !u!1 &1716811613
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,10 +127,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 998397811}
-  - component: {fileID: 998397810}
-  - component: {fileID: 998397809}
-  - component: {fileID: 998397808}
+  - component: {fileID: 1716811617}
+  - component: {fileID: 1716811616}
+  - component: {fileID: 1716811615}
+  - component: {fileID: 1716811614}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -138,25 +138,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &998397808
+--- !u!114 &1716811614
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 998397807}
+  m_GameObject: {fileID: 1716811613}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: abe1ceda344dc420eb21c9b831583aca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Pipeline.Runtime::Pipeline.Music
---- !u!82 &998397809
+--- !u!82 &1716811615
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 998397807}
+  m_GameObject: {fileID: 1716811613}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
@@ -247,25 +247,25 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &998397810
+--- !u!114 &1716811616
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 998397807}
+  m_GameObject: {fileID: 1716811613}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6876ae46c4a7488e8fb638005268250, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Pipeline.Runtime::Pipeline.TitleScreen
---- !u!4 &998397811
+--- !u!4 &1716811617
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 998397807}
+  m_GameObject: {fileID: 1716811613}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -274,7 +274,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1781816073
+--- !u!1 &1750401271
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -282,9 +282,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1781816076}
-  - component: {fileID: 1781816075}
-  - component: {fileID: 1781816074}
+  - component: {fileID: 1750401274}
+  - component: {fileID: 1750401273}
+  - component: {fileID: 1750401272}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -292,21 +292,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &1781816074
+--- !u!81 &1750401272
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1781816073}
+  m_GameObject: {fileID: 1750401271}
   m_Enabled: 1
---- !u!20 &1781816075
+--- !u!20 &1750401273
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1781816073}
+  m_GameObject: {fileID: 1750401271}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -351,13 +351,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &1781816076
+--- !u!4 &1750401274
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1781816073}
+  m_GameObject: {fileID: 1750401271}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
@@ -370,5 +370,5 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1781816076}
-  - {fileID: 998397811}
+  - {fileID: 1750401274}
+  - {fileID: 1716811617}

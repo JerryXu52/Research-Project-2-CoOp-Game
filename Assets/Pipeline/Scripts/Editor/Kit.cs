@@ -88,7 +88,7 @@ namespace Pipeline.Building
             return go;
         }
 
-        static readonly string[] NoOutline = { "Ghost", "Marker", "GizmoX", "GizmoY", "AxisX", "AxisY", "DressCap" };
+        static readonly string[] NoOutline = { "Ghost", "Marker", "AxisX", "AxisY", "DressCap" };
 
         /// <summary>
         /// Gives a solid piece of the set a plum ink outline like the characters'. Skips ghosts, flat
@@ -175,15 +175,7 @@ namespace Pipeline.Building
             var g = Selectable<Grabbable>(go);
             g.axisX = x; g.axisY = y; g.axisZ = z;
             g.boundsMin = min; g.boundsMax = max;
-            GizmoArrows(go.transform, center, size, x, y, z);
             return g;
-        }
-
-        void GizmoArrows(Transform parent, Vector3 c, Vector3 size, bool x, bool y, bool z)
-        {
-            float top = c.y + size.y * 0.5f + 0.03f;
-            if (x) Prop(PrimitiveType.Cube, "GizmoX", new Vector3(c.x, top, c.z), new Vector3(size.x * 0.7f, 0.04f, 0.08f), AxisX, parent);
-            if (z) Prop(PrimitiveType.Cube, "GizmoY", new Vector3(c.x, top + 0.005f, c.z), new Vector3(0.08f, 0.04f, size.z * 0.7f), AxisY, parent);
         }
 
         public Scalable ScaleBox(string name, Vector3 baseCenter, float unit, float factor, float min, float max)

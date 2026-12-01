@@ -98,6 +98,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.25.1` | Removed the move-direction strips from the tops of movable platforms |
 | `v0.25.0` | Set dressing: halftone floor print, platform undersides, themed floating props per department |
 | `v0.24.0` | Title screen, chapter select with unlocks and best times, pause menu, saved progress and settings, fade transitions |
 | `v0.23.0` | Sound and feedback: synthesised sound effects for every action, a music loop per department, particle bursts |

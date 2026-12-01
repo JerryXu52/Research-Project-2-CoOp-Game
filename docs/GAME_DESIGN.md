@@ -139,7 +139,7 @@ Placeholder art still follows the pipeline from blockout to finished:
 
 | Department | Look |
 |---|---|
-| Modeling | lavender-and-cream blockout; editable objects coral, with coral/mint move-gizmo arrows; ghosts translucent cream |
+| Modeling | lavender-and-cream blockout; editable objects coral; ghosts translucent cream |
 | Rigging | blue-grey bones with joint spheres; glowing blue rig-control rings; orange weight pins with red/orange lamps |
 | Animation | cream animatable platforms with a yellow keyframe diamond; onion-skin ghosts (warm = frame 1, cool = frame 48) |
 | Lighting | a dark stage; warm spot lamps; lit tiles solid, unlit tiles ghosts; the cat's eyes glow when the shot is approved |
