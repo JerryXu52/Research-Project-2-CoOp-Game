@@ -125,6 +125,34 @@ namespace Pipeline.Tests
             Assert.IsNull(Belt(a).Active, "operation should be confirmed");
         }
 
+        /// <summary>While an operation runs, steer in a world direction until <paramref name="until"/> holds.</summary>
+        public static IEnumerator DriveUntil(Avatar a, Vector3 worldDir, System.Func<bool> until, float timeout = 8f)
+        {
+            float t = 0f;
+            while (!until() && t < timeout)
+            {
+                var cam = Camera.main.transform;
+                Vector3 f = Vector3.ProjectOnPlane(cam.forward, Vector3.up).normalized;
+                Vector3 r = Vector3.ProjectOnPlane(cam.right, Vector3.up).normalized;
+                a.ScriptMove = worldDir == Vector3.up ? Vector2.up : worldDir == Vector3.down ? Vector2.down
+                             : new Vector2(Vector3.Dot(worldDir, r), Vector3.Dot(worldDir, f));
+                yield return new WaitForFixedUpdate();
+                t += Time.fixedDeltaTime;
+            }
+            a.ScriptMove = Vector2.zero;
+            yield return new WaitForFixedUpdate();
+        }
+
+        /// <summary>Waits until the artist is standing on something again (or falls out of the level).</summary>
+        public static IEnumerator Land(Avatar a, float timeout = 2.5f)
+        {
+            float t = 0f;
+            yield return new WaitForFixedUpdate();
+            while (t < timeout && !(a.Grounded && Mathf.Abs(a.Body.linearVelocity.y) < 0.5f))
+            { yield return new WaitForFixedUpdate(); t += Time.fixedDeltaTime; }
+            yield return new WaitForFixedUpdate();
+        }
+
         public static void Release()
         {
             if (Level == null) return;

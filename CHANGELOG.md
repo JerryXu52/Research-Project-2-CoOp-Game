@@ -19,6 +19,23 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.22.0, 2026-12-01: harder puzzles: a review room in every department (iteration 1)
+- **Five new rooms**, each chaining its department's mechanics into one multi-step co-op puzzle with forced ordering:
+  - **Turnaround** (Modeling)
+  - **Pounce** (Rigging)
+  - **Cycle** (Animation)
+  - **Golden Hour** (Lighting)
+  - **Turntable** (Rendering)
+- **Every room has two kinds of test:** its full solution played through in a test, and its shortcuts and traps checked. Golden Hour gets a full sweep of lamp positions and aims; Turntable a sweep of clip and frame settings.
+- **Kit additions:**
+  - `HideUntilShown` (hide an existing tool until a switch shows it);
+  - rails along z for lamps and cameras;
+  - remote-operated cameras (long reach).
+- **Tests:** `TestRig` gained `DriveUntil` and `Land`.
+- **Deadlines:** raised to 10–13 minutes per department.
+- **New `docs/QUALITY.md`** (EN + zh): the benchmark checklist, scores and iteration log.
+- **Tests:** 52.
+
 ## v0.21.0, 2026-12-01: reach to the nearest surface; operator colours
 - **Fixed (reported):** in Getting Started, Rick stood right next to the raised bridge and was told to get closer. Reach used to be measured to an object's pivot (the bridge's hinge at one end). Now it's measured to the nearest part of the object (`Selectable.NearestPoint` / `InReach`), everywhere.
   - Reach-0 bones are still only posable through their control.

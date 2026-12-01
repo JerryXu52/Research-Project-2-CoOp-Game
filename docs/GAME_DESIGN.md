@@ -64,7 +64,8 @@ These traits are the puzzle levers in the later departments:
   - The status bar points to Undo after a fall.
 - **Harder than the earlier demo:**
   - Tight jumps.
-  - Real deadlines (7–10 minutes per department).
+  - Real deadlines (10–13 minutes per department).
+  - A **review room** at the end of every department that chains all of its mechanics into one multi-step puzzle with forced ordering (no shortcuts, tested).
   - Puzzles that need several hand-offs.
   - Timing (playback, moving clip ranges, renders that must hold).
   - Ordering problems, such as a light that must first reveal a path and then turn to the cat.
@@ -164,4 +165,4 @@ Publishing Rendering delivers the commercial at 08:59.
 | Camera, UI | `Core/ShotCamera.cs`, `Core/Hud.cs`, `Core/Palette.cs`, `Core/UiSkin.cs` (rounded cards, pills, paw icon), `Core/InkOutline.cs` |
 | Level building | `Editor/Kit.cs`, `Editor/Factory.cs` (menu **Pipeline ▸ Build Departments**) |
 | Guidance | `Core/Guide.cs` (panel, prompts, feedback, controls card), `Core/RoomGuide.cs` (per-room text) |
-| Tests | `Assets/Pipeline/Tests` (43 play-mode tests) |
+| Tests | `Assets/Pipeline/Tests` (52 play-mode tests) |

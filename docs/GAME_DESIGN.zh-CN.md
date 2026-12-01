@@ -64,7 +64,8 @@
   - 掉下去之后，状态栏会提示可以撤销。
 - **比之前的 Demo 更难：**
   - 跳跃距离更紧。
-  - 真实的截止时间（每个部门 7–10 分钟）。
+  - 真实的截止时间（每个部门 10–13 分钟）。
+  - 每个部门最后都有一个**复审房间**，把这个部门的所有机制串成一个多步骤谜题，顺序是强制的（没有捷径，已测试）。
   - 需要多次交接的谜题。
   - 时机（动画播放、移动的裁剪范围、必须保持住的渲染）。
   - 顺序问题，比如一盏灯必须先照出一条路，再转去照猫。
@@ -164,4 +165,4 @@ Blender 的布局，换上 **MEOW-MUNCH 主题**，颜色取自海报背景：�
 | 镜头、界面 | `Core/ShotCamera.cs`、`Core/Hud.cs`、`Core/Palette.cs`、`Core/UiSkin.cs`（圆角卡片、胶囊、猫爪图标）、`Core/InkOutline.cs` |
 | 关卡生成 | `Editor/Kit.cs`、`Editor/Factory.cs`（菜单 **Pipeline ▸ Build Departments**） |
 | 引导 | `Core/Guide.cs`（面板、提示、反馈、操作卡）、`Core/RoomGuide.cs`（每个房间的文字） |
-| 测试 | `Assets/Pipeline/Tests`（43 个 Play Mode 测试） |
+| 测试 | `Assets/Pipeline/Tests`（52 个 Play Mode 测试） |

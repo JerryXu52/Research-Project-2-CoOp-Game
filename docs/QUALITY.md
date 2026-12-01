@@ -1,0 +1,57 @@
+# Quality benchmark
+
+**English** | [中文](QUALITY.zh-CN.md)
+
+How the game measures up against commercially released co-op puzzle-adventure games, and what each iteration changed. Commercial games are used here as a **quality bar only**. Their mechanics, levels and look are not copied; the project dropped its earlier *Pode*-derived design on purpose.
+
+## What the benchmark games share
+Released co-op puzzle-adventure games share a set of qualities. These are what this checklist scores:
+
+1. **Puzzle design:** each room teaches one idea, then later rooms combine ideas, and each chapter ends with a harder room that needs everything. Solutions come with an "aha". Nothing can be skipped.
+2. **Co-op interdependence:** neither player can progress alone; both are busy most of the time.
+3. **Environment:** readable spaces with landmarks, set dressing, depth and ambient motion; each chapter has its own mood.
+4. **Characters:** appealing silhouettes, expressive animation, feedback on every action.
+5. **UI and onboarding:** minimal, readable, in the game's style; teaches by doing.
+6. **Game feel:** responsive controls, visual and audio feedback ("juice") on every action.
+7. **Camera:** always shows both players and what matters.
+8. **Flow and meta:** title screen, chapter select, pause, restart, saved progress, settings, transitions.
+9. **Robustness:** no soft-locks, no sequence breaks, no crashes.
+10. **Audio:** sound effects for every action, music per chapter.
+
+## Scores
+Scale: 1 = missing, 3 = solid prototype, 5 = commercial quality. Scores are my own estimates from automated tests and screenshots. **No human playtest has scored them yet.**
+
+| # | Area | Before iteration 1 | After iteration 1 | Notes |
+|---|---|---|---|---|
+| 1 | Puzzle design | 3 | 3.5 | 20 rooms; every department now ends in a review room with forced ordering. Every intended solution plays through, and every known shortcut fails, in tests. |
+| 2 | Co-op interdependence | 4 | 4 | Every room needs both players; tools are split per department. |
+| 3 | Environment | 2 | 2 | Poster backdrop and outlined blocks, but large empty flat floors and no set dressing. |
+| 4 | Characters | 3 | 3 | TongLin's models with procedural animation and expressions. |
+| 5 | UI and onboarding | 3 | 3 | Themed HUD, tutorial, room hints, prompts, explanations. Drawn with Unity's immediate-mode GUI (IMGUI). |
+| 6 | Game feel | 2 | 2 | Operator colours and hover glow, but no particles, screen effects or sound. |
+| 7 | Camera | 3.5 | 3.5 | Always frames both players (swept across about 18,000 positions); occluders fade. |
+| 8 | Flow and meta | 1.5 | 1.5 | No title screen, pause menu, chapter select, saved progress or settings. |
+| 9 | Robustness | 4 | 4 | 52 tests; undo can reset any room; falls return to safe footing. |
+| 10 | Audio | 0 | 0 | No audio at all. |
+
+## Iteration log
+
+### Iteration 1 (v0.22.0): harder puzzles
+- **Review rooms:** added one to every department, each chaining that department's mechanics:
+  - **Turnaround** (Modeling): five dependent steps across three tools and two switches.
+  - **Pounce** (Rigging): whip → weight pin → femur → tibia, in a forced order.
+  - **Cycle** (Animation): two objects in opposite phase, keyed from a perch, because nobody can key what they stand on.
+  - **Golden Hour** (Lighting): one rail lamp is sent ahead and turned back once per half; then a shadow-held door.
+  - **Turntable** (Rendering): every tile needs the clip range *and* the camera frame, so each step takes two operations.
+- **Self-testing found and fixed four design flaws before release:**
+  - **Golden Hour:** the second half's sun ended up out of reach from the terrace.
+  - **Golden Hour:** a longer rail let one setting light the whole bridge, which was a bypass.
+  - **Cycle:** from the perch, the stride was always targeted instead of the hoist.
+  - **Turntable:** the clip window could cover three tiles at once.
+- **Deadlines** were raised to 10–13 minutes per department, to fit the extra room.
+
+### Next iterations (planned, lowest scores first)
+- **Audio:** sound effects for every action; per-department music beds.
+- **Flow and meta:** title screen, chapter select, pause menu, saved progress and fade transitions.
+- **Game feel:** particles for snapping, landing, publishing and failing; screen feedback.
+- **Environment:** set dressing per department; depth and ambient motion.

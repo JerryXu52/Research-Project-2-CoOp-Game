@@ -278,7 +278,7 @@ namespace Pipeline.Building
         /// (Polly slides it) and/or yaw-rotatable (Rick aims it), starting <paramref name="startYaw"/> off its rest aim.
         /// </summary>
         public StageLamp Lamp(string name, Vector3 pos, Vector3 aimAt, float range, float cone, bool rail = false,
-                              float railMin = 0f, float railMax = 0f, bool aim = false, float startYaw = 0f)
+                              float railMin = 0f, float railMax = 0f, bool aim = false, float startYaw = 0f, bool railAlongZ = false)
         {
             var go = new GameObject(name);
             go.transform.position = pos;
@@ -299,10 +299,14 @@ namespace Pipeline.Building
             if (rail)
             {
                 var g = Selectable<Grabbable>(go);
-                g.axisX = true; g.axisZ = false; g.axisY = false;
-                g.boundsMin = new Vector3(railMin, pos.y, pos.z); g.boundsMax = new Vector3(railMax, pos.y, pos.z);
+                g.axisX = !railAlongZ; g.axisZ = railAlongZ; g.axisY = false;
+                g.boundsMin = railAlongZ ? new Vector3(pos.x, pos.y, railMin) : new Vector3(railMin, pos.y, pos.z);
+                g.boundsMax = railAlongZ ? new Vector3(pos.x, pos.y, railMax) : new Vector3(railMax, pos.y, pos.z);
                 g.snap = 0.5f;
-                Block("Rail", new Vector3((railMin + railMax) * 0.5f, pos.y - 0.6f, pos.z), new Vector3(railMax - railMin + 1f, 0.12f, 0.12f), ClayDark, _set, false);
+                if (railAlongZ)
+                    Block("Rail", new Vector3(pos.x, pos.y - 0.6f, (railMin + railMax) * 0.5f), new Vector3(0.12f, 0.12f, railMax - railMin + 1f), ClayDark, _set, false);
+                else
+                    Block("Rail", new Vector3((railMin + railMax) * 0.5f, pos.y - 0.6f, pos.z), new Vector3(railMax - railMin + 1f, 0.12f, 0.12f), ClayDark, _set, false);
             }
             if (aim)
             {
@@ -345,7 +349,7 @@ namespace Pipeline.Building
 
         /// <summary>The film's render camera on a tripod: optional dolly rail along X (Grab) and pan (Rotate).</summary>
         public RenderCam RenderCamera(string name, Vector3 pos, Vector3 aimAt, float fov, bool dolly = false, float railMin = 0f,
-                                      float railMax = 0f, bool pan = false, float startPan = 0f, float far = 40f)
+                                      float railMax = 0f, bool pan = false, float startPan = 0f, float far = 40f, bool railAlongZ = false)
         {
             var go = new GameObject(name);
             go.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(aimAt - pos));
@@ -365,9 +369,13 @@ namespace Pipeline.Building
             if (dolly)
             {
                 var g = Selectable<Grabbable>(go);
-                g.axisX = true; g.axisY = false; g.axisZ = false;
-                g.boundsMin = new Vector3(railMin, pos.y, pos.z); g.boundsMax = new Vector3(railMax, pos.y, pos.z);
-                Block("DollyTrack", new Vector3((railMin + railMax) * 0.5f, 0.05f, pos.z), new Vector3(railMax - railMin + 1.5f, 0.1f, 0.6f), ClayDark, _set, false);
+                g.axisX = !railAlongZ; g.axisY = false; g.axisZ = railAlongZ;
+                g.boundsMin = railAlongZ ? new Vector3(pos.x, pos.y, railMin) : new Vector3(railMin, pos.y, pos.z);
+                g.boundsMax = railAlongZ ? new Vector3(pos.x, pos.y, railMax) : new Vector3(railMax, pos.y, pos.z);
+                if (railAlongZ)
+                    Block("DollyTrack", new Vector3(pos.x, pos.y - 0.4f, (railMin + railMax) * 0.5f), new Vector3(0.6f, 0.1f, railMax - railMin + 1.5f), ClayDark, _set, false);
+                else
+                    Block("DollyTrack", new Vector3((railMin + railMax) * 0.5f, 0.05f, pos.z), new Vector3(railMax - railMin + 1.5f, 0.1f, 0.6f), ClayDark, _set, false);
             }
             if (pan)
             {
@@ -473,6 +481,22 @@ namespace Pipeline.Building
             var v = root.gameObject.AddComponent<Visibility>();
             v.solid = solid;
             v.invert = true; // on (solid) until powered (and again if undo reopens the slot)
+            return v;
+        }
+
+        /// <summary>
+        /// Hides an existing object (e.g. a tool Polly will operate) until a switch shows it, leaving a
+        /// ghost outline of it so players can see what the switch brings back.
+        /// </summary>
+        public Visibility HideUntilShown(string name, GameObject target)
+        {
+            var root = new GameObject(name).transform;
+            root.SetParent(_set, false);
+            var b = target.GetComponent<Renderer>().bounds;
+            var ghost = Block("Ghost", b.center, b.size, Ghost, root, false);
+            ghost.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            var v = root.gameObject.AddComponent<Visibility>();
+            v.solid = target; v.ghost = ghost.GetComponent<Renderer>();
             return v;
         }
 

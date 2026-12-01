@@ -35,7 +35,7 @@ namespace Pipeline.Tests
             Assert.AreEqual("01100", Framed("ClipTile", 5), "the slider moved the clip range");
 
             // Rick walks across while Polly keeps the window under him.
-            var clip = Object.FindAnyObjectByType<ClipWindow>();
+            var clip = Find<ClipWindow>("ClipWindow");
             var slider = Find<Grabbable>("ClipSlider");
             slider.ForcePosition(new Vector3(-6, 0.4f, 2));
             yield return Steps();
@@ -132,6 +132,128 @@ namespace Pipeline.Tests
             yield return Act(Rick);
             yield return new WaitForSeconds(4.4f);
             Assert.IsTrue(shot.Done, "final frame rendered");
+        }
+
+        // ---------------- Room 4, "Turntable" (review) ----------------
+
+        static float TileCenter(int i) => 77.5f + i * 2f;
+        static FramedSurface Tile(int i) => Find<FramedSurface>("TurnTile" + i);
+
+        static bool Frames(RenderCam rc, params int[] tiles)
+        {
+            foreach (int i in tiles)
+            {
+                var b = Tile(i).GetComponent<Collider>().bounds;
+                if (!rc.InFrame(new Vector3(b.center.x, b.max.y, b.center.z))) return false;
+            }
+            return true;
+        }
+
+        /// <summary>After a jump-cut change to the clip or camera, give the tiles a few physics steps to follow.</summary>
+        static IEnumerator SettleTiles(int k)
+        {
+            yield return null; // the clip window and camera update during the frame
+            for (int j = 0; j < 8 && !(Tile(k).Rendered && (k == 0 || Tile(k - 1).Rendered)); j++)
+                yield return new WaitForFixedUpdate();
+        }
+
+        /// <summary>Clip window start that covers tiles k-1 and k (or just 0 and 1 for the first step).</summary>
+        static float ClipStartFor(int k) => TileCenter(Mathf.Max(0, k - 1)) - 1f;
+
+        [UnityTest]
+        public IEnumerator Turntable_EveryStepNeedsClipAndFrame_RickThenPolly()
+        {
+            yield return Load(Scene);
+            var clip = Find<ClipWindow>("TurntableClip");
+            var camGo = GameObject.Find("TurnCam");
+            var rc = camGo.GetComponent<RenderCam>();
+            var dolly = camGo.GetComponent<Grabbable>();
+            var pan = camGo.GetComponent<Rotatable>();
+            float camY = dolly.Position.y, camX = dolly.Position.x;
+
+            // The camera is remote: Polly can dolly it and Rick can pan it from the far deck.
+            Assert.IsTrue(dolly.InReach(new Vector3(5f, 0.9f, 75f)), "Polly dollies from the near side");
+            Assert.IsTrue(pan.InReach(new Vector3(3f, 0.9f, 95f)), "Rick pans from the far deck");
+            // The clip window never covers more than two tiles: no setting makes the whole bridge.
+            for (float st = clip.minStart; st <= clip.maxStart; st += 0.25f)
+            {
+                int n = 0;
+                for (int i = 0; i < 6; i++) if (TileCenter(i) >= st && TileCenter(i) <= st + clip.depth) n++;
+                Assert.LessOrEqual(n, 2, $"clip start {st}");
+            }
+
+            // ---- Rick crosses: Polly works the slider (clip) and the dolly (frame), step by step. ----
+            Put(Polly, 5f, 0f, 75f);
+            Put(Rick, 0f, 0f, 75.6f);
+            yield return new WaitForSeconds(0.2f);
+            for (int k = 0; k <= 5; k++)
+            {
+                float x = Mathf.Lerp(clip.sliderMin, clip.sliderMax, Mathf.InverseLerp(clip.minStart, clip.maxStart, ClipStartFor(k)));
+                clip.slider.TryMoveTo(new Vector3(x, clip.slider.Position.y, clip.slider.Position.z));
+                float best = float.NaN;
+                for (float z = 74f; z <= 90f; z += 0.5f)
+                {
+                    dolly.Restore(new Vector3(camX, camY, z));
+                    if (k == 0 ? Frames(rc, 0) : Frames(rc, k - 1, k)) { best = z; break; }
+                }
+                Assert.IsFalse(float.IsNaN(best), $"some dolly position frames tiles {k - 1} and {k}");
+                dolly.Restore(new Vector3(camX, camY, best));
+                yield return SettleTiles(k);
+                Assert.IsTrue(Tile(k).Rendered, $"tile {k} exists for Rick");
+                if (k > 0) Assert.IsTrue(Tile(k - 1).Rendered, $"tile {k - 1} under Rick still exists");
+                float target = TileCenter(k);
+                yield return Go(Rick, Vector3.forward, 2f, until: () => Rick.transform.position.z >= target);
+                Assert.AreEqual(0f, Feet(Rick), 0.2f, $"Rick stands on tile {k}");
+            }
+            yield return Go(Rick, Vector3.forward, 2f, jumpAt: 0.05f, until: () => Rick.transform.position.z > 90f);
+            yield return Land(Rick);
+            Assert.AreEqual(0f, Feet(Rick), 0.2f);
+            Assert.Greater(Rick.transform.position.z, 89f, "Rick reaches the packshot deck");
+
+            // ---- Polly crosses: Polly parks the camera mid-rail; Rick works the dial and the pan. ----
+            pan.Restore(0f);
+            float park = float.NaN;
+            for (float z = 76f; z <= 90f && float.IsNaN(park); z += 0.5f)
+            {
+                dolly.Restore(new Vector3(camX, camY, z));
+                bool all = true;
+                for (int k = 1; k <= 5 && all; k++)
+                {
+                    bool any = false;
+                    for (float yaw = -90f; yaw <= 90f && !any; yaw += 5f) { pan.Restore(yaw); any = Frames(rc, k - 1, k); }
+                    all &= any;
+                }
+                if (all) park = z;
+            }
+            Assert.IsFalse(float.IsNaN(park), "a parking spot exists from which panning frames every step");
+            dolly.Restore(new Vector3(camX, camY, park));
+            // Rick takes over the clip: the last control moved wins, so turn the dial a little first.
+            clip.dial.Set(5f);
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            Put(Polly, 0f, 0f, 75.6f);
+            yield return new WaitForSeconds(0.2f);
+            for (int k = 0; k <= 5; k++)
+            {
+                clip.dial.Set(Mathf.Lerp(clip.dialMin, clip.dialMax, Mathf.InverseLerp(clip.minStart, clip.maxStart, ClipStartFor(k))));
+                float yawOk = float.NaN;
+                for (float yaw = -90f; yaw <= 90f && float.IsNaN(yawOk); yaw += 5f)
+                {
+                    pan.Restore(yaw);
+                    if (k == 0 ? Frames(rc, 0) : Frames(rc, k - 1, k)) yawOk = yaw;
+                }
+                Assert.IsFalse(float.IsNaN(yawOk), $"a pan frames tiles {k - 1} and {k}");
+                yield return SettleTiles(k);
+                Assert.IsTrue(Tile(k).Rendered, $"tile {k} exists for Polly");
+                if (k > 0) Assert.IsTrue(Tile(k - 1).Rendered, $"tile {k - 1} under Polly still exists");
+                float target = TileCenter(k);
+                yield return Go(Polly, Vector3.forward, 2f, until: () => Polly.transform.position.z >= target);
+                Assert.AreEqual(0f, Feet(Polly), 0.2f, $"Polly stands on tile {k}");
+            }
+            yield return Go(Polly, Vector3.forward, 2f, jumpAt: 0.05f, until: () => Polly.transform.position.z > 90f);
+            yield return Land(Polly);
+            Assert.AreEqual(0f, Feet(Polly), 0.2f);
+            Assert.Greater(Polly.transform.position.z, 89f, "Polly reaches the packshot deck");
         }
     }
 }

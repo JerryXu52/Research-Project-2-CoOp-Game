@@ -15,6 +15,24 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-01: Iteration 1: a review room per department (v0.22.0)
+**Asked:** raise puzzle difficulty, self-test thoroughly, and iterate everything (visuals, UI, levels) towards commercial co-op puzzle quality.
+
+**Did:**
+- Wrote a benchmark checklist (`docs/QUALITY.md`) and scored the game honestly; audio and meta flow are the weakest.
+- Iteration 1 targeted puzzle difficulty: one review room per department, each designed on paper first, then measured (numerical sweeps of lamps and cameras), then built and tested.
+
+**Problems found by self-testing (all fixed before release):**
+- **Golden Hour:**
+  - The sun became unreachable after the second half was lit, so the rail now reaches the terrace.
+  - The longer rail let one setting light the whole bridge, so the sun's range dropped to 12 m.
+- **Cycle:** the perch always targeted the stride, so the perch now sits beside the hoist.
+- **Turntable:**
+  - Panning from the far end couldn't frame the first tiles, so the camera is remote.
+  - The clip window could cover three tiles, so it's 3.5 m.
+
+**Next:** audio, then title screen, pause and chapter select, then game feel, then environment.
+
 ## 2026-12-01: Reach to the surface, and who's driving (v0.21.0)
 **Asked:**
 - Rick couldn't control the platform in the first level ("not close enough" while standing right next to it).

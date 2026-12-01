@@ -156,11 +156,16 @@ namespace Pipeline.Tests
             Find<Grabbable>("HeadBlock").TryMoveTo(new Vector3(0, -1, 7));
             Find<Scalable>("BodyBox").TrySet(2f);
             Find<Extrudable>("TailColumn").TrySet(10f);
+            Find<Grabbable>("JawBlock").TryMoveTo(new Vector3(0, 2, 56.5f));
+            Find<Scalable>("Haunch").TrySet(2f);
+            Find<Visibility>("TailTipHidden").AddPower(true);
+            yield return null;
+            Find<Extrudable>("TailTip").TrySet(3f);
             yield return new WaitForFixedUpdate();
             foreach (var s in Object.FindObjectsByType<Slot>(FindObjectsSortMode.None)) s.Check();
             Assert.IsTrue(Level.DeliverableDone);
-            Put(Polly, 1f, 3f, 50.5f);
-            Put(Rick, 2f, 3f, 50.5f);
+            Put(Polly, 1f, 7f, 76f);
+            Put(Rick, 2f, 7f, 76f);
             yield return new WaitForSeconds(0.5f);
             Assert.IsTrue(Level.Published);
         }
@@ -181,6 +186,99 @@ namespace Pipeline.Tests
             Level.AddElapsed(Level.deadline + 1f);
             yield return null;
             Assert.IsTrue(Level.Failed, "running out of time fails the department");
+        }
+
+        // ---------------- Room 4, "Turnaround" (review) ----------------
+
+        [UnityTest]
+        public IEnumerator Turnaround_ChainedSolution_AndEveryShortcutFails()
+        {
+            yield return Load(Scene);
+            var jaw = Find<Grabbable>("JawBlock");
+            var haunch = Find<Scalable>("Haunch");
+            var tip = Find<Visibility>("TailTipHidden").solid.GetComponent<Extrudable>();
+            Assert.IsFalse(tip.gameObject.activeInHierarchy, "the tail tip starts hidden");
+
+            // 1. Polly slides the jaw into its ghost from the exit deck.
+            Put(Rick, 1.5f, 3f, 52.5f);
+            Put(Polly, -3f, 3f, 53.4f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Act(Polly);
+            Assert.AreEqual(jaw, Belt(Polly).Active);
+            Polly.ScriptMove = Vector2.right; // drive until it's over the ghost, then confirm
+            for (int i = 0; i < 400 && jaw.Position.x < -0.12f; i++) yield return new WaitForFixedUpdate();
+            Polly.ScriptMove = Vector2.zero;
+            yield return Act(Polly);
+            Assert.IsTrue(SlotNamed("Jaw").Done, $"jaw at {jaw.Position}");
+
+            // Shortcut: Polly can't jump from the jaw to the rack (4 m).
+            yield return Leap(Polly, new Vector3(0, 3, 57.2f), Vector3.forward, 0.7f);
+            Assert.Less(Feet(Polly), 2.5f, "Polly can't make the 4 m jump to the rack");
+            // Rick can.
+            yield return Leap(Rick, new Vector3(0, 3, 57.2f), Vector3.forward, 0.7f);
+            Assert.AreEqual(3f, Feet(Rick), 0.2f, "Rick jumps from the jaw to the rack");
+            Assert.Greater(Rick.transform.position.z, 61.5f);
+
+            // 2. Rick shows the plank; Polly walks jaw -> plank -> rack.
+            Put(Rick, 4.2f, 3f, 62.5f, 90f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Act(Rick);
+            Assert.IsTrue(Find<Visibility>("Plank").On, "Rick showed the plank");
+            Put(Polly, 0f, 3f, 53.4f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Go(Polly, Vector3.forward, 4f, jumpEvery: 0.7f, until: () => Polly.transform.position.z > 62.3f);
+            Assert.AreEqual(3f, Feet(Polly), 0.2f, "Polly stays up on the jaw and plank");
+            Assert.Greater(Polly.transform.position.z, 62f, "Polly walks the plank to the rack");
+
+            // Shortcut: nobody climbs the 4 m review wall from the rack.
+            yield return Leap(Rick, new Vector3(2.5f, 3, 64.8f), Vector3.forward, 0.6f);
+            Assert.Less(Feet(Rick), 5f, "Rick can't jump 4 m up");
+
+            // 3. Polly resizes the haunch; Rick climbs rack -> haunch -> review deck. Polly can't.
+            Put(Polly, -3f, 3f, 62.1f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Operate(Polly, Vector2.up, 1.2f);
+            Assert.IsTrue(SlotNamed("Haunch").Done, $"haunch scale {haunch.Factor}");
+            yield return Leap(Polly, new Vector3(-3, 3, 62.1f), Vector3.forward, 0.5f);
+            Assert.Less(Feet(Polly), 4.5f, "Polly can't jump 2 m onto the haunch");
+            yield return Leap(Rick, new Vector3(-3, 3, 62.1f), Vector3.forward, 0.5f);
+            Assert.AreEqual(5f, Feet(Rick), 0.2f, "Rick jumps onto the haunch");
+            yield return Leap(Rick, new Vector3(-3, 5, 64.5f), Vector3.forward, 0.5f);
+            Assert.AreEqual(7f, Feet(Rick), 0.2f, "Rick reaches the review deck");
+
+            // 4. Rick shows the tail tip from the top.
+            Put(Rick, 3f, 7f, 68.6f, 180f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Act(Rick);
+            Assert.IsTrue(tip.gameObject.activeInHierarchy, "Rick showed the tail tip");
+
+            // 5. Polly: tip at 1 m -> climb tip -> haunch -> extrude tip to its ghost -> tip -> deck.
+            Put(Polly, -0.5f, 3f, 62.1f);
+            yield return new WaitForSeconds(0.2f);
+            Assert.AreEqual(1f, tip.Height, 0.05f);
+            yield return Leap(Polly, new Vector3(-0.5f, 3, 62.1f), Vector3.forward, 0.45f);
+            Assert.AreEqual(4f, Feet(Polly), 0.2f, "Polly climbs onto the 1 m tail tip");
+            yield return Leap(Polly, new Vector3(-0.3f, 4, 64f), Vector3.left, 0.45f);
+            Assert.AreEqual(5f, Feet(Polly), 0.2f, "and onto the haunch");
+            yield return new WaitForSeconds(0.2f);
+            yield return Operate(Polly, Vector2.up, 2f / 1.6f + 0.05f);
+            Assert.IsTrue(SlotNamed("Tail tip").Done, $"tip height {tip.Height}");
+            yield return Leap(Polly, new Vector3(-2.7f, 5, 64f), Vector3.right, 0.45f);
+            Assert.AreEqual(6f, Feet(Polly), 0.2f, "Polly steps up onto the finished tip");
+            yield return Leap(Polly, new Vector3(-0.5f, 6, 64.4f), Vector3.forward, 0.45f);
+            Assert.AreEqual(7f, Feet(Polly), 0.2f, "and up to the review deck");
+        }
+
+        [UnityTest]
+        public IEnumerator Turnaround_PollyNeedsTheTailTip_ToReachTheTop()
+        {
+            yield return Load(Scene);
+            Find<Scalable>("Haunch").TrySet(2f);
+            yield return new WaitForFixedUpdate();
+            Put(Rick, 2f, 3f, 62.2f);
+            // From the haunch (5 m) the review deck (7 m) is 2 m up: too high for Polly without the tip.
+            yield return Leap(Polly, new Vector3(-3, 5, 64.4f), Vector3.forward, 0.5f);
+            Assert.Less(Feet(Polly), 6.5f, "Polly can't climb from the haunch to the deck");
         }
     }
 }

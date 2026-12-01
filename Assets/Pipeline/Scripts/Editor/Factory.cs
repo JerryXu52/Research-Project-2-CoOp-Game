@@ -117,9 +117,30 @@ namespace Pipeline.Building
             k.Block("Exit", new Vector3(0, -0.5f, 49), new Vector3(14, 7, 10), k.Clay);
             var ledge = k.Hidden("ExitLedge", new Vector3(0, 1f, 43.25f), new Vector3(4, 2, 1.5f));
             k.Button("ShowLedge", new Vector3(3.5f, 3, 45.5f), "Show ledge", toggle: true, ledge);
-            k.Publish(new Vector3(1.5f, 3, 50.5f));
-            k.Cat(new Vector3(-4.5f, 3, 53f), 0.8f);
-            k.Can(new Vector3(5f, 3, 52f));
+
+            // ---- Room 4, "Turnaround" (review): everything Modeling taught, chained, with hand-offs. ----
+            // Polly can't reach any deck without parts she places, and Rick, who has no tools, opens
+            // each next step from ahead. Order: Jaw (Polly) -> plank (Rick) -> Haunch (Polly) ->
+            // tail tip shown (Rick, from the top) -> tail tip extruded from the Haunch (Polly).
+            k.Room("Turnaround", 3, 52, 84, new Vector3(-1, 3, 52.5f), new Vector3(1, 3, 52.5f), yaw: 20f, pitch: 44f, maxDistance: 28f, floorY: 3f);
+            var jaw = k.Grab("JawBlock", new Vector3(-4, 2, 56.5f), Vector3.one * 2f, new Vector3(-5, 2, 56.5f), new Vector3(5, 2, 56.5f), x: true, y: false, z: false);
+            var jawGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(0, 2, 56.5f), Vector3.one * 2.02f);
+            k.Slot("Jaw", new[] { jawGhost }, true, At(jaw, new Vector3(0, 2, 56.5f)));
+            k.Block("Rack", new Vector3(0, -0.5f, 63.75f), new Vector3(14, 7, 4.5f), k.Clay);          // top 3, z 61.5..66
+            var plank = k.Hidden("Plank", new Vector3(0, 2.75f, 59.5f), new Vector3(2, 0.5f, 4));      // jaw -> rack
+            k.Button("ShowPlank", new Vector3(5, 3, 62.5f), "Show plank", toggle: true, plank);
+            var haunch = k.ScaleBox("Haunch", new Vector3(-3, 3, 64), 1f, 1f, 0.5f, 3f);
+            var haunchGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(-3, 4, 64), Vector3.one * 2.02f);
+            k.Slot("Haunch", new[] { haunchGhost }, true, Value(haunch, Slot.Kind.Scale, 2f, 0.13f));
+            k.Block("Review", new Vector3(0, 0, 74), new Vector3(14, 14, 16), k.Clay);                // top 7, z 66..82
+            var tip = k.Column("TailTip", new Vector3(-0.5f, 3, 64), new Vector2(2, 2), 1f, 0.5f, 4.5f);
+            var tipGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(-0.5f, 4.5f, 64), new Vector3(2.02f, 3f, 2.02f));
+            k.Slot("Tail tip", new[] { tipGhost }, true, Value(tip, Slot.Kind.Height, 3f, 0.13f));
+            var showTip = k.HideUntilShown("TailTipHidden", tip.gameObject);
+            k.Button("ShowTailTip", new Vector3(3, 7, 67.5f), "Show tail tip", toggle: true, showTip);
+            k.Publish(new Vector3(1.5f, 7, 76));
+            k.Cat(new Vector3(-4.5f, 7, 79f), 0.8f);
+            k.Can(new Vector3(5f, 7, 78f));
 
             k.Guide("Head", "Head", "Close the 6 m gap: the head block belongs in its ghost.",
                 "Polly holds Move, Resize and Extrude here; Rick has no tools. Polly: walk to the bright block, E to select, WASD to drive it, E to confirm (Space cancels).",
@@ -131,8 +152,12 @@ namespace Pipeline.Building
             k.Guide("Tail", "Tail", "Reach the exit platform. The tail must end 2 m above the floor.",
                 "Polly: extrude the tail column out of the void (E, then W) to make a stepping stone about 1 m high.",
                 "Rick can jump from the column up to the exit. Then Rick: press the button there to show a ledge for Polly.",
-                "From the exit, Polly: extrude the tail up to its ghost to finish the blockout. Then both stand on the green pad.");
-            k.Finish(0, "Modeling", "Cat blockout", "23:47", "01:30", 420f,
+                "From the exit, Polly: extrude the tail up to its ghost to finish the blockout. Then on to the last room.");
+            k.Guide("Turnaround", "Turnaround (review)", "Climb to the review deck. Every part must match its ghost.",
+                "Polly: slide the jaw into its ghost. Rick can jump from it to the rack; Polly can't, yet.",
+                "Rick: on the rack, show the plank for Polly. Polly: resize the haunch for Rick to climb up to the review deck.",
+                "Rick: from the top, show the tail tip. Polly: extrude it to 1 m to climb onto the haunch, then extrude it to its ghost from there, step up and up again.");
+            k.Finish(0, "Modeling", "Cat blockout", "23:47", "01:30", 600f,
                      polly: Op.Grab | Op.Scale | Op.Extrude, rick: Op.None);
         }
 
@@ -184,8 +209,31 @@ namespace Pipeline.Building
             var i1 = k.Hidden("Island1", new Vector3(-5, 1.5f, 48), new Vector3(1.6f, 3f, 2f));
             var i2 = k.Hidden("Island2", new Vector3(-5, 1.5f, 53), new Vector3(1.6f, 3f, 2f));
             k.Plate(new Vector3(-3, 3, 61), i1, i2);
-            k.Publish(new Vector3(2, 3, 66));
-            k.Cat(new Vector3(-4.5f, 3, 68f), 1f, 160f);
+
+            // ---- Room 4, "Pounce" (review): a whip, a two-bone foreleg and a weight pin, in order. ----
+            // The tibia has no weights until Polly stands on the pin on the far side, so Polly must be
+            // swung over first; then Rick poses the femur, walks it and poses the tibia from its tip.
+            k.Room("Pounce", 3, 70, 100, new Vector3(-1, 3, 70.5f), new Vector3(1, 3, 70.5f), yaw: 24f, pitch: 48f, maxDistance: 30f, floorY: 3f);
+            var femur = k.Bone("Femur", new Vector3(-4, 3, 72), Quaternion.identity, 7f, 2.5f, Vector3.right, -90f, 0f, label: "Pose femur");
+            femur.startAngle = -80f;
+            var tibia = k.Bone("Tibia", new Vector3(-4, 3, 79), Quaternion.identity, 7f, 2.5f, Vector3.right, -10f, 90f,
+                               follow: femur.GetComponent<Motion>(), label: "Pose tibia");
+            tibia.startAngle = 80f;
+            var femurGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(-4, 2.75f, 75.5f), new Vector3(2.55f, 0.55f, 7.05f));
+            var tibiaGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(-4, 2.75f, 82.5f), new Vector3(2.55f, 0.55f, 7.05f));
+            k.Slot("Foreleg", new[] { femurGhost, tibiaGhost }, true, Value(femur, Slot.Kind.Angle, 0f, 4f), Value(tibia, Slot.Kind.Angle, 0f, 4f));
+            k.Block("Den", new Vector3(0, -2, 93), new Vector3(14, 10, 14), k.Clay);              // top 3, z 86..100
+            var tibiaLock = k.Lock(tibia, new Vector3(-6.6f, 4.4f, 86.6f));
+            k.Plate(new Vector3(-4, 3, 87.6f), tibiaLock);
+            k.Block("WhipPost", new Vector3(4.5f, -2.3f, 79), new Vector3(1, 9.5f, 1), k.ClayDark);
+            var whip = k.Bone("WhipBone", new Vector3(4.5f, 3, 79), Quaternion.identity, 6.5f, 2.5f, Vector3.up, 0f, 180f, label: "Pose whip");
+            whip.startAngle = 180f;
+            whip.reach = 0f; // only through its control
+            var whipCtl = k.Control("WhipControl", new Vector3(6, 3, 70.6f), 0f, 180f, 180f, "Whip control", whip);
+            var whipGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(4.5f, 2.75f, 82.25f), new Vector3(2.55f, 0.55f, 6.55f));
+            k.Slot("Whip", new[] { whipGhost }, false, Value(whipCtl, Slot.Kind.Angle, 0f, 4f)); // no lock: it can fetch Polly again
+            k.Publish(new Vector3(2, 3, 95));
+            k.Cat(new Vector3(-4.5f, 3, 97f), 1f, 160f);
 
             k.Guide("Spine", "Spine", "Bridge the 8 m void with the spine.",
                 "Rick owns Rigging. Rick: walk up next to the upright bone, press Enter, then the up/down arrows to pose it. Polly has no tools here.",
@@ -198,8 +246,12 @@ namespace Pipeline.Building
             k.Guide("Tail", "Tail", "Cross 14 m to the landing.",
                 "Polly: step onto the tail (it points at you). Rick: turn the blue tail-control ring with left/right to swing her across.",
                 "On the landing, Polly: stand on the weight pin. Two islands appear that only Rick can jump.",
-                "Leave the tail control at 0° (its ghost) to finish the rig, then publish together.");
-            k.Finish(1, "Rigging", "Cat rig", "01:30", "03:15", 480f, polly: Op.None, rick: Op.Rotate);
+                "Leave the tail control at 0° (its ghost) to finish the rig, then on to the last room.");
+            k.Guide("Pounce", "Pounce (review)", "Get both of you to the den, with the whole foreleg posed.",
+                "The tibia has no weights (red lamp) until Polly stands on the pin in the den. How does Polly get there first?",
+                "Polly: step onto the whip. Rick: turn the whip control to swing her over, then Polly stands on the pin.",
+                "Rick: pose the femur flat, walk out to its tip, and pose the tibia flat to complete the bridge.");
+            k.Finish(1, "Rigging", "Cat rig", "01:30", "03:15", 660f, polly: Op.None, rick: Op.Rotate);
         }
 
         // =====================================================================================
@@ -245,9 +297,28 @@ namespace Pipeline.Building
             k.Check("PawB", pawB, new Vector3(2.5f, 4.75f, 60.5f), new Vector3(2.5f, 4.75f, 51.5f), plate);
             k.Block("FinalDeck", new Vector3(0, 0, 68), new Vector3(14, 10, 12), k.Clay); // top 5, z 62..74
             k.TimelineButtons(new Vector3(3.6f, 5, 63.4f), new Vector3(1.2f, 0, 0));
-            k.Publish(new Vector3(0, 5, 69));
-            k.Cat(new Vector3(-4.5f, 5, 71f), 1f, 170f);
-            k.Can(new Vector3(4.5f, 5, 71.5f));
+
+            // ---- Room 4, "Cycle" (review): a hoist and a stride in opposite phase, staged from a perch. ----
+            // Nobody can key what they stand on and Polly can only pose what she can reach, so the order
+            // matters: key the hoist low; ride it up while Polly raises it and key it high from the perch;
+            // key the stride high; bring Polly up by playback; she slides the stride to the ridge with Rick
+            // aboard; Rick keys it there at frame 1; playback carries Polly over on the stride.
+            k.Room("Cycle", 3, 72, 106, new Vector3(-1, 5, 72.5f), new Vector3(1, 5, 72.5f), yaw: 26f, pitch: 44f, maxDistance: 30f, floorY: 5f);
+            var hoistSize = new Vector3(2.5f, 0.5f, 2.5f);
+            var hoist = k.Keyed("Hoist", new Vector3(4, 4.75f, 76.5f), hoistSize, new Vector3(4, 4.75f, 76.5f), new Vector3(4, 9.75f, 76.5f), false, true, false);
+            k.Check("Hoist", hoist, new Vector3(4, 4.75f, 76.5f), new Vector3(4, 9.75f, 76.5f), hoistSize);
+            // The perch sits beside the hoist: its south end is next to the hoist, its north end next to the
+            // stride's frame-48 pose, so Rick can key either from it. Its timeline buttons line the west edge.
+            k.Block("Perch", new Vector3(0.8f, 9.25f, 77.25f), new Vector3(3, 1.5f, 2.5f), k.Clay);    // top 10, x -0.7..2.3, z 76..78.5
+            k.TimelineButtons(new Vector3(-0.35f, 10, 76.4f), new Vector3(0, 0, 0.95f));
+            var stride = k.Keyed("Stride", new Vector3(4, 9.75f, 80.5f), plate, new Vector3(4, 9.75f, 80.5f), new Vector3(4, 9.75f, 87.5f), false, false, true);
+            k.Check("Stride", stride, new Vector3(4, 9.75f, 87.5f), new Vector3(4, 9.75f, 80.5f), plate);
+            k.Block("Ridge", new Vector3(0, 5, 97), new Vector3(14, 10, 16), k.Clay);                   // top 10, z 89..105
+            k.TimelineButtons(new Vector3(-3.6f, 10, 90.4f), new Vector3(1.2f, 0, 0));
+            k.TimelineButtons(new Vector3(-4.2f, 5, 72.8f), new Vector3(1.2f, 0, 0));
+            k.Publish(new Vector3(0, 10, 98));
+            k.Cat(new Vector3(-4.5f, 10, 101f), 1f, 170f);
+            k.Can(new Vector3(4.5f, 10, 101.5f));
 
             k.Guide("TwoKeys", "Two Keys", "Key the carrier across the 10 m void and ride it.",
                 "Polly poses objects (Move); Rick inserts keyframes (Enter at an object). The three buttons are the timeline: go to start, play/pause, go to end. The frame is shown bottom right.",
@@ -261,7 +332,11 @@ namespace Pipeline.Building
                 "Paw A: frame 1 at this deck, frame 48 in the middle. Paw B: frame 48 in the middle, frame 1 at the far deck.",
                 "Playback rests for a second at each end: hop sideways from A to B at frame 48.",
                 "Here you can select the paws from up to 8 m away.");
-            k.Finish(2, "Animation", "Walk cycle", "03:15", "05:00", 540f, polly: Op.Grab, rick: Op.Keyframe);
+            k.Guide("Cycle", "Cycle (review)", "Get both of you up to the ridge, with the hoist and the stride keyed to their ghosts.",
+                "You can't key what you stand on, and Polly can only pose what she can reach. The perch up top has its own timeline buttons.",
+                "Hoist: low at frame 1, high at 48. Ride it up while Polly raises it, then key it from the perch. Key the stride at 48 next to the perch too.",
+                "Bring Polly up by playback. At frame 1 she slides the stride to the ridge with Rick aboard; Rick keys it there. Play: the stride carries Polly over.");
+            k.Finish(2, "Animation", "Walk cycle", "03:15", "05:00", 780f, polly: Op.Grab, rick: Op.Keyframe);
         }
 
         // =====================================================================================
@@ -309,8 +384,32 @@ namespace Pipeline.Building
             k.LitTile("StairTile", new Vector3(-4.5f, 1.8f, 57.5f), new Vector3(2.5f, 0.4f, 2f)); // top 2
             var eyes = new[] { cat.Find("EyeL").GetComponent<Renderer>(), cat.Find("EyeR").GetComponent<Renderer>() };
             k.LightProbe("Three-point", subject, eyes, key, fill, rim);
-            k.Publish(new Vector3(0, 0, 67));
             k.Can(new Vector3(1.8f, 0, 52.6f));
+
+            // ---- Room 4, "Golden Hour" (review): one sun on a rail along the bridge, sent ahead and turned back. ----
+            // The sun (range 12 m) lights the first half from the rail's start or, aimed back, from past
+            // the island; the second half from beside the island or, aimed back, from the terrace; the hero
+            // shot only from the terrace. No setting lights both halves (tested), only Polly slides it and
+            // only Rick aims it, so whoever crosses first must have the light sent ahead and turn it back.
+            k.Room("GoldenHour", 3, 70, 106, new Vector3(-1, 0, 70.5f), new Vector3(1, 0, 70.5f), yaw: 24f, pitch: 48f, maxDistance: 30f);
+            for (int i = 0; i < 3; i++)
+                k.LitTile($"SunTileA{i}", new Vector3(0, -0.2f, 73 + i * 2f), new Vector3(3f, 0.4f, 2f));      // z 72..78
+            k.Block("Island", new Vector3(0, -1, 79.5f), new Vector3(4, 2, 3), k.Clay);                         // top 0, z 78..81
+            for (int i = 0; i < 2; i++)
+                k.LitTile($"SunTileB{i}", new Vector3(0, -0.2f, 82 + i * 2f), new Vector3(3f, 0.4f, 2f));      // z 81..85
+            k.Floor("Terrace", 85, 106);
+            var sun = k.Lamp("Sun", new Vector3(3.8f, 1.6f, 70), new Vector3(3.8f, 0f, 80f), 12f, 34f,
+                             rail: true, railMin: 70f, railMax: 90f, aim: true, startYaw: 60f, railAlongZ: true);
+            var heroCat = k.Cat(new Vector3(-5, 0, 92.5f), 1f, 120f);
+            Vector3 hero = new Vector3(-5, 1.3f, 92.6f);
+            var heroEyes = new[] { heroCat.Find("EyeL").GetComponent<Renderer>(), heroCat.Find("EyeR").GetComponent<Renderer>() };
+            k.LightProbe("Golden hour", hero, heroEyes, sun);
+            k.Block("StageWallL", new Vector3(-4.125f, 3, 95.5f), new Vector3(5.75f, 6, 1), k.Clay);
+            k.Block("StageWallR", new Vector3(4.125f, 3, 95.5f), new Vector3(5.75f, 6, 1), k.Clay);
+            var stageDoor = k.Hidden("StageDoor", new Vector3(0, 3, 95.5f), new Vector3(2.5f, 6, 1), startVisible: true);
+            k.Sensor(new Vector3(1f, 1.0f, 90f), stageDoor);
+            k.Button("HoldDoor", new Vector3(2.5f, 0, 97f), "Hold door", toggle: true, stageDoor);
+            k.Publish(new Vector3(0, 0, 101));
 
             k.Guide("KeyLight", "Key Light", "Make the light-only bridge real.",
                 "Only lit geometry exists. Polly slides lamps on rails (Move); Rick aims them (Rotate, left/right).",
@@ -324,7 +423,11 @@ namespace Pipeline.Building
                 "Rick: aim the fill at the white stair tile to climb up to the rim lamp, then aim the rim at the cat.",
                 "Then turn the fill to the cat too (the stair vanishes; jump down). Polly slides the low key lamp; Rick aims it.",
                 "Polly: stay out of the key beam, or your shadow spoils the shot. The cat's eyes glow when it's approved.");
-            k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 540f, polly: Op.Grab, rick: Op.Rotate, dark: true);
+            k.Guide("GoldenHour", "Golden Hour (review)", "Cross on light, light the hero cat, and get both of you through the stage door.",
+                "One sun on a rail does everything, and no setting lights both halves of the bridge. Cross together and nobody can reach the sun to move it on.",
+                "Rick crosses first. Polly sends the sun ahead along the rail; Rick turns it back to light her way. Do it once per half.",
+                "From the terrace, aim the sun at the cat. The door opens while its sensor is in shadow: Polly stands just in front of the sensor, Rick goes through and presses 'Hold door'.");
+            k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 780f, polly: Op.Grab, rick: Op.Rotate, dark: true);
         }
 
         // =====================================================================================
@@ -378,7 +481,31 @@ namespace Pipeline.Building
             shot.icon = icon.GetComponent<Renderer>();
             shot.highlight = new[] { shot.icon };
             shot.reach = 1.8f;
-            k.Publish(new Vector3(3, 0, 70));
+            k.Floor("FinalStage", 74, 76.5f, top: 0f);
+
+            // ---- Room 4, "Turntable" (review): every tile needs the clip range AND the camera frame. ----
+            // So every step takes two operations from the partner, in order: Polly holds the clip slider
+            // (near side) and the dolly, Rick the clip dial (far side) and the pan. The camera is worked
+            // remotely, like a viewport camera, from anywhere in the room; the clip controls are not, so
+            // Rick must cross first (Polly carries him with slider + dolly) and then carry her back.
+            k.Room("Turntable", 3, 74, 108, new Vector3(-1, 0, 75.5f), new Vector3(1, 0, 75.5f), yaw: -24f, pitch: 50f, maxDistance: 30f);
+            var clip2Go = new GameObject("TurntableClip");
+            var clip2 = clip2Go.AddComponent<ClipWindow>();
+            clip2.depth = 3.5f; clip2.minStart = 76.5f; clip2.maxStart = 85f;
+            var turnCam = k.RenderCamera("TurnCam", new Vector3(-4.5f, 4, 76), new Vector3(0, 0, 76), 26f, dolly: true, railMin: 74f, railMax: 92f,
+                                         pan: true, startPan: 0f, railAlongZ: true);
+            turnCam.GetComponent<Grabbable>().reach = 40f;   // remote: dolly from anywhere in the room
+            turnCam.GetComponent<Rotatable>().reach = 40f;   // remote: pan from anywhere in the room
+            for (int i = 0; i < 6; i++)
+                k.FramedTile($"TurnTile{i}", new Vector3(0, -0.2f, 77.5f + i * 2f), new Vector3(3f, 0.4f, 2f), clip: clip2, frame: turnCam);   // z 76.5..88.5
+            clip2.slider = k.Grab("ClipSlider2", new Vector3(-6, 0.4f, 75.2f), Vector3.one * 0.8f, new Vector3(-6, 0.4f, 75.2f), new Vector3(3, 0.4f, 75.2f), x: true, y: false, z: false, mat: k.PollyMat);
+            k.Block("SliderTrack2", new Vector3(-1.5f, 0.02f, 75.2f), new Vector3(10, 0.04f, 0.3f), k.ClayDark, null, false);
+            clip2.dial = k.Control("ClipDial2", new Vector3(4, 0, 90f), 0f, 180f, 0f, "Clip start");
+            clip2.startMarker = k.Prop(PrimitiveType.Cube, "ClipStartMarker2", new Vector3(0, 0.15f, 76.5f), new Vector3(4, 0.05f, 0.08f), k.AxisX).transform;
+            clip2.endMarker = k.Prop(PrimitiveType.Cube, "ClipEndMarker2", new Vector3(0, 0.15f, 80.5f), new Vector3(4, 0.05f, 0.08f), k.AxisX).transform;
+            k.Floor("PackshotDeck", 88.5f, 108);
+            k.Checkpoint("Turntable test", new Vector3(0, 0, 92f), new Vector3(14, 3, 2));
+            k.Publish(new Vector3(3, 0, 101));
 
             k.Guide("ClipRange", "Clip Range", "Cross where only a 5 m clip range exists.",
                 "Only geometry between the red clip lines is rendered. Polly's orange slider (Move) and Rick's dial (Rotate) both move it.",
@@ -391,8 +518,12 @@ namespace Pipeline.Building
             k.Guide("FinalFrame", "Final Frame", "Render the commercial's final frame.",
                 "Polly: move the bowl and the MEOW-MUNCH can next to the cat. Rick: pan the film camera until all three are inside the frame lines.",
                 "Polly shows up in renders: walk behind the camera before Rick presses Render.",
-                "The render takes 4 seconds, and Polly must not walk into the shot meanwhile. Then publish together.");
-            k.Finish(4, "Rendering", "Final frame", "07:00", "08:59", 600f, polly: Op.Grab, rick: Op.Rotate);
+                "The render takes 4 seconds, and Polly must not walk into the shot meanwhile. Then on to the last room.");
+            k.Guide("Turntable", "Turntable (review)", "Both of you cross where a tile only exists inside the clip range and the camera's frame.",
+                "Each tile needs both: between the red clip lines and inside the white frame lines. Every step takes two moves from your partner.",
+                "Rick crosses first: Polly works the clip slider and dollies the camera along beside him.",
+                "Then Polly: Rick works the clip dial and pans the camera. Park the camera mid-rail first, so panning can frame every tile.");
+            k.Finish(4, "Rendering", "Final frame", "07:00", "08:59", 780f, polly: Op.Grab, rick: Op.Rotate);
         }
 
         // =====================================================================================

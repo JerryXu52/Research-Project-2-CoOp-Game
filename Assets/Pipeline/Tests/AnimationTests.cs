@@ -150,6 +150,8 @@ namespace Pipeline.Tests
                 ("Paw", new Vector3(4.5f, 4.75f, 35.5f), new Vector3(4.5f, 4.75f, 32.5f)),
                 ("PawA", new Vector3(-2.5f, 4.75f, 45.5f), new Vector3(-2.5f, 4.75f, 51.5f)),
                 ("PawB", new Vector3(2.5f, 4.75f, 60.5f), new Vector3(2.5f, 4.75f, 51.5f)),
+                ("Hoist", new Vector3(4, 4.75f, 76.5f), new Vector3(4, 9.75f, 76.5f)),
+                ("Stride", new Vector3(4, 9.75f, 87.5f), new Vector3(4, 9.75f, 80.5f)),
             };
             foreach (var (name, f1, f48) in keys)
             {
@@ -159,10 +161,132 @@ namespace Pipeline.Tests
                 Find<KeyCheck>("KeyCheck_" + name).Check();
             }
             Assert.IsTrue(Level.DeliverableDone);
-            Put(Polly, -1f, 5f, 69f);
-            Put(Rick, 1f, 5f, 69f);
+            Put(Polly, -1f, 10f, 98f);
+            Put(Rick, 1f, 10f, 98f);
             yield return new WaitForSeconds(0.5f);
             Assert.IsTrue(Level.Published);
+        }
+
+        // ---------------- Room 4, "Cycle" (review) ----------------
+
+        [UnityTest]
+        public IEnumerator Cycle_FullSolution_StagedFromThePerch()
+        {
+            yield return Load(Scene);
+            var hoist = Find<Animated>("Hoist");
+            var hoistGrab = hoist.GetComponent<Grabbable>();
+            var stride = Find<Animated>("Stride");
+            var strideGrab = stride.GetComponent<Grabbable>();
+            TL.SetFrame(1);
+
+            // 1. Rick keys the hoist low at frame 1 from the deck.
+            Put(Polly, 1.5f, 5f, 73.3f);
+            Put(Rick, 4f, 5f, 73.6f, 0f);
+            yield return new WaitForSeconds(0.25f);
+            yield return Act(Rick);
+            Assert.IsTrue(hoist.TryGetKey(1, out _), "hoist keyed at frame 1");
+
+            // 2. Frame 48: Polly raises the hoist with Rick riding it.
+            TL.SetFrame(48);
+            yield return new WaitForFixedUpdate();
+            yield return Leap(Rick, new Vector3(4f, 5, 73.6f), Vector3.forward, 0.35f);
+            yield return Land(Rick);
+            Assert.AreEqual(5f, Feet(Rick), 0.2f, "Rick hops onto the low hoist");
+            Put(Polly, 4f, 5f, 73.3f, 0f);
+            yield return new WaitForSeconds(0.25f);
+            yield return Act(Polly);
+            Assert.AreEqual(hoistGrab, Belt(Polly).Active);
+            yield return DriveUntil(Polly, Vector3.up, () => hoistGrab.Position.y > 9.72f);
+            yield return Act(Polly);
+            Assert.AreEqual(9.75f, hoistGrab.Position.y, 0.1f);
+            Assert.AreEqual(10f, Feet(Rick), 0.25f, "Rick rode the hoist up");
+
+            // 3. Rick hops onto the perch and keys the hoist (south end) and the stride (north end) at 48.
+            yield return Leap(Rick, new Vector3(3.2f, 10, 76.6f), Vector3.left, 0.3f);
+            yield return Land(Rick);
+            Assert.AreEqual(10f, Feet(Rick), 0.2f, "Rick is on the perch");
+            Put(Rick, 2f, 10f, 76.6f, 90f);
+            yield return new WaitForSeconds(0.25f);
+            Assert.AreEqual(hoist, Belt(Rick).Target, "south end of the perch targets the hoist");
+            yield return Act(Rick);
+            Put(Rick, 2f, 10f, 78.3f, 30f);
+            yield return new WaitForSeconds(0.25f);
+            Assert.AreEqual(stride, Belt(Rick).Target, "north end targets the stride");
+            yield return Act(Rick);
+            Assert.IsTrue(stride.TryGetKey(48, out var s48) && Mathf.Abs(s48.z - 80.5f) < 0.1f, "stride keyed by the perch at 48");
+
+            // 4. Polly comes up by playback: frame 1 (hoist low), she boards, play, hop to the perch at 48.
+            TL.SetFrame(1);
+            yield return new WaitForFixedUpdate();
+            yield return Leap(Polly, new Vector3(4f, 5, 73.6f), Vector3.forward, 0.35f);
+            yield return Land(Polly);
+            Assert.AreEqual(5f, Feet(Polly), 0.2f, "Polly boards the low hoist");
+            TL.TogglePlay();
+            yield return WaitFrame(48, 4f);
+            yield return Leap(Polly, new Vector3(3.2f, 10, 76.8f), Vector3.left, 0.3f);
+            yield return Land(Polly);
+            TL.TogglePlay(); // pause
+            Assert.AreEqual(10f, Feet(Polly), 0.2f, "Polly is on the perch");
+
+            // 5. Frame 1. Rick boards the stride; Polly slides it to the ridge; Rick keys it there.
+            TL.SetFrame(1);
+            yield return new WaitForFixedUpdate();
+            Assert.AreEqual(80.5f, strideGrab.Position.z, 0.05f);
+            Put(Rick, 4f, 10f, 80.6f);
+            Put(Polly, 2f, 10f, 78.2f, 30f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Act(Polly);
+            Assert.AreEqual(strideGrab, Belt(Polly).Active, $"Polly targets {Belt(Polly).Target}");
+            yield return DriveUntil(Polly, Vector3.forward, () => strideGrab.Position.z > 87.45f);
+            yield return Act(Polly);
+            Assert.Greater(Rick.transform.position.z, 86f, "Rick rode the stride");
+            yield return Leap(Rick, Rick.transform.position - Vector3.up * Rick.HalfHeight, Vector3.forward, 0.4f);
+            yield return Land(Rick);
+            Assert.AreEqual(10f, Feet(Rick), 0.2f);
+            Assert.Greater(Rick.transform.position.z, 89f, "Rick hops onto the ridge");
+            Put(Rick, 4f, 10f, 89.6f, 180f);
+            yield return new WaitForSeconds(0.25f);
+            yield return Act(Rick);
+            Assert.IsTrue(Find<KeyCheck>("KeyCheck_Stride").Done, "stride keyed at the ridge at frame 1");
+            Assert.IsTrue(Find<KeyCheck>("KeyCheck_Hoist").Done);
+
+            // 6. Play: the stride comes to the perch at 48; Polly boards in the hold and rides it over.
+            TL.TogglePlay();
+            yield return WaitFrame(48, 4f);
+            yield return Leap(Polly, new Vector3(2f, 10, 78.2f), new Vector3(0.6f, 0, 0.8f).normalized, 0.3f);
+            yield return Land(Polly);
+            Assert.AreEqual(10f, Feet(Polly), 0.25f, "Polly boards the stride");
+            yield return WaitFrame(1, 6f);
+            yield return Go(Polly, Vector3.forward, 2f, until: () => Polly.transform.position.z > 90f);
+            Assert.AreEqual(10f, Feet(Polly), 0.2f);
+            Assert.Greater(Polly.transform.position.z, 89.5f, "Polly reaches the ridge");
+        }
+
+        [UnityTest]
+        public IEnumerator Cycle_Shortcuts_Fail()
+        {
+            yield return Load(Scene);
+            var hoistGrab = Find<Animated>("Hoist").GetComponent<Grabbable>();
+            var stride = Find<Animated>("Stride");
+            hoistGrab.TryMoveTo(new Vector3(4, 9.75f, 76.5f));
+            yield return new WaitForFixedUpdate();
+            Put(Polly, 0f, 5f, 73f);
+            // Nobody keys what they stand on.
+            Put(Rick, 4f, 10f, 80.6f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Act(Rick);
+            Assert.AreEqual(0, stride.KeyCount, "Rick can't key the stride he stands on");
+            // The ridge is out of reach from the hoist, the perch and the stride's perch-side pose.
+            yield return Leap(Rick, new Vector3(4, 10, 81.8f), Vector3.forward, 0.8f);
+            yield return Land(Rick);
+            Assert.Less(Feet(Rick), 8f, "Rick can't jump 7 m from the stride to the ridge");
+            yield return Leap(Rick, new Vector3(1.5f, 10, 78.3f), Vector3.forward, 0.8f);
+            yield return Land(Rick);
+            Assert.IsFalse(Rick.transform.position.z > 89f && Feet(Rick) > 9.5f, "nor from the perch");
+            // The deck is 5 m below the perch: nobody climbs it.
+            yield return Leap(Rick, new Vector3(0.8f, 5, 73.8f), Vector3.forward, 0.5f);
+            yield return Land(Rick);
+            Assert.Less(Feet(Rick), 9f, "Rick can't jump 5 m up to the perch");
         }
     }
 }

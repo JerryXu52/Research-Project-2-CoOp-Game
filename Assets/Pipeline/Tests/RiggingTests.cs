@@ -222,11 +222,14 @@ namespace Pipeline.Tests
             Find<Rotatable>("Thigh").Set(-30f);
             Find<Rotatable>("Shin").Set(30f);
             Find<Rotatable>("TailControl").Set(0f);
+            Find<Rotatable>("Femur").Set(0f);
+            Find<Rotatable>("Tibia").Set(0f);
+            Find<Rotatable>("WhipControl").Set(0f);
             yield return new WaitForFixedUpdate();
             foreach (var s in Object.FindObjectsByType<Slot>(FindObjectsSortMode.None)) s.Check();
             Assert.IsTrue(Level.DeliverableDone);
-            Put(Polly, 1f, 3f, 66f);
-            Put(Rick, 3f, 3f, 66f);
+            Put(Polly, 1f, 3f, 95f);
+            Put(Rick, 3f, 3f, 95f);
             yield return new WaitForSeconds(0.5f);
             Assert.IsTrue(Level.Published);
         }
@@ -300,6 +303,78 @@ namespace Pipeline.Tests
                 foreach (var r in h.collider.GetComponentsInChildren<Renderer>())
                     Assert.IsTrue(!r.enabled || shot.IsFaded(r), $"{h.collider.name} hides {a.artist}");
             }
+        }
+
+        // ---------------- Room 4, "Pounce" (review) ----------------
+
+        [UnityTest]
+        public IEnumerator Pounce_WhipThenPinThenForeleg()
+        {
+            yield return Load(Scene);
+            var femur = Find<Rotatable>("Femur");
+            var tibia = Find<Rotatable>("Tibia");
+            Assert.IsTrue(tibia.Constrained, "the tibia has no weights yet");
+
+            // 1. Polly rides the whip; Rick turns its control.
+            Put(Polly, 4.5f, 3f, 73.4f);
+            Put(Rick, 6f, 3f, 71.6f, 180f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Operate(Rick, Vector2.left, 180f / 70f + 0.15f);
+            Assert.IsTrue(SlotNamed("Whip").Done);
+            yield return new WaitForSeconds(0.3f);
+            Assert.Greater(Polly.transform.position.z, 84f, "the whip carried Polly over");
+            Assert.Greater(Feet(Polly), 2.7f);
+
+            // 2. Polly walks to the pin in the den.
+            yield return Go(Polly, Vector3.forward, 1.5f, until: () => Polly.transform.position.z > 86.6f);
+            Put(Polly, -4f, 3f, 87.6f);
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsFalse(tibia.Constrained, "Polly's weight frees the tibia");
+
+            // 3. Rick poses the femur flat from the landing, walks out and poses the tibia from the tip.
+            Put(Rick, -4f, 3f, 71f, 0f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Operate(Rick, Vector2.up, 80f / 70f + 0.1f);
+            Assert.AreEqual(0f, femur.Angle, 0.01f);
+            Put(Rick, -4f, 3f, 77.8f, 0f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Operate(Rick, Vector2.down, 80f / 70f - 0.05f); // the 15° snap lands it on 0
+            Assert.AreEqual(0f, tibia.Angle, 0.01f);
+            Assert.IsTrue(SlotNamed("Foreleg").Done);
+            yield return Go(Rick, Vector3.forward, 4f, until: () => Rick.transform.position.z > 87f);
+            Assert.Greater(Rick.transform.position.z, 86.5f, "Rick walks the foreleg into the den");
+            Assert.AreEqual(3f, Feet(Rick), 0.2f);
+        }
+
+        [UnityTest]
+        public IEnumerator Pounce_Shortcuts_Fail()
+        {
+            yield return Load(Scene);
+            var femur = Find<Rotatable>("Femur");
+            Put(Polly, 0f, 3f, 66f);
+            femur.Set(0f);
+            Find<Rotatable>("WhipControl").Set(0f);
+            yield return new WaitForFixedUpdate();
+
+            // The tibia can't be posed without Polly on the pin.
+            Put(Rick, -4f, 3f, 77.8f, 0f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Act(Rick);
+            Assert.IsNull(Belt(Rick).Active, "no weights, no posing");
+
+            // From the femur's tip: not to the den (7 m), not to the whip (6 m to the side).
+            yield return Leap(Rick, new Vector3(-4, 3, 78.6f), Vector3.forward, 0.8f);
+            Assert.Less(Feet(Rick), 2.5f, "Rick can't jump 7 m to the den");
+            yield return Leap(Rick, new Vector3(-3f, 3, 80f), Vector3.right, 0.8f);
+            Assert.Less(Feet(Rick), 2.5f, "Rick can't jump across to the whip");
+
+            // Rick can't ride the whip: he is the only one who can turn it.
+            Find<Rotatable>("WhipControl").Set(180f);
+            yield return new WaitForFixedUpdate();
+            Put(Rick, 4.5f, 3f, 74f);
+            yield return new WaitForSeconds(0.3f);
+            yield return Act(Rick);
+            Assert.IsNull(Belt(Rick).Active, "the whip control is out of reach from the whip");
         }
     }
 }
