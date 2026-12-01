@@ -27,6 +27,8 @@ namespace Pipeline
             {
                 Done = true;
                 Stage.Current?.Report($"{label} approved");
+                Sfx.Play(Sfx.Cue.Snap);
+                Fx.Snap(transform.position);
                 if (glow != null)
                     foreach (var g in glow)
                     {

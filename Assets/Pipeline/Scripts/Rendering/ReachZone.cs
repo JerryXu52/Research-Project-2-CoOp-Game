@@ -24,6 +24,8 @@ namespace Pipeline
             {
                 Done = true;
                 Stage.Current.Report($"{label} passed");
+                Sfx.Play(Sfx.Cue.Snap);
+                Fx.Snap(a.Feet + Vector3.up * 0.3f);
             }
         }
 

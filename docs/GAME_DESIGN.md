@@ -136,6 +136,21 @@ Placeholder art still follows the pipeline from blockout to finished:
 | Lighting | a dark stage; warm spot lamps; lit tiles solid, unlit tiles ghosts; the cat's eyes glow when the shot is approved |
 | Rendering | cream frustum lines from a plum film camera with a coral lens; cream render tiles; the MEOW-MUNCH palette on the bowl and can |
 
+## 7b. Sound
+All audio is synthesised in code (`Core/Sfx.cs`, `Core/Music.cs`), so there are no audio files to license.
+- **Sound effects** in the music's pentatonic key, for:
+  - jumping and landing;
+  - select, confirm and cancel;
+  - the "why it didn't work" bubble;
+  - switches, keyframes, timeline buttons and Render;
+  - a part snapping into place, a weight unlocking a bone;
+  - undo, falling, a new hint;
+  - the last-minute deadline tick;
+  - publishing and failing.
+- **Music:** a gentle loop per department (pad, plucked arpeggio, bass), with its own key, tempo and progression. Lighting is a hushed minor and Rendering is bright. It fades out on publish or fail.
+- **Particles** (`Core/Fx.cs`): a sparkle ring when a part matches its ghost, dust on landing, a puff on a fall, confetti on publish.
+- **M** mutes; **-** and **=** change the volume.
+
 ## 8. Story beats in the clock
 The status-bar clock runs over each department's budget:
 
@@ -165,4 +180,4 @@ Publishing Rendering delivers the commercial at 08:59.
 | Camera, UI | `Core/ShotCamera.cs`, `Core/Hud.cs`, `Core/Palette.cs`, `Core/UiSkin.cs` (rounded cards, pills, paw icon), `Core/InkOutline.cs` |
 | Level building | `Editor/Kit.cs`, `Editor/Factory.cs` (menu **Pipeline ▸ Build Departments**) |
 | Guidance | `Core/Guide.cs` (panel, prompts, feedback, controls card), `Core/RoomGuide.cs` (per-room text) |
-| Tests | `Assets/Pipeline/Tests` (52 play-mode tests) |
+| Tests | `Assets/Pipeline/Tests` (55 play-mode tests) |

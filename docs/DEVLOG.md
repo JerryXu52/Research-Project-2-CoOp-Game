@@ -15,6 +15,14 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-01: Iteration 2: sound and feedback (v0.23.0)
+**Did:**
+- Synthesised all sound effects and music in code, so the public repo has no licensing questions.
+- Hooked a sound to every gameplay event and added particle bursts.
+- Self-tested by measurement: levels, clipping and DC offset. I also exported WAVs and checked spectrograms for structure and noise.
+
+**Limits:** I can't listen. Whether it actually sounds good needs a person; the volume keys and M make it easy to judge and adjust.
+
 ## 2026-12-01: Iteration 1: a review room per department (v0.22.0)
 **Asked:** raise puzzle difficulty, self-test thoroughly, and iterate everything (visuals, UI, levels) towards commercial co-op puzzle quality.
 

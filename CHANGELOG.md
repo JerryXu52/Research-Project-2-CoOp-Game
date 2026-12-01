@@ -19,6 +19,24 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.23.0, 2026-12-01: sound and feedback (iteration 2)
+- **`Sfx`:** 18 synthesised sound effects (no audio files), in one pentatonic key, for:
+  - jump and land;
+  - select, confirm and cancel;
+  - the "why it didn't work" bubble;
+  - switch, keyframe, timeline and render;
+  - snap, unlock and undo;
+  - fall and hint;
+  - the deadline tick;
+  - publish and fail.
+- **`Music`:** a generated loop per department (pad, arpeggio, bass) with its own key, tempo and progression. It fades out on publish or fail. **M** mutes, **-** and **=** set the volume.
+- **`Fx`:** pooled particle bursts:
+  - a snap sparkle when any deliverable completes;
+  - landing dust;
+  - a fall puff;
+  - publish confetti.
+- **Tests:** 55 (new `FeelTests`: every cue audible and unclipped, music loops in every department, hooks fire).
+
 ## v0.22.0, 2026-12-01: harder puzzles: a review room in every department (iteration 1)
 - **Five new rooms**, each chaining its department's mechanics into one multi-step co-op puzzle with forced ordering:
   - **Turnaround** (Modeling)

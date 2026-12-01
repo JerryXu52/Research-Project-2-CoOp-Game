@@ -105,8 +105,15 @@ namespace Pipeline
         void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime;
+            float fallSpeed = -Body.linearVelocity.y;
             ProbeGround();
             if (Grounded) _groundedAt = Time.time;
+            if (Grounded && !_wasGrounded && fallSpeed > 3f)
+            {
+                Sfx.Play(Sfx.Cue.Land, Mathf.Clamp01(fallSpeed / 12f) * (Heavy ? 1f : 0.7f));
+                Fx.Dust(Feet);
+            }
+            _wasGrounded = Grounded;
             RememberSafeSpot();
 
             Vector3 v = Body.linearVelocity;
@@ -134,6 +141,7 @@ namespace Pipeline
                 v.y = Mathf.Sqrt(2f * Gravity * jumpHeight) + Mathf.Max(0f, _groundVelocity.y);
                 _jumpPressedAt = _groundedAt = -9f;
                 Grounded = false;
+                Sfx.Play(Sfx.Cue.Jump, artist == Artist.Polly ? 0.8f : 0.7f);
             }
             else if (Grounded)
             {
@@ -152,6 +160,7 @@ namespace Pipeline
         }
 
         Vector3? _safeSpot;
+        bool _wasGrounded;
 
         /// <summary>Remember solid, non-moving ground with the artist's centre over it.</summary>
         void RememberSafeSpot()

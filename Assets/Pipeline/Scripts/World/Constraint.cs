@@ -14,6 +14,7 @@ namespace Pipeline
         protected override void Apply(bool on, bool instant)
         {
             if (target != null) target.Constrained = !on;
+            if (on && !instant) Sfx.Play(Sfx.Cue.Unlock);
             if (indicator != null)
             {
                 var mpb = new MaterialPropertyBlock();

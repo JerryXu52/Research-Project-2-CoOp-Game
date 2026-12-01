@@ -61,6 +61,7 @@ namespace Pipeline
             if (Avatars.Length == 2) { Avatars[0].partner = Avatars[1]; Avatars[1].partner = Avatars[0]; }
             Deliverables = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<IDeliverable>()
                 .OrderBy(d => ((MonoBehaviour)d).transform.position.z).ToList();
+            if (GetComponent<Music>() == null) gameObject.AddComponent<Music>();
         }
 
         void Start() => Autosave(Room.At(Midpoint()));
@@ -114,6 +115,7 @@ namespace Pipeline
                 if (kv.Key != null && !kv.Key.Locked) kv.Key.Restore(kv.Value);
             foreach (var a in Avatars) { a.ForgetSafeSpot(); RevertAvatar(a, false, toSafeSpot: false); }
             Timeline.Current?.Stop();
+            Sfx.Play(Sfx.Cue.Undo);
             Report(reopened.Count > 0 ? $"Undo: back to autosave (reopened {string.Join(", ", reopened)})" : "Undo: back to autosave");
         }
 
@@ -127,6 +129,7 @@ namespace Pipeline
             Vector3 p = default;
             bool safe = toSafeSpot && a.TrySafeSpot(out p);
             if (!safe) p = CurrentRoom != null ? CurrentRoom.SpawnFor(a) : transform.position;
+            if (report) { Sfx.Play(Sfx.Cue.Fall); Fx.Poof(p + Vector3.up * a.HalfHeight); }
             a.Revert(p + Vector3.up * (a.HalfHeight + 0.05f));
             if (report)
                 Report(safe ? $"{a.artist} fell: back on solid ground · stuck? Ctrl+Z / Backspace undoes the room"
@@ -143,6 +146,9 @@ namespace Pipeline
         {
             if (Published || Failed) return;
             Published = true;
+            Sfx.Play(Sfx.Cue.Publish);
+            foreach (var a in Avatars) Fx.Confetti(a.transform.position);
+            if (Music.Current != null) Music.Current.FadeOut(2.5f);
             bool last = SceneManager.GetActiveScene().buildIndex == SceneManager.sceneCountInBuildSettings - 1;
             Report(last ? "Saved MEOW-MUNCH_final.blend · delivered to the client at 08:59 · you're out!"
                         : $"Published {deliverable} to the next department");
@@ -152,6 +158,8 @@ namespace Pipeline
         void Fail()
         {
             Failed = true;
+            Sfx.Play(Sfx.Cue.Fail);
+            if (Music.Current != null) Music.Current.FadeOut(1.5f);
             foreach (var a in Avatars) a.GetComponent<ToolBelt>()?.Abort();
             Report("Deadline! Blender closed without saving. Reopening the file...");
             Invoke(nameof(Restart), 3f);

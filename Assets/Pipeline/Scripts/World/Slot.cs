@@ -98,6 +98,8 @@ namespace Pipeline
             Paint();
             Completed?.Invoke(this);
             Stage.Current?.Report($"{label} done");
+            Sfx.Play(Sfx.Cue.Snap);
+            Fx.Snap(ghost != null && ghost.Length > 0 && ghost[0] != null ? ghost[0].bounds.center : transform.position);
         }
 
         /// <summary>Undo: back to unfinished. Unlocks its parts and withdraws the power it gave.</summary>

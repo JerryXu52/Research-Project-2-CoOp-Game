@@ -22,6 +22,7 @@ namespace Pipeline
         public float SecondsInRoom => Time.time - _enteredAt;
 
         Room _room;
+        int _tier = 1;
         float _enteredAt;
         GUIStyle _panelTitle, _panelText, _bubble, _card, _badge, _hint;
 
@@ -45,6 +46,12 @@ namespace Pipeline
                 _room = room;
                 _enteredAt = Time.time;
                 CurrentGuide = room != null ? room.GetComponent<RoomGuide>() : null;
+                _tier = 1;
+            }
+            if (CurrentGuide != null && !CurrentGuide.Solved)
+            {
+                int tier = CurrentGuide.TierAfter(SecondsInRoom);
+                if (tier > _tier) { _tier = tier; Sfx.Play(Sfx.Cue.Hint, 0.7f, 0f); }
             }
         }
 

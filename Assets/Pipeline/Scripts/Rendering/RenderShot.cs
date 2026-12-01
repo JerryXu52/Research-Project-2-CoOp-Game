@@ -65,6 +65,7 @@ namespace Pipeline
                 Done = true;
                 _progress = -1f;
                 Stage.Current?.Report("Final frame rendered");
+                Sfx.Play(Sfx.Cue.Snap);
                 if (icon != null)
                 {
                     var mpb = new MaterialPropertyBlock();

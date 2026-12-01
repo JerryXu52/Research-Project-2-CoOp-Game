@@ -37,6 +37,8 @@ namespace Pipeline
             subject.GetComponent<Grabbable>().Locked = true;
             Paint();
             Stage.Current?.Report($"{label} animated");
+            Sfx.Play(Sfx.Cue.Snap);
+            Fx.Snap(subject.Anchor);
         }
 
         /// <summary>Undo: back to unfinished, so the object can be posed and keyed again.</summary>

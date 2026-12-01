@@ -32,8 +32,8 @@ namespace Pipeline
             if (Active != null)
             {
                 if (Active.Operator != Avatar || !Active.isActiveAndEnabled) { End(); return; }
-                if (jump) { Active.Cancel(); Avatar.ClearJumpBuffer(); End(); return; }
-                if (act) { Active.Confirm(); End(); return; }
+                if (jump) { Active.Cancel(); Avatar.ClearJumpBuffer(); End(); Sfx.Play(Sfx.Cue.Cancel); return; }
+                if (act) { Active.Confirm(); End(); Sfx.Play(Sfx.Cue.Confirm); return; }
                 Active.Drive(Avatar.MoveInput, Avatar.StickToWorld(Avatar.MoveInput), Time.fixedDeltaTime);
                 return;
             }
@@ -42,7 +42,12 @@ namespace Pipeline
             if (!act) return;
             if (Target != null)
             {
-                if (Target.Begin(Avatar)) { Active = Target; Avatar.Operating = true; }
+                var used = Target;
+                if (used.Begin(Avatar)) { Active = used; Avatar.Operating = true; Sfx.Play(Sfx.Cue.Select); }
+                else Sfx.Play(used.Operation == Op.Keyframe ? Sfx.Cue.Key
+                            : used is TimelineButton ? Sfx.Cue.Timeline
+                            : used is RenderShot ? Sfx.Cue.Render
+                            : Sfx.Cue.Switch);
                 return;
             }
             Explain();
@@ -103,6 +108,7 @@ namespace Pipeline
         {
             Feedback = msg;
             FeedbackTime = Time.time;
+            Sfx.Play(Sfx.Cue.Denied, 0.8f);
         }
 
         void Retarget()
