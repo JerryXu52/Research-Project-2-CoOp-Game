@@ -173,7 +173,8 @@ namespace Pipeline.Building
                 "Polly: slide the jaw into its ghost. Rick can jump from it to the rack; Polly can't, yet.",
                 "Rick: on the rack, show the plank for Polly. Polly: resize the haunch for Rick to climb up to the review deck.",
                 "Rick: from the top, show the tail tip. Polly: extrude it to 1 m to climb onto the haunch, then extrude it to its ghost from there, step up and up again.");
-            k.Finish(0, "Modeling", "Cat blockout", "23:47", "01:30", 600f,
+            k.Kitten(20f, 45f, 60f, 18f, pounces: false);
+            k.Finish(0, "Modeling", "Cat blockout", "23:47", "01:30", 645f,
                      polly: Op.Grab | Op.Scale | Op.Extrude, rick: Op.None);
         }
 
@@ -267,7 +268,8 @@ namespace Pipeline.Building
                 "The tibia has no weights (red lamp) until Polly stands on the pin in the den. How does Polly get there first?",
                 "Polly: step onto the whip. Rick: turn the whip control to swing her over, then Polly stands on the pin.",
                 "Rick: pose the femur flat, walk out to its tip, and pose the tibia flat to complete the bridge.");
-            k.Finish(1, "Rigging", "Cat rig", "01:30", "03:15", 660f, polly: Op.None, rick: Op.Rotate);
+            k.Kitten(18f, 40f, 55f, 20f, pounces: true);
+            k.Finish(1, "Rigging", "Cat rig", "01:30", "03:15", 705f, polly: Op.None, rick: Op.Rotate);
         }
 
         // =====================================================================================
@@ -352,7 +354,8 @@ namespace Pipeline.Building
                 "You can't key what you stand on, and Polly can only pose what she can reach. The perch up top has its own timeline buttons.",
                 "Hoist: low at frame 1, high at 48. Ride it up while Polly raises it, then key it from the perch. Key the stride at 48 next to the perch too.",
                 "Bring Polly up by playback. At frame 1 she slides the stride to the ridge with Rick aboard; Rick keys it there. Play: the stride carries Polly over.");
-            k.Finish(2, "Animation", "Walk cycle", "03:15", "05:00", 780f, polly: Op.Grab, rick: Op.Keyframe);
+            k.Kitten(16f, 36f, 50f, 22f, pounces: true);
+            k.Finish(2, "Animation", "Walk cycle", "03:15", "05:00", 825f, polly: Op.Grab, rick: Op.Keyframe);
         }
 
         // =====================================================================================
@@ -443,7 +446,8 @@ namespace Pipeline.Building
                 "One sun on a rail does everything, and no setting lights both halves of the bridge. Cross together and nobody can reach the sun to move it on.",
                 "Rick crosses first. Polly sends the sun ahead along the rail; Rick turns it back to light her way. Do it once per half.",
                 "From the terrace, aim the sun at the cat. The door opens while its sensor is in shadow: Polly stands just in front of the sensor, Rick goes through and presses 'Hold door'.");
-            k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 780f, polly: Op.Grab, rick: Op.Rotate, dark: true);
+            k.Kitten(15f, 32f, 46f, 22f, pounces: true);
+            k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 825f, polly: Op.Grab, rick: Op.Rotate, dark: true);
         }
 
         // =====================================================================================
@@ -539,7 +543,8 @@ namespace Pipeline.Building
                 "Each tile needs both: between the red clip lines and inside the white frame lines. Every step takes two moves from your partner.",
                 "Rick crosses first: Polly works the clip slider and dollies the camera along beside him.",
                 "Then Polly: Rick works the clip dial and pans the camera. Park the camera mid-rail first, so panning can frame every tile.");
-            k.Finish(4, "Rendering", "Final frame", "07:00", "08:59", 780f, polly: Op.Grab, rick: Op.Rotate);
+            k.Kitten(14f, 28f, 42f, 24f, pounces: true);
+            k.Finish(4, "Rendering", "Final frame", "07:00", "08:59", 825f, polly: Op.Grab, rick: Op.Rotate);
         }
 
         // =====================================================================================

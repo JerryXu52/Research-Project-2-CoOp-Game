@@ -43,6 +43,9 @@ namespace Pipeline
         public float HalfHeight => Capsule.height * 0.5f;
         public Vector3 Feet => transform.position + Vector3.down * HalfHeight;
         public Collider StandingOn { get; private set; }
+        /// <summary>The kitten riding on this artist's head: slower, and no jumping until it's shooed.</summary>
+        public Kitten Rider { get; set; }
+        public const float RiddenSpeed = 0.55f;
 
         // Scripted input, used by play-mode tests. Null / false = read devices.
         public Vector2? ScriptMove { get; set; }
@@ -131,11 +134,11 @@ namespace Pipeline
 
             Vector3 carry = Grounded ? new Vector3(_groundVelocity.x, 0f, _groundVelocity.z) : Vector3.zero;
             Vector3 rel = new Vector3(v.x, 0f, v.z) - carry;
-            rel = Vector3.MoveTowards(rel, wish * runSpeed, (Grounded ? acceleration : airControl) * dt);
+            rel = Vector3.MoveTowards(rel, wish * runSpeed * (Rider != null ? RiddenSpeed : 1f), (Grounded ? acceleration : airControl) * dt);
             v.x = rel.x + carry.x;
             v.z = rel.z + carry.z;
 
-            bool wantsJump = !Operating && Time.time - _jumpPressedAt <= buffer;
+            bool wantsJump = !Operating && Rider == null && Time.time - _jumpPressedAt <= buffer;
             if (wantsJump && Time.time - _groundedAt <= coyote)
             {
                 v.y = Mathf.Sqrt(2f * Gravity * jumpHeight) + Mathf.Max(0f, _groundVelocity.y);

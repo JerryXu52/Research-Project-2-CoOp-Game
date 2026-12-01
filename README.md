@@ -54,6 +54,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 
 - **Hold Tab or F1**: the controls card (both artists' keys and this department's tools). **H**: show or hide the room tips.
 - Every room shows its goal top left, with hints that get more direct if you're stuck. Prompts float over whatever you can use, and if a press does nothing, a bubble says why.
+- **The kitten** drops in to nap on parts (they can't be used) and ride on heads (slow, no jumping). Walk up to it and press act to shoo it; only your partner can shoo it off your head.
 - **Ctrl+Z**, **Backspace** or the pad's **View** button: undo to the last autosave.
 - **R**: reopen the file (restart the department).
 - **Shift+N**: skip the department (debug).
@@ -64,7 +65,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 3. Scenes are generated from code. After changing anything in `Assets/Pipeline/Scripts/Editor/Factory.cs` or `Kit.cs`, run **Pipeline ▸ Build Departments**.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 59 play-mode tests: the camera (both artists in view in every room), each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 71 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -98,6 +99,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.26.0` | The kitten: naps on parts and rides on heads; shoo it with act (only your partner can shoo it off your head) |
 | `v0.25.1` | Removed the move-direction strips from the tops of movable platforms |
 | `v0.25.0` | Set dressing: halftone floor print, platform undersides, themed floating props per department |
 | `v0.24.0` | Title screen, chapter select with unlocks and best times, pause menu, saved progress and settings, fade transitions |

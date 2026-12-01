@@ -31,6 +31,7 @@ namespace Pipeline.Tests
         {
             Progress.Prefix = "PipelineTest."; // tests never touch a player's saved progress
             Time.timeScale = 1f;
+            Kitten.Enabled = false; // puzzle tests run without visits; KittenTests switch it back on
             SceneManager.LoadScene(scene);
             yield return null;
             yield return new WaitForFixedUpdate();

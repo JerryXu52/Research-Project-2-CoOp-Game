@@ -627,6 +627,23 @@ namespace Pipeline.Building
             return root;
         }
 
+        /// <summary>
+        /// The commercial's star kitten, who drops in to nap on parts and ride on heads (see
+        /// <see cref="Pipeline.Kitten"/>). Later departments: shorter breaks between visits, longer naps.
+        /// </summary>
+        public Kitten Kitten(float graceSeconds, float cooldownMin, float cooldownMax, float napTime, bool pounces, params int[] rooms)
+        {
+            var go = new GameObject("Kitten");
+            go.transform.SetParent(_props, false);
+            var k = go.AddComponent<Kitten>();
+            k.rooms = rooms.Length > 0 ? rooms : new[] { 1, 2, 3 };
+            k.roomGrace = graceSeconds;
+            k.cooldownMin = cooldownMin; k.cooldownMax = cooldownMax;
+            k.napTime = napTime;
+            k.pounces = pounces;
+            return k;
+        }
+
         public Transform Can(Vector3 feet, float scale = 1f)
         {
             var can = Prop(PrimitiveType.Cylinder, "MEOW-MUNCH can", feet + Vector3.up * 0.35f * scale, new Vector3(0.6f, 0.35f, 0.6f) * scale, Coral);

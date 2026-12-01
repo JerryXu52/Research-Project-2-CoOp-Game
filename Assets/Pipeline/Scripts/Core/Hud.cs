@@ -65,6 +65,8 @@ namespace Pipeline
                 string keys = a.slot == 0 ? "E confirm · Space cancel" : "Enter confirm · R-Shift cancel";
                 if (belt != null && belt.Active != null)
                     left += $"{who}  {Palette.Tag(belt.Active.Readout, Palette.Cream)}   {Palette.Tag(keys, Palette.TextDim)}      ";
+                else if (Kitten.Current != null && Kitten.Current.CanShoo(a))
+                    left += $"{who}  {Palette.Tag((a.slot == 0 ? "E " : "Enter ") + "shoo the kitten", Palette.TextDim)}      ";
                 else if (belt != null && belt.Target != null)
                     left += $"{who}  {Palette.Tag((a.slot == 0 ? "E " : "Enter ") + Verb(belt.Target), Palette.TextDim)}      ";
             }

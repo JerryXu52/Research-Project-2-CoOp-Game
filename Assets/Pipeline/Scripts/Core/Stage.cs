@@ -110,6 +110,7 @@ namespace Pipeline
         public void Undo()
         {
             foreach (var a in Avatars) a.GetComponent<ToolBelt>()?.Abort();
+            Kitten.Current?.Scram();
             var reopened = new List<string>();
             foreach (var d in Deliverables)
                 if (d.Done && !_doneAtSave.Contains(d) && d is IReopenable r) { r.Reopen(); reopened.Add(d.Label); }
@@ -128,6 +129,7 @@ namespace Pipeline
         public void RevertAvatar(Avatar a, bool report = true, bool toSafeSpot = true)
         {
             a.GetComponent<ToolBelt>()?.Abort();
+            if (Kitten.Current != null && Kitten.Current.Riding == a) Kitten.Current.Scram();
             Vector3 p = default;
             bool safe = toSafeSpot && a.TrySafeSpot(out p);
             if (!safe) p = CurrentRoom != null ? CurrentRoom.SpawnFor(a) : transform.position;

@@ -70,6 +70,7 @@ namespace Pipeline
             GUI.depth = 0;
 
             foreach (var a in s.Avatars) DrawAvatarHelp(a, u);
+            DrawKitten(s, u);
             if (PanelVisible && CurrentGuide != null) DrawPanel(CurrentGuide, u);
 
             var kb = Keyboard.current;
@@ -122,8 +123,9 @@ namespace Pipeline
                 string txt = $"<b>{belt.Active.Readout}</b>\n{keys.move}: drive · {keys.act}: confirm · {keys.jump}: cancel";
                 Bubble(belt.Active.Anchor + Vector3.up * 1.2f, txt, c, u);
             }
-            else if (belt != null && belt.Target != null)
+            else if (belt != null && belt.Target != null && !(Kitten.Current != null && Kitten.Current.CanShoo(a)))
             {
+                // (When the kitten is in reach, act shoos it, so only the shoo prompt is shown.)
                 Bubble(belt.Target.Anchor + Vector3.up * 1.1f, $"{keys.act} · {Hud.Verb(belt.Target)}", c, u);
             }
 
@@ -132,6 +134,27 @@ namespace Pipeline
             else if (tutorial || Time.timeSinceLevelLoad < nameTagSeconds)
                 Bubble(a.transform.position + Vector3.up * (a.slot == 0 ? 1.6f : 2.5f),
                        $"<b>{a.artist}</b>  {keys.move} · {keys.jump} jump · {keys.act} act", a.artist == Artist.Polly ? Palette.Polly : Palette.Rick, u, small: true, tag: true);
+        }
+
+        /// <summary>
+        /// Over the kitten: "!" as it pops in, the act key of whoever can shoo it, "zzz" while it naps,
+        /// or a call for help over a ridden artist.
+        /// </summary>
+        void DrawKitten(Stage s, float u)
+        {
+            var k = Kitten.Current;
+            if (k == null || !k.Visible || k.Mode == Kitten.State.Leaving) return;
+            Vector3 over = k.Position + Vector3.up * (k.height + 0.35f);
+            foreach (var a in s.Avatars)
+            {
+                if (!k.CanShoo(a)) continue;
+                Bubble(over, $"{Keys(a).act} · shoo", a.artist == Artist.Polly ? Palette.PollyBright : Palette.RickBright, u);
+                return;
+            }
+            if (k.Mode == Kitten.State.Arriving && k.StateTime < 1.2f) Bubble(over, "<b>!</b>", Palette.Coral, u);
+            else if (k.Mode == Kitten.State.Napping) Bubble(over, "<i>zzz</i>", Palette.Lavender, u, small: true);
+            else if (k.Mode == Kitten.State.Riding && k.Riding.partner != null)
+                Bubble(over, $"{k.Riding.partner.artist}: shoo the kitten! ({Keys(k.Riding.partner).act})", Palette.Coral, u, small: true);
         }
 
         /// <summary>
@@ -172,6 +195,9 @@ namespace Pipeline
                         $"move {k.move} · jump {k.jump} · act {k.act}\n" +
                         $"   tools here: {tools}\n";
             }
+            if (Kitten.Current != null)
+                text += "\n<b>The kitten</b>: it naps on parts (they can't be used) and rides on heads (slow, no jumping).\n" +
+                        "Walk up to it and press act to shoo it. Only your partner can shoo it off your head.\n";
             text += "\n<b>Using a tool</b>: stand next to it, press act to select. Your move keys now drive it.\n" +
                     "Press act again to confirm, jump to cancel. You can't operate what you stand on.\n\n" +
                     "Ctrl+Z / Backspace: undo to the room's autosave · R: reopen the file · H: tips on/off";

@@ -40,6 +40,7 @@ namespace Pipeline
 
             Retarget();
             if (!act) return;
+            if (Kitten.Current != null && Kitten.Current.Shoo(Avatar)) return; // shooing comes first
             if (Target != null)
             {
                 var used = Target;
@@ -80,9 +81,16 @@ namespace Pipeline
                 float score = dist + Mathf.Max(0f, vertical - Selectable.MaxVertical);
                 if (score < best) { best = score; near = s; nearDist = dist; nearVertical = vertical; }
             }
+            var kitten = Kitten.Current;
+            if (kitten != null && kitten.Riding == Avatar)
+            {
+                Say($"You can't reach the kitten on your own head: {Avatar.partner?.artist} has to shoo it.");
+                return;
+            }
             if (near == null) { Say("Nothing to use here. Walk up to an object or button."); return; }
             string verb = Hud.Verb(near);
             if (near.Locked) Say("That part is finished and locked.");
+            else if (Kitten.IsNappingOn(near)) Say("The kitten is napping on that: get close to it and press act to shoo it.");
             else if (near.Constrained) Say("This bone has no weights yet: Polly must stand on its weight pin.");
             else if (!Holds(near.Operation))
             {

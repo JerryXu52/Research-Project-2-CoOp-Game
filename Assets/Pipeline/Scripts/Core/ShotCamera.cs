@@ -189,6 +189,16 @@ namespace Pipeline
                 need = Mathf.Max(need, (Mathf.Abs(Vector3.Dot(d, right)) + margin) / halfH - depth);
                 need = Mathf.Max(need, (Mathf.Abs(Vector3.Dot(d, up)) + margin) / halfV - depth);
             }
+            // A visiting kitten is kept in frame too (it doesn't move the focus, only widens the fit).
+            var kitten = Kitten.Current;
+            if (kitten != null && kitten.Visible)
+                foreach (var p in new[] { kitten.Position, kitten.Position + Vector3.up * kitten.height })
+                {
+                    Vector3 d = p - focus;
+                    float depth = Vector3.Dot(d, fwd);
+                    need = Mathf.Max(need, (Mathf.Abs(Vector3.Dot(d, right)) + margin) / halfH - depth);
+                    need = Mathf.Max(need, (Mathf.Abs(Vector3.Dot(d, up)) + margin) / halfV - depth);
+                }
             // The room's maximum is a preference; keeping both artists in frame wins.
             dist = Mathf.Clamp(need, minD, Mathf.Max(maxD, Mathf.Min(need, fitCeiling)));
         }

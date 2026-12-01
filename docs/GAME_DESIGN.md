@@ -64,12 +64,25 @@ These traits are the puzzle levers in the later departments:
   - The status bar points to Undo after a fall.
 - **Harder than the earlier demo:**
   - Tight jumps.
-  - Real deadlines (10–13 minutes per department).
+  - Real deadlines (10¾–13¾ minutes per department).
   - A **review room** at the end of every department that chains all of its mechanics into one multi-step puzzle with forced ordering (no shortcuts, tested).
   - Puzzles that need several hand-offs.
   - Timing (playback, moving clip ranges, renders that must hold).
   - Ordering problems, such as a light that must first reveal a path and then turn to the cat.
 - Each puzzle's no-shortcut property is checked by automated tests. For example, the lamp can't light the whole bridge from the wrong rail spot, and no single camera setup frames the whole frustum path.
+
+### The kitten (from v0.26)
+The commercial's star, the small dark grey kitten, has wandered into the file too, and wants attention. It's a disruption that the pair handles together: one keeps working while the other wrangles the kitten.
+- **Visits:** every so often it pops into the room the artists are in (a puff, a meow and a "!"), then hops over to make mischief. The camera keeps it in frame.
+- **Nap:** it curls up on a part the artists can operate. Nobody can select that part while it sleeps there.
+- **Pounce** (from Rigging on): it jumps onto an artist's head. That artist walks at 55 % speed and can't jump.
+- **Shoo:** walk up to it (2.6 m, or anywhere you could reach the part it sleeps on) and press act. Act shoos before it selects anything. You can't shoo a kitten off your own head: your partner has to.
+- **Fair play:**
+  - The first room of every department is kitten-free, and it waits after the artists enter a room (20 s in Modeling down to 14 s in Rendering).
+  - It never touches finished parts, parts being operated, parts an artist stands on, or instant buttons.
+  - It gets bored and leaves by itself (naps 18–24 s, rides 8 s), and undo, a fall or the deadline send it away. So it costs time but can never lock a room.
+  - It has no collider: it never blocks a path, a light or a sensor.
+- **Difficulty curve:** the gap between visits shrinks from 45–60 s (Modeling) to 28–42 s (Rendering), and naps get longer. Deadlines grew by 45 s to pay for it.
 
 ## 5. Camera
 One shared viewport camera (`ShotCamera`):

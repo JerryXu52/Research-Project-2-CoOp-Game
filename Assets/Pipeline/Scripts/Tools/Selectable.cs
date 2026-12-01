@@ -101,7 +101,7 @@ namespace Pipeline
         /// <summary>Within reach of an artist standing at <paramref name="p"/>. Reach 0 = only through a control.</summary>
         public bool InReach(Vector3 p) => reach > 0f && DistanceFrom(p, out float v) <= reach && v <= MaxVertical;
 
-        public virtual bool CanSelect(Avatar a) => !Locked && !Constrained && Operator == null && isActiveAndEnabled;
+        public virtual bool CanSelect(Avatar a) => !Locked && !Constrained && Operator == null && isActiveAndEnabled && !Kitten.IsNappingOn(this);
 
         public bool Begin(Avatar a)
         {

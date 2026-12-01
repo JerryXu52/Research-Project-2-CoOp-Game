@@ -15,6 +15,22 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-01: The kitten (v0.26.0)
+**Who:** Jerry (with Claude)
+**Did:** Added the kitten as a co-op disruption: it naps on parts (blocking them) and rides on heads (slow, no jumping); either artist shoos it with act, but never off their own head. Built from TongLin's cat model with procedural tail, head and leg motion, a loaf pose when napping and a synthesized meow.
+**Decided:**
+- It must cost time, never lock a room: it leaves by itself, ignores finished, operated and stood-on parts, has no collider, and is cleared by undo, falls and the deadline. Room 0 of each department is kitten-free so players learn the department's tool first.
+- One works, one wrangles: shooing is the partner's job when you're operating or being ridden.
+- Visits ramp up through the game; deadlines +45 s each to pay for them.
+**Problems:**
+- The first screenshots showed a nap off-screen and a kitten too small to read: the camera now keeps the kitten in frame, and its height is fitted on its first visible frame (skinned bounds aren't valid in Awake).
+- The scenes kept the old serialized height until rebuilt.
+- The shoo prompt stacked with the "move" prompt; act shoos first, so only the shoo prompt shows now.
+- The soak test caught a kitten chasing the artists into the next room: it now gives up when they leave its room or get far from its target.
+- The Unity MCP server crashed mid-run and was restarted.
+- Found, not fixed (TongLin's code): `CatEyes.LateUpdate` in `CatSkin.cs` can run before its `Start` and logs `ArgumentNullException: dest`. This happened before the kitten too.
+**Next:** Playtest whether the visit rate feels playful or annoying; tune per department.
+
 ## 2026-12-01: Clean platform tops (v0.25.1)
 **Who:** Jerry (with Claude)
 **Did:** Removed the coral/mint gizmo strips that crossed the top of every movable platform.

@@ -6,6 +6,16 @@ Status: v2 (2026-11-29), matching the built scenes in `Assets/Pipeline/Scenes`. 
 
 Each department is a separate scene and a separate step of the production, played in order after the Getting Started practice file. Each department ends with a **review room** that chains everything it taught into one multi-step co-op puzzle. Each room asks for one piece of the department's deliverable and has a guide panel with its goal and escalating hints. Every solution below is exercised by a play-mode test.
 
+**The kitten** (see [GAME_DESIGN.md](GAME_DESIGN.md#the-kitten-from-v026)) visits rooms 1–3 of every department after Getting Started:
+
+| Department | Waits in a room | Between visits | Nap | Pounces |
+|---|---|---|---|---|
+| Modeling | 20 s | 45–60 s | 18 s | no |
+| Rigging | 18 s | 40–55 s | 20 s | yes |
+| Animation | 16 s | 36–50 s | 22 s | yes |
+| Lighting | 15 s | 32–46 s | 22 s | yes |
+| Rendering | 14 s | 28–42 s | 24 s | yes |
+
 Reach used for layout: Polly jumps ~1.25 m up and ~2.7 m across; Rick jumps ~2.4 m up and ~5 m across.
 
 ---
@@ -21,7 +31,7 @@ No deadline. Polly holds Grab and Rick holds Rotate, so each learns their basic 
 | **4 · Undo and publish** | Deliverable progress, undo, deadline, publish pad | Polly puts the cube into its ghost; both stand on the pad. |
 
 ## 1. Modeling (`1_Modeling`): cat blockout
-Polly holds **Grab, Scale, Extrude**; Rick holds nothing. Deadline 10:00 (23:47 → 01:30). Each finished part appears on a small cat blockout preview at the exit.
+Polly holds **Grab, Scale, Extrude**; Rick holds nothing. Deadline 10:45 (23:47 → 01:30). Each finished part appears on a small cat blockout preview at the exit.
 
 | Room | Goal | Solution | Why only together |
 |---|---|---|---|
@@ -31,7 +41,7 @@ Polly holds **Grab, Scale, Extrude**; Rick holds nothing. Deadline 10:00 (23:47 
 | **Turnaround** (review) | Climb from the exit to a 7 m review deck. | Polly slides the jaw into its ghost. Rick jumps jaw → rack (4 m) and shows a plank for Polly. Polly resizes the haunch to 2.0 so Rick can climb haunch → deck, where he shows the hidden tail tip. Polly extrudes the tip to 1 m, climbs tip → haunch, extrudes the tip to its ghost (3 m) from there, then steps up twice. | Polly can't make any of the jumps or reach any deck without parts she places. Rick, who has no tools, opens every next step from ahead. All shortcuts are tested. |
 
 ## 2. Rigging (`2_Rigging`): cat rig
-Rick holds **Rotate** (bones and rig controls); Polly holds nothing, but her weight assigns bone weights. Deadline 11:00 (01:30 → 03:15).
+Rick holds **Rotate** (bones and rig controls); Polly holds nothing, but her weight assigns bone weights. Deadline 11:45 (01:30 → 03:15).
 
 | Room | Goal | Solution | Why only together |
 |---|---|---|---|
@@ -41,7 +51,7 @@ Rick holds **Rotate** (bones and rig controls); Polly holds nothing, but her wei
 | **Pounce** (review) | Get both to the den with the whole foreleg posed. | The tibia has no weights until Polly stands on the pin **in the den**, so Rick first swings Polly over on the whip (control ring). Then Rick poses the femur flat, walks out to its tip and poses the tibia flat. | Order is forced: whip → pin → femur → tibia. The den is 7 m from the femur tip and the whip is 6 m to the side (tested). The whip doesn't lock, so it can always fetch Polly again. |
 
 ## 3. Animation (`3_Animation`): walk cycle
-Polly holds **Grab** (pose); Rick holds **Insert Keyframe**. A shared timeline (frames 1–48, ping-pong, 1 s hold at each end) is run with in-scene buttons that either artist can press: go to start, play/pause, go to end. A keyed object follows the timeline on every frame change; an un-keyed pose is lost. Deadline 13:00 (03:15 → 05:00).
+Polly holds **Grab** (pose); Rick holds **Insert Keyframe**. A shared timeline (frames 1–48, ping-pong, 1 s hold at each end) is run with in-scene buttons that either artist can press: go to start, play/pause, go to end. A keyed object follows the timeline on every frame change; an un-keyed pose is lost. Deadline 13:45 (03:15 → 05:00).
 
 | Room | Goal | Solution | Why only together |
 |---|---|---|---|
@@ -51,7 +61,7 @@ Polly holds **Grab** (pose); Rick holds **Insert Keyframe**. A shared timeline (
 | **Cycle** (review) | Get both 5 m up to the ridge, with the hoist and the stride keyed. | Key the hoist low at frame 1. At frame 48, Rick rides it while Polly raises it, then keys it from the **perch** (which has its own timeline buttons), and keys the stride beside the perch. Polly rides playback up to the perch. At frame 1 she slides the stride to the ridge with Rick aboard; he keys it there. Play: Polly boards the stride during the hold at 48 and rides it over. | Nobody keys what they stand on, and Polly can only pose what she can reach, so every key needs the right place and frame. The ridge is out of jump range from everywhere (tested). |
 
 ## 4. Lighting (`4_Lighting`): lit shot
-Only lit geometry is real: lit tiles are solid, unlit tiles are ghosts. Polly holds **Grab** (slides lamps on rails); Rick holds **Rotate** (aims lamps). Polly casts a shadow and Rick doesn't. The level is dark. Deadline 13:00 (05:00 → 07:00).
+Only lit geometry is real: lit tiles are solid, unlit tiles are ghosts. Polly holds **Grab** (slides lamps on rails); Rick holds **Rotate** (aims lamps). Polly casts a shadow and Rick doesn't. The level is dark. Deadline 13:45 (05:00 → 07:00).
 
 | Room | Goal | Solution | Why only together |
 |---|---|---|---|
@@ -61,7 +71,7 @@ Only lit geometry is real: lit tiles are solid, unlit tiles are ghosts. Polly ho
 | **Golden Hour** (review) | Cross a two-part light-only bridge, light the hero cat, and get through the stage door. | One sun on a rail along the bridge (range 12 m). Rick crosses first. Polly **sends the sun ahead** and Rick **turns it back** to light her way, once per half. From the terrace Rick aims it at the cat. Polly's shadow covers the door sensor (clear of the cat's light) while Rick goes through and holds the door. | No setting lights both halves (swept at 0.5 m × 2.5°). If both cross together, nobody can reach the sun (tested). |
 
 ## 5. Rendering (`5_Rendering`): final frame
-Only what the render sees is real: clipped or out-of-frame geometry is culled. Polly holds **Grab** (camera dolly, clip slider, props); Rick holds **Rotate** (camera pan, clip dial). Polly shows up in renders and Rick never does. Deadline 13:00 (07:00 → 08:59).
+Only what the render sees is real: clipped or out-of-frame geometry is culled. Polly holds **Grab** (camera dolly, clip slider, props); Rick holds **Rotate** (camera pan, clip dial). Polly shows up in renders and Rick never does. Deadline 13:45 (07:00 → 08:59).
 
 | Room | Goal | Solution | Why only together |
 |---|---|---|---|

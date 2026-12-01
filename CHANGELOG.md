@@ -19,6 +19,17 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.26.0, 2026-12-01: the kitten
+- **New mechanic: the kitten.** The commercial's star (TongLin's dark grey cat model) wanders into the file and makes mischief in rooms 1–3 of every department:
+  - **Nap:** curls up on a part; nobody can select it until the kitten is shooed.
+  - **Pounce** (Rigging onwards): rides on an artist's head; that artist is slow and can't jump. Only the partner can shoo it off.
+  - **Shoo:** walk up and press act (act shoos before it selects). It also leaves by itself, and undo, falls and the deadline send it away, so it can never lock a room.
+  - Telegraphed with a puff, a meow and a "!"; "zzz" while it naps; the camera keeps it in frame; the HUD, prompts and controls card explain it.
+  - Visits get more frequent through the game (45–60 s apart in Modeling, 28–42 s in Rendering). Room 0 of each department stays kitten-free.
+- **Deadlines** +45 s per department (10:45 / 11:45 / 13:45 / 13:45 / 13:45).
+- **Sound:** two new synthesized cues, a meow and a shoo.
+- **Tests:** 12 new kitten tests (71 in total), including a soak run with frequent visits in every kitten room of every department.
+
 ## v0.25.1, 2026-12-01: clean platform tops
 - **Removed** the coral/mint move-direction strips (one strip, or two crossing) from the top of every movable platform. The selection highlight, the "E · move" prompt and the operator colour already show what can be moved.
 

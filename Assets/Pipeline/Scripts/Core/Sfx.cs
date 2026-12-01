@@ -16,6 +16,7 @@ namespace Pipeline
         {
             Jump, Land, Select, Confirm, Cancel, Denied, Switch, Key, Timeline,
             Snap, Unlock, Undo, Fall, Hint, Tick, Render, Publish, Fail,
+            Meow, Shoo,
         }
 
         public const int Rate = 44100;
@@ -100,8 +101,28 @@ namespace Pipeline
                 case Cue.Render:   return Build("render", 0.18f, (t, d) => Noise() * (Env(t, d, 0.001f, 50f) + Env(t - 0.09f, d, 0.001f, 50f)) * 0.5f);
                 case Cue.Publish:  return Seq("publish", new[] { C5, E5, G5, C6, E6, G6 }, 0.09f, 0.5f, tail: 0.6f);
                 case Cue.Fail:     return Seq("fail", new[] { G4, E4, C4, A3 }, 0.16f, 0.45f, tail: 0.5f);
+                case Cue.Meow:     return MeowClip();
+                case Cue.Shoo:     return Build("shoo", 0.28f, (t, d) => (Noise() * 0.5f * (1f - t / d) + Tri(Lerp(Note(G5), Note(C5), t / d), t) * 0.25f) * Env(t, d, 0.01f, 9f));
             }
             return Build("silence", 0.01f, (t, d) => 0f);
+        }
+
+        /// <summary>"Mee-ow": a buzzy voice gliding up then down, with the vowel opening and closing.</summary>
+        static AudioClip MeowClip()
+        {
+            float phase = 0f, last = 0f;
+            return Build("meow", 0.5f, (t, d) =>
+            {
+                float x = t / d;
+                float f0 = x < 0.35f ? Lerp(620f, 900f, x / 0.35f) : Lerp(900f, 520f, (x - 0.35f) / 0.65f);
+                f0 *= 1f + 0.015f * Mathf.Sin(2f * Mathf.PI * 7f * t);
+                phase += f0 * (t - last); last = t;
+                float open = Mathf.Sin(Mathf.PI * Mathf.Clamp01(x * 1.15f)); // "ee" -> "ah" -> "ow"
+                float s = 0f;
+                for (int h = 1; h <= 6; h++)
+                    s += Mathf.Sin(2f * Mathf.PI * phase * h) / h * (h == 1 ? 1f : Mathf.Lerp(0.25f, 0.9f, open) * (h <= 3 ? 1f : 0.5f));
+                return s * Env(t, d, 0.04f, 1.8f) * 0.32f;
+            });
         }
 
         static float Lerp(float a, float b, float x) => a + (b - a) * Mathf.Clamp01(x);
