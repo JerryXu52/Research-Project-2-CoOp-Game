@@ -188,7 +188,7 @@ namespace Pipeline.Building
             k.Cat(new Vector3(-4.5f, 3, 68f), 1f, 160f);
 
             k.Guide("Spine", "Spine", "Bridge the 8 m void with the spine.",
-                "Rick owns Rigging. Rick: walk to the upright bone's joint, press Enter, then the up/down arrows to pose it. Polly has no tools here.",
+                "Rick owns Rigging. Rick: walk up next to the upright bone, press Enter, then the up/down arrows to pose it. Polly has no tools here.",
                 "Lay it flat like its ghost and confirm with Enter. The see-through wall on the far side only clears when the spine matches, so jumping off a half-posed spine won't work.",
                 "Both cross together once the ghost turns green.");
             k.Guide("Leg", "Leg", "Turn the leg into a ramp up to the 3 m shelf.",
@@ -439,7 +439,7 @@ namespace Pipeline.Building
             k.Floor("Island", 44, 66, top: 1f, thickness: 3f);
             k.Guide("HandOff", "3 · Hand-off", "Cross the 10 m void together.",
                 "Rick: stand on the platform. Polly: select it and drive it across, and Rick rides along.",
-                "Nobody can operate what they stand on, so Polly can't ferry herself. Rick holds Rotate: on the far side, walk to the raised bridge's joint, press Enter, then the up/down arrows to lower it, Enter to confirm.",
+                "Nobody can operate what they stand on, so Polly can't ferry herself. Rick holds Rotate: on the far side, walk up next to the raised bridge, press Enter, then the up/down arrows to lower it, Enter to confirm.",
                 "Lower the bridge until it matches its flat ghost. Then Polly walks across.");
 
             // ---- Room 4, "Publish": a last part, undo, and the publish pad. ----

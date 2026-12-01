@@ -28,6 +28,93 @@ namespace Pipeline.Tests
             Assert.AreEqual("1 · Moving", G.CurrentGuide.title);
         }
 
+        /// <summary>
+        /// Reported: in Getting Started, Rick stood right next to the raised bridge, pressed Enter and was
+        /// told to get closer. Reach used to be measured to the bridge's hinge at one end; now it's
+        /// measured to the nearest part of the object, so anywhere beside it works.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator RickNextToTheBridgeAnywhere_CanPoseIt()
+        {
+            yield return Load(Tutorial);
+            var bridge = Find<Rotatable>("BridgeBone");
+            Put(Polly, 0f, 1f, 58f);
+            // Beside the raised bridge on the island: left, middle, right, off to the side, and the
+            // spot that used to say "get a little closer" (4.3 m from the hinge, 2.75 m from the bridge).
+            var spots = new[] { new Vector2(1.2f, 44.9f), new Vector2(3.5f, 45.2f), new Vector2(5.8f, 44.9f),
+                                new Vector2(6.8f, 44.6f), new Vector2(7.5f, 45.5f), new Vector2(0f, 46f) };
+            foreach (var p in spots)
+            {
+                Put(Rick, p.x, 1f, p.y, 180f);
+                yield return new WaitForSeconds(0.25f);
+                yield return Act(Rick);
+                Assert.AreEqual(bridge, Belt(Rick).Active, $"Rick at ({p.x}, {p.y}) should pose the bridge; said: {Belt(Rick).Feedback}");
+                yield return Cancel(Rick);
+            }
+
+            // Genuinely too far: the explanation says how much closer.
+            Put(Rick, 9.5f, 1f, 46f, 180f);
+            yield return new WaitForSeconds(0.25f);
+            yield return Act(Rick);
+            Assert.IsNull(Belt(Rick).Active);
+            StringAssert.Contains("closer (about", Belt(Rick).Feedback);
+        }
+
+        /// <summary>A controlled object turns the operator's colour: orange for Polly, blue for Rick.</summary>
+        [UnityTest]
+        public IEnumerator ControlledObjects_TakeTheOperatorsColour()
+        {
+            yield return Load(Tutorial);
+            var block = Find<Grabbable>("PracticeBlock");
+            var body = block.GetComponent<Renderer>();
+            var outline = block.GetComponentInChildren<InkOutline>().GetComponent<Renderer>();
+            Color original = Selectable.ShownColor(body), ink = Selectable.ShownColor(outline);
+
+            Put(Rick, 3f, 1f, 17f);
+            Put(Polly, -3f, 1f, 18.6f, 180f);
+            yield return new WaitForSeconds(0.25f);
+            yield return Act(Polly);
+            Assert.AreEqual(block, Belt(Polly).Active);
+            Assert.AreEqual(Artist.Polly, block.TintedBy);
+            AssertColor(Palette.Polly, Selectable.ShownColor(body), "Polly's block is orange while she drives it");
+            AssertColor(ink, Selectable.ShownColor(outline), "the outline keeps its ink colour");
+            yield return Act(Polly); // confirm
+            Assert.IsNull(block.TintedBy);
+            AssertColor(original, Selectable.ShownColor(body), "back to its own colour after confirming");
+
+            var bridge = Find<Rotatable>("BridgeBone");
+            var slab = bridge.GetComponentInChildren<Collider>().GetComponent<Renderer>();
+            Color slabColour = Selectable.ShownColor(slab);
+            Put(Polly, 0f, 1f, 58f);
+            Put(Rick, 3.5f, 1f, 45.2f, 180f);
+            yield return new WaitForSeconds(0.25f);
+            yield return Act(Rick);
+            Assert.AreEqual(bridge, Belt(Rick).Active);
+            AssertColor(Palette.RickBright, Selectable.ShownColor(slab), "Rick's bridge is blue while he poses it");
+            yield return Cancel(Rick);
+            AssertColor(slabColour, Selectable.ShownColor(slab), "back to its own colour after cancelling");
+        }
+
+        static void AssertColor(Color expected, Color actual, string msg)
+        {
+            Assert.AreEqual(expected.r, actual.r, 0.01f, msg);
+            Assert.AreEqual(expected.g, actual.g, 0.01f, msg);
+            Assert.AreEqual(expected.b, actual.b, 0.01f, msg);
+        }
+
+        /// <summary>A bone posed only through its control (reach 0) can't be grabbed directly, however close.</summary>
+        [UnityTest]
+        public IEnumerator ControlOnlyBone_NotSelectableDirectly()
+        {
+            yield return Load("2_Rigging");
+            var tail = Find<Rotatable>("TailBone");
+            Put(Polly, 0f, 3f, 40f);
+            Put(Rick, 1.6f, 3f, 48f, 90f); // right beside the tail, away from its control
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreNotEqual(tail, Belt(Rick).Target);
+            Assert.IsFalse(tail.InReach(Rick.transform.position));
+        }
+
         [UnityTest]
         public IEnumerator Hints_EscalateWhileUnsolved()
         {

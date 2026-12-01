@@ -23,6 +23,10 @@ The whole game rests on one idea taken from how real pipelines work: **whoever o
   - When the work matches, it snaps exactly into place, locks and turns green.
   - The level can only be **published** when the whole deliverable is done and both artists stand on the publish pad.
 - **Instant actions** (switches, keyframes, timeline buttons, Render) happen on Act without taking over the stick.
+- **Reach** is measured to the nearest part of an object, so standing next to any part of a long platform or bone works, not only next to its pivot. Bones posed through a control ring can only be posed through it.
+- **Who's driving:** while an artist controls an object, it turns their colour (**orange for Polly, blue for Rick**) and goes back to its own colour when they confirm or cancel.
+
+![Polly drives a block (orange); Rick poses a bridge (blue)](art/operator-colours.png)
 
 ### Who holds what
 
@@ -106,6 +110,7 @@ Players are never left guessing what to press:
   - "You can't operate what you're standing on."
   - "This bone has no weights yet."
   - "That part is finished."
+  - "Get a little closer (about 0.8 m more)." or "That's too high up from here: climb up closer to it."
 - **Controls card:** shown while Tab or F1 is held, and at the start of the tutorial. It lists both artists' keys and the tools each holds in this department.
 
 ## 7. Look
@@ -159,4 +164,4 @@ Publishing Rendering delivers the commercial at 08:59.
 | Camera, UI | `Core/ShotCamera.cs`, `Core/Hud.cs`, `Core/Palette.cs`, `Core/UiSkin.cs` (rounded cards, pills, paw icon), `Core/InkOutline.cs` |
 | Level building | `Editor/Kit.cs`, `Editor/Factory.cs` (menu **Pipeline ▸ Build Departments**) |
 | Guidance | `Core/Guide.cs` (panel, prompts, feedback, controls card), `Core/RoomGuide.cs` (per-room text) |
-| Tests | `Assets/Pipeline/Tests` (40 play-mode tests) |
+| Tests | `Assets/Pipeline/Tests` (43 play-mode tests) |

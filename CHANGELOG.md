@@ -19,6 +19,17 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.21.0, 2026-12-01: reach to the nearest surface; operator colours
+- **Fixed (reported):** in Getting Started, Rick stood right next to the raised bridge and was told to get closer. Reach used to be measured to an object's pivot (the bridge's hinge at one end). Now it's measured to the nearest part of the object (`Selectable.NearestPoint` / `InReach`), everywhere.
+  - Reach-0 bones are still only posable through their control.
+  - Guide text no longer says "walk to the joint".
+- **Clearer "why it didn't work":** it says how much closer to go, or that the object is too high or too low.
+- **New:** a controlled object turns its operator's colour, orange for Polly and blue for Rick.
+  - Each part's previous colour is restored exactly on confirm, cancel or undo.
+  - Ink outlines are unchanged.
+  - Instant buttons keep their own colours.
+- **Tests:** 43 (the reported spots around the bridge, control-only bones, operator colours).
+
 ## v0.20.0, 2026-11-30: everything in the poster's style
 - **Palette re-themed** from the MEOW-MUNCH poster backdrop (plum, lavender, cream, coral, plus mint and butter). Blender's layout stays; its greys are gone. Polly's orange and Rick's blue stay.
 - **Ink outlines** (`InkOutline`) on solid set pieces, like the characters' outlines:

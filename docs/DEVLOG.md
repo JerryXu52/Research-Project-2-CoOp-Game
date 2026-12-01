@@ -15,6 +15,20 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-01: Reach to the surface, and who's driving (v0.21.0)
+**Asked:**
+- Rick couldn't control the platform in the first level ("not close enough" while standing right next to it).
+- Make a platform orange while Polly controls it and blue while Rick does.
+
+**Did:**
+- Probed Rick's spots around the tutorial platforms. "Get closer" came from reach being measured to the object's pivot, which for the bridge is its hinge at one end.
+- Switched every reach check to the object's nearest surface and made the feedback say why.
+- Added operator colours.
+
+**Decided:**
+- Keep the reach numbers and only change what they're measured to. Standing next to something now means next to any part of it.
+- Tint only controlled (modal) objects. Buttons manage their own colours.
+
 ## 2026-11-30: One illustration: set, props and UI in the poster's style (v0.20.0)
 **Asked:** make every component match the background's visual style.
 

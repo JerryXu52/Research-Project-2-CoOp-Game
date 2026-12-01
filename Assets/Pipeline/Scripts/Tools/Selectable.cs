@@ -63,6 +63,44 @@ namespace Pipeline
             }
         }
 
+        /// <summary>How far above or below an artist an object can still be operated.</summary>
+        public const float MaxVertical = 3.5f;
+
+        Collider[] _solids;
+
+        /// <summary>
+        /// The point of this object nearest to <paramref name="p"/>: the closest point on any of its
+        /// solid colliders, or <see cref="Anchor"/> if it has none. Reach is measured to this, so
+        /// standing next to any part of a long platform or bone counts, not only next to its pivot.
+        /// </summary>
+        public Vector3 NearestPoint(Vector3 p)
+        {
+            _solids ??= GetComponentsInChildren<Collider>(true);
+            Vector3 best = Anchor;
+            float bestD = (Anchor - p).sqrMagnitude;
+            foreach (var c in _solids)
+            {
+                if (c == null || c.isTrigger || !c.enabled || !c.gameObject.activeInHierarchy) continue;
+                if (c is MeshCollider mc && !mc.convex) continue;
+                Vector3 q = c.ClosestPoint(p);
+                float d = (q - p).sqrMagnitude;
+                if (d < bestD) { bestD = d; best = q; }
+            }
+            return best;
+        }
+
+        /// <summary>Horizontal distance from <paramref name="p"/> to this object, and the height difference.</summary>
+        public float DistanceFrom(Vector3 p, out float vertical)
+        {
+            Vector3 d = NearestPoint(p) - p;
+            vertical = Mathf.Abs(d.y);
+            d.y = 0f;
+            return d.magnitude;
+        }
+
+        /// <summary>Within reach of an artist standing at <paramref name="p"/>. Reach 0 = only through a control.</summary>
+        public bool InReach(Vector3 p) => reach > 0f && DistanceFrom(p, out float v) <= reach && v <= MaxVertical;
+
         public virtual bool CanSelect(Avatar a) => !Locked && !Constrained && Operator == null && isActiveAndEnabled;
 
         public bool Begin(Avatar a)
@@ -123,21 +161,67 @@ namespace Pipeline
             Refresh();
         }
 
+        /// <summary>The colour an object takes while an artist controls it: Polly orange, Rick blue.</summary>
+        public static Color OperatorColor(Artist a) => a == Artist.Polly ? Palette.Polly : Palette.RickBright;
+
+        /// <summary>Who is tinting this object right now (null when nobody controls it).</summary>
+        public Artist? TintedBy { get; private set; }
+
+        static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+        readonly Dictionary<Renderer, Color> _baseBeforeTint = new Dictionary<Renderer, Color>();
+
+        /// <summary>
+        /// Feedback colours:
+        /// - hovered: a soft glow in the colour of the artist who could use it;
+        /// - controlled (a modal operation): the whole object turns that artist's colour, orange for
+        ///   Polly and blue for Rick, so both players can see at a glance who is driving what. Each part's
+        ///   previous colour is remembered and put back exactly when the operation ends.
+        /// Ink outlines keep their colour.
+        /// </summary>
         protected void Refresh()
         {
             if (highlight == null) return;
-            Color c = Color.black;
-            if (Locked) c = Color.black;
-            else if (Operator != null) c = (Operator.artist == Artist.Polly ? Palette.PollyBright : Palette.RickBright) * 0.9f;
-            else if (_hoveredBy != null) c = (_hoveredBy.artist == Artist.Polly ? Palette.Polly : Palette.RickBright) * 0.45f;
+            Color glow = Color.black;
+            if (Locked) glow = Color.black;
+            else if (Operator != null) glow = OperatorColor(Operator.artist) * 0.35f;
+            else if (_hoveredBy != null) glow = (_hoveredBy.artist == Artist.Polly ? Palette.Polly : Palette.RickBright) * 0.45f;
+            bool tint = Operator != null && IsModal;
+            TintedBy = tint ? Operator.artist : (Artist?)null;
             _mpb ??= new MaterialPropertyBlock();
             foreach (var r in highlight)
             {
-                if (r == null) continue;
+                if (r == null || r.GetComponent<InkOutline>() != null) continue;
                 r.GetPropertyBlock(_mpb);
-                _mpb.SetColor(Emission, c);
+                _mpb.SetColor(Emission, glow);
+                if (tint)
+                {
+                    if (!_baseBeforeTint.ContainsKey(r))
+                    {
+                        var m = r.sharedMaterial;
+                        Color before = _mpb.HasColor(BaseColor) ? _mpb.GetColor(BaseColor)
+                                     : m != null && m.HasProperty(BaseColor) ? m.GetColor(BaseColor) : Color.white;
+                        _baseBeforeTint[r] = before;
+                    }
+                    Color c = OperatorColor(Operator.artist);
+                    c.a = _baseBeforeTint[r].a;
+                    _mpb.SetColor(BaseColor, c);
+                }
+                else if (_baseBeforeTint.TryGetValue(r, out var before))
+                {
+                    _mpb.SetColor(BaseColor, before);
+                    _baseBeforeTint.Remove(r);
+                }
                 r.SetPropertyBlock(_mpb);
             }
+        }
+
+        /// <summary>The base colour a renderer shows right now (property block over material), for tests.</summary>
+        public static Color ShownColor(Renderer r)
+        {
+            var mpb = new MaterialPropertyBlock();
+            r.GetPropertyBlock(mpb);
+            if (mpb.HasColor(BaseColor)) return mpb.GetColor(BaseColor);
+            return r.sharedMaterial != null && r.sharedMaterial.HasProperty(BaseColor) ? r.sharedMaterial.GetColor(BaseColor) : Color.white;
         }
 
         protected static bool BlockedByWorld(Collider self, Vector3 center, Vector3 halfExtents, Quaternion rot)

@@ -63,7 +63,7 @@
 3. 场景由代码生成。修改 `Assets/Pipeline/Scripts/Editor/Factory.cs` 或 `Kit.cs` 后，运行菜单 **Pipeline ▸ Build Departments**。
 
 ### 测试
-`Assets/Pipeline/Tests` 里有 40 个 Play Mode 测试：镜头（每个房间都能同时看到两人）、每个部门的工具和限制、每个房间的解法、必须保持不可能的捷径、撤销、截止时间、发布、入门关和引导系统。推送代码前请在 **Window → General → Test Runner → PlayMode** 中运行。
+`Assets/Pipeline/Tests` 里有 43 个 Play Mode 测试：镜头（每个房间都能同时看到两人）、每个部门的工具和限制、每个房间的解法、必须保持不可能的捷径、撤销、截止时间、发布、入门关和引导系统。推送代码前请在 **Window → General → Test Runner → PlayMode** 中运行。
 
 ### 项目结构
 ```
@@ -97,6 +97,7 @@ docs/                     设计、关卡设计、角色、参考资料、开发
 | `v0.18.0` | 封住脊柱捷径；镜头扫描测试证明每个房间都能同时看到两人 |
 | `v0.19.0` | 试玩问题 #2：掉落后回到安全站立点；撤销会重新打开自动保存后完成的部件 |
 | `v0.20.0` | 全部采用海报风格：重新配色、场景墨线描边、圆角深紫/珊瑚色界面 |
+| `v0.21.0` | 够得着的距离按物体最近的部分计算（修复站在桥旁却提示"再靠近一点"）；被操作的物体变成橙色（Polly）/ 蓝色（Rick） |
 
 查看旧版本：`git switch --detach v0.4.0`。从某个版本重新开始：`git switch -c <新分支> v0.4.0`。安全地把 `main` 退回到某个版本：`git revert --no-edit <版本>..HEAD`。
 

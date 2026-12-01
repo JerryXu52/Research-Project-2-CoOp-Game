@@ -64,15 +64,16 @@ namespace Pipeline
         /// <summary>Act was pressed with nothing usable in reach: tell the artist why.</summary>
         void Explain()
         {
+            // The nearest thing the artist could plausibly mean (a bit beyond reach, a bit above or below).
             Selectable near = null;
-            float best = float.MaxValue;
+            float best = float.MaxValue, nearDist = 0f, nearVertical = 0f;
             foreach (var s in Selectable.All)
             {
-                if (!s.isActiveAndEnabled) continue;
-                Vector3 d = s.Anchor - transform.position;
-                if (Mathf.Abs(d.y) > 3.5f) continue;
-                d.y = 0f;
-                if (d.magnitude <= Mathf.Max(s.reach, 1.5f) + 0.5f && d.magnitude < best) { best = d.magnitude; near = s; }
+                if (!s.isActiveAndEnabled || s.reach <= 0f) continue;
+                float dist = s.DistanceFrom(transform.position, out float vertical);
+                if (dist > s.reach + 1.5f || vertical > Selectable.MaxVertical + 2f) continue;
+                float score = dist + Mathf.Max(0f, vertical - Selectable.MaxVertical);
+                if (score < best) { best = score; near = s; nearDist = dist; nearVertical = vertical; }
             }
             if (near == null) { Say("Nothing to use here. Walk up to an object or button."); return; }
             string verb = Hud.Verb(near);
@@ -91,7 +92,11 @@ namespace Pipeline
             else if (Avatar.StandingOn != null && Avatar.StandingOn.transform.IsChildOf(near.transform))
                 Say("You can't operate what you're standing on: step off, or let your partner do it.");
             else if (near.Operator != null) Say($"{near.Operator.artist} is already using that.");
-            else Say("Get a little closer.");
+            else if (nearVertical > Selectable.MaxVertical)
+                Say(near.NearestPoint(transform.position).y > transform.position.y
+                    ? "That's too high up from here: climb up closer to it."
+                    : "That's too far below you: get down closer to it.");
+            else Say($"Get a little closer (about {Mathf.Max(0.1f, nearDist - near.reach):0.0} m more).");
         }
 
         void Say(string msg)
@@ -110,12 +115,13 @@ namespace Pipeline
             {
                 if (!Holds(s.Operation) || !s.CanSelect(Avatar)) continue;
                 if (Avatar.StandingOn != null && Avatar.StandingOn.transform.IsChildOf(s.transform)) continue; // can't operate what you stand on
+                if (s.reach <= 0f) continue; // only through its control
+                // Reach is measured to the nearest part of the object, not its pivot.
+                float dist = s.DistanceFrom(me, out float vertical);
+                if (dist > s.reach || vertical > Selectable.MaxVertical) continue;
                 Vector3 d = s.Anchor - me;
-                float vertical = Mathf.Abs(d.y);
                 d.y = 0f;
-                float dist = d.magnitude;
-                if (dist > s.reach || vertical > 3.5f) continue;
-                float score = dist - 0.6f * Vector3.Dot(facing, d.normalized);
+                float score = dist - 0.6f * Vector3.Dot(facing, d.sqrMagnitude > 1e-4f ? d.normalized : facing);
                 if (score < bestScore) { bestScore = score; best = s; }
             }
             if (best == Target) return;
