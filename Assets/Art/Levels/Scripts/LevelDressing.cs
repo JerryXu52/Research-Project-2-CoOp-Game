@@ -15,10 +15,41 @@ public static class LevelDressing
 {
     public static bool Enabled = true;
 
-    public static readonly Color Floor = Hex("FFF0DC");     // cream
-    public static readonly Color Wall = Hex("A58ED0");      // lavender
-    public static readonly Color Detail = Hex("4A3560");    // plum
-    public static readonly Color Operable = Hex("FF7A85");  // coral pink
+    // base poster colours; each department tints the set towards its own accent (see Tint below)
+    static readonly Color Cream = Hex("FFF0DC");
+    static readonly Color Lavender = Hex("A58ED0");
+    static readonly Color Plum = Hex("4A3560");
+
+    public static Color Floor = Cream;                      // cream (tinted per department)
+    public static Color Wall = Lavender;                    // lavender (tinted per department)
+    public static Color Detail = Plum;                      // plum (tinted per department)
+    public static readonly Color Operable = Hex("FF7A85");  // coral pink: the same everywhere, it means "you can use this"
+
+    // One colour per department, so every level reads apart at a glance. Same values as
+    // Blender/make_kit.py (DEPARTMENTS), so the set kit and the dressed grey-box match.
+    public static readonly Dictionary<string, Color> Accent = new Dictionary<string, Color>
+    {
+        { "GettingStarted", Hex("A58ED0") },   // lavender
+        { "Modeling",       Hex("FF7A85") },   // coral (Blender's X axis)
+        { "Rigging",        Hex("B7C8EE") },   // bone blue
+        { "Animation",      Hex("FFD36E") },   // keyframe yellow
+        { "Lighting",       Hex("FFE2B0") },   // lamp warm
+        { "Rendering",      Hex("7EE0B5") },   // mint (done)
+    };
+
+    static void Tint()
+    {
+        Floor = Cream; Wall = Lavender; Detail = Plum;
+        string scene = SceneManager.GetActiveScene().name;
+        foreach (var kv in Accent)
+        {
+            if (!scene.Contains(kv.Key)) continue;
+            Floor = Color.Lerp(Cream, kv.Value, 0.28f);
+            Wall = Color.Lerp(Lavender, kv.Value, 0.50f);
+            Detail = Color.Lerp(Plum, kv.Value, 0.25f);
+            return;
+        }
+    }
     public static float SelfLight = 0.3f;
 
     static readonly Dictionary<Material, Material> _floor = new Dictionary<Material, Material>();
@@ -104,6 +135,7 @@ public static class LevelDressing
         if (!Enabled || stage == null) return;
         // the Lighting set must stay dark: there, only real light should make things readable
         SelfLight = stage.department == "Lighting" ? 0.04f : 0.3f;
+        Tint();
         _floor.Clear(); _swap.Clear();
 
         foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
