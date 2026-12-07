@@ -91,6 +91,11 @@ public static class KitSkin
         if (dept == null) return;
         if (_root != null) Object.Destroy(_root);
         _hiddenDecor.Clear();
+        _placed.Clear();
+        _gameplay.Clear();
+        var propsRoot = GameObject.Find("Props");                    // Jerry parents every gameplay object here
+        if (propsRoot != null)
+            foreach (var pr in propsRoot.GetComponentsInChildren<Renderer>(true)) _gameplay.Add(pr.bounds);
         _root = new GameObject("KitSkin");
 
         var tex = Resources.Load<Texture2D>("Textures/Kit_" + dept);
@@ -109,13 +114,15 @@ public static class KitSkin
         var floor = MeshOf("Kit_Floor_2x2");
         var edge = MeshOf("Kit_Floor_Edge_2");
         var corner = MeshOf("Kit_Floor_Corner");
-        int slabs = 0, tiles = 0;
+        int slabs = 0, tiles = 0, decos = 0;
+        var slabBounds = new List<Bounds>();
         if (floor != null && edge != null && corner != null)
         {
             foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
             {
                 if (!IsSlab(r)) continue;
                 tiles += Dress(r.bounds, floor, edge, corner);
+                slabBounds.Add(r.bounds);
                 var cap = r.transform.Find("DressCap");
                 if (cap != null) cap.gameObject.SetActive(false);   // the grout shows the slab's own colour
                 slabs++;
@@ -125,10 +132,11 @@ public static class KitSkin
         foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None))
             if (t.name == "FloorPrint") t.position += Vector3.up * 0.03f;
 
+        foreach (var b in slabBounds) decos += Furnish(b, slabBounds);
         int props = SwapDecor(dept);
         int parts = SwapParts();
         Show(Enabled);
-        Debug.Log($"KitSkin {dept}: {slabs} slabs, {tiles} pieces, {props} props, {parts} parts");
+        Debug.Log($"KitSkin {dept}: {slabs} slabs, {tiles} pieces, {decos} decos, {props} props, {parts} parts");
     }
 
     // a walkable clay box of the set: axis-aligned, wide, not a part anyone can move or reshape
@@ -269,7 +277,8 @@ public static class KitSkin
         hull.transform.localPosition = c - Vector3.Scale(s, c);
     }
 
-    static float Grow(float size) => Mathf.Abs(size) < 1e-4f ? 1f : 1f + 2f * Ink / Mathf.Abs(size);
+    // thin axes (rugs, cushions) get no extra thickness, or the ink hull would swallow them
+    static float Grow(float size) => Mathf.Abs(size) < 0.25f ? 1f : 1f + 2f * Ink / Mathf.Abs(size);
 
     static int SwapDecor(string dept)
     {
@@ -293,6 +302,245 @@ public static class KitSkin
         return i;
     }
 
+
+
+    // ------------------------------------------------------------------ set dressing
+    static readonly string[] EdgeDecos = { "Deco_Yarn", "Deco_Mouse", "Deco_FishToy", "Deco_ScratchPost", "Deco_Cushion" };
+
+    // Scatter small cat things along the edges of a slab, and a paw rug or two on open floor.
+    // Visual only (no colliders). Skips: edges that face another platform (that's where players cross),
+    // anything within 1.2 m of a collider that isn't the set (parts, buttons, characters, ghosts' targets).
+    static int Furnish(Bounds b, List<Bounds> all)
+    {
+        var meshes = new List<Mesh>();
+        foreach (var n in EdgeDecos) { var m = MeshOf(n); if (m != null) meshes.Add(m); }
+        var rug = MeshOf("Deco_PawRug");
+        if (meshes.Count == 0) return 0;
+        int seed = Mathf.RoundToInt(b.center.x * 73 + b.center.z * 131 + b.center.y * 17);
+        foreach (char ch in SceneManager.GetActiveScene().name) seed = seed * 31 + ch;   // each department its own layout
+        var rnd = new System.Random(seed);
+        float top = b.max.y + Lift + 0.005f;
+        int n0 = 0;
+        float x0 = b.min.x + Inset + 0.55f, x1 = b.max.x - Inset - 0.55f, z0 = b.min.z + Inset + 0.55f, z1 = b.max.z - Inset - 0.55f;
+        if (x1 <= x0 || z1 <= z0) return 0;
+
+        void Side(Vector3 outward, Vector3 a, Vector3 c)
+        {
+            if (FacesNeighbour(b, outward, all)) return;
+            float len = Vector3.Distance(a, c);
+            for (float d = 1.5f; d < len - 1.0f; d += 3.5f + (float)rnd.NextDouble() * 2.5f)
+            {
+                if (rnd.NextDouble() < 0.35) continue;
+                var p = Vector3.Lerp(a, c, d / len);
+                if (!Clear(p, top, 1.2f)) continue;
+                var mesh = meshes[rnd.Next(meshes.Count)];
+                Deco(mesh, new Vector3(p.x, top, p.z), (float)rnd.NextDouble() * 360f);
+                n0++;
+            }
+        }
+        Side(Vector3.forward, new Vector3(x0, 0, z1), new Vector3(x1, 0, z1));
+        Side(Vector3.back, new Vector3(x0, 0, z0), new Vector3(x1, 0, z0));
+        Side(Vector3.right, new Vector3(x1, 0, z0), new Vector3(x1, 0, z1));
+        Side(Vector3.left, new Vector3(x0, 0, z0), new Vector3(x0, 0, z1));
+
+        // rugs: one per ~45 m2 of floor, max two, on open floor
+        if (rug != null)
+        {
+            int want = Mathf.Min(2, Mathf.FloorToInt((x1 - x0) * (z1 - z0) / 45f));
+            for (int i = 0, tries = 0; i < want && tries < 12; tries++)
+            {
+                var p = new Vector3(Mathf.Lerp(x0 + 1f, x1 - 1f, (float)rnd.NextDouble()), 0, Mathf.Lerp(z0 + 1f, z1 - 1f, (float)rnd.NextDouble()));
+                if (!Clear(p, top, 1.6f)) continue;
+                var rg = Deco(rug, new Vector3(p.x, top - 0.002f, p.z), (float)rnd.NextDouble() * 360f);
+                var toy = rg.AddComponent<RugToy>();
+                toy.area = new Rect(x0 + 1f, z0 + 1f, (x1 - x0) - 2f, (z1 - z0) - 2f);
+                toy.top = top - 0.002f;
+                i++; n0++;
+            }
+        }
+        return n0;
+    }
+
+    // is there another platform within 9 m out of this side, at a height a player could reach?
+    static bool FacesNeighbour(Bounds b, Vector3 outward, List<Bounds> all)
+    {
+        var probe = b;
+        probe.center += outward * (b.extents.x * Mathf.Abs(outward.x) + b.extents.z * Mathf.Abs(outward.z) + 4.5f);
+        probe.size = new Vector3(Mathf.Abs(outward.x) > 0 ? 9f : b.size.x, b.size.y + 12f, Mathf.Abs(outward.z) > 0 ? 9f : b.size.z);
+        foreach (var o in all) if (o != b && o.Intersects(probe)) return true;
+        foreach (var c in Physics.OverlapBox(probe.center, probe.extents, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
+            if (c.GetComponentInParent<Pipeline.Selectable>() != null) return true;   // a bridge / bed that crosses from here
+        return false;
+    }
+
+    static readonly List<Vector3> _placed = new List<Vector3>();
+    static readonly List<Bounds> _gameplay = new List<Bounds>();
+
+    static bool Clear(Vector3 p, float top, float radius)
+    {
+        foreach (var g in _gameplay)                                          // rails, tracks, pads without colliders
+        {
+            var e = g; e.Expand(new Vector3(radius * 2f, 2f, radius * 2f));
+            if (e.Contains(new Vector3(p.x, Mathf.Clamp(top, e.min.y, e.max.y), p.z)) && g.max.y > top - 1f && g.min.y < top + 3f) return false;
+        }
+        foreach (var q in _placed)                                           // keep clear of other dressing too
+            if (new Vector2(q.x - p.x, q.z - p.z).magnitude < radius + 0.9f && Mathf.Abs(q.y - top) < 1f) return false;
+        var center = new Vector3(p.x, top + radius * 0.5f + 0.3f, p.z);
+        foreach (var c in Physics.OverlapSphere(center, radius, ~0, QueryTriggerInteraction.Ignore))
+        {
+            if (c.transform.IsChildOf(_root.transform)) continue;
+            if (c.bounds.max.y <= top - Lift + 0.01f) continue;             // the slab itself / floors below
+            return false;
+        }
+        return true;
+    }
+
+    static GameObject Deco(Mesh mesh, Vector3 pos, float yaw)
+    {
+        _placed.Add(pos);
+        var go = Piece(mesh, pos, Quaternion.Euler(0, yaw, 0), Vector3.one);
+        go.name = mesh.name;
+        return go;
+    }
+
+    // ------------------------------------------------------------------ paw rug toy
+    // Step on a paw rug and it pops into glowing dots that scamper off like a laser-pointer spot, then
+    // gather somewhere else on the same platform and the rug pops back. Purely for fun: no gameplay.
+    class RugToy : MonoBehaviour
+    {
+        public Rect area;          // x/z on the platform where it may land
+        public float top;
+        enum S { Idle, Burst, Run, Land }
+        S _s = S.Idle;
+        float _t, _cool;
+        Vector3 _from, _to;
+        readonly List<Transform> _dots = new List<Transform>();
+        readonly List<Vector3> _kick = new List<Vector3>();
+        static Material _dotA, _dotB;
+        static Collider[] _players;
+        static float _playersAt = -1f;
+
+        static Collider[] Players()
+        {
+            if (Time.time - _playersAt < 2f && _players != null) return _players;
+            _playersAt = Time.time;
+            var list = new List<Collider>();
+            foreach (var n in new[] { "Polly", "Rick" })
+            {
+                var go = GameObject.Find(n);
+                if (go != null) list.AddRange(go.GetComponentsInChildren<Collider>());
+            }
+            _players = list.ToArray();
+            return _players;
+        }
+
+        static Material Glow(Color c)
+        {
+            var m = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = "RugDot" };
+            m.SetColor("_BaseColor", c);                 // > 1: picked up by LevelMood's bloom
+            return m;
+        }
+
+        void Update()
+        {
+            if (!KitSkin.Enabled) return;
+            _t += Time.deltaTime;
+            _cool -= Time.deltaTime;
+            switch (_s)
+            {
+                case S.Idle:
+                    if (_cool <= 0f && SteppedOn()) Burst();
+                    break;
+                case S.Burst:                                                    // rug shrinks, dots pop out
+                {
+                    float k = Mathf.Clamp01(_t / 0.15f);
+                    transform.localScale = Vector3.one * (1f - k);
+                    for (int i = 0; i < _dots.Count; i++)
+                        _dots[i].position = _from + _kick[i] * Mathf.Sin(Mathf.Clamp01(_t / 0.35f) * Mathf.PI * 0.5f) + Vector3.up * Mathf.Sin(Mathf.Clamp01(_t / 0.35f) * Mathf.PI) * 0.6f;
+                    if (_t > 0.35f) { _s = S.Run; _t = 0f; }
+                    break;
+                }
+                case S.Run:                                                      // laser-pointer scamper to the new spot
+                {
+                    float k = Mathf.Clamp01(_t / 0.8f);
+                    Vector3 path = _to - _from;
+                    Vector3 side = Vector3.Cross(Vector3.up, path.normalized);
+                    for (int i = 0; i < _dots.Count; i++)
+                    {
+                        float ki = Mathf.Clamp01(k * 1.15f - i * 0.008f);
+                        float hop = Mathf.Floor(ki * 6f) / 6f;                     // darts in little jumps
+                        float e = Mathf.Lerp(hop, ki, 0.35f);
+                        Vector3 spread = _kick[i] * (1f - e);
+                        _dots[i].position = _from + path * e + spread + side * Mathf.Sin(ki * 19f + i) * 0.35f * (1f - e)
+                                          + Vector3.up * (0.08f + Mathf.Abs(Mathf.Sin(ki * 30f + i)) * 0.12f);
+                    }
+                    if (k >= 1f) { _s = S.Land; _t = 0f; transform.position = _to; }
+                    break;
+                }
+                case S.Land:                                                     // dots sink in, rug pops back
+                {
+                    float k = Mathf.Clamp01(_t / 0.3f);
+                    foreach (var d in _dots) d.localScale = Vector3.one * 0.12f * (1f - k);
+                    float pop = k < 1f ? Mathf.Sin(k * Mathf.PI * 0.5f) * (1f + 0.2f * Mathf.Sin(k * Mathf.PI)) : 1f;
+                    transform.localScale = Vector3.one * pop;
+                    if (k >= 1f)
+                    {
+                        foreach (var d in _dots) Destroy(d.gameObject);
+                        _dots.Clear(); _kick.Clear();
+                        _s = S.Idle; _cool = 2f;
+                    }
+                    break;
+                }
+            }
+        }
+
+        bool SteppedOn()
+        {
+            foreach (var c in Players())
+            {
+                if (c == null || c.isTrigger) continue;
+                var b = c.bounds;
+                Vector2 d = new Vector2(b.center.x - transform.position.x, b.center.z - transform.position.z);
+                if (d.magnitude < 0.85f && Mathf.Abs(b.min.y - top) < 0.6f) return true;
+            }
+            return false;
+        }
+
+        void Burst()
+        {
+            _s = S.Burst; _t = 0f;
+            _from = transform.position;
+            _to = _from;
+            for (int i = 0; i < 25; i++)                                        // somewhere clear on the same platform
+            {
+                var p = new Vector3(Random.Range(area.xMin, area.xMax), 0, Random.Range(area.yMin, area.yMax));
+                if (new Vector2(p.x - _from.x, p.z - _from.z).magnitude < 3f) continue;
+                _placed.Remove(_from);
+                if (!Clear(p, top, 1.4f)) { _placed.Add(_from); continue; }
+                _to = new Vector3(p.x, top, p.z);
+                _placed.Add(_to);
+                break;
+            }
+            _dotA ??= Glow(new Color(1.6f, 2.2f, 3.2f));                       // peri, glowing
+            _dotB ??= Glow(new Color(3.2f, 2.6f, 1.2f));                       // butter, glowing
+            var mesh = Resources.GetBuiltinResource<Mesh>("New-Sphere.fbx");
+            for (int i = 0; i < 16; i++)
+            {
+                var d = new GameObject("RugDot");
+                d.transform.SetParent(_root.transform, true);
+                d.transform.position = _from;
+                d.transform.localScale = Vector3.one * Random.Range(0.08f, 0.15f);
+                d.AddComponent<MeshFilter>().sharedMesh = mesh;
+                var r = d.AddComponent<MeshRenderer>();
+                r.sharedMaterial = i % 3 == 0 ? _dotB : _dotA;
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                _dots.Add(d.transform);
+                float a = i / 16f * Mathf.PI * 2f + Random.Range(-0.2f, 0.2f);
+                _kick.Add(new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * Random.Range(0.6f, 1.2f));
+            }
+            try { Pipeline.Sfx.Play(Pipeline.Sfx.Cue.Snap, 0.5f); } catch { }
+        }
+    }
 
     // ------------------------------------------------------------------ operated parts
     static int SwapParts()

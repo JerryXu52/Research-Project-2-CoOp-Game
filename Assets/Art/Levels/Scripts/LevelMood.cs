@@ -29,13 +29,20 @@ public static class LevelMood
     static Light _sun;
     struct LightState { public Color ambient; public float intensity, strength; }
     static LightState _orig, _lit;
-    static bool _shown, _addedSun;
+    static bool _shown, _addedSun, _dark;
 
     static void SetLight(bool on)
     {
         _shown = on;
         var s = on ? _lit : _orig;
         RenderSettings.ambientLight = s.ambient;
+        LevelBackdrop.SetCalm(on);
+        // distance fog in the sky colour: the poster far below melts back, the platforms stay crisp
+        RenderSettings.fog = on;
+        RenderSettings.fogMode = FogMode.Linear;
+        RenderSettings.fogColor = _dark ? new Color(0.08f, 0.06f, 0.1f) : LevelBackdrop.Sky;
+        RenderSettings.fogStartDistance = 24f;
+        RenderSettings.fogEndDistance = 75f;
         if (_sun != null)
         {
             _sun.intensity = s.intensity;
@@ -90,6 +97,7 @@ public static class LevelMood
         go.AddComponent<Follow>();
 
         // Make light and shadow readable: less self-glow (LevelDressing / KitSkin) and ambient, and a real sun.
+        _dark = mood.key == "Lighting";
         _sun = null;
         foreach (var l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
             if (l.type == LightType.Directional) { _sun = l; break; }

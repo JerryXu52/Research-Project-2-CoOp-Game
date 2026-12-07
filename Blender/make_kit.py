@@ -489,6 +489,68 @@ def part_bed_pillow():
 
 PARTS = [part_cat_bed, part_cat_tail, part_food_bag, part_bed_donut, part_bed_box, part_bed_basket, part_bed_pillow]
 
+# ------------------------------------------------------------------ set dressing (real metres, pivot at the bottom centre)
+# Small cat things KitSkin scatters along platform edges so the rooms feel lived in. No collider, never
+# coral (coral means "you can use this"). Sizes are for characters about 1.2 m tall.
+def deco_yarn():
+    p = Piece("Deco_Yarn")
+    p.ico(0.28, (0, 0, 0.28), "peri", subd=2)
+    for a in (-30, 30):
+        p.box((0.6, 0.035, 0.035), (0, 0, 0.28), "cream", rot=(a, 0, 15))             # wound strands
+    p.bar((0.2, -0.15, 0.06), (0.9, -0.45, 0.02), 0.035, "peri")                       # loose end
+    p.bar((0.9, -0.45, 0.02), (1.25, -0.15, 0.02), 0.035, "peri")
+    return p
+
+def deco_mouse():
+    p = Piece("Deco_Mouse")
+    p.ico(0.16, (0, 0, 0.12), "bone", subd=2)
+    for v in p.bm.verts:                                                                # stretch into a body
+        v.co.x *= 1.5
+        v.co.z = max(v.co.z, 0.0)
+    p.ico(0.07, (-0.12, 0.1, 0.25), "cream")                                           # ears
+    p.ico(0.07, (-0.12, -0.1, 0.25), "cream")
+    p.ico(0.025, (-0.26, 0, 0.13), "ink")                                              # nose
+    p.bar((0.22, 0, 0.06), (0.5, 0.12, 0.02), 0.025, "bone")                           # tail
+    p.bar((0.5, 0.12, 0.02), (0.68, -0.02, 0.02), 0.025, "bone")
+    return p
+
+def deco_fish():
+    p = Piece("Deco_FishToy")
+    s, t = 0.26, 0.07
+    pts = [(-s, 0, t), (0, -0.16, t), (s * 0.7, 0, t), (0, 0.16, t), (-s, 0, 0.0), (0, -0.16, 0.0), (s * 0.7, 0, 0.0), (0, 0.16, 0.0)]
+    faces = [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
+    p.solid(pts, faces, "butter", top="butter")
+    p.solid([(0.17, 0, 0.035), (0.36, -0.13, 0.035), (0.36, 0.13, 0.035), (0.17, 0, 0.0), (0.36, -0.13, 0.0), (0.36, 0.13, 0.0)],
+            [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], "accentDark")
+    p.cyl(0.03, 0.02, (-0.15, 0, t + 0.005), "ink", seg=8)                             # eye
+    return p
+
+def deco_post():
+    p = Piece("Deco_ScratchPost")
+    p.box((0.7, 0.7, 0.12), (0, 0, 0.06), "plumDeep")
+    p.cyl(0.13, 1.1, (0, 0, 0.67), "light", seg=10)                                    # sisal
+    for z in (0.3, 0.5, 0.7, 0.9, 1.1):
+        p.cyl(0.14, 0.03, (0, 0, z), "butter", seg=10)                                 # rope rings
+    p.cyl(0.38, 0.1, (0, 0, 1.27), "mint", seg=14, top="mint")                          # perch
+    p.bar((0.3, 0, 1.22), (0.3, 0, 0.85), 0.02, "cream")                               # dangling string
+    p.ico(0.08, (0.3, 0, 0.8), "peri")
+    return p
+
+def deco_cushion():
+    p = Piece("Deco_Cushion")
+    prism(p, squircle(0.42, 24, 5.0), 0.0, 0.16, "mint", top="mint")
+    p.cyl(0.04, 0.02, (0, 0, 0.165), "accentDark", seg=8)
+    return p
+
+def deco_rug():
+    p = Piece("Deco_PawRug")
+    prism(p, squircle(0.9, 32, 2.0), 0.0, 0.025, "bone", top="bone")
+    for x, y, r in ((0, -0.12, 0.2), (-0.26, 0.18, 0.09), (-0.09, 0.32, 0.09), (0.09, 0.32, 0.09), (0.26, 0.18, 0.09)):
+        p.cyl(r, 0.012, (x, y, 0.031), "peri", seg=14)
+    return p
+
+DECOS = [deco_yarn, deco_mouse, deco_fish, deco_post, deco_cushion, deco_rug]
+
 SET_PIECES = [piece_floor_2x2, piece_floor_edge, piece_floor_corner, piece_underside,
               piece_ramp, piece_pillar, piece_rail, piece_wall]
 PROPS = [prop_cursor, prop_gizmo, prop_wire_cube, prop_bone, prop_control_ring, prop_keyframe,
@@ -608,7 +670,7 @@ def main():
     mat = kit_material(images["GettingStarted"])
 
     objs = []
-    for fn in SET_PIECES + PROPS + PARTS:
+    for fn in SET_PIECES + PROPS + PARTS + DECOS:
         o = fn().to_object(mat)
         objs.append(o)
         sx, sy, sz, z0, z1 = size_of(o)

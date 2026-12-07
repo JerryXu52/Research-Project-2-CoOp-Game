@@ -1,0 +1,1027 @@
+fileFormatVersion: 2
+guid: fcbf4280263b73249be1f4815e0bbe9d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8328886014594266772
+    second: LogoAtlas_0
+  - first:
+      213: 3045931354807061160
+    second: LogoAtlas_1
+  - first:
+      213: -3699900896278726675
+    second: LogoAtlas_2
+  - first:
+      213: -8375130881377640799
+    second: LogoAtlas_3
+  - first:
+      213: 4022604517369000555
+    second: LogoAtlas_4
+  - first:
+      213: 1236076212622680774
+    second: LogoAtlas_5
+  - first:
+      213: 1988713393755937758
+    second: LogoAtlas_6
+  - first:
+      213: -6620391523872430605
+    second: LogoAtlas_7
+  - first:
+      213: 8055807472453747786
+    second: LogoAtlas_8
+  - first:
+      213: -2282616521461507321
+    second: LogoAtlas_9
+  - first:
+      213: -3868458620732437433
+    second: LogoAtlas_10
+  - first:
+      213: -8062519123007951413
+    second: LogoAtlas_11
+  - first:
+      213: -3155397485536577882
+    second: LogoAtlas_12
+  - first:
+      213: 6338441025446742283
+    second: LogoAtlas_13
+  - first:
+      213: -4012722267568541432
+    second: LogoAtlas_14
+  - first:
+      213: -8303632009577818753
+    second: LogoAtlas_15
+  - first:
+      213: -2978372945797493885
+    second: LogoAtlas_16
+  - first:
+      213: -7727399274646818561
+    second: LogoAtlas_17
+  - first:
+      213: -6965373979503180075
+    second: LogoAtlas_18
+  - first:
+      213: 529840667276302526
+    second: LogoAtlas_19
+  - first:
+      213: 6004742443633192278
+    second: LogoAtlas_20
+  - first:
+      213: -7524270329568422673
+    second: LogoAtlas_21
+  - first:
+      213: -8400639232391082559
+    second: LogoAtlas_22
+  - first:
+      213: 4273050741771607283
+    second: LogoAtlas_23
+  - first:
+      213: -2819112443397584347
+    second: LogoAtlas_24
+  - first:
+      213: 3586850730569909646
+    second: LogoAtlas_25
+  - first:
+      213: 2566499397073060036
+    second: LogoAtlas_26
+  - first:
+      213: -7801860623622019977
+    second: LogoAtlas_27
+  - first:
+      213: 5413380501690427300
+    second: LogoAtlas_28
+  - first:
+      213: -8750392696076866237
+    second: LogoAtlas_29
+  - first:
+      213: -2829243962962011126
+    second: LogoAtlas_30
+  - first:
+      213: -7193603768460559263
+    second: LogoAtlas_31
+  - first:
+      213: -6095256447333468994
+    second: LogoAtlas_32
+  - first:
+      213: 6148500038119422091
+    second: LogoAtlas_33
+  - first:
+      213: 8896118555620240411
+    second: LogoAtlas_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LogoAtlas_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 359
+        width: 522
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c69c36d4c4ad96c80800000000000000
+      internalID: -8328886014594266772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_1
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 382
+        width: 79
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aacf7ddd62554a20800000000000000
+      internalID: 3045931354807061160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_2
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 384
+        width: 104
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7382ddcbf47acc0800000000000000
+      internalID: -3699900896278726675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_3
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 384
+        width: 79
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aed41436de85cb80800000000000000
+      internalID: -8375130881377640799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_4
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 384
+        width: 109
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6239a1fe7923d730800000000000000
+      internalID: 4022604517369000555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 230
+        width: 104
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c26fa034cc672110800000000000000
+      internalID: 1236076212622680774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_6
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 230
+        width: 79
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb52e28b44599b10800000000000000
+      internalID: 1988713393755937758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_7
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 230
+        width: 84
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5a3914cf4af14a0800000000000000
+      internalID: -6620391523872430605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_8
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 240
+        width: 84
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a440b86f63afbcf60800000000000000
+      internalID: 8055807472453747786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_9
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 322
+        width: 50
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b59d71e548250e0800000000000000
+      internalID: -2282616521461507321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_10
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 316
+        width: 37
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74c02f26169705ac0800000000000000
+      internalID: -3868458620732437433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_11
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 316
+        width: 37
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd215e139d2c1090800000000000000
+      internalID: -8062519123007951413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_12
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 316
+        width: 35
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a67e6574b6c534d0800000000000000
+      internalID: -3155397485536577882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_13
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 316
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b090487b78aa6f750800000000000000
+      internalID: 6338441025446742283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_14
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 340
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801f643ab52ff48c0800000000000000
+      internalID: -4012722267568541432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_15
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 326
+        width: 42
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f751d8b8ea293cc80800000000000000
+      internalID: -8303632009577818753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_16
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 304
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b4b1df591baa6d0800000000000000
+      internalID: -2978372945797493885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_17
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 257
+        width: 74
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0b01d1d43c2c490800000000000000
+      internalID: -7727399274646818561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_18
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 304
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6c6ff0545065f90800000000000000
+      internalID: -6965373979503180075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_19
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 199
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb85f88974f5a5700800000000000000
+      internalID: 529840667276302526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_20
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 199
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65da7702071255350800000000000000
+      internalID: 6004742443633192278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_21
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 199
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe41014200c649790800000000000000
+      internalID: -7524270329568422673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_22
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 199
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cd8e1b602fea6b80800000000000000
+      internalID: -8400639232391082559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_23
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 199
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc1482920dec4b30800000000000000
+      internalID: 4273050741771607283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_24
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 199
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a47654b2080e8d0800000000000000
+      internalID: -2819112443397584347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_25
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 199
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8548f94cbd07c130800000000000000
+      internalID: 3586850730569909646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_26
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 199
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c04bce8a990e9320800000000000000
+      internalID: 2566499397073060036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_27
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 199
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774e6ed49193ab390800000000000000
+      internalID: -7801860623622019977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_28
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 199
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a7a84d82e0302b40800000000000000
+      internalID: 5413380501690427300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_29
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 199
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d6a29543c509680800000000000000
+      internalID: -8750392696076866237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_30
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 199
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c1bbc0b918cb8d0800000000000000
+      internalID: -2829243962962011126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_31
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 199
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16c3ff56c7f2b2c90800000000000000
+      internalID: -7193603768460559263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_32
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 199
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb477c12e8c496ba0800000000000000
+      internalID: -6095256447333468994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_33
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 199
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b887591653cd35550800000000000000
+      internalID: 6148500038119422091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LogoAtlas_34
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 199
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c618351bc557b70800000000000000
+      internalID: 8896118555620240411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LogoAtlas_0: -8328886014594266772
+      LogoAtlas_1: 3045931354807061160
+      LogoAtlas_10: -3868458620732437433
+      LogoAtlas_11: -8062519123007951413
+      LogoAtlas_12: -3155397485536577882
+      LogoAtlas_13: 6338441025446742283
+      LogoAtlas_14: -4012722267568541432
+      LogoAtlas_15: -8303632009577818753
+      LogoAtlas_16: -2978372945797493885
+      LogoAtlas_17: -7727399274646818561
+      LogoAtlas_18: -6965373979503180075
+      LogoAtlas_19: 529840667276302526
+      LogoAtlas_2: -3699900896278726675
+      LogoAtlas_20: 6004742443633192278
+      LogoAtlas_21: -7524270329568422673
+      LogoAtlas_22: -8400639232391082559
+      LogoAtlas_23: 4273050741771607283
+      LogoAtlas_24: -2819112443397584347
+      LogoAtlas_25: 3586850730569909646
+      LogoAtlas_26: 2566499397073060036
+      LogoAtlas_27: -7801860623622019977
+      LogoAtlas_28: 5413380501690427300
+      LogoAtlas_29: -8750392696076866237
+      LogoAtlas_3: -8375130881377640799
+      LogoAtlas_30: -2829243962962011126
+      LogoAtlas_31: -7193603768460559263
+      LogoAtlas_32: -6095256447333468994
+      LogoAtlas_33: 6148500038119422091
+      LogoAtlas_34: 8896118555620240411
+      LogoAtlas_4: 4022604517369000555
+      LogoAtlas_5: 1236076212622680774
+      LogoAtlas_6: 1988713393755937758
+      LogoAtlas_7: -6620391523872430605
+      LogoAtlas_8: 8055807472453747786
+      LogoAtlas_9: -2282616521461507321
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

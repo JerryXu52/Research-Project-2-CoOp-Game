@@ -13,6 +13,20 @@ using UnityEngine.SceneManagement;
 public static class LevelBackdrop
 {
     public static bool Enabled = true;
+
+    static Material _poster;
+    static (Color baseColor, Color emission) _loud, _calm;
+    static bool _calmOn = true;
+
+    /// <summary>Quiet the poster (darker, less glow) so it sits behind the level. Called by LevelMood.</summary>
+    public static void SetCalm(bool on)
+    {
+        _calmOn = on;
+        if (_poster == null) return;
+        var v = on ? _calm : _loud;
+        _poster.SetColor("_BaseColor", v.baseColor);
+        _poster.SetColor("_EmissionColor", v.emission);
+    }
     public static readonly Color Sky = new Color32(0x2A, 0x1D, 0x3A, 0xFF);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -46,6 +60,12 @@ public static class LevelBackdrop
             m.SetColor("_EmissionColor", dark ? new Color(0.06f, 0.06f, 0.07f) : new Color(0.55f, 0.55f, 0.55f));
             m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
             r.sharedMaterial = m;
+            _poster = m;
+            _loud = (m.GetColor("_BaseColor"), m.GetColor("_EmissionColor"));
+            // calmer print for the new look (LevelMood turns it on with the kit, K switches back):
+            // darker and lower glow, so the lit platforms stand in front of it instead of competing
+            _calm = dark ? _loud : (new Color(0.62f, 0.58f, 0.68f), new Color(0.26f, 0.24f, 0.3f));
+            SetCalm(_calmOn);
         }
         // Blender's red/green axis lines don't belong on a poster
         foreach (var n in new[] { "AxisX", "AxisY" })
