@@ -85,6 +85,31 @@ Scale: 1 = missing, 3 = solid prototype, 5 = commercial quality. Scores are my o
   - A decorative can named "Can" shadowed the real MEOW-MUNCH can that Final Frame looks up by name. All dressing is now prefixed `Decor_`.
   - The first floor print didn't tile (a per-renderer tiling override was ignored), so each decal now has its own UV-scaled mesh.
 
+### Iteration 5 (TongLin): visual pass
+Following Isaac's visual advice: build the sets first, one colour per department, a modular kit from Blender scripts, a post-processing mood per department, and before/after screenshots. Everything below runs at runtime on top of Jerry's generated levels, so `Pipeline > Build Departments` can still regenerate them. **K** in Play switches the whole new look off and on for comparison.
+
+- **Modular kit from Blender scripts** (`Blender/make_kit.py`, run headless): floor tiles, edges and corners on a 1 m grid, cat beds, food bags, a cat tail, toys and department props, exported as FBX (Y up, −Z forward, transforms applied). Each face is coloured from a 16-colour palette texture per department.
+- **One colour per department:** Getting Started lavender, Modeling sage green, Rigging periwinkle, Animation butter, Lighting cream, Rendering mint. Coral now only means "you can operate this".
+- **Cat-themed parts:** floating and operated platforms become cat beds (round, donut, box, basket, pillow); small blocks on the floor become food bags; bridges become cat tails. Colliders, selection glow and operator tint are unchanged.
+- **Mood:** a post-processing volume per department (vignette, light bloom, colour grade), a real sun with soft shadows (the scenes started from the 2D template and had none), a calmer backdrop and soft fog.
+- **Small interactions:** the MEOW-MUNCH logo on the doors you can hide (letters hop; a 3D paw cut from the cat model swats the board and the letters fly at the camera); paw rugs that burst into glowing dots when stepped on and land somewhere else.
+- **Department-clear interlude:** stripe wipe, Polly and Rick close-ups (renders of the in-game models, posed by `Tools/MEOW-MUNCH/Render Interlude Portraits`), a duo shot with "CLEAR! / NEXT", then a wipe into the next level. It draws over the scene fade without changing `Transition`.
+- **Title screen:** a small 3D cat island with Polly and Rick idling, drifting cat beds and props, the logo dropping in letter by letter, and Jerry's menu (unchanged) on the right.
+- **Self-test found:** post-processing had no effect because the URP renderer had no post-process data; wide shots showed no shadows past the 50 m shadow distance; ink outlines blackened thin decorations; the paw was hidden by the close game camera, so the camera now pulls back during the swat.
+- **Effect on scores (own estimate):** Environment 3 → 3.5, Characters 3 → 3.5.
+
+| Department | Before | After |
+|---|---|---|
+| Getting Started | ![](screenshots/before_0_GettingStarted.png) | ![](screenshots/after_0_GettingStarted.png) |
+| Modeling | ![](screenshots/before_1_Modeling.png) | ![](screenshots/after_1_Modeling.png) |
+| Rigging | ![](screenshots/before_2_Rigging.png) | ![](screenshots/after_2_Rigging.png) |
+| Animation | ![](screenshots/before_3_Animation.png) | ![](screenshots/after_3_Animation.png) |
+| Lighting | ![](screenshots/before_4_Lighting.png) | ![](screenshots/after_4_Lighting.png) |
+| Rendering | ![](screenshots/before_5_Rendering.png) | ![](screenshots/after_5_Rendering.png) |
+| Title screen | ![](screenshots/title_before.png) | ![](screenshots/title_after.png) |
+
+Close-ups of the cat parts are in `screenshots/parts_*.png`; the interlude is in [`screenshots/interlude.png`](screenshots/interlude.png).
+
 ## Where this leaves the game
 After four iterations every area scores at least 2.5; puzzle design, co-op and robustness are the strongest. What still separates it from a commercially released co-op puzzle game can't be closed by more automated iteration:
 - **Human playtesting.** Difficulty, hint timing, deadlines and whether puzzles feel fair can only be judged by players. TongLin's two playtest reports found real bugs that 40+ tests had missed.

@@ -25,15 +25,22 @@ public class LevelTitle : MonoBehaviour
         OnLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
 #if UNITY_EDITOR
         string flag = System.IO.Path.Combine(Application.dataPath, "..", "UserSettings", "ClaudeBridge", "title_preview");
-        if (System.IO.File.Exists(flag)) { System.IO.File.Delete(flag); new GameObject("TitleCapture").AddComponent<Capture>(); }
+        if (System.IO.File.Exists(flag))
+        {
+            bool before = System.IO.File.ReadAllText(flag).Contains("before");
+            System.IO.File.Delete(flag);
+            new GameObject("TitleCapture").AddComponent<Capture>().before = before;
+        }
 #endif
     }
 
 #if UNITY_EDITOR
     class Capture : MonoBehaviour
     {
+        public bool before;   // shoot Jerry's original screen instead
         System.Collections.IEnumerator Start()
         {
+            if (before) { yield return null; var lt = Object.FindFirstObjectByType<LevelTitle>(); if (lt != null) lt.Switch(false); }
             UnityEditor.EditorApplication.ExecuteMenuItem("Window/General/Game");
             string dir = System.IO.Path.Combine(Application.dataPath, "..", "UserSettings", "ClaudeBridge", "outbox");
             float[] at = { 0.6f, 1.2f, 3.5f, 6f };

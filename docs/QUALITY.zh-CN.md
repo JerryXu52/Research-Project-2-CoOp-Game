@@ -85,6 +85,31 @@
   - 一个叫"Can"的装饰罐头挡住了"最后一帧"按名字查找的真正 MEOW-MUNCH 罐头。所有装饰现在都加上了 `Decor_` 前缀。
   - 第一版地面图案没有平铺（单个渲染器的平铺设置被忽略了），所以每个贴花现在都有自己按尺寸缩放 UV 的网格。
 
+### 第 5 次迭代（TongLin）：视觉改版
+按照 Isaac 老师的视觉建议做的：先做场景，每个部门一个颜色，用 Blender 脚本做模块化套件，每个部门一套后处理氛围，并留下改版前后的截图。下面这些都在运行时叠加在 Jerry 生成的关卡上，`Pipeline > Build Departments` 仍然可以照常重新生成关卡。在 Play 里按 **K** 可以整体切换新旧画面做对比。
+
+- **Blender 脚本生成的模块化套件**（`Blender/make_kit.py`，无界面运行）：1 米网格的地砖、边、角，猫窝、猫粮袋、猫尾巴、玩具和各部门道具，导出 FBX（Y 朝上、−Z 朝前、变换已应用）。每个面从各部门一张 16 色调色板贴图上取色。
+- **每个部门一个颜色：** Getting Started 薰衣草紫、Modeling 鼠尾草绿、Rigging 长春花蓝、Animation 奶油黄、Lighting 米白、Rendering 薄荷绿。珊瑚红现在只表示“可以操作”。
+- **猫咪主题的机关：** 悬空和可操作的平台变成猫窝（圆形、甜甜圈、纸箱、篮子、枕头）；地上的小方块变成猫粮袋；桥变成猫尾巴。碰撞体、选中发光和操作者颜色都不变。
+- **氛围：** 每个部门一套后处理（暗角、轻微泛光、调色），加了真正的太阳光和柔和阴影（场景是从 2D 模板开始的，原来没有），背景更柔和，加了淡雾。
+- **小互动：** 可以隐藏的门上贴了 MEOW-MUNCH logo（字母会跳；隐藏时一只从猫模型切出来的 3D 猫爪把它拍散，字母飞向镜头）；爪印地毯被踩到会散成光点，再落到别的地方。
+- **部门通关过场：** 斜条纹转场，Polly 和 Rick 的特写（游戏模型的渲染图，用 `Tools/MEOW-MUNCH/Render Interlude Portraits` 摆姿势出图），合照加“CLEAR! / NEXT”横幅，再转场进入下一关。叠在场景淡入淡出之上，没有改 `Transition`。
+- **开始界面：** 一个 3D 小猫岛，Polly 和 Rick 在上面待机，周围飘着猫窝和道具，logo 的字母一个个掉下来，Jerry 的菜单（功能不变）放在右边。
+- **自测发现：** URP 渲染器缺少后处理数据，导致后处理完全不生效；远景镜头超出 50 米阴影距离，看不到阴影；描边把细小装饰涂黑了；游戏镜头太近看不到猫爪，所以拍墙时镜头会临时拉远。
+- **对评分的影响（自评）：** 环境 3 → 3.5，角色 3 → 3.5。
+
+| 部门 | 改版前 | 改版后 |
+|---|---|---|
+| Getting Started | ![](screenshots/before_0_GettingStarted.png) | ![](screenshots/after_0_GettingStarted.png) |
+| Modeling | ![](screenshots/before_1_Modeling.png) | ![](screenshots/after_1_Modeling.png) |
+| Rigging | ![](screenshots/before_2_Rigging.png) | ![](screenshots/after_2_Rigging.png) |
+| Animation | ![](screenshots/before_3_Animation.png) | ![](screenshots/after_3_Animation.png) |
+| Lighting | ![](screenshots/before_4_Lighting.png) | ![](screenshots/after_4_Lighting.png) |
+| Rendering | ![](screenshots/before_5_Rendering.png) | ![](screenshots/after_5_Rendering.png) |
+| 开始界面 | ![](screenshots/title_before.png) | ![](screenshots/title_after.png) |
+
+猫咪机关的特写在 `screenshots/parts_*.png`；通关过场见 [`screenshots/interlude.png`](screenshots/interlude.png)。
+
 ## 游戏目前的水平
 经过四次迭代，每个方面都至少有 2.5 分；谜题设计、合作和稳定性最强。与已发售的商业合作解谜游戏相比，剩下的差距无法靠更多自动迭代来弥补：
 - **真人试玩。** 难度、提示时机、截止时间，以及谜题是否公平，只有玩家才能判断。TongLin 的两份试玩报告发现了 40 多个测试都没发现的真实问题。
