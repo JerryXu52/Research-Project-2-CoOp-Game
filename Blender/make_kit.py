@@ -54,7 +54,7 @@ BASE = {"ink": INK, "cream": CREAM, "axisX": CORAL, "axisY": MINT, "axisZ": PERI
 
 DEPARTMENTS = {
     "GettingStarted": hx("A58ED0"),
-    "Modeling": hx("FF7A85"),
+    "Modeling": hx("A8D672"),        # sage green: coral stays reserved for operable parts
     "Rigging": hx("B7C8EE"),
     "Animation": hx("FFD36E"),
     "Lighting": hx("FFE2B0"),
@@ -413,7 +413,81 @@ def part_cat_tail():
         v.co.z = max(min(v.co.z, 0.5), -0.9)
     return p
 
-PARTS = [part_cat_bed, part_cat_tail]
+def part_food_bag():
+    """Polly's small movable blocks as a bag of cat food (coral = 'you can move this', as before)."""
+    p = Piece("Kit_FoodBag")
+    w, d = 0.5, 0.42
+    pts = [(-w, -d, -0.5), (w, -d, -0.5), (w, d, -0.5), (-w, d, -0.5),        # bottom
+           (-w, -d, 0.22), (w, -d, 0.22), (w, d, 0.22), (-w, d, 0.22),        # shoulders
+           (-0.47, -0.1, 0.4), (0.47, -0.1, 0.4), (0.47, 0.1, 0.4), (-0.47, 0.1, 0.4)]   # pinched top
+    faces = [(3, 2, 1, 0),
+             (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7),
+             (4, 5, 9, 8), (5, 6, 10, 9), (6, 7, 11, 10), (7, 4, 8, 11),
+             (8, 9, 10, 11)]
+    p.solid(pts, faces, "axisX")
+    p.box((0.96, 0.22, 0.1), (0, 0, 0.45), "cream", top="cream")          # folded, crimped top
+    for x in (-0.36, -0.12, 0.12, 0.36):
+        p.box((0.05, 0.23, 0.1), (x, 0, 0.45), "accentDark")               # crimp marks
+    for side in (-1, 1):                                                    # a label on both faces
+        y = side * (d + 0.012)
+        p.box((0.66, 0.02, 0.46), (0, y, -0.08), "cream")
+        yy = side * (d + 0.03)
+        p.box((0.38, 0.02, 0.05), (0, yy, -0.08), "axisX")                 # fishbone spine
+        for x in (-0.08, 0.04, 0.14):
+            p.box((0.04, 0.02, 0.2), (x, yy, -0.08), "axisX")              # ribs
+        p.box((0.13, 0.02, 0.13), (-0.21, yy, -0.08), "axisX", rot=(0, 45, 0))   # head
+        p.box((0.1, 0.02, 0.1), (0.21, yy, -0.08), "axisX", rot=(0, 45, 0))      # tail
+        p.box((0.5, 0.02, 0.06), (0, yy, -0.27), "accentDark")             # "MEOW-MUNCH" strip
+    return p
+
+# more cat beds, so floating platforms each get their own (KitSkin picks one per platform name)
+def ring_wall(p, outline_out, outline_in, z0, z1, roles):
+    n = len(outline_out)
+    for i in range(n):
+        j = (i + 1) % n
+        prism(p, [outline_out[i], outline_out[j], outline_in[j], outline_in[i]], z0, z1,
+              roles[i % len(roles)], top=roles[i % len(roles)])
+
+def part_bed_donut():
+    p = Piece("Kit_CatBed_Donut")                               # round, puffy two-tier rim
+    prism(p, squircle(0.5, 28, 2.0), -0.5, 0.3, "plumDeep")
+    prism(p, squircle(0.4, 28, 2.0), 0.3, 0.5, "cream", top="cream")
+    ring_wall(p, squircle(0.53, 28, 2.0), squircle(0.4, 28, 2.0), 0.3, 0.7, ["peri"])
+    ring_wall(p, squircle(0.49, 28, 2.0), squircle(0.43, 28, 2.0), 0.7, 0.85, ["peri"])
+    return p
+
+def part_bed_box():
+    p = Piece("Kit_CatBed_Box")                                 # cardboard box with open flaps
+    p.box((1.0, 1.0, 0.8), (0, 0, -0.1), "light")
+    p.box((0.88, 0.88, 0.02), (0, 0, 0.5), "cream", top="cream")          # blanket inside
+    for (sx, sy, w, d) in ((0, 0.47, 1.0, 0.06), (0, -0.47, 1.0, 0.06), (0.47, 0, 0.06, 1.0), (-0.47, 0, 0.06, 1.0)):
+        p.box((w, d, 0.35), (sx, sy, 0.47), "light")                       # walls above the floor line
+    for sx, sy, rot in ((0, 0.62, (-35, 0, 0)), (0, -0.62, (35, 0, 0)), (0.62, 0, (0, 35, 0)), (-0.62, 0, (0, -35, 0))):
+        w, d = (0.98, 0.04) if sx == 0 else (0.04, 0.98)
+        p.box((w, d, 0.32), (sx, sy, 0.72), "light", rot=rot)              # flaps folded out
+    p.box((0.5, 0.02, 0.08), (0, -0.505, 0.0), "accentDark")               # tape strip
+    return p
+
+def part_bed_basket():
+    p = Piece("Kit_CatBed_Basket")                              # woven basket with little side handles
+    prism(p, squircle(0.5, 32), -0.5, 0.3, "light")
+    prism(p, squircle(0.43, 32), 0.3, 0.5, "bone", top="bone")
+    ring_wall(p, squircle(0.52, 32), squircle(0.45, 32), 0.3, 0.72, ["light", "butter"])
+    for x in (-0.53, 0.53):
+        p.ring(0.09, 0.035, (x, 0, 0.62), ["butter"], seg=8, rot=(90, 0, 90))
+    return p
+
+def part_bed_pillow():
+    p = Piece("Kit_CatBed_Pillow")                              # tufted square cushion, no rim
+    prism(p, squircle(0.5, 28, 6.0), -0.5, 0.5, "mint", top="mint")
+    for x, y in ((0, 0), (-0.22, -0.22), (0.22, -0.22), (-0.22, 0.22), (0.22, 0.22)):
+        p.cyl(0.035, 0.03, (x, y, 0.5), "accentDark", seg=8)               # tufting buttons
+    for x in (-0.49, 0.49):
+        for y in (-0.49, 0.49):
+            p.ico(0.06, (x, y, 0.3), "cream")                               # corner tassels
+    return p
+
+PARTS = [part_cat_bed, part_cat_tail, part_food_bag, part_bed_donut, part_bed_box, part_bed_basket, part_bed_pillow]
 
 SET_PIECES = [piece_floor_2x2, piece_floor_edge, piece_floor_corner, piece_underside,
               piece_ramp, piece_pillar, piece_rail, piece_wall]

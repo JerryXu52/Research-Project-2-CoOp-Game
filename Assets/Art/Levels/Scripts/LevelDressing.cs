@@ -30,7 +30,7 @@ public static class LevelDressing
     public static readonly Dictionary<string, Color> Accent = new Dictionary<string, Color>
     {
         { "GettingStarted", Hex("A58ED0") },   // lavender
-        { "Modeling",       Hex("FF7A85") },   // coral (Blender's X axis)
+        { "Modeling",       Hex("A8D672") },   // sage green (Blender's Y axis; coral is kept for "you can use this")
         { "Rigging",        Hex("B7C8EE") },   // bone blue
         { "Animation",      Hex("FFD36E") },   // keyframe yellow
         { "Lighting",       Hex("FFE2B0") },   // lamp warm
@@ -134,7 +134,7 @@ public static class LevelDressing
         var stage = Object.FindFirstObjectByType<Pipeline.Stage>();
         if (!Enabled || stage == null) return;
         // the Lighting set must stay dark: there, only real light should make things readable
-        SelfLight = stage.department == "Lighting" ? 0.04f : 0.3f;
+        SelfLight = stage.department == "Lighting" ? 0.04f : 0.12f;   // was 0.3: low enough that sun and shadow read
         Tint();
         _floor.Clear(); _swap.Clear();
 

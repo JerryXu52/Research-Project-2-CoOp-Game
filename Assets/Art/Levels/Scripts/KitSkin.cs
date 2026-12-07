@@ -8,8 +8,11 @@ using UnityEngine.SceneManagement;
 //     a stepped edge along each side and a corner piece at each corner;
 //   - Jerry's floating decor props are swapped for this department's Blender props
 //     (gizmo, 3D cursor, bones, keyframes, lamps, camera frustum...);
-//   - parts the artists operate get cat-themed looks: Polly's flat moving platforms become cat beds,
-//     posable bridges / tail / whip bones become striped cat tails. Their colliders, selection
+//   - parts the artists operate get cat-themed looks: flat moving / keyed platforms become cat beds
+//     (five kinds: round, donut, cardboard box, basket, pillow),
+//     anything that floats or fills a gap is a cat bed too, small blocks resting on the floor
+//     become bags of cat food, posable bridges / tail / whip bones become
+//     striped cat tails. Their colliders, selection
 //     glow and orange/blue "who is driving" tint keep working (mirrored onto the new mesh).
 // Runtime only, like LevelDressing and CatSkin: the collider boxes, scenes and Pipeline code stay
 // as they are, so puzzles play exactly the same and "Pipeline > Build Departments" still works.
@@ -35,7 +38,7 @@ public static class KitSkin
 
     static GameObject _root;
     static readonly List<GameObject> _hiddenDecor = new List<GameObject>();
-    static Material _mat, _ink;
+    static Material _mat, _ink, _shade;
     static GameObject _runner;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -97,11 +100,12 @@ public static class KitSkin
         _mat.SetFloat("_Smoothness", 0.1f);
         _mat.EnableKeyword("_EMISSION");
         _mat.SetTexture("_EmissionMap", tex);
-        _mat.SetColor("_EmissionColor", Color.white * (dept == "Lighting" ? 0.04f : 0.3f)); // same self-light as LevelDressing
+        _mat.SetColor("_EmissionColor", Color.white * (dept == "Lighting" ? 0.04f : 0.12f)); // same self-light as LevelDressing
         _ink = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = "KitInk" };
         _ink.SetColor("_BaseColor", new Color32(0x21, 0x16, 0x2E, 255));
         _ink.SetFloat("_Cull", 1f); // front faces culled: inside-out hull
 
+        _shade = new Material(Shader.Find("Sprites/Default")) { name = "KitSideShade" };   // vertex colour, alpha blended
         var floor = MeshOf("Kit_Floor_2x2");
         var edge = MeshOf("Kit_Floor_Edge_2");
         var corner = MeshOf("Kit_Floor_Corner");
@@ -146,6 +150,7 @@ public static class KitSkin
     static int Dress(Bounds b, Mesh floor, Mesh edge, Mesh corner)
     {
         int count = 0;
+        SideShade(b);
         float top = b.max.y + Lift;
         float x0 = b.min.x + Inset, x1 = b.max.x - Inset, z0 = b.min.z + Inset, z1 = b.max.z - Inset;
         float w = x1 - x0, d = z1 - z0;
@@ -192,6 +197,48 @@ public static class KitSkin
         return count;
     }
 
+
+    // Fake light from above: each side of a slab darkens towards the bottom (plum, alpha 0 -> 0.7).
+    // A thin vertex-coloured skin 6 mm outside the box; the stepped edge pieces cover its top.
+    static void SideShade(Bounds b)
+    {
+        const int Rows = 6;
+        const float Out = 0.006f, Dark = 0.7f;
+        var ink = new Color32(0x21, 0x16, 0x2E, 255);
+        var verts = new List<Vector3>();
+        var cols = new List<Color>();
+        var tris = new List<int>();
+        Vector3 mn = b.min - new Vector3(Out, 0, Out), mx = b.max + new Vector3(Out, 0, Out);
+        var corners = new[] { new Vector3(mn.x, 0, mn.z), new Vector3(mx.x, 0, mn.z), new Vector3(mx.x, 0, mx.z), new Vector3(mn.x, 0, mx.z) };
+        for (int s = 0; s < 4; s++)
+        {
+            Vector3 p0 = corners[s], p1 = corners[(s + 1) % 4];
+            int start = verts.Count;
+            for (int r = 0; r <= Rows; r++)
+            {
+                float t = r / (float)Rows;                       // 0 at the top, 1 at the bottom
+                float y = Mathf.Lerp(b.max.y, b.min.y, t);
+                var c = (Color)ink; c.a = Dark * Mathf.Pow(t, 0.9f);
+                verts.Add(new Vector3(p0.x, y, p0.z)); cols.Add(c);
+                verts.Add(new Vector3(p1.x, y, p1.z)); cols.Add(c);
+            }
+            for (int r = 0; r < Rows; r++)
+            {
+                int i = start + r * 2;
+                tris.AddRange(new[] { i, i + 2, i + 1, i + 1, i + 2, i + 3 });
+            }
+        }
+        var mesh = new Mesh { name = "SideShade" };
+        mesh.SetVertices(verts); mesh.SetColors(cols); mesh.SetTriangles(tris, 0);
+        mesh.RecalculateBounds();
+        var go = new GameObject("SideShade");
+        go.transform.SetParent(_root.transform, false);
+        go.AddComponent<MeshFilter>().sharedMesh = mesh;
+        var r2 = go.AddComponent<MeshRenderer>();
+        r2.sharedMaterial = _shade;
+        r2.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+    }
+
     static GameObject Piece(Mesh mesh, Vector3 pos, Quaternion rot, Vector3 scale, Transform parent = null)
     {
         var go = new GameObject(mesh.name);
@@ -212,6 +259,8 @@ public static class KitSkin
         hull.AddComponent<MeshFilter>().sharedMesh = mesh;
         var r = hull.AddComponent<MeshRenderer>();
         r.sharedMaterial = _ink;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
         r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         Vector3 ws = Vector3.Scale(go.transform.lossyScale, mesh.bounds.size);
         Vector3 s = new Vector3(Grow(ws.x), Grow(ws.y), Grow(ws.z));
@@ -250,17 +299,28 @@ public static class KitSkin
     {
         int n = 0;
         var bed = MeshOf("Kit_CatBed");
+        var beds = new List<Mesh>();
+        foreach (var b in new[] { "Kit_CatBed", "Kit_CatBed_Donut", "Kit_CatBed_Box", "Kit_CatBed_Basket", "Kit_CatBed_Pillow" })
+        { var m = MeshOf(b); if (m != null) beds.Add(m); }
         var tail = MeshOf("Kit_CatTail");
+        var bag = MeshOf("Kit_FoodBag");
         if (bed != null)
             foreach (var g in Object.FindObjectsByType<Pipeline.Grabbable>(FindObjectsSortMode.None))
             {
-                if (g.GetComponent<Pipeline.Animated>() != null) continue;      // keyed platforms keep their diamond look
                 var r = g.GetComponent<MeshRenderer>();
                 var mf = g.GetComponent<MeshFilter>();
                 if (r == null || mf == null || mf.sharedMesh == null || !mf.sharedMesh.name.StartsWith("Cube")) continue;
                 var s = g.transform.lossyScale;
-                if (s.y > 0.6f || s.x < 2f || s.z < 2f) continue;               // flat platforms only
-                Skin(r, bed, null); n++;
+                bool flat = s.y <= 0.6f && s.x >= 2f && s.z >= 2f;
+                if (flat || !RestsOnSet(r))
+                {
+                    // anything that floats or fills a gap is a cat bed: flat ones get one of the five beds,
+                    // taller blocks the cardboard box (a box stays a box when stretched)
+                    bool tall = s.y / Mathf.Max(0.01f, Mathf.Min(s.x, s.z)) > 0.4f;
+                    Skin(r, tall && beds.Count > 2 ? beds[2] : beds[Pick(g.name, beds.Count)], null); n++;
+                }
+                else if (bag != null && !g.name.Contains("Slider") && Mathf.Max(s.x, s.z) <= 2.2f)
+                { Skin(r, bag, null); n++; }                                                     // small blocks on the floor: cat food bags
             }
         if (tail != null)
             foreach (var rot in Object.FindObjectsByType<Pipeline.Rotatable>(FindObjectsSortMode.None))
@@ -276,6 +336,33 @@ public static class KitSkin
         return n;
     }
 
+    // true if the block sits on something solid at the start (checked just under its bottom face)
+    static bool RestsOnSet(MeshRenderer r)
+    {
+        var b = r.bounds;
+        var from = new Vector3(b.center.x, b.min.y + 0.05f, b.center.z);
+        foreach (var hit in Physics.RaycastAll(from, Vector3.down, 0.25f, ~0, QueryTriggerInteraction.Ignore))
+            if (!hit.collider.transform.IsChildOf(r.transform) && !r.transform.IsChildOf(hit.collider.transform)) return true;
+        return false;
+    }
+
+    // which bed goes where (index into the beds list: 0 round, 1 donut, 2 box, 3 basket, 4 pillow);
+    // Lift and Hoist ride up and down, so they are baskets. Anything else: picked from its name.
+    static readonly Dictionary<string, int> BedFor = new Dictionary<string, int>
+    {
+        { "Ferry", 0 }, { "Carrier", 0 }, { "Lift", 3 }, { "Hoist", 3 },
+        { "Paw", 1 }, { "PawA", 4 }, { "PawB", 2 }, { "Stride", 1 },
+    };
+
+    // stable across runs (string.GetHashCode is not)
+    static int Pick(string name, int count)
+    {
+        if (BedFor.TryGetValue(name, out int i) && i < count) return i;
+        int h = 0;
+        foreach (char c in name) h = h * 31 + c;
+        return (h & 0x7fffffff) % Mathf.Max(1, count);
+    }
+
     static void Skin(MeshRenderer src, Mesh mesh, Renderer alsoHide)
     {
         if (src.transform.Find("KitVisual") != null) return;
@@ -287,11 +374,14 @@ public static class KitSkin
         Outline(go, mesh);
         var hide = new List<Renderer>();
         foreach (var r in src.GetComponentsInChildren<Renderer>(true))
-            if (r.transform == src.transform || r.GetComponent<Pipeline.InkOutline>() != null) hide.Add(r);
+        {
+            var ink = r.GetComponent<Pipeline.InkOutline>();
+            if (r.transform == src.transform || (ink != null && ink.source == src)) hide.Add(r);   // keep e.g. the keyframe diamond
+        }
         if (alsoHide != null) hide.AddRange(alsoHide.GetComponentsInChildren<Renderer>(true));
         var m = go.AddComponent<Mirror>();
         m.src = src; m.hidden = hide.ToArray(); m.ink = go.transform.Find("Ink").GetComponent<Renderer>();
-        m.selfLight = SceneManager.GetActiveScene().name.Contains("Lighting") ? 0.04f : 0.3f;
+        m.selfLight = SceneManager.GetActiveScene().name.Contains("Lighting") ? 0.04f : 0.12f;
     }
 
     // Copies what Jerry's selection code shows on the box (hover glow, operator tint, hidden/ghost)
