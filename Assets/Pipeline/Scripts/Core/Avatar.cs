@@ -29,6 +29,12 @@ namespace Pipeline
         public float coyote = 0.1f;
         public float buffer = 0.12f;
 
+        [Header("Air walls")]
+        [Tooltip("Invisible walls at every edge over the void: you can't walk off a platform, and you can't jump out into empty space. Jumps toward something you could land on still work.")]
+        public bool airWalls = true;
+        [Tooltip("How far ahead a jump may aim for something to land on (Rick's longest jump is ~5 m).")]
+        public float airWallReach = 6.5f;
+
         [Tooltip("Set by Stage: the other artist. Steering further than maxSeparation from them is blocked.")]
         public Avatar partner;
         public float maxSeparation = 17f;
@@ -153,6 +159,8 @@ namespace Pipeline
                 if (_groundVelocity.y < 0f && v.y > _groundVelocity.y && v.y <= 0.01f) v.y = _groundVelocity.y;
             }
 
+            if (airWalls) v = AirWalls(v, carry, dt);
+
             bool holding = ScriptMove.HasValue ? ScriptJump : HeldJump();
             float g = Gravity * (v.y < 0f ? fallScale : (holding ? 1f : 1.8f));
             v.y = Mathf.Max(v.y - g * dt, -30f);
@@ -160,6 +168,79 @@ namespace Pipeline
 
             if (wish.sqrMagnitude > 0.01f)
                 Body.MoveRotation(Quaternion.RotateTowards(Body.rotation, Quaternion.LookRotation(wish), 900f * dt));
+        }
+
+        // ---------- air walls ----------
+
+        /// <summary>Number of steps the air walls held the artist back (for tests).</summary>
+        public int AirWallHits { get; private set; }
+        const float FloorSearch = 60f;
+
+        /// <summary>
+        /// Invisible walls along every edge that drops into the void (not along drops onto lower
+        /// floors). On the ground, a step is refused if there'd be nothing under the artist; the other
+        /// axis still slides, so you glide along the edge. In the air, moving out over empty space is
+        /// allowed only toward something to land on within reach, so jumps across gaps still work
+        /// but a jump off the side of the level is stopped at the edge. The artist's own carry (a
+        /// platform they ride) is never cancelled.
+        /// </summary>
+        Vector3 AirWalls(Vector3 v, Vector3 carry, float dt)
+        {
+            Vector3 rel = new Vector3(v.x - carry.x, 0f, v.z - carry.z);
+            if (rel.sqrMagnitude < 1e-4f) return v;
+            bool onGround = Grounded && v.y <= Mathf.Max(0.01f, _groundVelocity.y + 0.01f);
+            Vector3 p = transform.position + carry * dt;
+            // The way the artist is actually going first (a diagonal hop onto something diagonal).
+            if (MayMove(p, rel, onGround)) return v;
+            // Blocked: keep whichever axis is still safe, so the artist slides along the edge.
+            bool x = rel.x != 0f && MayMove(p, new Vector3(rel.x, 0f, 0f), onGround);
+            bool z = rel.z != 0f && MayMove(p, new Vector3(0f, 0f, rel.z), onGround);
+            if (!x) v.x = carry.x;
+            if (!z) v.z = carry.z;
+            AirWallHits++;
+            return v;
+        }
+
+        bool MayMove(Vector3 p, Vector3 vel, bool onGround)
+        {
+            Vector3 dir = vel.normalized;
+            // Look a little ahead of the capsule's centre: as far as this step goes, plus a margin,
+            // so the centre never passes the edge. (If it did, the capsule's round bottom would roll
+            // off it.) A thin probe, so only the floor right under the centre counts.
+            float ahead = Mathf.Max(0.12f, vel.magnitude * Time.fixedDeltaTime * 2f);
+            Vector3 next = p + dir * ahead;
+            if (HasFloor(next, 0.2f, 0.08f, out _)) return true;
+            // A narrow seam at the same height (a door slot, a platform that's slightly off) is
+            // stepped across, as the capsule spans it.
+            for (float s = 0.15f; s <= SeamWidth; s += 0.15f)
+                if (HasFloor(next + dir * s, 0.2f, 0.08f, out float y) && Mathf.Abs(y - Feet.y) < 0.45f) return true;
+            if (onGround) return false;           // walking: never step off into the void
+            // Airborne over (or about to be over) empty space: only toward something to land on,
+            // including a ledge up to a jump's height above (Rick jumps ~2.4 m).
+            for (float d = 0.5f; d <= airWallReach; d += 0.5f)
+                if (HasFloor(p + dir * d, LandingHeadroom, Capsule.radius * 0.6f, out _)) return true;
+            return false;
+        }
+
+        const float LandingHeadroom = 3f, SeamWidth = 0.6f;
+
+        readonly RaycastHit[] _floorHits = new RaycastHit[8];
+
+        /// <summary>Is there anything solid to stand on straight below <paramref name="p"/> (any depth), searching from <paramref name="above"/> over it?</summary>
+        bool HasFloor(Vector3 p, float above, float r, out float y)
+        {
+            y = 0f;
+            Vector3 from = p + Vector3.up * above;
+            int n = Physics.SphereCastNonAlloc(from, r, Vector3.down, _floorHits, FloorSearch + above, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+            {
+                var h = _floorHits[i];
+                if (h.collider == Capsule || h.distance <= 0f) continue;
+                if (h.normal.y < 0.3f) continue; // a wall's side isn't a floor
+                y = h.point.y;
+                return true;
+            }
+            return false;
         }
 
         Vector3? _safeSpot;

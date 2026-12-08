@@ -380,7 +380,7 @@ namespace Pipeline.Building
 
             // ---- Room 2, "Exposure": the door opens only while its sensor is in shadow. ----
             k.Room("Exposure", 1, 18, 33, new Vector3(-1, 0, 19), new Vector3(1, 0, 19), yaw: 22f, pitch: 44f);
-            k.Floor("Studio", 16, 30);
+            k.Floor("Studio", 16, 31); // up to the next floor: no hole under the doorway
             k.Block("WallL", new Vector3(-4.125f, 3, 30.5f), new Vector3(5.75f, 6, 1), k.Clay);
             k.Block("WallR", new Vector3(4.125f, 3, 30.5f), new Vector3(5.75f, 6, 1), k.Clay);
             var door = k.Hidden("Door", new Vector3(0, 3, 30.5f), new Vector3(2.5f, 6, 1), startVisible: true);

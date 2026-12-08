@@ -15,6 +15,17 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-08: Air walls, and a full test of TongLin's visual pass (v0.27.0)
+**Who:** Jerry (with Claude); visual pass by TongLin
+**Did:**
+- Air walls on every void edge, as a movement guard rather than physical walls (real walls would block the puzzle jumps).
+- Pulled TongLin's visual pass (set kit, title island, billboards, interlude), then ran every test and screenshotted every room.
+**Problems:**
+- The first guard let the capsule's centre past the edge, so its round bottom rolled off. The probe is now thin and stays under the centre.
+- Diagonal hops were checked one axis at a time, which blocked Polly's diagonal hop onto the moving stride in Cycle. The real direction is checked first now.
+- Found a 1 m hole under Lighting's Exposure doorway that players had only been crossing on momentum.
+**Open issues found (not fixed):** see the issue list in the report to Jerry (billboard covering the players in Getting Started, a striped cat tail blocking the view in Getting Started's last room, tile grout lines on every platform, the dark Lighting rooms, camera tests that can't see TongLin's new art, runtime scripts editing material assets).
+
 ## 2026-12-01: The kitten (v0.26.0)
 **Who:** Jerry (with Claude)
 **Did:** Added the kitten as a co-op disruption: it naps on parts (blocking them) and rides on heads (slow, no jumping); either artist shoos it with act, but never off their own head. Built from TongLin's cat model with procedural tail, head and leg motion, a loaf pose when napping and a synthesized meow.

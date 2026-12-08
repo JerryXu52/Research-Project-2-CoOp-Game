@@ -59,7 +59,8 @@ These traits are the puzzle levers in the later departments:
   - It restores every unfinished object and puts both artists at the room's start.
   - So a room can never soft-lock.
 - An autosave happens when both artists enter a later room.
-- **Falling** into the void puts only that artist back where they **last stood safely**: solid ground that doesn't move by itself, checked to still be there. If there's none, they go to the room's start.
+- **Air walls:** every edge over the void works like an invisible wall. You can't walk off (you slide along the edge), and a jump off the side of the level stops at the edge; jumps toward something you could land on, and drops onto lower floors, still work.
+- **Falling** into the void (a jump that falls short) puts only that artist back where they **last stood safely**: solid ground that doesn't move by itself, checked to still be there. If there's none, they go to the room's start.
   - Someone who has already crossed is never sent back behind a finished, locked part.
   - The status bar points to Undo after a fall.
 - **Harder than the earlier demo:**

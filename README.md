@@ -65,7 +65,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 3. Scenes are generated from code. After changing anything in `Assets/Pipeline/Scripts/Editor/Factory.cs` or `Kit.cs`, run **Pipeline ▸ Build Departments**.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 71 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 77 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -99,6 +99,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.27.0` | Air walls: no walking or jumping off into the void; doorway hole in Lighting fixed |
 | `v0.26.0` | The kitten: naps on parts and rides on heads; shoo it with act (only your partner can shoo it off your head) |
 | `v0.25.1` | Removed the move-direction strips from the tops of movable platforms |
 | `v0.25.0` | Set dressing: halftone floor print, platform undersides, themed floating props per department |

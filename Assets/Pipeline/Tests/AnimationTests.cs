@@ -279,7 +279,7 @@ namespace Pipeline.Tests
             // The ridge is out of reach from the hoist, the perch and the stride's perch-side pose.
             yield return Leap(Rick, new Vector3(4, 10, 81.8f), Vector3.forward, 0.8f);
             yield return Land(Rick);
-            Assert.Less(Feet(Rick), 8f, "Rick can't jump 7 m from the stride to the ridge");
+            Assert.IsFalse(Feet(Rick) > 8f && Rick.transform.position.z > 88f, "Rick can't jump 7 m from the stride to the ridge");
             yield return Leap(Rick, new Vector3(1.5f, 10, 78.3f), Vector3.forward, 0.8f);
             yield return Land(Rick);
             Assert.IsFalse(Rick.transform.position.z > 89f && Feet(Rick) > 9.5f, "nor from the perch");

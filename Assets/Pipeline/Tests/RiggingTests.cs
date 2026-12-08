@@ -104,7 +104,8 @@ namespace Pipeline.Tests
 
             // Polly can't make the same first leap.
             yield return Leap(Polly, new Vector3(-5, 3, 43.7f), Vector3.forward, 0.6f);
-            Assert.Less(Feet(Polly), 2.5f, "the islands are too far apart for Polly");
+            bool onIsland = Feet(Polly) > 2.5f && Polly.transform.position.z > 46.5f;
+            Assert.IsFalse(onIsland, "the islands are too far apart for Polly (she falls short or the air wall holds her)");
         }
 
         /// <summary>
@@ -127,9 +128,17 @@ namespace Pipeline.Tests
             yield return new WaitForSeconds(0.5f);
             Assert.Greater(Polly.transform.position.z, 58f, $"Polly is on the landing (room {Level.CurrentRoom?.name}, msg {Level.Message})");
 
-            // She walks off the side of the landing into the void.
+            // She walks to the side of the landing: the air wall holds her at the edge.
             Rick.Revert(new Vector3(0f, 3f + Rick.HalfHeight + 0.02f, 52f)); // keep the leash slack
-            yield return Go(Polly, Vector3.left, 4f, until: () => Feet(Polly) < -1f);
+            yield return Go(Polly, Vector3.left, 2.5f);
+            Assert.AreEqual(3f, Feet(Polly), 0.2f, "the air wall keeps her on the landing");
+            Assert.Greater(Polly.AirWallHits, 0);
+
+            // A fall still happens if something drops her (e.g. a short jump): put her over the void
+            // (moved directly, not reverted, so she keeps her last safe footing).
+            var over = Polly.transform.position + Vector3.left * 3f;
+            Polly.Body.position = over; Polly.transform.position = over;
+            yield return Go(Polly, Vector3.zero, 4f, until: () => Feet(Polly) < -1f);
             Assert.Less(Feet(Polly), 2f, "repro: Polly fell off the landing");
             yield return new WaitForSeconds(3f);
             Assert.Greater(Polly.transform.position.z, 58f, "back on the landing, not behind the locked tail");
@@ -364,9 +373,9 @@ namespace Pipeline.Tests
 
             // From the femur's tip: not to the den (7 m), not to the whip (6 m to the side).
             yield return Leap(Rick, new Vector3(-4, 3, 78.6f), Vector3.forward, 0.8f);
-            Assert.Less(Feet(Rick), 2.5f, "Rick can't jump 7 m to the den");
+            Assert.IsFalse(Feet(Rick) > 2.5f && Rick.transform.position.z > 82f, "Rick can't jump 7 m to the den");
             yield return Leap(Rick, new Vector3(-3f, 3, 80f), Vector3.right, 0.8f);
-            Assert.Less(Feet(Rick), 2.5f, "Rick can't jump across to the whip");
+            Assert.IsFalse(Feet(Rick) > 2.5f && Rick.transform.position.x > 3f, "Rick can't jump across to the whip");
 
             // Rick can't ride the whip: he is the only one who can turn it.
             Find<Rotatable>("WhipControl").Set(180f);

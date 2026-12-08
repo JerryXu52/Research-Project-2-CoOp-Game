@@ -19,6 +19,11 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.27.0, 2026-12-08: air walls
+- **Air walls on every edge over the void** (`Avatar.airWalls`): walking off a platform is impossible (you slide along the edge), and a jump off the side of the level stops at the edge. Jumps toward something you could land on (within 6.5 m, up to 3 m higher) still work, drops onto lower floors still work, and seams up to 0.6 m wide can be stepped across. Disappearing floor (unlit Lighting tiles, out-of-frame Rendering tiles) counts as void. A jump that falls short can still fall (safe-spot respawn as before).
+- **Fix:** Lighting's Exposure doorway had a 1 m hole under the door (floor ended at z 30, the next began at 31); the floor now runs under it.
+- **Tests:** 6 new air-wall sweeps (77 in total): in every room of every department, artists run straight at up to 36 edges and jump at up to 12 outer edges, and nobody may fall. Shortcut tests that proved a jump impossible by checking for a fall now check that the target isn't reached.
+
 ## v0.26.0, 2026-12-01: the kitten
 - **New mechanic: the kitten.** The commercial's star (TongLin's dark grey cat model) wanders into the file and makes mischief in rooms 1–3 of every department:
   - **Nap:** curls up on a part; nobody can select it until the kitten is shooed.
