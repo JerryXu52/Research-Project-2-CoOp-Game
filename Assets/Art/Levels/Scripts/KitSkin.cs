@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 // Dresses the grey-box levels with the Blender set kit (Blender/make_kit.py -> Assets/Art/Kit/Resources):
-//   - every walkable clay slab gets a top of 2 x 2 floor tiles (thin grout lines between them),
+//   - every walkable clay slab gets a top of 2 x 2 floor tiles (laid flush, no grout or ink lines),
 //     a stepped edge along each side and a corner piece at each corner;
 //   - Jerry's floating decor props are swapped for this department's Blender props
 //     (gizmo, 3D cursor, bones, keyframes, lamps, camera frustum...);
@@ -23,7 +23,7 @@ public static class KitSkin
 
     const float Inset = 0.38f;   // edge pieces are 0.4 deep; they overhang the slab side by 2 cm
     const float Lift = 0.02f;    // tiles sit 2 cm above the collider top (no z-fighting)
-    const float Gap = 0.06f;     // grout between floor tiles
+    const float Gap = 0f;        // floor tiles sit flush: no grout lines on the platforms (was 0.06)
     const float Ink = 0.035f;    // outline thickness, metres
 
     static readonly Dictionary<string, string[]> Props = new Dictionary<string, string[]>
@@ -105,7 +105,7 @@ public static class KitSkin
         _mat.SetFloat("_Smoothness", 0.1f);
         _mat.EnableKeyword("_EMISSION");
         _mat.SetTexture("_EmissionMap", tex);
-        _mat.SetColor("_EmissionColor", Color.white * (dept == "Lighting" ? 0.04f : 0.12f)); // same self-light as LevelDressing
+        _mat.SetColor("_EmissionColor", Color.white * (dept == "Lighting" ? 0.07f : 0.12f)); // same self-light as LevelDressing
         _ink = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = "KitInk" };
         _ink.SetColor("_BaseColor", new Color32(0x21, 0x16, 0x2E, 255));
         _ink.SetFloat("_Cull", 1f); // front faces culled: inside-out hull
@@ -135,6 +135,11 @@ public static class KitSkin
         foreach (var b in slabBounds) decos += Furnish(b, slabBounds);
         int props = SwapDecor(dept);
         int parts = SwapParts();
+        // The camera's see-through list (Jerry's Decor): ShotCamera fades any of these that come between it and
+        // Polly or Rick, and CameraTests checks them like Jerry's own decor. Leaving the kit off this list is
+        // what let raised platforms' tiles and the cat tails hide the players. Turning the kit off (K)
+        // deactivates the root, which takes these renderers off the list again.
+        _root.AddComponent<Pipeline.Decor>();
         Show(Enabled);
         Debug.Log($"KitSkin {dept}: {slabs} slabs, {tiles} pieces, {decos} decos, {props} props, {parts} parts");
     }
@@ -170,7 +175,7 @@ public static class KitSkin
         for (int k = 0; k < nz; k++)
         {
             var p = new Vector3(x0 + tw * (i + 0.5f), top, z0 + td * (k + 0.5f));
-            Piece(floor, p, Quaternion.identity, new Vector3((tw - Gap) / 2f, 1f, (td - Gap) / 2f));
+            Piece(floor, p, Quaternion.identity, new Vector3((tw - Gap) / 2f, 1f, (td - Gap) / 2f), ink: false);
             count++;
         }
 
@@ -247,7 +252,8 @@ public static class KitSkin
         r2.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
     }
 
-    static GameObject Piece(Mesh mesh, Vector3 pos, Quaternion rot, Vector3 scale, Transform parent = null)
+    // ink: false for floor tiles, whose outlines would draw a dark line between every pair of tiles
+    static GameObject Piece(Mesh mesh, Vector3 pos, Quaternion rot, Vector3 scale, Transform parent = null, bool ink = true)
     {
         var go = new GameObject(mesh.name);
         go.transform.SetParent(parent != null ? parent : _root.transform, false);
@@ -255,7 +261,7 @@ public static class KitSkin
         else { go.transform.localPosition = pos; go.transform.localRotation = rot; go.transform.localScale = scale; }
         go.AddComponent<MeshFilter>().sharedMesh = mesh;
         go.AddComponent<MeshRenderer>().sharedMaterial = _mat;
-        Outline(go, mesh);
+        if (ink) Outline(go, mesh);
         return go;
     }
 
@@ -629,7 +635,10 @@ public static class KitSkin
         if (alsoHide != null) hide.AddRange(alsoHide.GetComponentsInChildren<Renderer>(true));
         var m = go.AddComponent<Mirror>();
         m.src = src; m.hidden = hide.ToArray(); m.ink = go.transform.Find("Ink").GetComponent<Renderer>();
-        m.selfLight = SceneManager.GetActiveScene().name.Contains("Lighting") ? 0.04f : 0.12f;
+        // the new mesh can be bigger than the box collider it stands in for (a cat tail curls up past its
+        // bridge), so the camera's sphere-cast can miss it: put it on the see-through list as well
+        go.AddComponent<Pipeline.Decor>();
+        m.selfLight = SceneManager.GetActiveScene().name.Contains("Lighting") ? 0.07f : 0.12f;
     }
 
     // Copies what Jerry's selection code shows on the box (hover glow, operator tint, hidden/ghost)

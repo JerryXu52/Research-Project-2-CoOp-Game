@@ -21,7 +21,9 @@ public static class LevelMood
         new Mood { key = "Modeling",       vignette = 0.30f, bloom = 0.35f, contrast = 12, saturation = 8,  exposure = 0.00f, tint = 0.06f },
         new Mood { key = "Rigging",        vignette = 0.32f, bloom = 0.30f, contrast = 12, saturation = 4,  exposure = 0.00f, tint = 0.06f },
         new Mood { key = "Animation",      vignette = 0.30f, bloom = 0.40f, contrast = 10, saturation = 10, exposure = 0.05f, tint = 0.06f },
-        new Mood { key = "Lighting",       vignette = 0.45f, bloom = 0.90f, contrast = 18, saturation = 6,  exposure = 0.00f, tint = 0.04f },
+        // Lighting: dark is the theme, but players and parts must still read (Jerry's playtest note):
+        // a lighter vignette (was 0.45) and a touch of exposure (was 0) lift the mid-tones without washing out the lamps
+        new Mood { key = "Lighting",       vignette = 0.30f, bloom = 0.90f, contrast = 18, saturation = 8,  exposure = 0.25f, tint = 0.04f },
         new Mood { key = "Rendering",      vignette = 0.30f, bloom = 0.45f, contrast = 14, saturation = 8,  exposure = 0.05f, tint = 0.06f },
     };
 
@@ -41,8 +43,9 @@ public static class LevelMood
         RenderSettings.fog = on;
         RenderSettings.fogMode = FogMode.Linear;
         RenderSettings.fogColor = _dark ? new Color(0.08f, 0.06f, 0.1f) : LevelBackdrop.Sky;
-        RenderSettings.fogStartDistance = 24f;
-        RenderSettings.fogEndDistance = 75f;
+        // in Lighting the fog is near-black, so start it further out: it was dimming the rooms the players stand in
+        RenderSettings.fogStartDistance = _dark ? 40f : 24f;
+        RenderSettings.fogEndDistance = _dark ? 100f : 75f;
         if (_sun != null)
         {
             _sun.intensity = s.intensity;

@@ -79,18 +79,37 @@ public class LevelTitle : MonoBehaviour
     CameraClearFlags _oldClear; Color _oldBg; float _oldFov;
     bool _cheered;
 
+    MethodInfo _jerryStart;
+    bool _hooked;
+
+    // Jerry's TitleScreen has no public API for this, so its private _menu field and its Start / Update
+    // methods are reached by name. If he renames any of them, this must not break the title quietly:
+    // check all three up front, say clearly what is missing, and fall back to his original screen.
     void Awake()
     {
         _jerry = GetComponent<TitleScreen>();
+        var menuField = typeof(TitleScreen).GetField("_menu", Any);
+        _jerryStart = typeof(TitleScreen).GetMethod("Start", Any, null, System.Type.EmptyTypes, null);
+        _jerryUpdate = typeof(TitleScreen).GetMethod("Update", Any, null, System.Type.EmptyTypes, null);
+        _menu = menuField?.GetValue(_jerry) as MenuUi;
+        if (_menu == null || _jerryStart == null || _jerryUpdate == null)
+        {
+            Debug.LogError("LevelTitle: TitleScreen no longer has " +
+                (_menu == null ? "a MenuUi field '_menu' " : "") + (_jerryStart == null ? "a Start() " : "") + (_jerryUpdate == null ? "an Update() " : "") +
+                "- showing Jerry's original title screen instead. Update the names in LevelTitle.Awake.");
+            _jerry.enabled = true;   // his own Start / Update / OnGUI run as normal
+            Destroy(this);
+            return;
+        }
+        _hooked = true;
         _jerry.enabled = false;   // its Start/Update are called from here; its OnGUI stays off while ours is on
-        _menu = (MenuUi)typeof(TitleScreen).GetField("_menu", Any).GetValue(_jerry);
-        _jerryUpdate = typeof(TitleScreen).GetMethod("Update", Any);
         LoadLogo();
     }
 
     void Start()
     {
-        typeof(TitleScreen).GetMethod("Start", Any)?.Invoke(_jerry, null);
+        if (!_hooked) return;
+        _jerryStart.Invoke(_jerry, null);
         _started = true;
         BuildSet();
         Switch(_on);
@@ -98,6 +117,7 @@ public class LevelTitle : MonoBehaviour
 
     void Update()
     {
+        if (!_hooked) return;
         _t += Time.unscaledDeltaTime;
         if (_on) _jerryUpdate?.Invoke(_jerry, null);
         var kb = Keyboard.current;

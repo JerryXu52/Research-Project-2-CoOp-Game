@@ -148,6 +148,11 @@ public static class LevelBillboard
             pg.transform.localScale = new Vector3(ph * pawData.lw / (float)pawData.lh, ph, 1f);
             anim.paw = pg.transform; anim.pawR = pmr; anim.pawScale = pg.transform.localScale;
         }
+        // Join the camera's see-through list (Jerry's Decor), like every other set piece: when the board
+        // stands between the camera and Polly or Rick, ShotCamera hides it until they are clear, and the
+        // camera tests check it. Only while the board is up (see Billboard.Update): the flying letters must stay visible.
+        // The paw is inactive here, so it is not in the list.
+        anim.seeThrough = root.AddComponent<Pipeline.Decor>();
     }
 
     static Mesh Quad(PieceData p, AtlasData d, float s0 = 0f, float s1 = 1f, float t0 = 0f, float t1 = 1f)
@@ -176,6 +181,7 @@ public static class LevelBillboard
         public Transform paw; public MeshRenderer pawR; public Vector3 pawScale;
         public bool paw3D; public float pawSize, pawLen, pawMeshLen;
         public float boardW;
+        public Pipeline.Decor seeThrough;   // registers the board with the camera's fade list while it is up
 
         // --- camera pull-back while the smash plays (the game camera is only moved for rendering) ---
         Camera _cam; Vector3 _camPos, _savedPos; Quaternion _camRot, _savedRot;
@@ -228,6 +234,7 @@ public static class LevelBillboard
         State _state = State.Up;
         float _since;
         bool _wasVisible = true, _hitPlayed;
+        float _clear = 1f;    // 1 = board shown, 0 = faded out because it hides Polly or Rick
 
         public void Add(Transform t, MeshRenderer r, string kind, Vector3 home)
         {
@@ -257,7 +264,7 @@ public static class LevelBillboard
 
         void Update()
         {
-            if (!KitSkin.Enabled) { Show(false); return; }
+            if (!KitSkin.Enabled) { Show(false); if (seeThrough != null) seeThrough.enabled = false; return; }
             bool visible = DoorVisible();
             if (visible != _wasVisible)
             {
@@ -265,6 +272,12 @@ public static class LevelBillboard
                 if (!visible) StartFlying(); else StartReturn();
             }
             _since += Time.deltaTime;
+            if (seeThrough != null) seeThrough.enabled = _state == State.Up;
+            // ShotCamera hides just the pieces in the line of sight (shadows-only), which cut a hole in the
+            // board. If any piece is hidden, fade the whole board out quickly, and back in once the players are clear.
+            bool blocking = false;
+            if (_state == State.Up) foreach (var p in _pieces) if (p.r.shadowCastingMode == ShadowCastingMode.ShadowsOnly) { blocking = true; break; }
+            _clear = Mathf.MoveTowards(_clear, blocking ? 0f : 1f, Time.deltaTime * 6f);
             if (_pullT >= 0f) { _pullT += Time.deltaTime; if (_pullT > 2.4f) _pullT = -1f; }
             switch (_state)
             {
@@ -282,7 +295,7 @@ public static class LevelBillboard
             foreach (var p in _pieces)
             {
                 p.r.enabled = true;
-                SetAlpha(p, 1f);
+                SetAlpha(p, _clear);
                 Vector3 pos = p.home, s = p.scale;
                 switch (p.kind)
                 {

@@ -134,7 +134,7 @@ public static class LevelDressing
         var stage = Object.FindFirstObjectByType<Pipeline.Stage>();
         if (!Enabled || stage == null) return;
         // the Lighting set must stay dark: there, only real light should make things readable
-        SelfLight = stage.department == "Lighting" ? 0.04f : 0.12f;   // was 0.3: low enough that sun and shadow read
+        SelfLight = stage.department == "Lighting" ? 0.07f : 0.12f;   // was 0.3: low enough that sun and shadow read (Lighting 0.04 -> 0.07: parts blended into the dark floor)
         Tint();
         _floor.Clear(); _swap.Clear();
 
@@ -178,7 +178,8 @@ public static class LevelDressing
     {
         if (!Enabled || model == null) return;
         var stage = Object.FindFirstObjectByType<Pipeline.Stage>();
-        float k = stage != null && stage.department == "Lighting" ? 0.08f : CharacterLight;
+        // Lighting keeps the set dark, but Polly and Rick must stand out from it (0.08 made them blend in)
+        float k = stage != null && stage.department == "Lighting" ? 0.28f : CharacterLight;
         foreach (var r in model.GetComponentsInChildren<Renderer>(true))
         {
             if (!(r is MeshRenderer || r is SkinnedMeshRenderer)) continue;
