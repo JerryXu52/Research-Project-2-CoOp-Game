@@ -15,6 +15,20 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-08: Fixing the visual-pass issue list (unreleased, commit 94fe5fb)
+**Who:** TongLin (with Claude)
+**Did:**
+- Reproduced Jerry's list first: a sweep with the same placements as `CameraTests`, ray-testing the exact meshes of the new art, found it hiding a player 74 times in Getting Started (all the billboard) and 235 times in Lighting (billboard, platform edges, scratch posts).
+- Put the kit, the cat parts and the billboards on the camera's see-through list (`Pipeline.Decor`), so the camera and its tests handle them like Jerry's decor. Same sweep afterwards: 0.
+- Removed the tile grout (flush tiles, no per-tile ink), brightened the Lighting rooms without losing the dark mood, and made the title screen fall back to Jerry's screen if its hook breaks.
+**Decided:**
+- Fix it through Jerry's existing `Decor` list instead of adding a second fade system, so the camera tests cover the art with no test changes.
+- The billboard fades as a whole: the camera fades only the shards in the line of sight, which cut a hole in the board.
+**Problems:**
+- Issue 2 isn't the art: with the kit off (K), Jerry's upright bridge in Publish covers the same third of the view.
+- Issue 6 isn't a runtime script: `Kit.Mat` writes `_SrcBlend = SrcAlpha` and Unity 6's URP corrects it to `One` whenever the material loads.
+**Next:** Jerry: Publish's camera angle or bridge position (issue 2), and `BlendMode.One` in `Kit.Mat` (issue 6). Both: a playtest with real players (issue 8).
+
 ## 2026-12-08: Air walls, and a full test of TongLin's visual pass (v0.27.0)
 **Who:** Jerry (with Claude); visual pass by TongLin
 **Did:**

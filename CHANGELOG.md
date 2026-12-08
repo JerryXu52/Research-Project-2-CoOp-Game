@@ -19,6 +19,14 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## TongLin: fixes for the v0.27.0 issue list (not yet released)
+Commit `94fe5fb`. Fixes issues 1, 3, 4, 5 and 7 from Jerry's test of the visual pass (see DEVLOG 2026-12-08).
+- **Art no longer hides the players.** The kit set (tiles, edges, side shading, cat toys), the cat beds / bags / tails and the MEOW-MUNCH billboards now join the camera's see-through list (`Pipeline.Decor`), so `ShotCamera` fades them when they stand between the camera and Polly or Rick, and `CameraTests` checks them like Jerry's own decor. The billboard fades out as one piece instead of leaving a hole. Measured with the same placements as `CameraTests`: art hid a player 74 times in Getting Started and 235 times in Lighting before, 0 after.
+- **No grout lines on platforms:** floor tiles are laid flush and have no ink outline (the platform rim keeps its outline).
+- **Lighting is easier to read:** lighter vignette (0.45 → 0.30), +0.25 exposure, the dark fog starts at 40 m instead of 24 m, Polly and Rick get more self-light (0.08 → 0.28), parts and set slightly more (0.04 → 0.07). The rooms stay dark.
+- **Title screen can't break quietly:** `LevelTitle` checks Jerry's `TitleScreen` members (`_menu`, `Start`, `Update`) up front; if one is renamed it logs an error and shows Jerry's original title screen.
+- **Not changed, for Jerry:** issue 2 (the cat tail in Publish) is Jerry's upright 2.5 × 10 m bridge, which covers the same part of the view with the kit switched off. Issue 6 (`Bone.mat` / `Ghost.mat` always modified) comes from `Kit.Mat` writing `_SrcBlend = SrcAlpha`, which Unity 6's URP rewrites to `One`; no runtime script edits material assets.
+
 ## v0.27.0, 2026-12-08: air walls
 - **Air walls on every edge over the void** (`Avatar.airWalls`): walking off a platform is impossible (you slide along the edge), and a jump off the side of the level stops at the edge. Jumps toward something you could land on (within 6.5 m, up to 3 m higher) still work, drops onto lower floors still work, and seams up to 0.6 m wide can be stepped across. Disappearing floor (unlit Lighting tiles, out-of-frame Rendering tiles) counts as void. A jump that falls short can still fall (safe-spot respawn as before).
 - **Fix:** Lighting's Exposure doorway had a 1 m hole under the door (floor ended at z 30, the next began at 31); the floor now runs under it.
