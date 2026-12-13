@@ -21,6 +21,11 @@ namespace Pipeline
         public string Feedback { get; private set; }
         public float FeedbackTime { get; private set; } = -99f;
 
+        /// <summary>Side by side, both pressing act with nothing to use within this window is a high five.</summary>
+        public const float HighFiveRange = 1.6f, HighFiveWindow = 0.7f;
+        /// <summary>When this artist last pressed act at nothing, next to their partner.</summary>
+        public float OfferedHighFiveAt { get; private set; } = -99f;
+
         void Awake() => Avatar = GetComponent<Avatar>();
 
         public bool Holds(Op op) => op == Op.Use || (tools & op) != 0;
@@ -87,7 +92,12 @@ namespace Pipeline
                 Say($"You can't reach the kitten on your own head: {Avatar.partner?.artist} has to shoo it.");
                 return;
             }
-            if (near == null) { Say("Nothing to use here. Walk up to an object or button."); return; }
+            if (near == null)
+            {
+                if (TryHighFive()) return;
+                Say("Nothing to use here. Walk up to an object or button.");
+                return;
+            }
             string verb = Hud.Verb(near);
             if (near.Locked) Say("That part is finished and locked.");
             else if (Kitten.IsNappingOn(near)) Say("The kitten is napping on that: get close to it and press act to shoo it.");
@@ -110,6 +120,42 @@ namespace Pipeline
                     ? "That's too high up from here: climb up closer to it."
                     : "That's too far below you: get down closer to it.");
             else Say($"Get a little closer (about {Mathf.Max(0.1f, nearDist - near.reach):0.0} m more).");
+        }
+
+        /// <summary>
+        /// Act at nothing, right next to your partner: offer a high five; if they offered one a moment
+        /// ago, it lands (a hop, a sparkle and a clap). Purely for fun, and counted on the end card.
+        /// </summary>
+        bool TryHighFive()
+        {
+            var partner = Avatar.partner;
+            if (partner == null || partner.Operating) return false;
+            Vector3 d = partner.transform.position - transform.position;
+            if (new Vector2(d.x, d.z).magnitude > HighFiveRange || Mathf.Abs(d.y) > 1.2f) return false;
+            var other = partner.GetComponent<ToolBelt>();
+            if (other != null && Time.time - other.OfferedHighFiveAt <= HighFiveWindow)
+            {
+                other.OfferedHighFiveAt = -99f;
+                OfferedHighFiveAt = -99f;
+                Session.HighFives++;
+                Vector3 mid = (transform.position + partner.transform.position) * 0.5f + Vector3.up * 1.4f;
+                Fx.Snap(mid);
+                Sfx.Play(Sfx.Cue.Snap, 1f);
+                foreach (var a in new[] { Avatar, partner })
+                {
+                    if (a.Grounded && a.Rider == null) a.Body.linearVelocity += Vector3.up * 3.2f;
+                    var look = (a == Avatar ? d : -d); look.y = 0f;
+                    if (look.sqrMagnitude > 1e-3f) a.Body.MoveRotation(Quaternion.LookRotation(look));
+                }
+                Feedback = other.Feedback = "High five!";
+                FeedbackTime = other.FeedbackTime = Time.time;
+                if (Session.HighFives == 1) Banter.Say(Artist.Rick, "Up top! Ha!", 2.2f);
+                return true;
+            }
+            OfferedHighFiveAt = Time.time;
+            Feedback = $"High five? {partner.artist}: press act together!";
+            FeedbackTime = Time.time;
+            return true;
         }
 
         void Say(string msg)

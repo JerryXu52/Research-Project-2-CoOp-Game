@@ -90,10 +90,34 @@ namespace Pipeline
             var sfx = menu.Add("Sound effects", null);
             sfx.value = () => Sfx.Volume;
             sfx.adjust = d => { Sfx.Volume = Mathf.Clamp01(Sfx.Volume + d * 0.1f); Progress.SfxVolume = Sfx.Volume; Sfx.Play(Sfx.Cue.Snap, 0.8f); };
+            // Rules (v0.28): how the deadline works, how hints appear, and the artists' chatter.
+            MenuUi.Item deadline = null;
+            deadline = menu.Add(Session.Describe(Session.Deadline), () =>
+            {
+                Session.Deadline = (DeadlineMode)(((int)Session.Deadline + 1) % 3);
+                deadline.label = Session.Describe(Session.Deadline);
+                deadline.note = Session.Explain(Session.Deadline);
+            }, Session.Explain(Session.Deadline));
+            MenuUi.Item hints = null;
+            hints = menu.Add(HintLabel(), () =>
+            {
+                Session.Hints = Session.Hints == HintMode.OnRequest ? HintMode.Automatic : HintMode.OnRequest;
+                hints.label = HintLabel();
+                hints.note = HintNote();
+            }, HintNote());
+            MenuUi.Item banter = null;
+            banter = menu.Add(Session.Banter ? "Chatter: on" : "Chatter: off", () =>
+            {
+                Session.Banter = !Session.Banter;
+                banter.label = Session.Banter ? "Chatter: on" : "Chatter: off";
+            }, "Polly and Rick talk");
             MenuUi.Item mute = null;
             mute = menu.Add(Sfx.Muted ? "Sound: off" : "Sound: on", () => { Music.SetMuted(!Sfx.Muted); mute.label = Sfx.Muted ? "Sound: off" : "Sound: on"; }, "M");
             menu.Add("Back", back);
         }
+
+        static string HintLabel() => Session.Hints == HintMode.OnRequest ? "Hints: on request" : "Hints: automatic";
+        static string HintNote() => Session.Hints == HintMode.OnRequest ? "press H when you want one" : "they appear by themselves";
 
         void Update()
         {

@@ -13,7 +13,7 @@
 ## The game
 A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from a high-angle shared camera.
 
-**Polly** (she, the studio's modeler) and **Rick** (he, rigger and animator) are making a TV commercial in **Blender** for **MEOW-MUNCH**, a fictional cat food brand. Its star is a small dark grey cat with yellow-amber eyes, inspired by the cat in *Flow*. The night before the deadline, Blender freezes and pulls them into the file. To get out, they have to finish the commercial from the inside, one department at a time: **Modeling → Rigging → Animation → Lighting → Rendering**. There's no villain, only the **deadline**: if a department's time runs out, Blender closes without saving and that department starts over.
+**Polly** (she, the studio's modeler) and **Rick** (he, rigger and animator) are making a TV commercial in **Blender** for **MEOW-MUNCH**, a fictional cat food brand. Its star is a small dark grey cat with yellow-amber eyes, inspired by the cat in *Flow*. The night before the deadline, Blender freezes and pulls them into the file. To get out, they have to finish the commercial from the inside, one department at a time: **Modeling → Rigging → Animation → Lighting → Rendering**. There's no villain, only the **deadline**. By default, missing it makes Blender "crash": the room goes back to its autosave and the client grants two more minutes. **Settings** also offer a relaxed mode with no limit and a crunch mode, where the whole department starts over.
 
 **Core logic, the department hand-off:**
 - Whoever owns the department holds its tools, which are Blender's modal operations: select, drive it live with the stick, then confirm or cancel.
@@ -42,6 +42,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 - Reference images and credits: [docs/references](docs/references/README.md).
 - Playtest notes and known issues: **[docs/PLAYTEST.md](docs/PLAYTEST.md)**.
 - Quality benchmark and iteration log: **[docs/QUALITY.md](docs/QUALITY.md)**.
+- Benchmark review against commercial co-op games, and what v0.28 changed: **[docs/BENCHMARK_REVIEW.md](docs/BENCHMARK_REVIEW.md)**.
 
 ![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 
@@ -52,8 +53,12 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 | Rick (P2) | Arrow keys | Right Shift | Enter |
 | Gamepad (order = player) | Left stick / D-pad | South (A / Cross) | West (X / Square) |
 
-- **Hold Tab or F1**: the controls card (both artists' keys and this department's tools). **H**: show or hide the room tips.
-- Every room shows its goal top left, with hints that get more direct if you're stuck. Prompts float over whatever you can use, and if a press does nothing, a bubble says why.
+- **Hold Tab or F1**: the controls card (both artists' keys and this department's tools).
+- **Hold C** (pad **Y**): look around the whole room. Each room also opens with a short shot of its goal.
+- **H** (pad **LB**): read the next hint when the "hint ready" badge shows; otherwise H shows or hides the room tips.
+- Every room shows its goal top left. Hints wait until you ask for them (Settings can make them automatic). Prompts float over whatever you can use, and if a press does nothing, a bubble says why.
+- **Treats:** a golden MEOW-MUNCH treat is hidden in every room. Touch it to pick it up; a treat sends the kitten off to eat it and keeps it away for a while.
+- **High five:** stand side by side and both press act.
 - **The kitten** drops in to nap on parts (they can't be used) and ride on heads (slow, no jumping). Walk up to it and press act to shoo it; only your partner can shoo it off your head.
 - **Ctrl+Z**, **Backspace** or the pad's **View** button: undo to the last autosave.
 - **R**: reopen the file (restart the department).
@@ -63,9 +68,10 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 1. Open the project in Unity `6000.3.29f1`.
 2. Open `Assets/Pipeline/Scenes/00_Title.unity` and press Play, then choose **New game** (or **Chapters**). Publishing a department fades to the next one; publishing Rendering delivers the commercial and returns to the title. Esc pauses. You can also open any department scene directly.
 3. Scenes are generated from code. After changing anything in `Assets/Pipeline/Scripts/Editor/Factory.cs` or `Kit.cs`, run **Pipeline ▸ Build Departments**.
+4. **Player build:** **File ▸ Build Profiles ▸ Build** into `Builds/` (git-ignored). To check a build before showing it, launch it with `-smoke <folder>`. It tours every scene by itself, saves a screenshot of each plus the end card, logs `[Smoke]` lines and any errors to the player log, and quits. On macOS: `"Builds/macOS/MEOW-MUNCH.app/Contents/MacOS/Out of Frame" -screen-fullscreen 0 -smoke ~/Desktop/smoke`.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 77 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline, publishing, the tutorial and the guidance system. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 87 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline modes, publishing, the tutorial, the guidance system, treats, high fives, the room intro, banter and the end card. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -99,6 +105,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.28.0` | Benchmark review: room intro and survey camera, hints on request, deadline modes (crash recovery by default), Polly and Rick banter, 21 treats, high fives, end card with your commercial and credits |
 | `v0.27.0` | Air walls: no walking or jumping off into the void; doorway hole in Lighting fixed |
 | `v0.26.0` | The kitten: naps on parts and rides on heads; shoo it with act (only your partner can shoo it off your head) |
 | `v0.25.1` | Removed the move-direction strips from the tops of movable platforms |
@@ -131,10 +138,11 @@ We're both on **Unity 6.3 LTS, `6000.3.29f1`** (changeset `96d2fe17529c`). Openi
 The editor package **MCP for Unity** (used to drive the editor from Claude Code) is pinned to a fixed commit in `Packages/manifest.json`, so both machines resolve the same version.
 
 ## Next steps
-- Hand-playtest all five departments with real controllers; tune deadlines, jump gaps, timeline speed and camera ranges.
-- Pick the character look (A, B or C in [docs/CHARACTERS.md](docs/CHARACTERS.md)) and name the cat.
-- Replace the placeholder primitives with real models (Blender/Maya): Polly, Rick, the cat, the bowl and the can.
-- Prologue/epilogue in the studio, a title screen, sound, and a standalone build.
+See [docs/BENCHMARK_REVIEW.md §7](docs/BENCHMARK_REVIEW.md#7-still-open-needs-people-or-time). In short:
+- Playtest with 3–5 pairs at the showcase (two gamepads recommended), then tune from what they report.
+- Rewrite each room's first tip to name the goal, not the steps.
+- Give rooms more shape than start deck → gap → exit; tone down decor so operable parts stand out.
+- Name the cat; real audio and hand-made art.
 
 ## Tentative split
 - **Jerry:** player controllers, co-op mechanics, level building, game flow.

@@ -66,6 +66,9 @@ namespace Pipeline
                 _progress = -1f;
                 Stage.Current?.Report("Final frame rendered");
                 Sfx.Play(Sfx.Cue.Snap);
+                // Keep the frame the players composed: it plays on the end card.
+                try { Session.Commercial = cam.Snapshot(); }
+                catch (System.Exception e) { Debug.LogWarning($"Couldn't capture the final frame: {e.Message}"); }
                 if (icon != null)
                 {
                     var mpb = new MaterialPropertyBlock();

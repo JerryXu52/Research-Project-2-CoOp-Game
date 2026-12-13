@@ -22,6 +22,8 @@ namespace Pipeline
             Music.Volume = Progress.MusicVolume;
             Sfx.Volume = Progress.SfxVolume;
             _poster = Resources.Load<Texture2D>("LevelBackdrop");
+            // The game was just delivered: the end card (the commercial, the night in numbers, credits) first.
+            if (Session.EndingPending && GetComponent<EndCard>() == null) gameObject.AddComponent<EndCard>();
             Root();
         }
 
@@ -35,7 +37,7 @@ namespace Pipeline
                 int c = Progress.ContinueChapter();
                 _menu.Add("Continue", () => Transition.Load(c), Chapters[c - 1]);
             }
-            _menu.Add("New game", () => Transition.Load(Progress.FirstChapter), "Getting Started");
+            _menu.Add("New game", () => { Session.ResetRun(); Transition.Load(Progress.FirstChapter); }, "Getting Started");
             _menu.Add("Chapters", ChapterList);
             _menu.Add("Settings", () => { _menu.Clear(); _menu.title = "Settings"; _menu.subtitle = "Left/right to change."; PauseMenu.SettingsItems(_menu, Root); _menu.back = Root; });
             _menu.Add("Quit", Quit);
@@ -52,6 +54,9 @@ namespace Pipeline
                 int chapter = c;
                 bool open = Progress.IsUnlocked(c);
                 string note = !open ? "locked" : Progress.IsComplete(c) ? (Progress.BestClock(c) != "" ? $"delivered {Progress.BestClock(c)}" : "done") : "";
+                string scene = System.IO.Path.GetFileNameWithoutExtension(UnityEngine.SceneManagement.SceneUtility.GetScenePathByBuildIndex(c));
+                int treats = Treat.Total(scene);
+                if (open && treats > 0) note = (note.Length > 0 ? note + " · " : "") + $"treats {Treat.Found(scene)}/{treats}";
                 _menu.Add($"{c - 1}. {Chapters[c - 1]}", () => Transition.Load(chapter), note, open);
             }
             _menu.Add("Back", Root);
@@ -70,6 +75,7 @@ namespace Pipeline
         void Update()
         {
             _t += Time.unscaledDeltaTime;
+            if (EndCard.Showing) return; // the end card takes the keys until it's closed
             if (!Transition.Busy) _menu.Update();
             var kb = UnityEngine.InputSystem.Keyboard.current;
             // Developer shortcut: Shift+U unlocks every chapter (for playtesting).

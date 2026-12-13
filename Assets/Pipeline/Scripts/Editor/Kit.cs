@@ -760,7 +760,7 @@ namespace Pipeline.Building
             m.SetTexture("_BaseMap", tex);
             m.SetFloat("_Surface", 1f);
             m.SetOverrideTag("RenderType", "Transparent");
-            m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            m.SetFloat("_SrcBlend", (float)BlendMode.One); // URP 17 premultiplies (Alpha mode keeps specular): it rewrites SrcAlpha to One on load
             m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
             m.SetFloat("_ZWrite", 0f);
             m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
@@ -979,7 +979,7 @@ namespace Pipeline.Building
                 m.SetFloat("_Surface", 1f);
                 m.SetFloat("_Blend", 0f);
                 m.SetOverrideTag("RenderType", "Transparent");
-                m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                m.SetFloat("_SrcBlend", (float)BlendMode.One); // URP 17 premultiplies (Alpha mode keeps specular): it rewrites SrcAlpha to One on load
                 m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
                 m.SetFloat("_ZWrite", 0f);
                 m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");

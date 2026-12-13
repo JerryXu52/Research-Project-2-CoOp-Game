@@ -9,7 +9,7 @@ Status: v4 (2026-11-29). This version replaces every earlier mechanic; versions 
 
 The only way out is to finish the commercial from the inside: **Modeling → Rigging → Animation → Lighting → Rendering**. Each department is one level, and each level's job is to produce that department's real deliverable and **publish** it to the next. When the final frame renders, the file is saved and delivered, and they are out.
 
-There is no villain, only the **deadline**. Every department has a time budget. If it runs out, Blender closes without saving, the department's work is lost, and it starts over.
+There is no villain, only the **deadline**. Every department has a time budget. What happens when it runs out is a setting (§8b): by default Blender "crashes" and recovers the last autosave with two more minutes from the client. In crunch mode, Blender closes without saving and the department starts over.
 
 ## 2. Core logic: department hand-off
 The whole game rests on one idea taken from how real pipelines work: **whoever owns the department holds its tools, and the other artist has to live in the scene being built.**
@@ -190,6 +190,20 @@ All audio is synthesised in code (`Core/Sfx.cs`, `Core/Music.cs`), so there are 
 - **Music:** a gentle loop per department (pad, plucked arpeggio, bass), with its own key, tempo and progression. Lighting is a hushed minor and Rendering is bright. It fades out on publish or fail.
 - **Particles** (`Core/Fx.cs`): a sparkle ring when a part matches its ghost, dust on landing, a puff on a fall, confetti on publish.
 - **M** mutes; **-** and **=** change the volume.
+
+## 8b. Benchmark-review additions (v0.28)
+These came out of the review against commercial co-op puzzle games ([BENCHMARK_REVIEW.md](BENCHMARK_REVIEW.md)).
+- **Room intro:** the first time the artists walk into a room, the camera widens for 3.2 s to take in the room's goals (ghosts, probes, checkpoints, the publish pad). A department's first room holds 2 s longer, under the title card.
+- **Survey:** hold **C** (pad **Y**) to frame the whole room.
+- **Hints on request:** the goal and first tip show at once. Later hints become available at 40 s and 80 s as before, but they wait behind a pulsing "hint ready · H" badge until someone presses **H** (pad **LB**). Settings: *on request* or *automatic*.
+- **Deadline modes** (Settings):
+  - **Studio** (default): at the deadline Blender crashes, the room goes back to its autosave (like undo, so anything finished before it stays finished), and the client grants +2:00. A "Crash recovered" card shows.
+  - **Relaxed:** no limit; the story clock still runs.
+  - **Crunch:** the department starts over (the rule before v0.28).
+- **Treats:** a golden MEOW-MUNCH treat is hidden off the main path in every room (21 in all, one of them in practice). Touching one picks it up. A found treat sends a visiting kitten off to eat it, and the next visit waits at least 35 s longer. Treats are saved and counted on the HUD, the chapter list and the end card. Found ones show as faded outlines in later runs.
+- **High five:** standing side by side, both artists press act with nothing to use. Pressing act alone next to your partner invites one.
+- **Banter:** Polly (the senior modeler: dry, a bit impatient) and Rick (the rookie rigger: eager, jokey) talk in speech bubbles when a department opens, when a room is solved, when the kitten first appears, when time runs short, after a fall, on a high five and on publishing. Over the night they become partners. Settings: *Chatter on/off*.
+- **End card:** after Rendering is published, the title screen first shows *your commercial* (the final frame as the players composed it, captured when the render finishes, without Rick, who never renders), the night in numbers and the credits.
 
 ## 8. Story beats in the clock
 The status-bar clock runs over each department's budget:

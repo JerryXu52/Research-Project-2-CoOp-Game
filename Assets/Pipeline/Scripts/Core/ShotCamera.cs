@@ -15,6 +15,10 @@ namespace Pipeline
     ///   the zoom goes past the room's preferred maximum whenever that's what it takes to fit both.
     /// - Anything between the camera and an artist is drawn shadows-only (it stays solid), so walls and
     ///   raised bones can't hide the players.
+    /// - Room intro (v0.28): the first time the artists walk into a room, the shot widens for a few
+    ///   seconds to take in the room's goals (its ghosts, probes, checkpoints and the publish pad), so
+    ///   players see what they're working towards before they start.
+    /// - Survey (v0.28): holding C (or a gamepad's Y) frames the whole room.
     /// </summary>
     [RequireComponent(typeof(Camera))]
     public class ShotCamera : MonoBehaviour
@@ -26,6 +30,35 @@ namespace Pipeline
         public float margin = 2.2f;
         [Tooltip("Hard ceiling on zoom-out when fitting both artists overrides the room's maximum.")]
         public float fitCeiling = 48f;
+
+        /// <summary>Room intros on/off (tests turn them off so framing is deterministic).</summary>
+        public static bool RoomIntros = true;
+        /// <summary>Forces the survey view (for tests).</summary>
+        public static bool SurveyOverride;
+        public const float IntroSeconds = 3.2f;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { RoomIntros = true; SurveyOverride = false; }
+
+        /// <summary>True while the survey key is held (or forced).</summary>
+        public static bool Surveying
+        {
+            get
+            {
+                if (SurveyOverride) return true;
+                var kb = UnityEngine.InputSystem.Keyboard.current;
+                if (kb != null && kb.cKey.isPressed) return true;
+                foreach (var pad in UnityEngine.InputSystem.Gamepad.all) if (pad.buttonNorth.isPressed) return true;
+                return false;
+            }
+        }
+
+        /// <summary>True while a room intro is widening the shot.</summary>
+        public bool InIntro => Time.time < _introUntil;
+
+        readonly HashSet<Room> _introduced = new HashSet<Room>();
+        Room _introRoom;
+        float _introUntil = -1f;
 
         Camera _cam;
         Vector3 _focus, _focusVel;
@@ -52,6 +85,13 @@ namespace Pipeline
         void LateUpdate()
         {
             if (Stage.Current == null) return;
+            if (RoomIntros)
+            {
+                var entered = Room.At(Stage.Current.Midpoint()) ?? Stage.Current.CurrentRoom;
+                // The department's first room holds a little longer: its title card is on screen at first.
+                if (entered != null && _introduced.Add(entered))
+                { _introRoom = entered; _introUntil = Time.time + IntroSeconds + (_introduced.Count == 1 ? 2f : 0f); }
+            }
             Compute(out var focus, out var dist, out var yaw, out var pitch);
             float dt = Time.deltaTime;
             _focus = Vector3.SmoothDamp(_focus, focus, ref _focusVel, focusTime, Mathf.Infinity, dt);
@@ -148,6 +188,27 @@ namespace Pipeline
                 }
             if (_points.Count == 0) _points.Add(transform.position + transform.forward * 10f);
 
+            // Room intro / survey: also take in the room's goals (intro) or the whole room (survey).
+            var here = stage != null ? Room.At(stage.Midpoint()) ?? stage.CurrentRoom : null;
+            bool survey = stage != null && here != null && Surveying;
+            bool intro = stage != null && _introRoom != null && _introRoom == here && Time.time < _introUntil;
+            if (intro || survey)
+            {
+                float y = 0f;
+                foreach (var a in stage.Avatars) y += a.Feet.y;
+                y /= Mathf.Max(1, stage.Avatars.Length);
+                foreach (var p in GoalsOf(here)) _points.Add(p);
+                if (survey)
+                {
+                    var rb = here.Bounds;
+                    float inset = 1.5f;
+                    _points.Add(new Vector3(rb.min.x + inset, y, rb.min.z + inset));
+                    _points.Add(new Vector3(rb.max.x - inset, y, rb.min.z + inset));
+                    _points.Add(new Vector3(rb.min.x + inset, y, rb.max.z - inset));
+                    _points.Add(new Vector3(rb.max.x - inset, y, rb.max.z - inset));
+                }
+            }
+
             Vector3 mid = Vector3.zero;
             foreach (var p in _points) mid += p;
             mid /= _points.Count;
@@ -200,7 +261,22 @@ namespace Pipeline
                     need = Mathf.Max(need, (Mathf.Abs(Vector3.Dot(d, up)) + margin) / halfV - depth);
                 }
             // The room's maximum is a preference; keeping both artists in frame wins.
-            dist = Mathf.Clamp(need, minD, Mathf.Max(maxD, Mathf.Min(need, fitCeiling)));
+            float ceiling = survey ? fitCeiling * 1.5f : fitCeiling;
+            dist = Mathf.Clamp(need, minD, Mathf.Max(maxD, Mathf.Min(need, ceiling)));
+        }
+
+        readonly Dictionary<Room, List<Vector3>> _goals = new Dictionary<Room, List<Vector3>>();
+
+        /// <summary>What a room asks for: its deliverables (ghosts, probes, checkpoints) and publish pad.</summary>
+        List<Vector3> GoalsOf(Room room)
+        {
+            if (_goals.TryGetValue(room, out var list)) return list;
+            list = new List<Vector3>();
+            var b = room.Bounds;
+            foreach (var m in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
+                if ((m is IDeliverable || m is PublishPad) && b.Contains(m.transform.position)) list.Add(m.transform.position);
+            _goals[room] = list;
+            return list;
         }
     }
 }

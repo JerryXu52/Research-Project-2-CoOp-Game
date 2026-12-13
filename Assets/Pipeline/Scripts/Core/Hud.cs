@@ -77,8 +77,9 @@ namespace Pipeline
             // right side, drawn right-to-left: clock pill, paw pips, deliverable name, frame
             float rx = Screen.width - 12 * u;
             string clock = !s.HasDeadline ? "no deadline (practice)"
+                : s.Relaxed ? $"{s.Clock}  (relaxed: no time limit)"
                 : $"{s.Clock}  ({Mathf.CeilToInt(s.Remaining) / 60}:{Mathf.CeilToInt(s.Remaining) % 60:00} left)";
-            Color clockCol = !s.HasDeadline ? Palette.Plum : s.Remaining < 60f ? Palette.Error : s.Remaining < 180f ? Palette.Butter : Palette.Plum;
+            Color clockCol = !s.HasDeadline || s.Relaxed ? Palette.Plum : s.Remaining < 60f ? Palette.Error : s.Remaining < 180f ? Palette.Butter : Palette.Plum;
             _tab.fontStyle = FontStyle.Bold;
             float cw = _tab.CalcSize(new GUIContent(clock)).x + 24 * u;
             var clockRect = new Rect(rx - cw, status.y + 5 * u, cw, bar - 10 * u);
@@ -93,6 +94,21 @@ namespace Pipeline
             {
                 rx -= pip + 3 * u;
                 UiSkin.Icon(new Rect(rx, status.y + 7 * u, pip, pip), UiSkin.Paw, i < done ? Palette.Coral : Palette.WithAlpha(Palette.LavenderSoft, 0.3f));
+            }
+            // Treats found in this department (a little fish counter left of the deliverable).
+            string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            int treats = Treat.Total(scene);
+            if (treats > 0 && Treat.All.Count > 0)
+            {
+                string tt = $"treats {Treat.Found(scene)}/{treats}";
+                _tab.fontStyle = FontStyle.Normal;
+                float tw = _tab.CalcSize(new GUIContent(tt)).x + 18 * u;
+                rx -= tw + 10 * u;
+                var tr = new Rect(rx, status.y + 6 * u, tw, bar - 12 * u);
+                UiSkin.Pill(tr, Palette.WithAlpha(Palette.Coral, Treat.Found(scene) == treats ? 0.9f : 0.28f));
+                _tab.normal.textColor = UiSkin.Ui(Treat.Found(scene) == treats ? Palette.Ink : Palette.Cream);
+                GUI.Label(tr, tt, _tab);
+                rx -= 4 * u;
             }
             string deliv = $"{s.deliverable}  {done}/{total}";
             float dw = _text.CalcSize(new GUIContent(deliv)).x;
@@ -115,6 +131,12 @@ namespace Pipeline
             // ---- messages that matter ----
             if (s.Failed || s.Published)
                 Card(s.Failed ? "Deadline" : "Published", s.Message, s.Failed ? Palette.Error : Palette.Mint, 1f, u);
+            else if (Time.time - s.Recovered < 4f)
+            {
+                float t = Time.time - s.Recovered;
+                Card("Crash recovered", "Missed the deadline: back to the autosave, +2:00 from the client",
+                     Palette.Butter, Mathf.Clamp01(t / 0.3f) * Mathf.Clamp01((4f - t) / 0.8f), u);
+            }
             else
             {
                 float t = Time.timeSinceLevelLoad;

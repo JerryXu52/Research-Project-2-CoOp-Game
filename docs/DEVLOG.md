@@ -15,6 +15,37 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-13: Benchmark review: readability, fairness, story and content (v0.28.0)
+**Who:** Jerry (with Claude)
+**Did:**
+- Reviewed the game against It Takes Two, Split Fiction, Portal 2 co-op, Unravel Two, Pico Park, Biped, We Were Here and Pode, as a player and as a developer: [BENCHMARK_REVIEW.md](BENCHMARK_REVIEW.md). Screenshotted every room from where the artists enter, took overviews of whole rooms, and ran the suite first (77/77).
+- Fixed what the review found:
+  - a room intro and survey camera;
+  - hints on request;
+  - deadline modes, with crash recovery as the default;
+  - banter between Polly and Rick;
+  - 21 treats that also keep the kitten away;
+  - high fives;
+  - an end card that shows the players' own final frame, their stats and the credits.
+- Made the **first player build** (macOS) and added a `-smoke <folder>` launch flag. With it, the build tours every scene, saves screenshots, logs what it finds and any errors, and quits. The smoke run passed: all 7 scenes loaded, every department had its 4 rooms and its treats, there were 0 errors, and the commercial capture and the end card worked.
+
+**Decided:**
+- **Studio mode is the default deadline.** Showcase players are strangers, so losing 14 minutes to the clock would end their session. Crunch is still there for anyone who wants it.
+- **Treats are gold, not coral.** Coral already means "you can operate this", and the backdrop prints coral fish.
+- **Hints wait to be asked for.** The badge says when one is ready, so nobody is stuck without knowing help exists.
+- Settings and stats live in a new `Session` class under the same save prefix, so tests never touch a player's choices.
+
+**Problems:**
+- The first captured frame was almost black. The film camera sits inside its own body mesh, and the body's inverted-hull ink outline covered the lens. Renderers around the lens and all gizmo lines are now hidden for the shot.
+- The room intro first ended while the department's title card was still up, so the first room now holds 2 s longer.
+- Banter bubbles landed under the room panel, then over the name tags. They now keep clear of both.
+- The banter test passed alone but failed in the full run: its line counter carries over across one play session, so the test now counts from its own start.
+- Issue 2 turned out not to happen in real play. The bridge is upright only until Hand-off is solved, so it was only seen when the artists were placed in Publish directly.
+- A treat in Rigging's Leg room was placed on the shelf, which belongs to the Tail room. It now sits over the finished leg ramp.
+- `PlayerSettings.productName` is still "Out of Frame" from the 2D prototype, so the build's executable is `Out of Frame`. It was left alone because renaming it moves where saved progress is stored. That's Jerry's call.
+
+**Next:** playtest with 3–5 pairs at the showcase (two gamepads), then rewrite the first tips, reshape the corridor rooms, and tone down the decor (see the review's §7).
+
 ## 2026-12-08: Fixing the visual-pass issue list (unreleased, commit 94fe5fb)
 **Who:** TongLin (with Claude)
 **Did:**

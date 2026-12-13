@@ -110,6 +110,19 @@ Following Isaac's visual advice: build the sets first, one colour per department
 
 Close-ups of the cat parts are in `screenshots/parts_*.png`; the interlude is in [`screenshots/interlude.png`](screenshots/interlude.png).
 
+### Iteration 6 (v0.28.0): benchmark review
+A full review against commercially successful co-op games, from a player's and a developer's point of view, is in [BENCHMARK_REVIEW.md](BENCHMARK_REVIEW.md). What it changed:
+- **Readability:** a room intro shows each room's goal, and holding C surveys the room.
+- **Onboarding:** hints wait to be asked for.
+- **Fairness:** the deadline recovers the autosave by default (relaxed and crunch modes in Settings).
+- **Story:** Polly and Rick talk.
+- **Content:** 21 treats that also keep the kitten away.
+- **Co-op expression:** high fives.
+- **Payoff:** an end card with the players' own final frame, stats and credits.
+- **Robustness:** the first player build (macOS), with a `-smoke` self-tour.
+
+Effect on scores (own estimate): Puzzle design 3.5 → 3.5 (rooms unchanged), UI and onboarding 3 → 3.5, Camera 3.5 → 4, Flow and meta 3.5 → 4, Robustness 4 → 4.5. Story delivery, which the table doesn't score, goes from none to banter plus an ending.
+
 ## Where this leaves the game
 After four iterations every area scores at least 2.5; puzzle design, co-op and robustness are the strongest. What still separates it from a commercially released co-op puzzle game can't be closed by more automated iteration:
 - **Human playtesting.** Difficulty, hint timing, deadlines and whether puzzles feel fair can only be judged by players. TongLin's two playtest reports found real bugs that 40+ tests had missed.

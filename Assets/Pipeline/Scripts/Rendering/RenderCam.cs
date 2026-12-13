@@ -31,6 +31,60 @@ namespace Pipeline
                    v.x >= margin && v.x <= 1f - margin && v.y >= margin && v.y <= 1f - margin;
         }
 
+        /// <summary>
+        /// Renders what this camera sees into a picture (the final frame for the end card). Artists
+        /// that never render (Rick, an armature) and the frustum lines are hidden for the shot, as in a
+        /// real render. The camera goes back to maths-only afterwards.
+        /// </summary>
+        public Texture2D Snapshot(int width = 960, int height = 540)
+        {
+            var hidden = new System.Collections.Generic.List<Renderer>();
+            var stage = Stage.Current;
+            if (stage != null)
+                foreach (var a in stage.Avatars)
+                    if (!a.Rendered)
+                        foreach (var r in a.GetComponentsInChildren<Renderer>())
+                            if (r.enabled) { r.enabled = false; hidden.Add(r); }
+            // Frustum lines (this camera's and every other film camera's) are viewport gizmos, not set.
+            foreach (var line in FindObjectsByType<LineRenderer>(FindObjectsSortMode.None))
+                if (line.enabled) { line.enabled = false; hidden.Add(line); }
+            // The camera sits inside its own body; the body's inverted-hull ink outline would cover the lens.
+            Vector3 eye = transform.position;
+            foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || hidden.Contains(r)) continue;
+                var b = r.bounds;
+                b.Expand(0.4f);
+                if (b.Contains(eye)) { r.enabled = false; hidden.Add(r); }
+            }
+
+            var rt = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
+            var oldTarget = Cam.targetTexture;
+            var oldActive = RenderTexture.active;
+            Cam.aspect = aspect;
+            Cam.targetTexture = rt;
+            try
+            {
+                var request = new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination = rt };
+                if (UnityEngine.Rendering.RenderPipeline.SupportsRenderRequest(Cam, request))
+                    UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(Cam, request);
+                else Cam.Render();
+                RenderTexture.active = rt;
+                var tex = new Texture2D(width, height, TextureFormat.RGB24, false);
+                tex.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                tex.Apply();
+                return tex;
+            }
+            finally
+            {
+                Cam.targetTexture = oldTarget;
+                RenderTexture.active = oldActive;
+                RenderTexture.ReleaseTemporary(rt);
+                Cam.enabled = false;
+                foreach (var r in hidden) if (r != null) r.enabled = true;
+            }
+        }
+
         void LateUpdate()
         {
             if (frustumLines == null) return;

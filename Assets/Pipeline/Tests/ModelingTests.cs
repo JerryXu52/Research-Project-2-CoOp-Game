@@ -183,9 +183,11 @@ namespace Pipeline.Tests
             yield return new WaitForFixedUpdate();
             Assert.AreEqual(-4f, headBlock.Position.x, 0.01f, "undo restores the autosave");
 
+            Session.Deadline = DeadlineMode.Crunch; // the original rule (studio mode recovers instead: DepthTests)
             Level.AddElapsed(Level.deadline + 1f);
             yield return null;
             Assert.IsTrue(Level.Failed, "running out of time fails the department");
+            Session.Deadline = DeadlineMode.Studio;
         }
 
         // ---------------- Room 4, "Turnaround" (review) ----------------

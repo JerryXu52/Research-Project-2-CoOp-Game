@@ -43,6 +43,16 @@ namespace Pipeline
             return s;
         }
 
+        /// <summary>The first tip plus every hint up to <paramref name="tier"/> (1..3).</summary>
+        public string TipsUpTo(int tier)
+        {
+            if (Solved) return doneText;
+            string s = tip1;
+            if (tier >= 2 && !string.IsNullOrEmpty(tip2)) s += "\n" + tip2;
+            if (tier >= 3 && !string.IsNullOrEmpty(tip3)) s += "\n" + tip3;
+            return s;
+        }
+
         public int TierAfter(float secondsInRoom) =>
             secondsInRoom >= tier3After && !string.IsNullOrEmpty(tip3) ? 3 :
             secondsInRoom >= tier2After && !string.IsNullOrEmpty(tip2) ? 2 : 1;

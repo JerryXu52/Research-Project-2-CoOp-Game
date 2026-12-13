@@ -27,6 +27,27 @@ Commit `94fe5fb`. Fixes issues 1, 3, 4, 5 and 7 from Jerry's test of the visual 
 - **Title screen can't break quietly:** `LevelTitle` checks Jerry's `TitleScreen` members (`_menu`, `Start`, `Update`) up front; if one is renamed it logs an error and shows Jerry's original title screen.
 - **Not changed, for Jerry:** issue 2 (the cat tail in Publish) is Jerry's upright 2.5 × 10 m bridge, which covers the same part of the view with the kit switched off. Issue 6 (`Bone.mat` / `Ghost.mat` always modified) comes from `Kit.Mat` writing `_SrcBlend = SrcAlpha`, which Unity 6's URP rewrites to `One`; no runtime script edits material assets.
 
+## v0.28.0, 2026-12-13: benchmark review: readability, fairness, story and content
+A review against commercially successful co-op puzzle-adventure games (It Takes Two, Split Fiction, Portal 2 co-op, Unravel Two, Pico Park, Biped, We Were Here, Pode), from a player's and a developer's point of view: [docs/BENCHMARK_REVIEW.md](docs/BENCHMARK_REVIEW.md). Each finding is fixed below or listed as open.
+- **Room intro and survey camera** (`ShotCamera`): the first time the artists walk into a room, the shot widens for 3.2 s (5.2 s in a department's first room) to take in its goals (ghosts, probes, checkpoints, the publish pad). **Hold C (pad Y)** to frame the whole room.
+- **Hints on request** (`Guide`): hints 2 and 3 no longer appear by themselves. A pulsing "hint ready · H" badge shows when one is available; **H (pad LB)** reveals it. With no hint waiting, H still hides or shows the panel. Settings: *Hints: on request / automatic*.
+- **Deadline modes** (`Stage`, `Session`):
+  - **Studio** (default): missing the deadline "crashes" Blender, recovers the autosave (like undo) and grants +2:00, with a "Crash recovered" card.
+  - **Relaxed:** no time limit (the story clock still runs).
+  - **Crunch:** the original rule, where the whole department starts over.
+- **Banter** (`Banter`): Polly and Rick talk in speech bubbles when a department opens, when each room is solved, when the kitten first appears, when time runs short, after a fall, on a high five and on publishing. Settings: *Chatter on/off*.
+- **Treats** (`Treat`):
+  - 21 golden MEOW-MUNCH treats, one in every room plus one in practice, off the main path: over voids, on top of Rick-only jumps, on a half-posed spine, above light-only tiles.
+  - Saved per department and shown on the HUD, the chapter list and the end card.
+  - A found treat sends a visiting kitten off to eat it and delays the next visit by 35 s (`Kitten.Treat`).
+- **High five** (`ToolBelt`): stand side by side and both press act. Pressing act alone next to your partner invites one.
+- **End card** (`EndCard`): after Rendering is published, the title screen first shows *your commercial* (the final frame exactly as composed, captured by the film camera when the render finishes, without Rick or gizmo lines), the night in numbers and the credits.
+- **Fixes:**
+  - Issue 6: `Kit.Mat` writes `BlendMode.One` (URP 17 rewrote `SrcAlpha` on every load, dirtying `Ghost.mat`).
+  - Issue 2 checked: the bridge stands upright only until it's posed in Hand-off, which is required before reaching Publish.
+- **Build:** the first macOS player build, smoke-tested.
+- **Tests:** 10 new tests in `DepthTests` (87 in total). Puzzle tests switch off treats and room intros (`TestRig.Load`); the deadline test pins *crunch* mode.
+
 ## v0.27.0, 2026-12-08: air walls
 - **Air walls on every edge over the void** (`Avatar.airWalls`): walking off a platform is impossible (you slide along the edge), and a jump off the side of the level stops at the edge. Jumps toward something you could land on (within 6.5 m, up to 3 m higher) still work, drops onto lower floors still work, and seams up to 0.6 m wide can be stepped across. Disappearing floor (unlit Lighting tiles, out-of-frame Rendering tiles) counts as void. A jump that falls short can still fall (safe-spot respawn as before).
 - **Fix:** Lighting's Exposure doorway had a 1 m hole under the door (floor ended at z 30, the next began at 31); the floor now runs under it.

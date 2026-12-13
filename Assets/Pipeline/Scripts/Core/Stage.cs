@@ -16,6 +16,9 @@ namespace Pipeline
     /// every unfinished object to that autosave and puts both artists back at the room's start, so a
     /// puzzle can never get stuck (PLAYTEST #2: a finished, locked part used to survive undo).
     /// Falling into the void puts only that artist back where they last stood safely.
+    /// The deadline's rule is a setting (v0.28, <see cref="Session.Deadline"/>): in studio mode (the
+    /// default) a missed deadline "crashes" Blender, recovers the last autosave and grants two more
+    /// minutes; relaxed has no limit; crunch loses the whole department, as before.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class Stage : MonoBehaviour
@@ -38,14 +41,19 @@ namespace Pipeline
         public List<IDeliverable> Deliverables { get; private set; }
         public bool DeliverableDone => Deliverables.Count > 0 && Deliverables.All(d => d.Done);
         public int DoneCount => Deliverables.Count(d => d.Done);
+        /// <summary>The department has a time budget (the practice file doesn't).</summary>
         public bool HasDeadline => deadline > 0f;
-        public float Remaining => HasDeadline ? Mathf.Max(0f, deadline - _elapsed) : float.PositiveInfinity;
+        /// <summary>The budget is on but the player chose to play without the time limit.</summary>
+        public bool Relaxed => HasDeadline && Session.Deadline == DeadlineMode.Relaxed;
+        public float Remaining => HasDeadline ? Mathf.Max(0f, deadline + _extension - _elapsed) : float.PositiveInfinity;
+        /// <summary>Seconds the client granted after a crash recovery.</summary>
+        public const float Extension = 120f;
         public bool Published { get; private set; }
         public bool Failed { get; private set; }
         public string Message { get; private set; }
         public float MessageTime { get; private set; } = -99f;
 
-        float _elapsed;
+        float _elapsed, _extension;
         Dictionary<Selectable, object> _save = new Dictionary<Selectable, object>();
         HashSet<IDeliverable> _doneAtSave = new HashSet<IDeliverable>();
 
@@ -64,9 +72,14 @@ namespace Pipeline
                 .OrderBy(d => ((MonoBehaviour)d).transform.position.z).ToList();
             if (GetComponent<Music>() == null) gameObject.AddComponent<Music>();
             if (GetComponent<PauseMenu>() == null) gameObject.AddComponent<PauseMenu>();
+            if (GetComponent<Banter>() == null) gameObject.AddComponent<Banter>();
         }
 
-        void Start() => Autosave(Room.At(Midpoint()));
+        void Start()
+        {
+            Autosave(Room.At(Midpoint()));
+            if (Treat.Enabled) Treat.SpawnFor(SceneManager.GetActiveScene().name);
+        }
 
         void OnDestroy() { if (Current == this) Current = null; }
 
@@ -82,7 +95,12 @@ namespace Pipeline
             if (!Published && !Failed)
             {
                 _elapsed += Time.deltaTime;
-                if (HasDeadline && _elapsed >= deadline) Fail();
+                Session.PlaySeconds += Time.deltaTime;
+                if (HasDeadline && !Relaxed && _elapsed >= deadline + _extension)
+                {
+                    if (Session.Deadline == DeadlineMode.Crunch) Fail();
+                    else Recover();
+                }
             }
 
             // Autosave when both artists have moved on to a later room.
@@ -94,7 +112,7 @@ namespace Pipeline
             bool undo = kb != null && ((kb.zKey.wasPressedThisFrame && (kb.leftCtrlKey.isPressed || kb.leftCommandKey.isPressed))
                                        || kb.backspaceKey.wasPressedThisFrame);
             foreach (var pad in Gamepad.all) undo |= pad.selectButton.wasPressedThisFrame;
-            if (undo && Time.timeScale > 0f) Undo();
+            if (undo && Time.timeScale > 0f) { Session.Undos++; Undo(); }
             if (kb != null && kb.rKey.wasPressedThisFrame && !kb.leftCtrlKey.isPressed && Time.timeScale > 0f) Restart();
             if (kb != null && kb.nKey.wasPressedThisFrame && kb.leftShiftKey.isPressed) LoadNext(); // debug skip
         }
@@ -133,7 +151,7 @@ namespace Pipeline
             Vector3 p = default;
             bool safe = toSafeSpot && a.TrySafeSpot(out p);
             if (!safe) p = CurrentRoom != null ? CurrentRoom.SpawnFor(a) : transform.position;
-            if (report) { Sfx.Play(Sfx.Cue.Fall); Fx.Poof(p + Vector3.up * a.HalfHeight); }
+            if (report) { Session.Falls++; Sfx.Play(Sfx.Cue.Fall); Fx.Poof(p + Vector3.up * a.HalfHeight); }
             a.Revert(p + Vector3.up * (a.HalfHeight + 0.05f));
             if (report)
                 Report(safe ? $"{a.artist} fell: back on solid ground · stuck? Ctrl+Z / Backspace undoes the room"
@@ -155,6 +173,7 @@ namespace Pipeline
             foreach (var a in Avatars) Fx.Confetti(a.transform.position);
             if (Music.Current != null) Music.Current.FadeOut(2.5f);
             bool last = !IsDepartment(SceneManager.GetActiveScene().buildIndex + 1);
+            if (last && index >= 0) Session.EndingPending = true;
             Report(last ? "Saved MEOW-MUNCH_final.blend · delivered to the client at 08:59 · you're out!"
                         : $"Published {deliverable} to the next department");
             Invoke(nameof(LoadNext), last ? 7f : 3f);
@@ -169,6 +188,23 @@ namespace Pipeline
             Report("Deadline! Blender closed without saving. Reopening the file...");
             Invoke(nameof(Restart), 3f);
         }
+
+        /// <summary>
+        /// Studio mode's deadline: Blender "crashes" and recovers the last autosave (like Undo), and the
+        /// client grants <see cref="Extension"/> more seconds. Nothing finished before the autosave is lost.
+        /// </summary>
+        void Recover()
+        {
+            _extension += Extension;
+            Session.Recoveries++;
+            Undo();
+            Sfx.Play(Sfx.Cue.Fail, 0.6f);
+            Report("Deadline missed! Blender crashed and recovered the autosave · the client gave you 2 more minutes");
+            Recovered = Time.time;
+        }
+
+        /// <summary>When the last crash recovery happened (the HUD shows a card for a moment).</summary>
+        public float Recovered { get; private set; } = -99f;
 
         public void Restart() => Transition.Load(SceneManager.GetActiveScene().buildIndex);
 
@@ -194,7 +230,7 @@ namespace Pipeline
             {
                 int from = Minutes(clockFrom), to = Minutes(clockTo);
                 if (to < from) to += 24 * 60;
-                float t = HasDeadline ? Mathf.Clamp01(_elapsed / deadline) : 0f;
+                float t = HasDeadline ? Mathf.Clamp01(_elapsed / (deadline + _extension)) : 0f;
                 int m = Mathf.FloorToInt(Mathf.Lerp(from, to, t)) % (24 * 60);
                 return $"{m / 60:00}:{m % 60:00}";
             }

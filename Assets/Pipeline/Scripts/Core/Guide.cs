@@ -5,7 +5,9 @@ namespace Pipeline
 {
     /// <summary>
     /// On-screen guidance, drawn over the game:
-    /// - a room panel (goal + tips that escalate while the room stays unsolved), toggled with H;
+    /// - a room panel (goal + tips that escalate while the room stays unsolved). By default (v0.28)
+    ///   later hints wait to be asked for: a "hint ready" badge appears and H reveals the next one
+    ///   (with no hint waiting, H hides or shows the panel). Settings can make hints automatic again;
     /// - floating prompts above whatever each artist can use ("E · Move") and over the object being
     ///   operated (which keys drive, confirm and cancel);
     /// - name tags with each artist's keys (first seconds of a level, always in the tutorial);
@@ -18,12 +20,34 @@ namespace Pipeline
         public float nameTagSeconds = 20f;
 
         public bool PanelVisible { get; private set; } = true;
+        /// <summary>Where the room panel was drawn last (empty when hidden), so speech can keep clear of it.</summary>
+        public static Rect PanelRect { get; private set; }
         public RoomGuide CurrentGuide { get; private set; }
         public float SecondsInRoom => Time.time - _enteredAt;
 
         Room _room;
-        int _tier = 1;
+        int _tier = 1, _revealed = 1;
         float _enteredAt;
+
+        /// <summary>The highest hint tier the time spent in the room allows.</summary>
+        public int AvailableTier => CurrentGuide != null ? CurrentGuide.TierAfter(SecondsInRoom) : 1;
+        /// <summary>The hint tier on screen (on request: only what was asked for).</summary>
+        public int ShownTier => Session.Hints == HintMode.Automatic ? AvailableTier : Mathf.Min(_revealed, AvailableTier);
+        /// <summary>A hint is waiting to be read.</summary>
+        public bool HintReady => CurrentGuide != null && !CurrentGuide.Solved && ShownTier < AvailableTier;
+
+        /// <summary>Reveals the next hint if one is ready (H, or the gamepad's left shoulder).</summary>
+        public bool RequestHint()
+        {
+            if (!HintReady) return false;
+            _revealed = ShownTier + 1;
+            PanelVisible = true;
+            Sfx.Play(Sfx.Cue.Hint, 0.8f, 0f);
+            return true;
+        }
+
+        /// <summary>For tests: pretend the artists have been in the room longer.</summary>
+        public void SkipTime(float seconds) => _enteredAt -= seconds;
         GUIStyle _panelTitle, _panelText, _bubble, _card, _badge, _hint;
 
         public static (string move, string jump, string act) Keys(Avatar a)
@@ -36,7 +60,9 @@ namespace Pipeline
         void Update()
         {
             var kb = Keyboard.current;
-            if (kb != null && kb.hKey.wasPressedThisFrame) PanelVisible = !PanelVisible;
+            bool h = kb != null && kb.hKey.wasPressedThisFrame;
+            foreach (var pad in Gamepad.all) h |= pad.leftShoulder.wasPressedThisFrame;
+            if (h && Time.timeScale > 0f && !RequestHint()) PanelVisible = !PanelVisible;
 
             var s = Stage.Current;
             if (s == null) return;
@@ -47,11 +73,13 @@ namespace Pipeline
                 _enteredAt = Time.time;
                 CurrentGuide = room != null ? room.GetComponent<RoomGuide>() : null;
                 _tier = 1;
+                _revealed = 1;
             }
             if (CurrentGuide != null && !CurrentGuide.Solved)
             {
                 int tier = CurrentGuide.TierAfter(SecondsInRoom);
-                if (tier > _tier) { _tier = tier; Sfx.Play(Sfx.Cue.Hint, 0.7f, 0f); }
+                // A soft chime when a new hint becomes available (shown, or waiting behind H).
+                if (tier > _tier) { _tier = tier; Sfx.Play(Sfx.Cue.Hint, 0.5f, 0f); }
             }
         }
 
@@ -72,6 +100,7 @@ namespace Pipeline
             foreach (var a in s.Avatars) DrawAvatarHelp(a, u);
             DrawKitten(s, u);
             if (PanelVisible && CurrentGuide != null) DrawPanel(CurrentGuide, u);
+            else PanelRect = Rect.zero;
 
             var kb = Keyboard.current;
             bool held = kb != null && (kb.tabKey.isPressed || kb.f1Key.isPressed);
@@ -82,19 +111,21 @@ namespace Pipeline
 
         void DrawPanel(RoomGuide g, float u)
         {
-            float t = SecondsInRoom;
-            int tier = g.TierAfter(t);
-            string body = (string.IsNullOrEmpty(g.goal) ? "" : $"<b>{g.goal}</b>\n") + g.TipsAfter(t);
+            int tier = ShownTier;
+            bool ready = HintReady;
+            string body = (string.IsNullOrEmpty(g.goal) ? "" : $"<b>{g.goal}</b>\n") + g.TipsUpTo(tier);
             float w = 390 * u, pad = 14 * u;
             float h = _panelText.CalcHeight(new GUIContent(body), w - 2 * pad) + 52 * u;
             var r = new Rect(12 * u, 42 * u, w, h);
+            PanelRect = new Rect(r.x, r.y, r.width, r.height + 24 * u);
             UiSkin.Round(r, Palette.WithAlpha(Palette.PlumDeep, 0.93f), 16 * u);
 
             // header: paw + room title, and a badge for the hint tier or "done"
             Color accent = g.Solved ? Palette.Mint : tier >= 3 ? Palette.Coral : tier == 2 ? Palette.Butter : Palette.Lavender;
             UiSkin.Icon(new Rect(r.x + pad, r.y + 11 * u, 18 * u, 18 * u), UiSkin.Paw, accent);
             GUI.Label(new Rect(r.x + pad + 24 * u, r.y + 8 * u, w - 140 * u, 24 * u), g.title, _panelTitle);
-            string badge = g.Solved ? "done" : tier > 1 ? $"hint {tier}" : "";
+            string badge = g.Solved ? "done" : ready ? "hint ready · H" : tier > 1 ? $"hint {tier}" : "";
+            if (ready) accent = Color.Lerp(Palette.Butter, Palette.Coral, 0.5f + 0.5f * Mathf.Sin(Time.time * 5f));
             if (badge.Length > 0)
             {
                 _badge.fontSize = Mathf.RoundToInt(12 * u);
@@ -107,7 +138,9 @@ namespace Pipeline
             GUI.Label(new Rect(r.x + pad, r.y + 44 * u, w - 2 * pad, h - 48 * u), body, _panelText);
 
             _hint.fontSize = Mathf.RoundToInt(12 * u);
-            GUI.Label(new Rect(r.x + 6 * u, r.yMax + 4 * u, w, 18 * u), "H hide tips · hold Tab for controls", _hint);
+            GUI.Label(new Rect(r.x + 6 * u, r.yMax + 4 * u, w, 18 * u),
+                ready ? "H show the next hint · hold C to look around · hold Tab for controls"
+                      : "H hide tips · hold C to look around · hold Tab for controls", _hint);
         }
 
         // ---------------- floating prompts ----------------
@@ -199,8 +232,11 @@ namespace Pipeline
                 text += "\n<b>The kitten</b>: it naps on parts (they can't be used) and rides on heads (slow, no jumping).\n" +
                         "Walk up to it and press act to shoo it. Only your partner can shoo it off your head.\n";
             text += "\n<b>Using a tool</b>: stand next to it, press act to select. Your move keys now drive it.\n" +
-                    "Press act again to confirm, jump to cancel. You can't operate what you stand on.\n\n" +
-                    "Ctrl+Z / Backspace: undo to the room's autosave · R: reopen the file · H: tips on/off";
+                    "Press act again to confirm, jump to cancel. You can't operate what you stand on.\n" +
+                    "<b>Treats</b>: one hidden in every room. Touch it to pick it up; a treat keeps the kitten busy.\n" +
+                    "<b>High five</b>: stand side by side and both press act.\n\n" +
+                    "C (pad Y) hold: see the whole room · H (pad LB): next hint / tips on-off\n" +
+                    "Ctrl+Z / Backspace: undo to the room's autosave · R: reopen the file";
             float w = 640 * u, pad = 22 * u;
             float h = _card.CalcHeight(new GUIContent(text), w - 2 * pad) + 2 * pad;
             var r = new Rect((Screen.width - w) * 0.5f, (Screen.height - h) * 0.5f, w, h);

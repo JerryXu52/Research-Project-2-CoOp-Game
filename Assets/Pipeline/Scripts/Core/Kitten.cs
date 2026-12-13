@@ -202,6 +202,16 @@ namespace Pipeline
         /// <summary>For tests: when the next visit may start (seconds spent in a room it may visit).</summary>
         public void SetNextVisit(float seconds) => _timer = seconds;
 
+        /// <summary>
+        /// A MEOW-MUNCH treat was found: a visiting kitten runs off to eat it, and the next visit waits
+        /// at least <paramref name="seconds"/> (or that much longer if it was already away).
+        /// </summary>
+        public void Treat(float seconds)
+        {
+            if (Mode != State.Away) { Scram(); _timer = Mathf.Max(_timer, seconds); }
+            else _timer = Mathf.Max(0f, _timer) + seconds;
+        }
+
         /// <summary>For tests and debugging: visit the artists' room now (false if nothing to do there).</summary>
         public bool VisitNow()
         {
@@ -367,6 +377,7 @@ namespace Pipeline
             if (!CanShoo(a)) return false;
             Shoos++;
             Sfx.Play(Sfx.Cue.Shoo);
+            Session.Shoos++;
             Stage.Current?.Report($"{a.artist} shooed the kitten away.");
             Leave(true, a.transform.position);
             return true;
