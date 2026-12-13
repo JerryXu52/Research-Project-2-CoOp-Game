@@ -27,12 +27,13 @@ namespace Pipeline.Tests
         public static Slot SlotNamed(string label) =>
             Object.FindObjectsByType<Slot>(FindObjectsSortMode.None).First(s => s.label == label);
 
-        public static IEnumerator Load(string scene, bool treats = false)
+        public static IEnumerator Load(string scene, bool treats = false, bool glitches = false)
         {
             Progress.Prefix = "PipelineTest."; // tests never touch a player's saved progress
             Time.timeScale = 1f;
             Kitten.Enabled = false; // puzzle tests run without visits; KittenTests switch it back on
             Treat.Enabled = treats; // treat pickups would change the status messages puzzle tests read
+            Glitch.Enabled = glitches; // same for glitch fixes (and act next to one would fix it)
             ShotCamera.RoomIntros = false; // framing must not depend on when a room was entered
             SceneManager.LoadScene(scene);
             yield return null;

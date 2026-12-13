@@ -27,6 +27,24 @@ Commit `94fe5fb`. Fixes issues 1, 3, 4, 5 and 7 from Jerry's test of the visual 
 - **Title screen can't break quietly:** `LevelTitle` checks Jerry's `TitleScreen` members (`_menu`, `Start`, `Update`) up front; if one is renamed it logs an error and shows Jerry's original title screen.
 - **Not changed, for Jerry:** issue 2 (the cat tail in Publish) is Jerry's upright 2.5 × 10 m bridge, which covers the same part of the view with the kit switched off. Issue 6 (`Bone.mat` / `Ghost.mat` always modified) comes from `Kit.Mat` writing `_SrcBlend = SrcAlpha`, which Unity 6's URP rewrites to `One`; no runtime script edits material assets.
 
+## v0.30.0, 2026-12-13: room shapes and the assistant's verbs
+Requested after v0.29: more varied room shapes, and things to do for the artist without tools.
+- **Room shapes:** every department room gets a side area that changes its floor plan (`Kit.Wing`, decks split around holes):
+| Department | Room 1 | Room 2 | Room 3 | Room 4 |
+|---|---|---|---|---|
+| Modeling | raised balcony (2.2 m, Rick only) | sunken bay | L-shaped deck | lookout off the review deck |
+| Rigging | two-step terrace (Polly can climb) | yard with a hole and a strip round it | sunken bay off the landing | steps up to a nap shelf |
+| Animation | raised terrace | sunken bay | L-shaped deck | crest above the ridge |
+| Lighting | L-shaped deck | sunken bay | set with a pit and an outside strip | sunken bay in front of the stage |
+| Rendering | raised terrace | sunken bay | off-stage wing (somewhere to stay out of shot) | L-shaped deck |
+
+  Each shape stays well clear of the gaps and goal ledges (Rick jumps about 5.7 m flat, Polly about 3 m), so no puzzle gets a shortcut. The runtime air walls handle the new edges.
+- **The assistant's verbs**, for whoever has no tools (Modeling: Rick, Rigging: Polly; elsewhere, whoever is free):
+  - **Snap** (`Slot.TrySnap`): when your partner has a part "almost" in its ghost, press act within 3.2 m to snap it home. The HUD tells the operator "almost! Rick: act to snap it".
+  - **Fix glitches** (new `Glitch`): each room has a flickering, department-themed file glitch, usually out in its new side area: stray vertices, a flipped joint, a jittery key, a light leak or a render firefly. Walk up and press act: **+10 s** on the deadline (`Stage.AddBonus`). Where one artist has no tools, only that artist can fix them; the other is told whose job it is.
+- Banter, first-room tips and the controls card introduce the assistant role. The end card counts glitches fixed and parts snapped.
+- **Tests:** `AssistTests` (8 new): every room has a side area with a glitch, who can fix, the time bonus, snap (and not too early), Rick-only balcony, climbing out of a bay, Polly's terrace, the strip round the hole. 103 in all.
+
 ## v0.29.0, 2026-12-13: producer review: feedback, communication, goals and art
 A second review, from a producer's and lead designer's point of view: [docs/PRODUCER_REVIEW.md](docs/PRODUCER_REVIEW.md) (EN + zh), findings PR1–PR10.
 - **Hint ladders** (PR1): in 7 later rooms the first tip was the full solution. Tip 1 now nudges, tip 2 gives the key insight, tip 3 solves. The tutorial's last tip now describes crash recovery and treats. Scenes rebuilt.

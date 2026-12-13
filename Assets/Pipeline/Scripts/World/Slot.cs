@@ -107,6 +107,51 @@ namespace Pipeline
         void OnEnable() => _all.Add(this);
         void OnDisable() => _all.Remove(this);
 
+        public const float SnapReach = 3.2f;
+
+        /// <summary>
+        /// The assistant's snap (v0.30): while your partner drives a part and it is "almost" in its
+        /// ghost, you (not them) press act within <see cref="SnapReach"/> of it to snap it home.
+        /// </summary>
+        public static bool TrySnap(Avatar a)
+        {
+            if (a == null || a.Operating) return false;
+            foreach (var slot in _all)
+            {
+                if (slot.Done || !slot.Almost) continue;
+                foreach (var r in slot.requirements)
+                {
+                    var op = r.subject != null ? r.subject.Operator : null;
+                    if (op == null || op == a) continue;
+                    if (r.subject.DistanceFrom(a.transform.position, out float v) > SnapReach || v > Selectable.MaxVertical) continue;
+                    slot.SnapBy(a, op);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        void SnapBy(Avatar by, Avatar driver)
+        {
+            foreach (var r in requirements)
+            {
+                switch (r.subject)
+                {
+                    case Grabbable g: g.TryMoveTo(r.position); break;
+                    case Scalable s: s.TrySet(r.value); break;
+                    case Extrudable e: e.TrySet(r.value); break;
+                    case Rotatable t: t.Set(r.value); break;
+                }
+            }
+            foreach (var r in requirements) if (r.subject != null && r.subject.Operator != null) r.subject.Confirm();
+            Check();
+            if (!Done) return;
+            Session.Snaps++;
+            Stage.Current?.Report($"{by.artist} snapped {label} into its ghost for {driver.artist}");
+            if (Session.Snaps == 1)
+                Banter.Say(by.artist, by.artist == Artist.Rick ? "Snap! Teamwork." : "Got it. You were close.", 2.2f);
+        }
+
         /// <summary>The unfinished slot that wants <paramref name="s"/> (null if none).</summary>
         public static Slot For(Selectable s)
         {

@@ -46,6 +46,9 @@ namespace Pipeline
             Retarget();
             if (!act) return;
             if (Kitten.Current != null && Kitten.Current.Shoo(Avatar)) return; // shooing comes first
+            // v0.30, the assistant's verbs: snap a part your partner has almost placed, fix a glitch.
+            if (Slot.TrySnap(Avatar)) return;
+            if (Glitch.TryFix(Avatar)) return;
             if (Target != null)
             {
                 var used = Target;
@@ -156,6 +159,13 @@ namespace Pipeline
             Feedback = $"High five? {partner.artist}: press act together!";
             FeedbackTime = Time.time;
             return true;
+        }
+
+        /// <summary>Show a short message over this artist (no "denied" sound).</summary>
+        public void Tell(string msg)
+        {
+            Feedback = msg;
+            FeedbackTime = Time.time;
         }
 
         void Say(string msg)

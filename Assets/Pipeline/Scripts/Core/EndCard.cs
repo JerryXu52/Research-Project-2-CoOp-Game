@@ -105,6 +105,7 @@ namespace Pipeline
             int mins = Mathf.FloorToInt(Session.PlaySeconds / 60f);
             stats += $"\nClient rating  {Progress.RatingTotal()}/15 paws    Treats found  {Treat.FoundAll()}/{Treat.TotalAll()}\n" +
                      $"Kitten shoos  {Session.Shoos}    High fives  {Session.HighFives}\n" +
+                     $"Glitches fixed  {Session.Glitches}    Parts snapped  {Session.Snaps}\n" +
                      $"Falls  {Session.Falls}    Undos  {Session.Undos}" +
                      (Session.Recoveries > 0 ? $"    Crash recoveries  {Session.Recoveries}" : "") +
                      (mins > 0 ? $"\nPlay time this session  {mins} min" : "");

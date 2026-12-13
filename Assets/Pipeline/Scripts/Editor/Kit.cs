@@ -70,6 +70,14 @@ namespace Pipeline.Building
             return go;
         }
 
+        /// <summary>
+        /// v0.30 room shapes: a 3 m-wide side extension of a deck, outside x = ±7 (side = -1 left,
+        /// +1 right), so a room's floor plan becomes an L, a raised balcony/terrace or a sunken bay.
+        /// The runtime air walls treat it like any other floor.
+        /// </summary>
+        public GameObject Wing(string name, int side, float z0, float z1, float top, float thickness = 2f) =>
+            Floor(name, z0, z1, top, 1.5f, side * 8.5f, thickness);
+
         /// <summary>Floor slab spanning x = ±halfWidth, z = [z0, z1], top at y = top.</summary>
         public GameObject Floor(string name, float z0, float z1, float top = 0f, float halfWidth = 7f, float x = 0f, float thickness = 2f) =>
             Block(name, new Vector3(x, top - thickness * 0.5f, (z0 + z1) * 0.5f), new Vector3(halfWidth * 2f, thickness, z1 - z0), Clay);

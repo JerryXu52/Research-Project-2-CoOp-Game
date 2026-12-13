@@ -57,7 +57,7 @@ Each department gives one artist every tool. In the first rooms the other artist
 
 *Fix:* **pings**. Polly presses Q, Rick / or Right Ctrl, or RB on a gamepad. The ping marks what you face: a part ("Rick: move this"), a button, the publish pad or a treat. If you face nothing, it marks the floor ahead. A diamond in your colour bobs over the spot for 4 s, and its tag sits on the screen edge when the spot is off screen. The waiting artist becomes the spotter.
 
-*Still open:* a second verb for the artist without tools in each department, such as Rick nudging lamps in Modeling. This is the structural fix, but it changes room design and should wait for playtest data.
+*Structural fix (v0.30):* the artist without tools is now the **assistant**, with two verbs of their own. They snap the partner's almost-matched parts home, and they fix the file glitch in each room. Every room also got a side area for them to explore. See GAME_DESIGN §8d.
 
 **PR4. There was no goal beyond finishing (Medium, fixed).**
 The best clock was saved and v0.28 added treats, but nothing tied them into a goal. Pico Park and Biped keep players going with simple, visible marks of mastery.
@@ -114,8 +114,8 @@ While checking the publish card in the editor, one check ran under the real save
 ## Still open (recommended order)
 
 1. **Playtest with 3–5 pairs before changing more.** Use two gamepads, and log solve times per room and how often each hint is used. The ratings now give comparable numbers.
-2. **A second verb for the artist without tools** in each department (PR3's structural fix).
-3. **Vary room shapes.** Most rooms are start platform, gap, exit. A loop, a room you return to, or a room built around a vertical shaft would break the rhythm.
+2. ~~A second verb for the artist without tools~~: done in v0.30 (snap, fix glitches).
+3. ~~Vary room shapes~~: done in v0.30, as side areas. Next step: a room built around a loop or a vertical shaft.
 4. **Accessibility:** a text-size option, key rebinding, and a colour-blind check of the orange/blue pair.
 5. **Voices:** short gibberish blips for Polly and Rick under the banter, Animal Crossing–style. They add a lot of character for little cost.
 6. **Product name:** the build is still called "Out of Frame". Renaming it moves where saves are stored, so it's Jerry's call.

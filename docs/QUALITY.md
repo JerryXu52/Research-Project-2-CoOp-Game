@@ -133,6 +133,12 @@ Review: [PRODUCER_REVIEW.md](PRODUCER_REVIEW.md).
 
 Effect on scores (own estimate): UI and onboarding 3.5 → 4, Flow and meta 4 → 4.5. Puzzle design stays at 3.5 until the rooms get more varied shapes and the artist without tools gets a second verb.
 
+### Iteration 8 (v0.30.0): room shapes and the assistant
+- Every department room has its own side area, and the assistant has two verbs: snapping a partner's almost-matched part home, and fixing file glitches.
+- This closes the two structural items left open by the producer review.
+
+Effect on scores (own estimate): Puzzle design 3.5 → 4. The rooms now differ in shape, and in Modeling and Rigging both players have something to do at all times.
+
 ## Where this leaves the game
 After four iterations every area scores at least 2.5; puzzle design, co-op and robustness are the strongest. What still separates it from a commercially released co-op puzzle game can't be closed by more automated iteration:
 - **Human playtesting.** Difficulty, hint timing, deadlines and whether puzzles feel fair can only be judged by players. TongLin's two playtest reports found real bugs that 40+ tests had missed.

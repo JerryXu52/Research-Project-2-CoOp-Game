@@ -65,7 +65,7 @@ namespace Pipeline
         };
 
         // ---- stats of the current run (reset by New game / Continue) ----
-        public static int Falls, Undos, Shoos, HighFives, Recoveries;
+        public static int Falls, Undos, Shoos, HighFives, Recoveries, Glitches, Snaps;
         public static float PlaySeconds;
         /// <summary>The final frame as the players composed it (captured when the render finishes).</summary>
         public static Texture2D Commercial;
@@ -81,7 +81,7 @@ namespace Pipeline
 
         public static void ResetRun()
         {
-            Falls = Undos = Shoos = HighFives = Recoveries = 0;
+            Falls = Undos = Shoos = HighFives = Recoveries = Glitches = Snaps = 0;
             PlaySeconds = 0f;
             Commercial = null;
         }

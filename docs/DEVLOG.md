@@ -15,6 +15,30 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-13: Room shapes and the assistant's verbs (v0.30.0)
+**Who:** Jerry (with Claude)
+**Did:** Jerry asked for more varied room shapes and for things the artist without tools can do along the way.
+- Every department room now has a side area:
+  - raised balconies and terraces;
+  - sunken bays;
+  - L-shaped decks;
+  - Rigging's yard with a hole and a strip round it;
+  - Lighting's set with a pit.
+  They're built with a new `Kit.Wing`, or by splitting a deck into pieces.
+- Two assistant verbs: **snap** a partner's almost-matched part home, and **fix the file glitch** in each room (+10 s).
+- 8 new tests; 103 in all.
+
+**Decided:**
+- **Shapes go on the sides, not across the main path.** Every room's solution, and every test of it, stays as it is, and the shapes still change how each room looks and moves.
+- **Each shape keeps clear of any gap or goal ledge it could short-cut.** That means more than Rick's ~5.7 m flat jump and Polly's ~3 m.
+- **The operator can't snap their own part.** That's what makes snapping a hand-off and not a shortcut.
+- **In Modeling and Rigging, only the artist without tools can fix glitches.** Elsewhere, either can. The verb exists to give the waiting artist a job, so the one holding the tools is told whose job it is.
+- **Glitch fixes give time, not paws.** The three-paw rating stays simple; the time helps with "on time".
+
+**Problems:** none so far. The first run of the new tests passed, and the full suite covers the new edges (air walls) and the old shortcuts.
+
+**Next:** playtest. Do assistants go for the glitches by themselves, or only once the banter mentions them?
+
 ## 2026-12-13: Producer review: feedback, communication, goals and art (v0.29.0)
 **Who:** Jerry (with Claude)
 **Did:**

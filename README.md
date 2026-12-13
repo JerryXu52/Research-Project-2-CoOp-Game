@@ -63,6 +63,8 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 - **Ping:** Polly **Q**, Rick **/** or **Right Ctrl**, pad **RB**: point out whatever you face to your partner.
 - **Ghosts warm up** as a part gets close to its target, and say "almost!".
 - **Client rating:** 1–3 paws per delivery (delivered, on time, every treat in the department).
+- **Assistant:** whoever has no tools (Modeling: Rick, Rigging: Polly; elsewhere, whoever is free) **snaps** a partner's "almost" part home with act, and **fixes the file glitch** in each room (+10 s on the clock).
+- **Room shapes:** every room has a side area of its own: balconies, terraces, sunken bays, L-shaped decks, a yard with a hole.
 - **The kitten** drops in to nap on parts (they can't be used) and ride on heads (slow, no jumping). Walk up to it and press act to shoo it; only your partner can shoo it off your head.
 - **Ctrl+Z**, **Backspace** or the pad's **View** button: undo to the last autosave.
 - **R**: reopen the file (restart the department).
@@ -75,7 +77,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 4. **Player build:** **File ▸ Build Profiles ▸ Build** into `Builds/` (git-ignored). To check a build before showing it, launch it with `-smoke <folder>`. It tours every scene by itself, saves a screenshot of each plus the end card, logs `[Smoke]` lines and any errors to the player log, and quits. On macOS: `"Builds/macOS/MEOW-MUNCH.app/Contents/MacOS/Out of Frame" -screen-fullscreen 0 -smoke ~/Desktop/smoke`.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 95 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline modes, publishing, the tutorial, the guidance system, treats, high fives, the room intro, banter, the end card, pings, the ghost feedback, the client rating, the treat model, the set dressing's colours and the hint ladders. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 103 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline modes, publishing, the tutorial, the guidance system, treats, high fives, the room intro, banter, the end card, pings, the ghost feedback, the client rating, the treat model, the set dressing's colours, the hint ladders, the room shapes, glitches and snapping. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -109,6 +111,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.30.0` | Room shapes (balconies, terraces, sunken bays, L-wings, a yard with a hole) and the assistant's verbs: snap and fix glitches |
 | `v0.29.0` | Producer review: hint ladders, warmer/colder ghosts, pings, client rating (1–3 paws), calm set dressing, Blender treat token |
 | `v0.28.0` | Benchmark review: room intro and survey camera, hints on request, deadline modes (crash recovery by default), Polly and Rick banter, 21 treats, high fives, end card with your commercial and credits |
 | `v0.27.0` | Air walls: no walking or jumping off into the void; doorway hole in Lighting fixed |
@@ -145,8 +148,6 @@ The editor package **MCP for Unity** (used to drive the editor from Claude Code)
 ## Next steps
 See [docs/PRODUCER_REVIEW.md](docs/PRODUCER_REVIEW.md#still-open-recommended-order). In short:
 - Playtest with 3–5 pairs at the showcase (two gamepads recommended); log solve times, hint use and ratings.
-- Give the artist without tools a second verb in each department.
-- Give rooms more shape than start deck → gap → exit.
 - Accessibility (text size, rebinding); voice blips for the banter; name the cat.
 
 ## Tentative split

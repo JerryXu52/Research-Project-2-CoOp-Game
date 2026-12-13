@@ -66,7 +66,13 @@ namespace Pipeline
                 if (belt != null && belt.Active != null)
                     {
                         var slot = Slot.For(belt.Active);
-                        string near = slot != null && slot.Almost ? "  " + Palette.Tag("almost!", Palette.Mint) : "";
+                        string near = "";
+                        if (slot != null && slot.Almost)
+                        {
+                            var p = a.partner;
+                            bool canSnap = p != null && !p.Operating && belt.Active.DistanceFrom(p.transform.position, out float pv) <= Slot.SnapReach && pv <= Selectable.MaxVertical;
+                            near = "  " + Palette.Tag(canSnap ? $"almost! {p.artist}: act to snap it" : "almost!", Palette.Mint);
+                        }
                         left += $"{who}  {Palette.Tag(belt.Active.Readout, Palette.Cream)}{near}   {Palette.Tag(keys, Palette.TextDim)}      ";
                     }
                 else if (Kitten.Current != null && Kitten.Current.CanShoo(a))

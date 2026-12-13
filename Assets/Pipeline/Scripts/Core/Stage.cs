@@ -45,7 +45,7 @@ namespace Pipeline
         public bool HasDeadline => deadline > 0f;
         /// <summary>The budget is on but the player chose to play without the time limit.</summary>
         public bool Relaxed => HasDeadline && Session.Deadline == DeadlineMode.Relaxed;
-        public float Remaining => HasDeadline ? Mathf.Max(0f, deadline + _extension - _elapsed) : float.PositiveInfinity;
+        public float Remaining => HasDeadline ? Mathf.Max(0f, deadline + _extension + _bonus - _elapsed) : float.PositiveInfinity;
         /// <summary>Seconds the client granted after a crash recovery.</summary>
         public const float Extension = 120f;
         public bool Published { get; private set; }
@@ -53,7 +53,14 @@ namespace Pipeline
         public string Message { get; private set; }
         public float MessageTime { get; private set; } = -99f;
 
-        float _elapsed, _extension;
+        float _elapsed, _extension, _bonus;
+
+        /// <summary>
+        /// Time won back by the assistant (v0.30: fixed glitches). Moves the deadline like the
+        /// crash-recovery extension, and counts towards "on time" in relaxed mode.
+        /// </summary>
+        public void AddBonus(float seconds) { if (!Published && !Failed) _bonus += seconds; }
+        public float BonusSeconds => _bonus;
         Dictionary<Selectable, object> _save = new Dictionary<Selectable, object>();
         HashSet<IDeliverable> _doneAtSave = new HashSet<IDeliverable>();
 
@@ -80,6 +87,7 @@ namespace Pipeline
         {
             Autosave(Room.At(Midpoint()));
             if (Treat.Enabled) Treat.SpawnFor(SceneManager.GetActiveScene().name);
+            if (Glitch.Enabled) Glitch.SpawnFor(SceneManager.GetActiveScene().name);
         }
 
         void OnDestroy() { if (Current == this) Current = null; }
@@ -97,7 +105,7 @@ namespace Pipeline
             {
                 _elapsed += Time.deltaTime;
                 Session.PlaySeconds += Time.deltaTime;
-                if (HasDeadline && !Relaxed && _elapsed >= deadline + _extension)
+                if (HasDeadline && !Relaxed && _elapsed >= deadline + _extension + _bonus)
                 {
                     if (Session.Deadline == DeadlineMode.Crunch) Fail();
                     else Recover();
@@ -171,7 +179,7 @@ namespace Pipeline
             Published = true;
             Progress.Complete(SceneManager.GetActiveScene().buildIndex, Clock, HasDeadline ? Remaining : 0f);
             string scene = SceneManager.GetActiveScene().name;
-            OnTime = !HasDeadline || (_recoveries == 0 && (!Relaxed || _elapsed <= deadline));
+            OnTime = !HasDeadline || (_recoveries == 0 && (!Relaxed || _elapsed <= deadline + _bonus));
             AllTreats = Treat.Total(scene) == 0 || Treat.Found(scene) >= Treat.Total(scene);
             Rating = 1 + (OnTime ? 1 : 0) + (AllTreats ? 1 : 0);
             Progress.Rate(SceneManager.GetActiveScene().buildIndex, Rating);
@@ -244,7 +252,7 @@ namespace Pipeline
             {
                 int from = Minutes(clockFrom), to = Minutes(clockTo);
                 if (to < from) to += 24 * 60;
-                float t = HasDeadline ? Mathf.Clamp01(_elapsed / (deadline + _extension)) : 0f;
+                float t = HasDeadline ? Mathf.Clamp01(_elapsed / (deadline + _extension + _bonus)) : 0f;
                 int m = Mathf.FloorToInt(Mathf.Lerp(from, to, t)) % (24 * 60);
                 return $"{m / 60:00}:{m % 60:00}";
             }

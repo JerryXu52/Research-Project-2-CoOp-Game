@@ -74,12 +74,14 @@ namespace Pipeline
                 case "1_Modeling":
                     Script((P, "Client wants the cat by nine. Blockout first. I model, you climb."),
                            (R, "I've got no tools here?"),
-                           (P, "You've got legs. Go where I can't."));
+                           (P, "You've got legs. Go where I can't. And clean up those stray vertices."),
+                           (R, "Assistant duty. And if you're almost there, I'll snap it in."));
                     break;
                 case "2_Rigging":
                     Script((R, "My department! Bones, controls, all mine."),
                            (P, "And I'm the weight paint. Wonderful."),
-                           (R, "Stand on the pins and the bones listen. You're essential!"));
+                           (R, "Stand on the pins and the bones listen. You're essential!"),
+                           (P, "Fine. I'll fix your flipped joints while I'm at it."));
                     break;
                 case "3_Animation":
                     Script((P, "Animation. Nothing moves unless it's keyed."),

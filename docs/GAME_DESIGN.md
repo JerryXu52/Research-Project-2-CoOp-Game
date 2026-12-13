@@ -213,6 +213,25 @@ From [PRODUCER_REVIEW.md](PRODUCER_REVIEW.md).
 - **Client rating:** each delivery earns 1–3 paws: delivered, on time (no crash recovery; in relaxed mode, within the deadline) and every treat in the department. The best is kept and shown on the publish card, the chapter list and the end card (out of 15).
 - **Set dressing** uses one calm department tone. Blue, orange and coral belong to gameplay.
 
+## 8d. Room shapes and the assistant (v0.30)
+**Room shapes.** Every department room has a side area that changes its floor plan:
+
+| Department | Room 1 | Room 2 | Room 3 | Room 4 |
+|---|---|---|---|---|
+| Modeling | raised balcony (2.2 m, Rick only) | sunken bay | L-shaped deck | lookout off the review deck |
+| Rigging | two-step terrace (Polly can climb) | yard with a hole and a strip round it | sunken bay off the landing | steps up to a nap shelf |
+| Animation | raised terrace | sunken bay | L-shaped deck | crest above the ridge |
+| Lighting | L-shaped deck | sunken bay | set with a pit and an outside strip | sunken bay in front of the stage |
+| Rendering | raised terrace | sunken bay | off-stage wing (somewhere to stay out of shot) | L-shaped deck |
+
+**Placement rule:** a new shape never sits within jumping range of a gap or a goal ledge it could short-cut. That range is about 5.7 m for Rick and 3 m for Polly, more from higher up. Raised shapes go at the back of start decks or on decks the players have already reached. Sunken shapes can go anywhere.
+
+**The assistant.** In Modeling Rick holds no tools; in Rigging, Polly. Elsewhere both hold tools, and whoever isn't operating is the assistant. Two verbs, both on act:
+- **Snap:** when the partner's part is "almost" in its ghost (within 2.5× tolerance), the assistant presses act within 3.2 m to snap it home. The operator can't snap their own part, so it's a real hand-off: "I'll get it close, you snap it".
+- **Fix the file glitch:** one per room, flickering, themed per department, mostly in the side areas. +10 s on the deadline each, which also counts towards "on time" in relaxed mode. Where one artist has no tools, only that artist can fix them.
+
+The shapes give the assistant somewhere to go while the operator works, and the glitches give them a reason to go there.
+
 ## 8. Story beats in the clock
 The status-bar clock runs over each department's budget:
 
