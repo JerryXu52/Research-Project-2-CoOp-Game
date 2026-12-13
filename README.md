@@ -43,6 +43,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 - Playtest notes and known issues: **[docs/PLAYTEST.md](docs/PLAYTEST.md)**.
 - Quality benchmark and iteration log: **[docs/QUALITY.md](docs/QUALITY.md)**.
 - Benchmark review against commercial co-op games, and what v0.28 changed: **[docs/BENCHMARK_REVIEW.md](docs/BENCHMARK_REVIEW.md)**.
+- Producer review (feedback, communication, goals, art), and what v0.29 changed: **[docs/PRODUCER_REVIEW.md](docs/PRODUCER_REVIEW.md)**.
 
 ![MEOW-MUNCH](docs/art/meow-munch-logo.png)
 
@@ -59,6 +60,9 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 - Every room shows its goal top left. Hints wait until you ask for them (Settings can make them automatic). Prompts float over whatever you can use, and if a press does nothing, a bubble says why.
 - **Treats:** a golden MEOW-MUNCH treat is hidden in every room. Touch it to pick it up; a treat sends the kitten off to eat it and keeps it away for a while.
 - **High five:** stand side by side and both press act.
+- **Ping:** Polly **Q**, Rick **/** or **Right Ctrl**, pad **RB**: point out whatever you face to your partner.
+- **Ghosts warm up** as a part gets close to its target, and say "almost!".
+- **Client rating:** 1–3 paws per delivery (delivered, on time, every treat in the department).
 - **The kitten** drops in to nap on parts (they can't be used) and ride on heads (slow, no jumping). Walk up to it and press act to shoo it; only your partner can shoo it off your head.
 - **Ctrl+Z**, **Backspace** or the pad's **View** button: undo to the last autosave.
 - **R**: reopen the file (restart the department).
@@ -71,7 +75,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 4. **Player build:** **File ▸ Build Profiles ▸ Build** into `Builds/` (git-ignored). To check a build before showing it, launch it with `-smoke <folder>`. It tours every scene by itself, saves a screenshot of each plus the end card, logs `[Smoke]` lines and any errors to the player log, and quits. On macOS: `"Builds/macOS/MEOW-MUNCH.app/Contents/MacOS/Out of Frame" -screen-fullscreen 0 -smoke ~/Desktop/smoke`.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 87 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline modes, publishing, the tutorial, the guidance system, treats, high fives, the room intro, banter and the end card. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 95 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline modes, publishing, the tutorial, the guidance system, treats, high fives, the room intro, banter, the end card, pings, the ghost feedback, the client rating, the treat model, the set dressing's colours and the hint ladders. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -105,6 +109,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.29.0` | Producer review: hint ladders, warmer/colder ghosts, pings, client rating (1–3 paws), calm set dressing, Blender treat token |
 | `v0.28.0` | Benchmark review: room intro and survey camera, hints on request, deadline modes (crash recovery by default), Polly and Rick banter, 21 treats, high fives, end card with your commercial and credits |
 | `v0.27.0` | Air walls: no walking or jumping off into the void; doorway hole in Lighting fixed |
 | `v0.26.0` | The kitten: naps on parts and rides on heads; shoo it with act (only your partner can shoo it off your head) |
@@ -138,11 +143,11 @@ We're both on **Unity 6.3 LTS, `6000.3.29f1`** (changeset `96d2fe17529c`). Openi
 The editor package **MCP for Unity** (used to drive the editor from Claude Code) is pinned to a fixed commit in `Packages/manifest.json`, so both machines resolve the same version.
 
 ## Next steps
-See [docs/BENCHMARK_REVIEW.md §7](docs/BENCHMARK_REVIEW.md#7-still-open-needs-people-or-time). In short:
-- Playtest with 3–5 pairs at the showcase (two gamepads recommended), then tune from what they report.
-- Rewrite each room's first tip to name the goal, not the steps.
-- Give rooms more shape than start deck → gap → exit; tone down decor so operable parts stand out.
-- Name the cat; real audio and hand-made art.
+See [docs/PRODUCER_REVIEW.md](docs/PRODUCER_REVIEW.md#still-open-recommended-order). In short:
+- Playtest with 3–5 pairs at the showcase (two gamepads recommended); log solve times, hint use and ratings.
+- Give the artist without tools a second verb in each department.
+- Give rooms more shape than start deck → gap → exit.
+- Accessibility (text size, rebinding); voice blips for the banter; name the cat.
 
 ## Tentative split
 - **Jerry:** player controllers, co-op mechanics, level building, game flow.

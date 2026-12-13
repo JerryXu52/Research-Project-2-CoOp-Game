@@ -99,10 +99,11 @@ namespace Pipeline
             for (int c = Progress.FirstChapter + 1; c <= Progress.LastChapter; c++)
             {
                 string best = Progress.BestClock(c);
-                stats += $"{TitleScreen.Chapters[c - 1],-10}  {(best != "" ? "published " + best : "-")}\n";
+                int paws = Progress.Rating(c);
+                stats += $"{TitleScreen.Chapters[c - 1],-10}  {(best != "" ? "published " + best : "-")}{(paws > 0 ? $"  ·  {paws}/3 paws" : "")}\n";
             }
             int mins = Mathf.FloorToInt(Session.PlaySeconds / 60f);
-            stats += $"\nTreats found  {Treat.FoundAll()}/{Treat.TotalAll()}\n" +
+            stats += $"\nClient rating  {Progress.RatingTotal()}/15 paws    Treats found  {Treat.FoundAll()}/{Treat.TotalAll()}\n" +
                      $"Kitten shoos  {Session.Shoos}    High fives  {Session.HighFives}\n" +
                      $"Falls  {Session.Falls}    Undos  {Session.Undos}" +
                      (Session.Recoveries > 0 ? $"    Crash recoveries  {Session.Recoveries}" : "") +

@@ -166,13 +166,13 @@ namespace Pipeline.Building
                 "Up on the wall, Rick: press the button (Enter) to show the hidden steps for Polly.",
                 "The box must be exactly ghost size. Overshot? Resize back down, or Ctrl+Z to undo the room.");
             k.Guide("Tail", "Tail", "Reach the exit platform. The tail must end 2 m above the floor.",
-                "Polly: extrude the tail column out of the void (E, then W) to make a stepping stone about 1 m high.",
-                "Rick can jump from the column up to the exit. Then Rick: press the button there to show a ledge for Polly.",
-                "From the exit, Polly: extrude the tail up to its ghost to finish the blockout. Then on to the last room.");
+                "Polly jumps about 1 m, Rick about 2.4 m. The tail column grows out of the void (Extrude), and it doesn't have to go straight to its ghost height.",
+                "A low column is a stepping stone for Rick. Up at the exit there's a button only he can reach.",
+                "Polly: extrude the column to about 1 m. Rick jumps from it to the exit and presses the button to show a ledge for Polly. From the exit, Polly extrudes the tail up to its ghost.");
             k.Guide("Turnaround", "Turnaround (review)", "Climb to the review deck. Every part must match its ghost.",
-                "Polly: slide the jaw into its ghost. Rick can jump from it to the rack; Polly can't, yet.",
-                "Rick: on the rack, show the plank for Polly. Polly: resize the haunch for Rick to climb up to the review deck.",
-                "Rick: from the top, show the tail tip. Polly: extrude it to 1 m to climb onto the haunch, then extrude it to its ghost from there, step up and up again.");
+                "Everything you learned, in one climb. Every part you finish is somewhere to stand, so the order matters: who needs to be up high first?",
+                "Start with the jaw: it's Rick's step up to the rack. Buttons up high show parts for Polly, and the tail tip waits to be shown from the very top.",
+                "Polly slides the jaw into its ghost; Rick jumps to the rack and shows the plank. Polly resizes the haunch for Rick to climb to the deck, where he shows the tail tip. Polly extrudes the tip to 1 m to climb onto the haunch, then extrudes it to its ghost and steps up.");
             k.Kitten(20f, 45f, 60f, 18f, pounces: false);
             k.Finish(0, "Modeling", "Cat blockout", "23:47", "01:30", 645f,
                      polly: Op.Grab | Op.Scale | Op.Extrude, rick: Op.None);
@@ -257,13 +257,13 @@ namespace Pipeline.Building
                 "Lay it flat like its ghost and confirm with Enter. The see-through wall on the far side only clears when the spine matches, so jumping off a half-posed spine won't work.",
                 "Both cross together once the ghost turns green.");
             k.Guide("Leg", "Leg", "Turn the leg into a ramp up to the 3 m shelf.",
-                "Rick: raise the thigh (pose it about 30° up). The shin's red lamp means it has no weights yet.",
-                "Polly: stand on the orange weight pin. The lamp turns orange, and Rick can pose the shin flat.",
-                "Rick: stand on the thigh near the knee to reach the shin. Match both ghosts, then walk up the ramp.");
+                "Match both ghosts and the leg becomes a ramp. A red lamp means a bone has no weights: it won't pose until somebody fixes that.",
+                "An orange weight pin only works while someone stands on it. Rick can only pose what he can reach, and the shin is out past the knee.",
+                "Rick raises the thigh about 30°. Polly stands on the weight pin (the lamp turns orange). Rick walks up the thigh to the knee, poses the shin flat, and you both walk up the ramp.");
             k.Guide("Tail", "Tail", "Cross 14 m to the landing.",
-                "Polly: step onto the tail (it points at you). Rick: turn the blue tail-control ring with left/right to swing her across.",
-                "On the landing, Polly: stand on the weight pin. Two islands appear that only Rick can jump.",
-                "Leave the tail control at 0° (its ghost) to finish the rig, then on to the last room.");
+                "14 m is too far for either of you to jump. The tail points at Polly, and a bone carries whoever stands on it.",
+                "The blue ring swings the tail. Whoever lands first will find a weight pin there that opens a way for the other.",
+                "Polly steps onto the tail; Rick turns the ring (left/right) to swing her over. On the landing she stands on the weight pin, and two islands appear for Rick. Leave the ring at 0° (its ghost) before he jumps.");
             k.Guide("Pounce", "Pounce (review)", "Get both of you to the den, with the whole foreleg posed.",
                 "The tibia has no weights (red lamp) until Polly stands on the pin in the den. How does Polly get there first?",
                 "Polly: step onto the whip. Rick: turn the whip control to swing her over, then Polly stands on the pin.",
@@ -347,9 +347,9 @@ namespace Pipeline.Building
                 "Ghosts are colour-coded: warm = frame 1, cool = frame 48. Lift: low at 1, high at 48. Paw: by the exit at 1, by the shelf at 48.",
                 "Rick reaches poses far away by riding what Polly moves, then keying from where he lands.");
             k.Guide("Relay", "Relay", "Cross 18 m on two paws keyed in opposite phase.",
-                "Paw A: frame 1 at this deck, frame 48 in the middle. Paw B: frame 48 in the middle, frame 1 at the far deck.",
-                "Playback rests for a second at each end: hop sideways from A to B at frame 48.",
-                "Here you can select the paws from up to 8 m away.");
+                "One paw can't cover 18 m, but two can if they meet in the middle at the same moment. (Here you can select the paws from up to 8 m away.)",
+                "Look at the ghosts: warm is frame 1, cool is frame 48. Both cool ghosts sit side by side in the middle, and playback rests a second at each end.",
+                "Paw A: key frame 1 at this deck, frame 48 in the middle. Paw B: frame 48 in the middle, frame 1 at the far deck. Ride A and hop sideways onto B at frame 48.");
             k.Guide("Cycle", "Cycle (review)", "Get both of you up to the ridge, with the hoist and the stride keyed to their ghosts.",
                 "You can't key what you stand on, and Polly can only pose what she can reach. The perch up top has its own timeline buttons.",
                 "Hoist: low at frame 1, high at 48. Ride it up while Polly raises it, then key it from the perch. Key the stride at 48 next to the perch too.",
@@ -439,9 +439,9 @@ namespace Pipeline.Building
                 "Polly: stand in the beam between the lamp and the sensor. Rick: go through the open door.",
                 "Inside, Rick: press 'Lamp off'. The sensor stays dark and the door stays open for Polly.");
             k.Guide("ThreePoint", "Three-Point", "Light the cat with key, fill and rim at the same time.",
-                "Rick: aim the fill at the white stair tile to climb up to the rim lamp, then aim the rim at the cat.",
-                "Then turn the fill to the cat too (the stair vanishes; jump down). Polly slides the low key lamp; Rick aims it.",
-                "Polly: stay out of the key beam, or your shadow spoils the shot. The cat's eyes glow when it's approved.");
+                "Key, fill and rim must all light the cat at once. The rim lamp is out of reach, and lit tiles are solid.",
+                "Spend the fill on a stair first, then on the cat. Polly casts a shadow: where she stands matters.",
+                "Rick aims the fill at the white stair tile, climbs to the rim lamp and aims the rim at the cat, then turns the fill to the cat (jump down as the stair vanishes). Polly slides the key lamp, Rick aims it, and Polly stays out of its beam.");
             k.Guide("GoldenHour", "Golden Hour (review)", "Cross on light, light the hero cat, and get both of you through the stage door.",
                 "One sun on a rail does everything, and no setting lights both halves of the bridge. Cross together and nobody can reach the sun to move it on.",
                 "Rick crosses first. Polly sends the sun ahead along the rail; Rick turns it back to light her way. Do it once per half.",
@@ -536,9 +536,9 @@ namespace Pipeline.Building
                 "No single setup frames the whole path. Frame a few tiles, cross them, then re-frame.",
                 "While Rick walks, Polly dollies; while Polly walks, Rick pans.");
             k.Guide("FinalFrame", "Final Frame", "Render the commercial's final frame.",
-                "Polly: move the bowl and the MEOW-MUNCH can next to the cat. Rick: pan the film camera until all three are inside the frame lines.",
-                "Polly shows up in renders: walk behind the camera before Rick presses Render.",
-                "The render takes 4 seconds, and Polly must not walk into the shot meanwhile. Then on to the last room.");
+                "The client wants the cat, the bowl and the MEOW-MUNCH can together in one frame. Polly shows up in renders; Rick never does.",
+                "Polly moves the props; Rick pans the film camera. The white lines show what it sees, and the render takes 4 seconds.",
+                "Polly: move the bowl and the can next to the cat, then walk behind the camera. Rick: pan until all three are inside the frame lines and press Render. Polly stays out of the shot until it's done.");
             k.Guide("Turntable", "Turntable (review)", "Both of you cross where a tile only exists inside the clip range and the camera's frame.",
                 "Each tile needs both: between the red clip lines and inside the white frame lines. Every step takes two moves from your partner.",
                 "Rick crosses first: Polly works the clip slider and dollies the camera along beside him.",
@@ -604,7 +604,7 @@ namespace Pipeline.Building
             k.Guide("Publish", "4 · Undo and publish", "Put the cube into its ghost, then both step onto the publish pad.",
                 "Every department ends by publishing its deliverable: fill every ghost (progress is bottom right), then stand on the pad together. It glows green when it's ready.",
                 "Made a mess? Ctrl+Z or Backspace (pad: View) puts the room back the way it was when you entered. R reopens the whole file.",
-                "In the real departments a clock runs (bottom right). If it reaches the deadline, Blender closes without saving and the department restarts.");
+                "In the real departments a clock runs (bottom right). Miss the deadline and Blender crashes back to the autosave (Settings can make it gentler or harsher). Hidden off the path in every room: a golden MEOW-MUNCH treat.");
 
             k.Finish(-1, "Getting Started", "Practice file", "23:30", "23:47", 0f, polly: Op.Grab, rick: Op.Rotate, tutorial: true);
         }

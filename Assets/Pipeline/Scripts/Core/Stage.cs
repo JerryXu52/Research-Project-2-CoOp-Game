@@ -73,6 +73,7 @@ namespace Pipeline
             if (GetComponent<Music>() == null) gameObject.AddComponent<Music>();
             if (GetComponent<PauseMenu>() == null) gameObject.AddComponent<PauseMenu>();
             if (GetComponent<Banter>() == null) gameObject.AddComponent<Banter>();
+            if (GetComponent<Ping>() == null) gameObject.AddComponent<Ping>();
         }
 
         void Start()
@@ -169,14 +170,19 @@ namespace Pipeline
             if (Published || Failed) return;
             Published = true;
             Progress.Complete(SceneManager.GetActiveScene().buildIndex, Clock, HasDeadline ? Remaining : 0f);
+            string scene = SceneManager.GetActiveScene().name;
+            OnTime = !HasDeadline || (_recoveries == 0 && (!Relaxed || _elapsed <= deadline));
+            AllTreats = Treat.Total(scene) == 0 || Treat.Found(scene) >= Treat.Total(scene);
+            Rating = 1 + (OnTime ? 1 : 0) + (AllTreats ? 1 : 0);
+            Progress.Rate(SceneManager.GetActiveScene().buildIndex, Rating);
             Sfx.Play(Sfx.Cue.Publish);
             foreach (var a in Avatars) Fx.Confetti(a.transform.position);
             if (Music.Current != null) Music.Current.FadeOut(2.5f);
             bool last = !IsDepartment(SceneManager.GetActiveScene().buildIndex + 1);
             if (last && index >= 0) Session.EndingPending = true;
-            Report(last ? "Saved MEOW-MUNCH_final.blend · delivered to the client at 08:59 · you're out!"
-                        : $"Published {deliverable} to the next department");
-            Invoke(nameof(LoadNext), last ? 7f : 3f);
+            Report((last ? "Saved MEOW-MUNCH_final.blend · delivered to the client at 08:59 · you're out!"
+                         : $"Published {deliverable} to the next department") + (index >= 0 ? $" · client rating {Rating}/3" : ""));
+            Invoke(nameof(LoadNext), last ? 7f : 4.5f);   // v0.29: time to read the rating
         }
 
         void Fail()
@@ -196,12 +202,20 @@ namespace Pipeline
         void Recover()
         {
             _extension += Extension;
+            _recoveries++;
             Session.Recoveries++;
             Undo();
             Sfx.Play(Sfx.Cue.Fail, 0.6f);
             Report("Deadline missed! Blender crashed and recovered the autosave · the client gave you 2 more minutes");
             Recovered = Time.time;
         }
+
+        // ---------- the client's rating (v0.29) ----------
+        int _recoveries;
+        /// <summary>Paws the client gave this delivery (1-3), set on publish. See <see cref="Progress.Rating"/>.</summary>
+        public int Rating { get; private set; }
+        public bool OnTime { get; private set; }
+        public bool AllTreats { get; private set; }
 
         /// <summary>When the last crash recovery happened (the HUD shows a card for a moment).</summary>
         public float Recovered { get; private set; } = -99f;

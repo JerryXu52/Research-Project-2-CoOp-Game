@@ -241,6 +241,9 @@ namespace Pipeline
                 float right = panel.xMax + 10 * u - r.x, down = panel.yMax + 10 * u - r.y;
                 if (right <= down) r.x += right; else r.y += down;
             }
+            // ...and of the centre card (department title, Published + rating): go below it.
+            var card = Hud.CardRect;
+            if (card.width > 0f && r.Overlaps(card)) r.y = card.yMax + 12 * u;
             var c = GUI.color; GUI.color = new Color(1, 1, 1, pop);
             UiSkin.Sticker(r, Palette.WithAlpha(Palette.Cream, 0.98f), accent, 3f * u);
             // tail

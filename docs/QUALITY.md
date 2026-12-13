@@ -123,6 +123,16 @@ A full review against commercially successful co-op games, from a player's and a
 
 Effect on scores (own estimate): Puzzle design 3.5 → 3.5 (rooms unchanged), UI and onboarding 3 → 3.5, Camera 3.5 → 4, Flow and meta 3.5 → 4, Robustness 4 → 4.5. Story delivery, which the table doesn't score, goes from none to banter plus an ending.
 
+### Iteration 7 (v0.29.0): producer review
+Review: [PRODUCER_REVIEW.md](PRODUCER_REVIEW.md).
+- **Guidance:** hint ladders that nudge before they solve.
+- **Feedback:** ghosts warm up as a part gets close.
+- **Communication:** pings.
+- **Goals:** a client rating of 1–3 paws per delivery.
+- **Readability:** decor no longer uses the gameplay colours, and the treat is a token made in Blender.
+
+Effect on scores (own estimate): UI and onboarding 3.5 → 4, Flow and meta 4 → 4.5. Puzzle design stays at 3.5 until the rooms get more varied shapes and the artist without tools gets a second verb.
+
 ## Where this leaves the game
 After four iterations every area scores at least 2.5; puzzle design, co-op and robustness are the strongest. What still separates it from a commercially released co-op puzzle game can't be closed by more automated iteration:
 - **Human playtesting.** Difficulty, hint timing, deadlines and whether puzzles feel fair can only be judged by players. TongLin's two playtest reports found real bugs that 40+ tests had missed.

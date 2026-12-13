@@ -27,6 +27,18 @@ Commit `94fe5fb`. Fixes issues 1, 3, 4, 5 and 7 from Jerry's test of the visual 
 - **Title screen can't break quietly:** `LevelTitle` checks Jerry's `TitleScreen` members (`_menu`, `Start`, `Update`) up front; if one is renamed it logs an error and shows Jerry's original title screen.
 - **Not changed, for Jerry:** issue 2 (the cat tail in Publish) is Jerry's upright 2.5 × 10 m bridge, which covers the same part of the view with the kit switched off. Issue 6 (`Bone.mat` / `Ghost.mat` always modified) comes from `Kit.Mat` writing `_SrcBlend = SrcAlpha`, which Unity 6's URP rewrites to `One`; no runtime script edits material assets.
 
+## v0.29.0, 2026-12-13: producer review: feedback, communication, goals and art
+A second review, from a producer's and lead designer's point of view: [docs/PRODUCER_REVIEW.md](docs/PRODUCER_REVIEW.md) (EN + zh), findings PR1–PR10.
+- **Hint ladders** (PR1): in 7 later rooms the first tip was the full solution. Tip 1 now nudges, tip 2 gives the key insight, tip 3 solves. The tutorial's last tip now describes crash recovery and treats. Scenes rebuilt.
+- **Warmer / colder ghosts** (PR2, `Slot`): while a part is operated, its ghost warms from cream to mint as it nears the target and pulses when it's almost there. The HUD adds "almost!".
+- **Pings** (PR3, new `Ping`): Polly Q, Rick / or Right Ctrl, pad RB. Marks the part, button, publish pad or treat you face (or the floor ahead) with a diamond in your colour for 4 s. The tag sits on the screen edge when the spot is off screen.
+- **Client rating** (PR4): 1–3 paws per delivery (delivered · on time · every treat), best kept (`Progress.Rating`). Shown on the publish card, the chapter list and the end card (out of 15).
+- **Longer publish hold** (PR5): 3 s → 4.5 s, so the rating can be read.
+- **Calm set dressing** (PR7, `KitSkin.CalmDecor`): rugs, toys and cushions take one calm department tone, not the kit palette's blue and coral, which mean "Rick is operating" and "you can use this".
+- **Blender treat token** (PR8): `Blender/make_treat.py` (headless) builds a gold coin stamped with the MEOW-MUNCH paw → `Assets/Art/Props/Treat/Resources/TreatToken.fbx`. `Treat` uses it with an ink hull; the primitive fish stays as a fallback.
+- **Banter keeps clear of the centre card** (PR9, `Hud.CardRect`).
+- **Tests:** `ProducerTests` (8 new), 95 in all.
+
 ## v0.28.0, 2026-12-13: benchmark review: readability, fairness, story and content
 A review against commercially successful co-op puzzle-adventure games (It Takes Two, Split Fiction, Portal 2 co-op, Unravel Two, Pico Park, Biped, We Were Here, Pode), from a player's and a developer's point of view: [docs/BENCHMARK_REVIEW.md](docs/BENCHMARK_REVIEW.md). Each finding is fixed below or listed as open.
 - **Room intro and survey camera** (`ShotCamera`): the first time the artists walk into a room, the shot widens for 3.2 s (5.2 s in a department's first room) to take in its goals (ghosts, probes, checkpoints, the publish pad). **Hold C (pad Y)** to frame the whole room.

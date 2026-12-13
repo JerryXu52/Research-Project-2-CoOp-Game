@@ -64,7 +64,11 @@ namespace Pipeline
                 string who = Palette.Tag($"<b>{a.artist}</b>", c);
                 string keys = a.slot == 0 ? "E confirm · Space cancel" : "Enter confirm · R-Shift cancel";
                 if (belt != null && belt.Active != null)
-                    left += $"{who}  {Palette.Tag(belt.Active.Readout, Palette.Cream)}   {Palette.Tag(keys, Palette.TextDim)}      ";
+                    {
+                        var slot = Slot.For(belt.Active);
+                        string near = slot != null && slot.Almost ? "  " + Palette.Tag("almost!", Palette.Mint) : "";
+                        left += $"{who}  {Palette.Tag(belt.Active.Readout, Palette.Cream)}{near}   {Palette.Tag(keys, Palette.TextDim)}      ";
+                    }
                 else if (Kitten.Current != null && Kitten.Current.CanShoo(a))
                     left += $"{who}  {Palette.Tag((a.slot == 0 ? "E " : "Enter ") + "shoo the kitten", Palette.TextDim)}      ";
                 else if (belt != null && belt.Target != null)
@@ -129,8 +133,12 @@ namespace Pipeline
             }
 
             // ---- messages that matter ----
+            CardRect = Rect.zero;
             if (s.Failed || s.Published)
+            {
                 Card(s.Failed ? "Deadline" : "Published", s.Message, s.Failed ? Palette.Error : Palette.Mint, 1f, u);
+                if (s.Published && s.index >= 0) RatingRow(s, u);
+            }
             else if (Time.time - s.Recovered < 4f)
             {
                 float t = Time.time - s.Recovered;
@@ -155,6 +163,37 @@ namespace Pipeline
             _ => s is Switch sw ? sw.label.ToLower() : "use",
         };
 
+        /// <summary>
+        /// The client's rating under the Published card: three paws (delivered, on time, every treat),
+        /// popping in one after another, each with its reason underneath.
+        /// </summary>
+        void RatingRow(Stage s, float u)
+        {
+            float t = Time.time - s.MessageTime;
+            float pw = 46 * u, cell = 150 * u;
+            var panel = new Rect((Screen.width - 3 * cell - 24 * u) * 0.5f, Screen.height * 0.17f + 124 * u, 3 * cell + 24 * u, pw + 58 * u);
+            float a0 = Mathf.Clamp01((t - 0.3f) / 0.2f);
+            if (a0 <= 0f) return;
+            UiSkin.Round(panel, Palette.WithAlpha(Palette.PlumDeep, 0.92f * a0), 18 * u);
+            CardRect = new Rect(CardRect.x, CardRect.y, CardRect.width, panel.yMax - CardRect.y);
+            string[] why = { "delivered", s.OnTime ? "on time" : "late", s.AllTreats ? "every treat" : "treats missed" };
+            bool[] got = { true, s.OnTime, s.AllTreats };
+            for (int i = 0; i < 3; i++)
+            {
+                float k = Mathf.Clamp01((t - 0.5f - i * 0.35f) / 0.2f);
+                if (k <= 0f) continue;
+                float cx = panel.x + 12 * u + (i + 0.5f) * cell;
+                float sz = pw * (got[i] ? Mathf.Lerp(1.5f, 1f, k) : 0.85f);
+                UiSkin.Icon(new Rect(cx - sz * 0.5f, panel.y + 10 * u + (pw - sz) * 0.5f, sz, sz), UiSkin.Paw,
+                            Palette.WithAlpha(got[i] ? Palette.Butter : Palette.TextDim, k * (got[i] ? 1f : 0.45f)));
+                _sub.normal.textColor = UiSkin.Ui(Palette.WithAlpha(got[i] ? Palette.Cream : Palette.TextDim, k));
+                GUI.Label(new Rect(cx - cell * 0.5f, panel.y + pw + 18 * u, cell, 30 * u), why[i], _sub);
+            }
+        }
+
+        /// <summary>Screen area of the centre card (and the rating under it) this frame; Banter keeps clear.</summary>
+        public static Rect CardRect { get; private set; }
+
         /// <summary>A sticker-style title card: a plum pill with a coloured rim, paws either side.</summary>
         void Card(string title, string sub, Color accent, float alpha, float u)
         {
@@ -162,6 +201,7 @@ namespace Pipeline
             var sc = _sub.CalcSize(new GUIContent(sub));
             float w = Mathf.Max(tc.x + 140 * u, sc.x + 80 * u), h = 112 * u;
             var r = new Rect((Screen.width - w) * 0.5f, Screen.height * 0.17f, w, h);
+            if (alpha > 0.05f) CardRect = r;
             UiSkin.Round(new Rect(r.x - 4 * u, r.y - 4 * u, r.width + 8 * u, r.height + 8 * u), Palette.WithAlpha(accent, alpha), 26 * u);
             UiSkin.Round(r, Palette.WithAlpha(Palette.PlumDeep, 0.95f * alpha), 22 * u);
             float pw = 30 * u;

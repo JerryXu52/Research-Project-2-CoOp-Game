@@ -57,6 +57,7 @@ namespace Pipeline
                 string scene = System.IO.Path.GetFileNameWithoutExtension(UnityEngine.SceneManagement.SceneUtility.GetScenePathByBuildIndex(c));
                 int treats = Treat.Total(scene);
                 if (open && treats > 0) note = (note.Length > 0 ? note + " · " : "") + $"treats {Treat.Found(scene)}/{treats}";
+                if (Progress.Rating(c) > 0 && c > Progress.FirstChapter) note = $"rating {Progress.Rating(c)}/3 · " + note;
                 _menu.Add($"{c - 1}. {Chapters[c - 1]}", () => Transition.Load(chapter), note, open);
             }
             _menu.Add("Back", Root);

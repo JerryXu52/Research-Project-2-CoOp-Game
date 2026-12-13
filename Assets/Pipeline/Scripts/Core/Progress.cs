@@ -40,6 +40,28 @@ namespace Pipeline
             PlayerPrefs.Save();
         }
 
+        /// <summary>
+        /// The client's rating of a delivery, 0-3 paws (v0.29): 1 for delivering, 1 for delivering on
+        /// time (no crash recovery; in relaxed mode, within the department's deadline), 1 for finding
+        /// every treat in the department. The best rating is kept.
+        /// </summary>
+        public static int Rating(int chapter) => PlayerPrefs.GetInt(Prefix + "Rating." + chapter, 0);
+
+        public static void Rate(int chapter, int paws)
+        {
+            if (paws <= Rating(chapter)) return;
+            PlayerPrefs.SetInt(Prefix + "Rating." + chapter, paws);
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>Paws earned over the five departments (out of 15).</summary>
+        public static int RatingTotal()
+        {
+            int n = 0;
+            for (int c = FirstChapter + 1; c <= LastChapter; c++) n += Rating(c);
+            return n;
+        }
+
         /// <summary>The first chapter that isn't published yet (or the last one).</summary>
         public static int ContinueChapter()
         {
@@ -63,6 +85,7 @@ namespace Pipeline
                 PlayerPrefs.DeleteKey(Prefix + "Done." + c);
                 PlayerPrefs.DeleteKey(Prefix + "Best." + c);
                 PlayerPrefs.DeleteKey(Prefix + "BestRemaining." + c);
+                PlayerPrefs.DeleteKey(Prefix + "Rating." + c);
             }
             PlayerPrefs.DeleteKey(Prefix + "UnlockAll");
             PlayerPrefs.Save();

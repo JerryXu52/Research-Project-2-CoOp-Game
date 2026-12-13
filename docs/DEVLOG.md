@@ -15,6 +15,34 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-13: Producer review: feedback, communication, goals and art (v0.29.0)
+**Who:** Jerry (with Claude)
+**Did:**
+- A second review, from a producer's and lead designer's point of view: [PRODUCER_REVIEW.md](PRODUCER_REVIEW.md). We read every room's tips in order, watched rooms with the decor on and off, and timed the payoff moments.
+- Fixed what it found:
+  - hint ladders in 7 rooms whose first tip was the answer;
+  - ghosts that warm up as a part gets close, plus an "almost!" readout;
+  - pings, so the artist without tools can point things out;
+  - a client rating of 1–3 paws per delivery, saved and shown on the chapter list and end card;
+  - a longer publish hold;
+  - calm decor colours;
+  - a treat modelled in Blender (`Blender/make_treat.py`);
+  - banter that no longer hides behind the centre card.
+- 8 new tests (95 in all).
+
+**Decided:**
+- **The rating counts only things players control:** delivering, being on time and finding the treats. No points for speed beyond the deadline, so careful pairs aren't punished.
+- **The ping marks the thing you face, not a cursor.** There's no free aim on a shared keyboard, and facing is something both players already understand.
+- **Decor is calmed by colour, not removed.** It's TongLin's art and it makes the studio cosy. Only the colours that carry meaning were taken away. `KitSkin.CalmDecor = false` brings the old look back.
+- **The first room of each department still teaches directly.** Only the later rooms got nudge-first ladders.
+
+**Problems:**
+- **A check wrote to the real save.** While checking the publish card in the editor, one check ran under the real save prefix and recorded a Modeling delivery and three treats. They were removed straight away; nothing else was in that save. Rule from now on: editor checks that can publish or collect set `Progress.Prefix` to a scratch value first.
+- The first rating row drew its labels straight onto the cream floor, where they couldn't be read, and Polly's publish line was hidden under the card. The row now has its own panel, and banter avoids `Hud.CardRect`.
+- With the old 3 s hold, the screen wipe began before the last paw had landed. The hold is now 4.5 s.
+
+**Next:** playtest with 3–5 pairs. Then give the artist without tools a second verb, and vary the room shapes (review, "Still open").
+
 ## 2026-12-13: Benchmark review: readability, fairness, story and content (v0.28.0)
 **Who:** Jerry (with Claude)
 **Did:**

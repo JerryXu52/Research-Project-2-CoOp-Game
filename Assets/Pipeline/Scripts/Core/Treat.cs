@@ -126,7 +126,7 @@ namespace Pipeline
             _home = transform.position;
             _seed = index * 1.7f;
             bool found = IsFound(scene, index);
-            _model = BuildFish(transform, found).transform;
+            _model = (BuildToken(transform, found) ?? BuildFish(transform, found)).transform;
             Collected = found;
             if (found) _model.localScale *= 0.8f;
         }
@@ -167,7 +167,48 @@ namespace Pipeline
             Destroy(gameObject, 0.05f);
         }
 
-        // A golden fish-shaped kibble with a coral fin and ink eyes. Gold, not coral: coral means
+        /// <summary>The treat model is authored in Blender (Blender/make_treat.py, v0.29).</summary>
+        public static GameObject TokenPrefab => _token != null ? _token : (_token = Resources.Load<GameObject>("TreatToken"));
+        static GameObject _token;
+        static Material _paw, _ink;
+
+        /// <summary>
+        /// The Blender token: a golden coin stamped with the MEOW-MUNCH paw on both faces, with an ink
+        /// hull like the rest of the set. Null if the model is missing (then the primitive fish stands in).
+        /// </summary>
+        static GameObject BuildToken(Transform parent, bool faded)
+        {
+            var prefab = TokenPrefab;
+            if (prefab == null) return null;
+            Mats();
+            var root = Instantiate(prefab, parent, false);
+            root.name = "Token";
+            root.transform.localScale = Vector3.one * 1.25f;
+            foreach (var r in root.GetComponentsInChildren<MeshRenderer>())
+            {
+                var mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    bool paw = mats[i] != null && mats[i].name.StartsWith("Paw");
+                    mats[i] = faded ? _faded : paw ? _paw : _fish;
+                }
+                r.sharedMaterials = mats;
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                if (faded) continue;
+                var mf = r.GetComponent<MeshFilter>();
+                if (mf == null) continue;
+                var hull = new GameObject("Ink");
+                hull.transform.SetParent(r.transform, false);
+                hull.transform.localScale = Vector3.one * 1.09f;
+                hull.AddComponent<MeshFilter>().sharedMesh = mf.sharedMesh;
+                var hr = hull.AddComponent<MeshRenderer>();
+                hr.sharedMaterial = _ink;
+                hr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            return root;
+        }
+
+        // Fallback: a golden fish-shaped kibble with a coral fin and ink eyes. Gold, not coral: coral means
     // "you can operate this", and the backdrop already has coral fish prints.
         static GameObject BuildFish(Transform parent, bool faded)
         {
@@ -204,6 +245,11 @@ namespace Pipeline
             if (_fish != null) return;
             _fish = Make(Palette.Butter, 0.9f);
             _fin = Make(Palette.Coral, 0.6f);
+            _paw = Make(Palette.Plum, 0.15f);
+            _ink = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Color")) { name = "TreatInk" };
+            _ink.SetColor("_BaseColor", Palette.Ink);
+            _ink.color = Palette.Ink;
+            _ink.SetFloat("_Cull", 1f);   // inside-out hull
             _faded = Make(Palette.WithAlpha(Palette.Lavender, 1f), 0f);
         }
 

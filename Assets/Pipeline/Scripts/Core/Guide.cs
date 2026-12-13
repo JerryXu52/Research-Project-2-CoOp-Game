@@ -234,7 +234,9 @@ namespace Pipeline
             text += "\n<b>Using a tool</b>: stand next to it, press act to select. Your move keys now drive it.\n" +
                     "Press act again to confirm, jump to cancel. You can't operate what you stand on.\n" +
                     "<b>Treats</b>: one hidden in every room. Touch it to pick it up; a treat keeps the kitten busy.\n" +
-                    "<b>High five</b>: stand side by side and both press act.\n\n" +
+                    "<b>High five</b>: stand side by side and both press act.\n" +
+                    "<b>Ping</b>: Polly Q · Rick / or Right Ctrl · pad RB. Points out whatever you face to your partner.\n" +
+                    "<b>Ghosts</b> warm up as a part gets close, and pulse when it's almost there.\n\n" +
                     "C (pad Y) hold: see the whole room · H (pad LB): next hint / tips on-off\n" +
                     "Ctrl+Z / Backspace: undo to the room's autosave · R: reopen the file";
             float w = 640 * u, pad = 22 * u;

@@ -205,6 +205,14 @@ These came out of the review against commercial co-op puzzle games ([BENCHMARK_R
 - **Banter:** Polly (the senior modeler: dry, a bit impatient) and Rick (the rookie rigger: eager, jokey) talk in speech bubbles when a department opens, when a room is solved, when the kitten first appears, when time runs short, after a fall, on a high five and on publishing. Over the night they become partners. Settings: *Chatter on/off*.
 - **End card:** after Rendering is published, the title screen first shows *your commercial* (the final frame as the players composed it, captured when the render finishes, without Rick, who never renders), the night in numbers and the credits.
 
+## 8c. Producer-review additions (v0.29)
+From [PRODUCER_REVIEW.md](PRODUCER_REVIEW.md).
+- **Hint ladders:** after a department's first room, tip 1 points at what matters, tip 2 gives the key insight and tip 3 the steps.
+- **Warmer / colder:** while a part is operated, its ghost warms from cream to mint as it nears the target. It pulses, and the HUD says "almost!", within 2.5× the tolerance.
+- **Ping:** Polly Q, Rick / or Right Ctrl, pad RB. It marks the part, button, publish pad or treat the artist faces (12 m, about 55° either side), or the floor ahead. A diamond in the artist's colour shows for 4 s, with an edge tag when it's off screen. One ping per artist.
+- **Client rating:** each delivery earns 1–3 paws: delivered, on time (no crash recovery; in relaxed mode, within the deadline) and every treat in the department. The best is kept and shown on the publish card, the chapter list and the end card (out of 15).
+- **Set dressing** uses one calm department tone. Blue, orange and coral belong to gameplay.
+
 ## 8. Story beats in the clock
 The status-bar clock runs over each department's budget:
 

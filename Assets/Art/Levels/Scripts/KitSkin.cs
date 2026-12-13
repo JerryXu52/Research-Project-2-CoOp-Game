@@ -38,7 +38,14 @@ public static class KitSkin
 
     static GameObject _root;
     static readonly List<GameObject> _hiddenDecor = new List<GameObject>();
-    static Material _mat, _ink, _shade;
+    static Material _mat, _ink, _shade, _decoMat;
+
+    // v0.29 (benchmark review 2): the cat toys and rugs used the kit's full palette, so blue paw rugs
+    // and mice read as Rick's blue "operating" colour and coral fish as "you can use this". Decor now
+    // takes one calm department tone (between the set's wall and floor), with its ink outline, so the
+    // colours that carry meaning are only on things that matter.
+    public static bool CalmDecor = true;
+    public static Color DecorTone => Color.Lerp(LevelDressing.Wall, LevelDressing.Floor, 0.4f);
     static GameObject _runner;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -106,6 +113,11 @@ public static class KitSkin
         _mat.EnableKeyword("_EMISSION");
         _mat.SetTexture("_EmissionMap", tex);
         _mat.SetColor("_EmissionColor", Color.white * (dept == "Lighting" ? 0.07f : 0.12f)); // same self-light as LevelDressing
+        _decoMat = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "KitDecor_" + dept };
+        _decoMat.SetColor("_BaseColor", DecorTone);
+        _decoMat.SetFloat("_Smoothness", 0.1f);
+        _decoMat.EnableKeyword("_EMISSION");
+        _decoMat.SetColor("_EmissionColor", DecorTone * 0.12f);
         _ink = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = "KitInk" };
         _ink.SetColor("_BaseColor", new Color32(0x21, 0x16, 0x2E, 255));
         _ink.SetFloat("_Cull", 1f); // front faces culled: inside-out hull
@@ -406,6 +418,7 @@ public static class KitSkin
         _placed.Add(pos);
         var go = Piece(mesh, pos, Quaternion.Euler(0, yaw, 0), Vector3.one);
         go.name = mesh.name;
+        if (CalmDecor && _decoMat != null) go.GetComponent<MeshRenderer>().sharedMaterial = _decoMat;
         return go;
     }
 
