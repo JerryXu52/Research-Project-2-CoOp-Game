@@ -166,7 +166,7 @@ namespace Pipeline
             Op.Extrude => "extrude",
             Op.Rotate => s is Rotatable r ? r.label.ToLower() : "rotate",
             Op.Keyframe => "insert keyframe",
-            _ => s is Switch sw ? sw.label.ToLower() : "use",
+            _ => s is Switch sw ? sw.label.ToLower() : s is TimelineButton tb ? tb.Readout.ToLower() : "use",
         };
 
         /// <summary>

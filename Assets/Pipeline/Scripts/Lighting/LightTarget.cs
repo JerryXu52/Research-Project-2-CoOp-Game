@@ -7,7 +7,7 @@ namespace Pipeline
     /// time (e.g. key, fill and rim on the cat). Polly's shadow counts, so she must stay out of the
     /// beams. Once lit it stays approved.
     /// </summary>
-    public class LightTarget : MonoBehaviour, IDeliverable
+    public class LightTarget : MonoBehaviour, IDeliverable, IDebugSkippable
     {
         public string label = "Lighting";
         public StageLamp[] lamps;
@@ -17,13 +17,18 @@ namespace Pipeline
         public bool Done { get; private set; }
         public int LitBy { get; private set; }
 
+        bool _forced;
+
+        /// <summary>Debug (Shift+J): counts as lit by every lamp.</summary>
+        public void DebugComplete() { if (!Done) _forced = true; }
+
         void FixedUpdate()
         {
             if (Done) return;
             int n = 0;
             foreach (var l in lamps) if (l != null && l.Illuminates(transform.position)) n++;
             LitBy = n;
-            if (n == lamps.Length)
+            if (n == lamps.Length || _forced)
             {
                 Done = true;
                 Stage.Current?.Report($"{label} approved");

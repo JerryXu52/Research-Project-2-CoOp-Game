@@ -15,6 +15,8 @@ namespace Pipeline
     public class Animated : Selectable
     {
         public Material onionMaterial;
+        [Tooltip("Comes keyed at the first frame in its starting pose, and that key can't be replaced (TongLin, PLAYTEST #13).")]
+        public bool pinStart;
 
         readonly SortedList<int, Vector3> _keys = new SortedList<int, Vector3>();
         readonly Dictionary<int, GameObject> _onion = new Dictionary<int, GameObject>();
@@ -29,6 +31,27 @@ namespace Pipeline
 
         void Awake() => _grab = GetComponent<Grabbable>();
 
+        // A pinned first key (the Animation lift): "go to start" always brings it back down, so a wrong
+        // or missing key can't leave it up at the shelf with Polly stranded below.
+        Vector3 _pinnedPose;
+        bool _pinned;
+
+        void Start()
+        {
+            if (!pinStart || Timeline.Current == null) return;
+            _pinnedPose = _grab.Position;
+            _pinned = true;
+            Pin();
+        }
+
+        void Pin()
+        {
+            if (!_pinned) return;
+            _keys[Timeline.Current.startFrame] = _pinnedPose;
+            ShowOnion(Timeline.Current.startFrame, _pinnedPose);
+            _seenVersion = -1;
+        }
+
         public override Vector3 Anchor => _grab.Anchor;
         public override bool CanSelect(Avatar a) => base.CanSelect(a) && Timeline.Current != null && _grab.Operator == null;
 
@@ -36,6 +59,12 @@ namespace Pipeline
 
         public void InsertKey(int frame)
         {
+            if (_pinned && frame == Timeline.Current.startFrame)
+            {
+                Stage.Current?.Report("Already keyed at frame 1: pose it and key it at frame 48");
+                Sfx.Play(Sfx.Cue.Denied);
+                return;
+            }
             _keys[frame] = _grab.Position;
             ShowOnion(frame, _grab.Position);
             Stage.Current?.Report($"Inserted keyframe at frame {frame}");
@@ -101,6 +130,7 @@ namespace Pipeline
             _onion.Clear();
             _keys.Clear();
             foreach (var kv in list) { _keys[kv.Key] = kv.Value; ShowOnion(kv.Key, kv.Value); }
+            Pin();   // an autosave taken before Start doesn't have the pinned key yet
             _seenVersion = -1;
         }
     }

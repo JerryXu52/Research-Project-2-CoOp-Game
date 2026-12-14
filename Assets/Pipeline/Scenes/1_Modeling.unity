@@ -11997,7 +11997,7 @@ MonoBehaviour:
   targets: []
   ghost:
   - {fileID: 1212610291}
-  lockOnMatch: 1
+  lockOnMatch: 0
 --- !u!1 &701450828
 GameObject:
   m_ObjectHideFlags: 0

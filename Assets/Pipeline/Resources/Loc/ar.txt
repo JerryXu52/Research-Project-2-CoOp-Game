@@ -450,3 +450,7 @@ done	تم
 no deadline	بلا موعد نهائي
 published {0}	نُشر {0}
 {0}/3 paws	{0}/3 مخالب
+T show the target	T إظهار الهدف
+Target shown	تم إظهار الهدف
+Not enough time left for a target hint	لا يكفي الوقت المتبقي لإظهار الهدف
+Already keyed at frame 1: pose it and key it at frame 48	يوجد مفتاح في الإطار 1 بالفعل: ضعه في مكانه وأضف مفتاحًا في الإطار 48

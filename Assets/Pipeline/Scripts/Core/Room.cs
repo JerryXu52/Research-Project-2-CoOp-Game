@@ -16,6 +16,8 @@ namespace Pipeline
         public float minDistance = 11f;
         public float maxDistance = 22f;
         public Transform pollySpawn, rickSpawn;
+        [Tooltip("How far apart the artists may be while both are in this room (horizontal metres). 0 = Avatar.maxSeparation (17 m).")]
+        public float leash;
 
         public static readonly List<Room> All = new List<Room>();
         BoxCollider _box;

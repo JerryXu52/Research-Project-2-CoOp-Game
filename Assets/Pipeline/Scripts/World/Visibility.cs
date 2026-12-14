@@ -14,7 +14,10 @@ namespace Pipeline
         protected override void Apply(bool on, bool instant)
         {
             if (solid != null) solid.SetActive(on);
-            if (ghost != null) ghost.enabled = !on;
+            // Only things that start hidden leave a ghost: it shows what a switch would bring back. A door
+            // that starts shown (invert) and is opened has nothing to bring back, so it leaves nothing
+            // behind (PLAYTEST #5: the tutorial door's ghost read as a door that hadn't gone).
+            if (ghost != null) ghost.enabled = !on && !invert;
         }
     }
 }

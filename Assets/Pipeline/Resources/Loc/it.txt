@@ -450,3 +450,7 @@ done	fatto
 no deadline	nessuna scadenza
 published {0}	pubblicato {0}
 {0}/3 paws	{0}/3 zampe
+T show the target	T mostra il bersaglio
+Target shown	Bersaglio mostrato
+Not enough time left for a target hint	Non c'è abbastanza tempo per mostrare il bersaglio
+Already keyed at frame 1: pose it and key it at frame 48	Già una chiave al fotogramma 1: mettilo in posa e inserisci una chiave al fotogramma 48

@@ -15,6 +15,41 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-14: Real-player playtest: issues and fixes (unreleased)
+**Who:** TongLin (with Claude)
+**Did:**
+- Playtested v0.33.1 with players and logged three issues (PLAYTEST #4, #5, #10): no sign of where a box goes, the opened tutorial door's ghost, and a blocker in Turnaround. (#6–#9 were art notes, dropped from the list.)
+- Fixed #10. Polly raised the tail tip to 3 m from the rack; it locked 2 m above her, and undo couldn't lower it.
+**Decided:**
+- The tail tip doesn't lock, following v0.32's own rule for parts that are a stepping stone first (the tail column). Locking it only once Polly is on the haunch was the alternative, but it's more code for the same result.
+- Autosave every part that has been enabled once, hidden or not, instead of special-casing the tip.
+**Problems:** the cause of the undo bug: `Selectable.All` only lists enabled parts, and the tip is switched off when the room autosaves.
+- Fixed #5: the opened tutorial door left its ghost. Only things that start hidden show a ghost now; doors that start shown leave nothing when opened.
+- Fixed #4 without bringing the guides back: T buys the current room's targets for 0:30 of the deadline.
+**Decided (#4):** keep v0.32's hidden targets as the default and make showing them a choice with a cost, so the puzzle stays a puzzle and a stuck pair isn't stuck for good. The cost is time because time is already the game's score (the client rating's "on time" paw). It shows Jerry's own ghosts (they were kept, unseen), so it works for every kind of part, not only boxes.
+- Rick's hidden steps in Body (and every platform a switch shows: plank, ledges) were plain clay: `KitSkin` dressed only what was visible and at least 2 × 2 m. They now get the kit's tiles, edges and corners in their own tint (`KitSkin.RevealedTint`, lavender), attached to the platform so they appear with it.
+- Fixed #11 (Rigging ▸ Tail): the weight pin was out of leash range from where Rick usually waits. Gave rooms an optional longer leash, 28 m in Tail. Jerry's Tail test placed Polly on the pin directly, so it never met the leash.
+- Fixed #12: the timeline's start and end buttons looked identical. They take Animation's own first/last-frame colours, get labels with their frame, and the prompt names the action.
+- Fixed #13: the Animation lift, left up at the shelf, was beyond Polly's 3.5 m vertical reach, so a wrong key stranded her. Parts can now have their own vertical reach; the lift's is 6 m. In play that wasn't enough (the floor ends short of the lift, and the timeline buttons took the selection), so the lift now comes keyed low at frame 1, a key players can't replace: "go to start" always brings it down.
+- Logged #14 (Relay): paw B's frame-1 key at the far deck is out of reach unless Rick rides it across. Tried pinning it there like the lift, then took that back (paw B starting on the far side was confusing); left open for now. Jerry's Relay test inserts the keys in code, so the hand-keyed route was never played.
+- Fixed #15: Relay's decks are 18 m apart, past the 17 m leash, so the room allows 30 m (like Tail in #11).
+- Leash audit: walked each room's solution (the hint ladder's last tip) for where each artist has to stand. Six more rooms split them past 17 m: Pounce (whip control vs. the den's pin, ~19.7 m), Three-Point (key rail vs. rim ledge, ~19 m), Golden Hour (sun sent ahead from the start vs. aimed from the terrace, ~18-20 m), Clip Range and Turntable (slider vs. far dial, ~18 m), Frustum (camera operator vs. the stage checkpoint, 18 m and more). Each got a room leash with some margin; `LeashTests` pins the list and checks every other room keeps 17 m.
+- Fixed #16: Golden Hour's stage door opened on load (its sensor is out of the sun's range at the start), so the billboard's paw smash played under the department card. Sensors can now wait for their first light; the door stays shut until the sun reaches the terrace. Changes the door's logic before that point: Jerry should know.
+- Fixed #17: lamps had no visible beam in the dark Lighting rooms. Added a faint beam cone per lamp in the art layer (range and cone angle from `StageLamp`, so it matches what the game tests). Ruled out brightening the spots, which would undo the rooms' mood. The Tower's partly lit ledges are by design; the beam now shows why.
+- Added a debug key, Shift+J: skip to the next room. At first it only moved the artists, so a department skipped into could never publish ("Walk cycle 1/7"); now it finishes the skipped room's parts first.
+**Next:** run the test suite in Unity (new tests in `ModelingTests`, `GuideFreeTests`, `RiggingTests` and `AnimationTests`), and check the revealed platforms' tint. The other Animation rooms' hand-keyed routes are untested the same way (Cycle, the review room).
+
+## 2026-12-14: A 3D cursor for the tutorial cube (unreleased)
+**Who:** TongLin (with Claude)
+**Did:**
+- Pulled v0.33.1 and played Getting Started in Simplified Chinese. In room 4 there was no sign of where the cube goes: the target isn't drawn since v0.32, and the cat and the far corner the tip names were off screen. Logged as PLAYTEST #3.
+- Added `TutorialCursor`: a Blender-style 3D cursor flat on the floor at the cube's target, added at runtime by the art layer.
+**Decided:**
+- Mark the spot on the floor instead of bringing back the cube's ghost, so the no-guides rule still holds, and only in the tutorial.
+- A 3D cursor because the game happens inside Blender. Polly's orange and cream instead of Blender's red, which would read as coral ("you can use this"); the axis-arrow gizmo was ruled out because it looks like the move gizmo.
+**Problems:** the kit tiles sit 2 cm above the collider and the halftone print 3 cm, so the cursor's layers sit 7–10 cm up.
+**Next:** check it in Unity (room intro, survey with C, undo), and on the showcase playtest whether players find the cube's spot.
+
 ## 2026-12-14: Lightweight test builds (v0.33.1)
 **Who:** Jerry (with Claude)
 **Did:** Built the smallest practical Mac and Windows test builds to send a friend, and attached them to the release.

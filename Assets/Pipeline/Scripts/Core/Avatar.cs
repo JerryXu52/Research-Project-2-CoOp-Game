@@ -39,6 +39,15 @@ namespace Pipeline
         public Avatar partner;
         public float maxSeparation = 17f;
 
+        // A room can allow more (Rigging ▸ Tail: Polly's weight pin is 17-28 m from where Rick swings the
+        // tail, PLAYTEST #11), but only while both artists are in it.
+        float Leash()
+        {
+            var mine = Room.At(transform.position);
+            if (mine != null && mine.leash > maxSeparation && Room.At(partner.transform.position) == mine) return mine.leash;
+            return maxSeparation;
+        }
+
         public bool Heavy => artist == Artist.Polly;
         public bool CastsShadow => artist == Artist.Polly;
         public bool Rendered => artist == Artist.Polly;
@@ -131,7 +140,7 @@ namespace Pipeline
             {
                 Vector3 apart = transform.position - partner.transform.position;
                 apart.y = 0f;
-                if (apart.magnitude > maxSeparation)
+                if (apart.magnitude > Leash())
                 {
                     float outward = Vector3.Dot(wish, apart.normalized);
                     if (outward > 0f) wish -= apart.normalized * outward;

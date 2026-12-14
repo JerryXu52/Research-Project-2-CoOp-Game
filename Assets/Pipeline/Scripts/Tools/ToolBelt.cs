@@ -85,8 +85,8 @@ namespace Pipeline
             {
                 if (!s.isActiveAndEnabled || s.reach <= 0f) continue;
                 float dist = s.DistanceFrom(transform.position, out float vertical);
-                if (dist > s.reach + 1.5f || vertical > Selectable.MaxVertical + 2f) continue;
-                float score = dist + Mathf.Max(0f, vertical - Selectable.MaxVertical);
+                if (dist > s.reach + 1.5f || vertical > s.VerticalReach + 2f) continue;
+                float score = dist + Mathf.Max(0f, vertical - s.VerticalReach);
                 if (score < best) { best = score; near = s; nearDist = dist; nearVertical = vertical; }
             }
             var kitten = Kitten.Current;
@@ -118,7 +118,7 @@ namespace Pipeline
             else if (Avatar.StandingOn != null && Avatar.StandingOn.transform.IsChildOf(near.transform))
                 Say("You can't operate what you're standing on: step off, or let your partner do it.");
             else if (near.Operator != null) Say($"{near.Operator.artist} is already using that.");
-            else if (nearVertical > Selectable.MaxVertical)
+            else if (nearVertical > near.VerticalReach)
                 Say(near.NearestPoint(transform.position).y > transform.position.y
                     ? "That's too high up from here: climb up closer to it."
                     : "That's too far below you: get down closer to it.");
@@ -188,7 +188,7 @@ namespace Pipeline
                 if (s.reach <= 0f) continue; // only through its control
                 // Reach is measured to the nearest part of the object, not its pivot.
                 float dist = s.DistanceFrom(me, out float vertical);
-                if (dist > s.reach || vertical > Selectable.MaxVertical) continue;
+                if (dist > s.reach || vertical > s.VerticalReach) continue;
                 Vector3 d = s.Anchor - me;
                 d.y = 0f;
                 float score = dist - 0.6f * Vector3.Dot(facing, d.sqrMagnitude > 1e-4f ? d.normalized : facing);

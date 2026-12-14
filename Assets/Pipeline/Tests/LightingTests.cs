@@ -283,6 +283,19 @@ namespace Pipeline.Tests
             Assert.Greater(Polly.transform.position.z, 96.5f, "Polly follows through");
         }
 
+        /// <summary>
+        /// PLAYTEST #16 (TongLin): the sun starts out of range of the stage door's sensor, so the door opened
+        /// (and its billboard was smashed) the moment the level loaded. Sensors now wait for their first light.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest16_DoorsStayShut_UntilTheirSensorIsFirstLit()
+        {
+            yield return Load(Scene);
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsTrue(Find<Visibility>("StageDoor").On, "the stage door is shut at the start");
+            Assert.IsTrue(Find<Visibility>("Door").On, "Exposure's door is shut at the start");
+        }
+
         [UnityTest]
         public IEnumerator GoldenHour_NoSettingLightsTheWholeBridge_AndCrossingTogetherStrands()
         {

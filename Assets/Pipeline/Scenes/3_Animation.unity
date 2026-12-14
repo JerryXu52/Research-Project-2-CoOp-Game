@@ -20918,6 +20918,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Pipeline.Runtime::Pipeline.Animated
   reach: 3.2
+  verticalReach: 6
+  pinStart: 1
   highlight:
   - {fileID: 1010273114}
   - {fileID: 934108396}
@@ -20935,6 +20937,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Pipeline.Runtime::Pipeline.Grabbable
   reach: 3.2
+  verticalReach: 6
   highlight:
   - {fileID: 1010273114}
   - {fileID: 934108396}
@@ -26227,6 +26230,7 @@ MonoBehaviour:
   maxDistance: 30
   pollySpawn: {fileID: 1083190455}
   rickSpawn: {fileID: 1148392219}
+  leash: 30
 --- !u!65 &1287668682
 BoxCollider:
   m_ObjectHideFlags: 0

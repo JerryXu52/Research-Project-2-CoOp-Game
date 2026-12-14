@@ -3093,6 +3093,7 @@ MonoBehaviour:
   maxDistance: 30
   pollySpawn: {fileID: 1089212003}
   rickSpawn: {fileID: 331316756}
+  leash: 26
 --- !u!65 &120543974
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9395,6 +9396,7 @@ MonoBehaviour:
   targets:
   - {fileID: 1515155299}
   eye: {fileID: 345616511}
+  armOnFirstLight: 1
 --- !u!33 &345616513
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -47803,6 +47805,7 @@ MonoBehaviour:
   maxDistance: 30
   pollySpawn: {fileID: 1312401396}
   rickSpawn: {fileID: 647891670}
+  leash: 24
 --- !u!65 &1845903180
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -49754,6 +49757,7 @@ MonoBehaviour:
   targets:
   - {fileID: 1551495389}
   eye: {fileID: 1942069293}
+  armOnFirstLight: 1
 --- !u!33 &1942069295
 MeshFilter:
   m_ObjectHideFlags: 0

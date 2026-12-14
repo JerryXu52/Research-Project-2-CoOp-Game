@@ -450,3 +450,7 @@ done	完成
 no deadline	無截止時間
 published {0}	已發布 {0}
 {0}/3 paws	{0}/3 爪
+T show the target	T 顯示目標
+Target shown	已顯示目標
+Not enough time left for a target hint	剩餘時間不夠，無法顯示目標
+Already keyed at frame 1: pose it and key it at frame 48	第 1 影格已經有關鍵影格：擺好姿勢後在第 48 影格插入關鍵影格

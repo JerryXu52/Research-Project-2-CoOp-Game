@@ -7,7 +7,7 @@ namespace Pipeline
     /// inside the frame's safe area and Polly (a mesh, she'd show up in the commercial) must be
     /// out of frame. Rick is an armature and never renders, so he can stand anywhere.
     /// </summary>
-    public class RenderShot : Selectable, IDeliverable
+    public class RenderShot : Selectable, IDeliverable, IDebugSkippable
     {
         public RenderCam cam;
         public Transform[] subjects;
@@ -47,10 +47,15 @@ namespace Pipeline
             return null;
         }
 
+        bool _forced;
+
+        /// <summary>Debug (Shift+J): renders the frame as it is now, whatever is in it.</summary>
+        public void DebugComplete() { if (!Done) { _forced = true; _progress = renderSeconds; } }
+
         void FixedUpdate()
         {
-            if (!Rendering || Done) return;
-            var p = Problem();
+            if (!(Rendering || _forced) || Done) return;
+            var p = _forced ? null : Problem();
             if (p != null)
             {
                 _progress = -1f;

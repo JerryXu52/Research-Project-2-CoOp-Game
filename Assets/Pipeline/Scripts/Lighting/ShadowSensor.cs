@@ -10,6 +10,9 @@ namespace Pipeline
     {
         public Powered[] targets;
         public Renderer eye;
+        [Tooltip("Ignore the dark until a lamp has lit the sensor once (TongLin, PLAYTEST #16): Golden Hour's sun starts out of range, which opened the stage door - and smashed its billboard - the moment the level loaded.")]
+        public bool armOnFirstLight;
+        bool _armed;
 
         public bool Shaded { get; private set; }
 
@@ -18,6 +21,11 @@ namespace Pipeline
         void FixedUpdate()
         {
             bool shaded = !StageLamp.AnyIlluminates(transform.position);
+            if (armOnFirstLight && !_armed)
+            {
+                if (shaded) return;   // never lit yet: the door stays as built (shut)
+                _armed = true;
+            }
             if (shaded == Shaded) return;
             Shaded = shaded;
             if (targets != null)

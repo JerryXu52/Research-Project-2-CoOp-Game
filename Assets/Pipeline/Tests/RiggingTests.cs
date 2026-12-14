@@ -70,6 +70,26 @@ namespace Pipeline.Tests
             Assert.Greater(Feet(Polly), 2.9f, "Polly reaches the shelf by the leg ramp");
         }
 
+        /// <summary>
+        /// PLAYTEST #11 (TongLin): with Rick still at the tail control, Polly couldn't walk onto the weight
+        /// pin: it's about 20 m from him, past the 17 m leash, and the islands he needs only appear once
+        /// she's on it. Tail allows 28 m while both artists are in it. (The test above puts Polly on the
+        /// pin directly, which skips the leash.)
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest11_PollyWalksOntoThePin_WhileRickIsAtTheTailControl()
+        {
+            yield return Load(Scene);
+            Put(Rick, 5f, 3f, 40.6f);     // at the tail control
+            Put(Polly, 1f, 3f, 59f);      // just landed
+            yield return new WaitForSeconds(0.3f);
+            var island = Find<Visibility>("Island1");
+            Assert.IsFalse(island.solid.activeSelf);
+            var toPin = new Vector3(-3f - 1f, 0f, 61f - 59f).normalized;
+            yield return Go(Polly, toPin, 3f, until: () => island.solid.activeSelf);
+            Assert.IsTrue(island.solid.activeSelf, $"Polly reached the pin (at {Polly.transform.position}, Rick at {Rick.transform.position})");
+        }
+
         [UnityTest]
         public IEnumerator TailControlCarriesPolly_PollysWeightShowsRicksIslands()
         {

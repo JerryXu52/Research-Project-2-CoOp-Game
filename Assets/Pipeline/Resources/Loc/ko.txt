@@ -450,3 +450,7 @@ done	완료
 no deadline	마감 없음
 published {0}	퍼블리시 {0}
 {0}/3 paws	발바닥 {0}/3
+T show the target	T 목표 보기
+Target shown	목표 표시됨
+Not enough time left for a target hint	남은 시간이 부족해 목표를 볼 수 없어요
+Already keyed at frame 1: pose it and key it at frame 48	1프레임에는 이미 키프레임이 있어요: 포즈를 잡고 48프레임에 키프레임을 삽입하세요

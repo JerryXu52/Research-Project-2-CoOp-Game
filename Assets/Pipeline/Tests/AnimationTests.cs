@@ -10,6 +10,109 @@ namespace Pipeline.Tests
     public class AnimationTests
     {
         const string Scene = "3_Animation";
+
+        /// <summary>
+        /// PLAYTEST #13 (TongLin): the lift was left up at the shelf (5 m), out of Polly's 3.5 m reach from the
+        /// floor and with no key to bring it down, so she was stranded. The lift can be reached from 6 m.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest13_PollyCanBringTheLiftDown_FromTheFloor()
+        {
+            yield return Load(Scene);
+            var lift = Find<Grabbable>("Lift");
+            lift.ForcePosition(new Vector3(4, 4.75f, 26));
+            Put(Rick, -4f, 0f, 18f);
+            Put(Polly, 4f, 0f, 23.8f);
+            yield return new WaitForSeconds(0.2f);
+            Assert.AreEqual(lift, Belt(Polly).Target, "Polly can select the raised lift from the floor");
+            yield return Operate(Polly, Vector2.down, 5f / 3.5f + 1f);
+            Assert.Less(lift.Position.y, 1f, $"and bring it back down (at {lift.Position})");
+        }
+
+        /// <summary>
+        /// PLAYTEST #13 (TongLin): the lift comes keyed low at frame 1, and that key can't be replaced, so
+        /// "go to start" always brings it down, even after a wrong key left it up at the shelf.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest13_LiftIsKeyedLowAtFrame1_SoGoToStartAlwaysBringsItDown()
+        {
+            yield return Load(Scene);
+            yield return null;
+            var lift = Find<Animated>("Lift");
+            var grab = lift.GetComponent<Grabbable>();
+            var tl = Timeline.Current;
+            Assert.IsTrue(lift.TryGetKey(tl.startFrame, out var low), "keyed at frame 1 from the start");
+            Assert.AreEqual(-0.25f, low.y, 0.01f, "in its low pose");
+
+            // A wrong key: raised and keyed at frame 12, then Rick tries to key it high at frame 1 as well.
+            var high = new Vector3(4, 4.75f, 26);
+            tl.SetFrame(12);
+            grab.ForcePosition(high);
+            lift.InsertKey(12);
+            tl.SetFrame(tl.startFrame);
+            grab.ForcePosition(high);
+            lift.InsertKey(tl.startFrame);
+            Assert.IsTrue(lift.TryGetKey(tl.startFrame, out var still));
+            Assert.AreEqual(-0.25f, still.y, 0.01f, "the frame-1 key can't be replaced");
+
+            // Go to start: back down.
+            tl.SetFrame(20);
+            tl.SetFrame(tl.startFrame);
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            Assert.AreEqual(-0.25f, grab.Position.y, 0.05f, "go to start brings the lift down");
+        }
+
+        /// <summary>
+        /// PLAYTEST #15 (TongLin): in Relay one artist ends up on each deck, more than 17 m apart, and the
+        /// leash froze them. The room allows 30 m while both are in it.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest15_RelayLetsTheArtistsBeOnOppositeDecks()
+        {
+            yield return Load(Scene);
+            Put(Rick, 4f, 5f, 64f);      // far deck
+            Put(Polly, 0f, 5f, 43.5f);   // start deck, ~20.5 m away
+            yield return new WaitForSeconds(0.3f);
+            yield return Go(Polly, Vector3.back, 0.8f);
+            Vector3 apart = Rick.transform.position - Polly.transform.position;
+            apart.y = 0f;
+            Assert.Greater(apart.magnitude, 23f, $"Polly walks further back along the deck (at {Polly.transform.position})");
+        }
+
+        /// <summary>Debug Shift+J (TongLin): skipping a room finishes its parts, so the department can still publish.</summary>
+        [UnityTest]
+        public IEnumerator DebugSkipRoom_FinishesTheRoomsItSkips()
+        {
+            yield return Load(Scene);
+            yield return null;
+            for (int i = 0; i < 3; i++)
+            {
+                Level.SkipRoom();
+                yield return new WaitForSeconds(0.2f);
+            }
+            Assert.AreEqual("Room_Cycle", Level.CurrentRoom.name, "three skips: Two Keys, Lift and Paw, Relay");
+            Assert.AreEqual(5, Level.DoneCount, "carrier, lift, paw, paw A and paw B are done");
+            Assert.IsTrue(Find<KeyCheck>("KeyCheck_PawB").Done);
+        }
+
+        /// <summary>
+        /// PLAYTEST #12 (TongLin): "go to start" and "go to end" looked the same, so players pressed the
+        /// wrong one. Start takes the first-frame colour, end the last-frame colour, and the prompt says
+        /// what the button does instead of "use".
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest12_StartAndEndButtons_LookDifferent_AndSayWhatTheyDo()
+        {
+            yield return Load(Scene);
+            yield return null;
+            var start = Find<TimelineButton>("Timeline_ToStart");
+            var end = Find<TimelineButton>("Timeline_ToEnd");
+            Assert.AreEqual(Palette.OnionFirst, Selectable.ShownColor(start.icon), "go to start: the first frame's colour");
+            Assert.AreEqual(Palette.OnionLast, Selectable.ShownColor(end.icon), "go to end: the last frame's colour");
+            Assert.AreEqual("jump to start", Hud.Verb(start));
+            Assert.AreEqual("jump to end", Hud.Verb(end));
+        }
         static Timeline TL => Timeline.Current;
 
         [TearDown] public void TearDown() => Release();

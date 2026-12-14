@@ -282,5 +282,46 @@ namespace Pipeline.Tests
             yield return Leap(Polly, new Vector3(-3, 5, 64.4f), Vector3.forward, 0.5f);
             Assert.Less(Feet(Polly), 6.5f, "Polly can't climb from the haunch to the deck");
         }
+
+        /// <summary>
+        /// PLAYTEST #10 (TongLin): Polly, still on the rack, extruded the shown tail tip straight to its
+        /// full height. It locked there, 2 m above her, and undo left it at that height because the tip
+        /// was hidden when the room autosaved. Now the tip stays movable (a stepping stone first), and
+        /// autosaves keep hidden parts, so undo puts it back.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Playtest10_TipRaisedFromTheRack_StaysMovable_AndUndoPutsItBack()
+        {
+            yield return Load(Scene);
+            var tip = Find<Visibility>("TailTipHidden").solid.GetComponent<Extrudable>();
+            Assert.IsFalse(tip.gameObject.activeInHierarchy, "the tail tip starts hidden");
+
+            // Both artists walk into Turnaround: the room autosaves with the tip still hidden.
+            Put(Rick, 1.5f, 3f, 52.5f);
+            Put(Polly, -1.5f, 3f, 52.5f);
+            yield return new WaitForSeconds(0.2f);
+            Assert.AreEqual("Room_Turnaround", Level.CurrentRoom.name, "autosaved in Turnaround");
+
+            // Rick shows the tip; Polly, on the rack, extrudes it straight to its full height.
+            Find<Visibility>("TailTipHidden").AddPower(true);
+            yield return null;
+            Put(Polly, -0.5f, 3f, 62.1f);
+            yield return new WaitForSeconds(0.2f);
+            yield return Operate(Polly, Vector2.up, 2f / 1.6f + 0.05f);
+            Assert.IsTrue(SlotNamed("Tail tip").Done, $"tip height {tip.Height}");
+            Assert.IsFalse(tip.Locked, "the tip is a stepping stone first: it never locks");
+
+            // She can bring it back down to 1 m and climb it, as the hints describe.
+            yield return Operate(Polly, Vector2.down, 2f / 1.6f + 0.05f);
+            Assert.AreEqual(1f, tip.Height, 0.15f, "Polly lowers the tip back to 1 m");
+
+            // Undo puts the tip back to its autosaved height, even though it was hidden then.
+            yield return Operate(Polly, Vector2.up, 1f);
+            Assert.Greater(tip.Height, 1.5f);
+            Level.Undo();
+            yield return null;
+            Assert.AreEqual(1f, tip.Height, 0.05f, "undo puts the tip back to its autosaved height");
+            Assert.IsFalse(tip.Locked);
+        }
     }
 }

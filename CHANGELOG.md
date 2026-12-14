@@ -19,6 +19,30 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## TongLin: real-player playtest, 2026-12-14: issues and fixes (not yet released)
+Found by playtesting v0.33.1 with real players; each issue is in [docs/PLAYTEST.md](docs/PLAYTEST.md) (#3–#17) with a screenshot and a note.
+
+**Playtest issues fixed**
+- **#3 Tutorial 3D cursor** (`TutorialCursor`, art layer): in Getting Started ▸ Undo and publish nothing showed where the cube goes. A Blender-style 3D cursor on the floor marks the spot (Polly's orange and cream, ink crosshair); it hides when the cube locks. Tutorial only.
+- **#4 Buy the target with time** (`TargetHint`): targets stay hidden (v0.32), but T (pad: left trigger) shows the ghosts of the current room's unfinished parts for 0:30 of the deadline (free without a deadline). Each ghost goes once its part is in place. Texts in all eight languages.
+- **#5 Opened doors leave no ghost** (`Visibility`): the tutorial door and Lighting's two doors left a translucent copy of themselves. Parts a switch will show keep their ghost.
+- **#10 Modeling ▸ Turnaround: the tail tip can't strand Polly.** It never locks (a stepping stone first, like the tail column), and autosaves now keep hidden parts (`Stage.Autosave`, `Selectable.Seen`), so undo puts the tip back.
+- **#11 Rigging ▸ Tail: 28 m leash** (`Room.leash`): Polly couldn't reach the weight pin while Rick stood at the tail control. A room's leash applies only while both artists are in it.
+- **#12 Timeline buttons tell start from end** (`TimelineButton`, `Hud.Verb`): go to start is coral, go to end periwinkle (the onion-skin colours), each has a label ("Frame 1", "Play / pause", "Frame 48"), and the prompt names the action instead of "use".
+- **#13 Animation ▸ Lift and Paw: the lift can't strand Polly.** It comes keyed low at frame 1 (`Animated.pinStart`, a key players can't replace), so "go to start" always brings it down; it can also be reached from 6 m below (`Selectable.verticalReach`).
+- **#15 Animation ▸ Relay: 30 m leash**: with one artist on each deck (18 m apart) neither could move.
+- **#16 Lighting ▸ Golden Hour: the stage door stays shut until the sun first lights its sensor** (`ShadowSensor.armOnFirstLight`): it opened, and its billboard was smashed, as the level loaded. The paw smash now plays when Polly's shadow opens the door. *Changes the door's logic before the sun reaches the terrace.*
+- **#17 Lamp beams** (`LevelLightBeams`, art layer): every stage lamp shows a faint cone of its range and cone angle while on, so players see where it points and how far it reaches (in the Tower too).
+
+**Still open**
+- **#14 Animation ▸ Relay:** paw B's frame-1 key at the far deck is out of reach unless Rick rides it across. A pinned key was tried and taken back.
+
+**Changes made alongside**
+- **Leash audit:** every room's solution checked for splits past 17 m. Besides Tail and Relay: Rigging ▸ Pounce 24 m, Lighting ▸ Three-Point 24 m and Golden Hour 26 m, Rendering ▸ Clip Range 22 m, Frustum 28 m and Turntable 24 m. Every other room keeps 17 m (`LeashTests`).
+- **Revealed platforms are dressed** (`KitSkin.DressRevealed`): Rick's hidden steps in Body, the Turnaround plank and the exit ledge get the kit's tiles in their own tint (`RevealedTint`).
+- **Debug: Shift+J** finishes the current room (every part placed and keyed) and moves both artists to the next room, for playtesting mid-department.
+- 13 new tests (`Playtest…` in `ModelingTests`, `RiggingTests`, `AnimationTests`, `LightingTests`, `GuideFreeTests`; `LeashTests`; `DebugSkipRoom_…`). Not yet run in Unity.
+
 ## v0.33.1, 2026-12-14: lightweight test builds
 Requested by Jerry: the lightest possible build, for Mac and Windows, to send a friend for testing.
 - **Managed Stripping Level: High** (Standalone). Unity's and .NET's unused code is removed from player builds; the Mac build's code went from 33 MB to 15 MB.

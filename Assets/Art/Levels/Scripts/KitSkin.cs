@@ -140,6 +140,7 @@ public static class KitSkin
                 slabs++;
             }
         }
+        int revealed = DressRevealed(floor, edge, corner);
         // keep the halftone dots on top of the new tiles
         foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None))
             if (t.name == "FloorPrint") t.position += Vector3.up * 0.03f;
@@ -153,7 +154,68 @@ public static class KitSkin
         // deactivates the root, which takes these renderers off the list again.
         _root.AddComponent<Pipeline.Decor>();
         Show(Enabled);
-        Debug.Log($"KitSkin {dept}: {slabs} slabs, {tiles} pieces, {decos} decos, {props} props, {parts} parts");
+        Debug.Log($"KitSkin {dept}: {slabs} slabs, {revealed} revealed platforms, {tiles} pieces, {decos} decos, {props} props, {parts} parts");
+    }
+
+    // ------------------------------------------------------------------ revealed platforms
+    // Platforms a switch shows (Rick's steps in Body, the plank and ledges) were left plain: they're hidden
+    // when the kit is laid, and the small steps are under 2 m. They get the same tiles, edges and corners in
+    // their own colour, parented to the platform so they appear and disappear with it.
+
+    /// <summary>Tint of revealed platforms' kit (multiplies the department's kit texture).</summary>
+    public static Color RevealedTint = new Color(0.78f, 0.72f, 1f);
+
+    static Transform _into;                                  // where new pieces go (null: the kit root)
+    static Transform Into => _into != null ? _into : _root.transform;
+
+    static int DressRevealed(Mesh floor, Mesh edge, Mesh corner)
+    {
+        if (floor == null || edge == null || corner == null) return 0;
+        var tinted = new Material(_mat) { name = _mat.name + "_Revealed" };
+        tinted.SetColor("_BaseColor", RevealedTint);
+        tinted.SetColor("_EmissionColor", _mat.GetColor("_EmissionColor") * RevealedTint);
+        int n = 0;
+        foreach (var v in Object.FindObjectsByType<Pipeline.Visibility>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (v.invert || v.solid == null) continue;      // doors (shown until opened) aren't platforms
+            var old = v.solid.transform.Find("KitProp");
+            if (old != null) Object.Destroy(old.gameObject);
+            if (!IsRevealedPlatform(v.solid, out var b)) continue;
+
+            var holder = new GameObject("KitProp");          // the K toggle switches every KitProp
+            holder.transform.SetParent(_root.transform, false);
+            var kitMat = _mat;
+            _mat = tinted; _into = holder.transform;
+            Dress(b, floor, edge, corner);
+            _mat = kitMat; _into = null;
+            holder.AddComponent<Pipeline.Decor>();            // the camera sees through it, like the rest of the kit
+            holder.transform.SetParent(v.solid.transform, true);
+
+            var cap = v.solid.transform.Find("DressCap");
+            if (cap != null && cap.gameObject.activeSelf) { cap.gameObject.SetActive(false); _hiddenDecor.Add(cap.gameObject); }
+            n++;
+        }
+        return n;
+    }
+
+    // Like IsSlab, but for a box that may be hidden (a hidden renderer has no bounds, so they come from
+    // the mesh and transform), and down to 1 m wide.
+    static bool IsRevealedPlatform(GameObject go, out Bounds b)
+    {
+        b = default;
+        var mf = go.GetComponent<MeshFilter>();
+        var r = go.GetComponent<MeshRenderer>();
+        if (mf == null || r == null || mf.sharedMesh == null || !mf.sharedMesh.name.StartsWith("Cube")) return false;
+        var m = r.sharedMaterial;
+        if (m == null) return false;
+        string name = m.name.Replace(" (Instance)", "");
+        if (name != "Clay" && name != "Clay (Dressed)") return false;
+        if (go.GetComponentInParent<Pipeline.Selectable>(true) != null) return false;
+        if (Quaternion.Angle(go.transform.rotation, Quaternion.identity) > 0.5f) return false;
+        if (go.GetComponent<Collider>() == null) return false;
+        var t = go.transform;
+        b = new Bounds(t.TransformPoint(mf.sharedMesh.bounds.center), Vector3.Scale(t.lossyScale, mf.sharedMesh.bounds.size));
+        return b.size.x >= 1f && b.size.z >= 1f;
     }
 
     // a walkable clay box of the set: axis-aligned, wide, not a part anyone can move or reshape
@@ -257,7 +319,7 @@ public static class KitSkin
         mesh.SetVertices(verts); mesh.SetColors(cols); mesh.SetTriangles(tris, 0);
         mesh.RecalculateBounds();
         var go = new GameObject("SideShade");
-        go.transform.SetParent(_root.transform, false);
+        go.transform.SetParent(Into, false);
         go.AddComponent<MeshFilter>().sharedMesh = mesh;
         var r2 = go.AddComponent<MeshRenderer>();
         r2.sharedMaterial = _shade;
@@ -268,7 +330,7 @@ public static class KitSkin
     static GameObject Piece(Mesh mesh, Vector3 pos, Quaternion rot, Vector3 scale, Transform parent = null, bool ink = true)
     {
         var go = new GameObject(mesh.name);
-        go.transform.SetParent(parent != null ? parent : _root.transform, false);
+        go.transform.SetParent(parent != null ? parent : Into, false);
         if (parent == null) { go.transform.SetPositionAndRotation(pos, rot); go.transform.localScale = scale; }
         else { go.transform.localPosition = pos; go.transform.localRotation = rot; go.transform.localScale = scale; }
         go.AddComponent<MeshFilter>().sharedMesh = mesh;

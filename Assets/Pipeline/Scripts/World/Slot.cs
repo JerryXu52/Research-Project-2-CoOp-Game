@@ -12,6 +12,12 @@ namespace Pipeline
     }
 
     /// <summary>A finished deliverable that undo can put back to unfinished (unlocks its parts).</summary>
+    /// <summary>Debug (TongLin): finishes a deliverable on the spot, for skipping rooms with Shift+J.</summary>
+    public interface IDebugSkippable
+    {
+        void DebugComplete();
+    }
+
     public interface IReopenable
     {
         void Reopen();
@@ -24,7 +30,7 @@ namespace Pipeline
     /// requirement matches the slot is done and powers its targets (e.g. it shows the next stretch
     /// of path). Slots that don't lock (parts that keep moving) just complete on a match.
     /// </summary>
-    public class Slot : MonoBehaviour, IDeliverable, IReopenable
+    public class Slot : MonoBehaviour, IDeliverable, IReopenable, IDebugSkippable
     {
         public enum Kind { Position, Scale, Height, Angle }
 
@@ -50,6 +56,27 @@ namespace Pipeline
 
         /// <summary>Draw the targets as see-through guides (off since v0.32; a debugging aid).</summary>
         public static bool ShowGuides = false;
+
+        /// <summary>
+        /// The pair bought this room's targets (TongLin, <see cref="TargetHint"/>): the ghost shows until the
+        /// part is done, then hides again, and comes back if undo reopens it.
+        /// </summary>
+        public bool Revealed { get; private set; }
+        bool Guided => ShowGuides || Revealed;
+
+        public void Reveal()
+        {
+            if (Done || Revealed) return;
+            Revealed = true;
+            ShowGhost(true);
+            Paint();
+        }
+
+        void ShowGhost(bool on)
+        {
+            if (ghost == null || ShowGuides) return;
+            foreach (var g in ghost) if (g != null) g.enabled = on;
+        }
 
         /// <summary>Parts that locked on arrival while the rest of the slot isn't finished yet.</summary>
         readonly HashSet<Requirement> _held = new HashSet<Requirement>();
@@ -237,7 +264,7 @@ namespace Pipeline
             Color c = Color.Lerp(Palette.Ghost, Palette.GhostDone, k * 0.85f);
             c.a = Mathf.Lerp(Palette.Ghost.a, 0.6f, k);
             if (Almost) c.a += 0.15f * (0.5f + 0.5f * Mathf.Sin(Time.time * 12f));
-            if (ghost == null || !ShowGuides) return;
+            if (ghost == null || !Guided) return;
             var mpb = new MaterialPropertyBlock();
             foreach (var g in ghost)
             {
@@ -264,6 +291,15 @@ namespace Pipeline
             return false;
         }
 
+        /// <summary>Debug (Shift+J): puts every part exactly in place and finishes the slot.</summary>
+        public void DebugComplete()
+        {
+            if (Done) return;
+            foreach (var r in requirements)
+                if (r.subject is Grabbable g && r.kind == Kind.Position) g.ForcePosition(r.position);
+            Complete();
+        }
+
         void Complete()
         {
             Done = true;
@@ -277,6 +313,7 @@ namespace Pipeline
                 foreach (var t in targets)
                     if (t != null) t.AddPower(true);
             Paint();
+            if (Revealed) ShowGhost(false);   // a bought target goes once the part is in place
             Completed?.Invoke(this);
             Stage.Current?.Report($"{label} done");
             Sfx.Play(Sfx.Cue.Snap);
@@ -295,12 +332,13 @@ namespace Pipeline
             if (targets != null)
                 foreach (var t in targets)
                     if (t != null) t.AddPower(false);
+            if (Revealed) ShowGhost(true);
             Paint();
         }
 
         void Paint()
         {
-            if (ghost == null || !ShowGuides) return;
+            if (ghost == null || !Guided) return;
             var mpb = new MaterialPropertyBlock();
             foreach (var g in ghost)
             {

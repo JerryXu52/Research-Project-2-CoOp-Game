@@ -5,7 +5,7 @@ namespace Pipeline
 {
     /// <summary>A checkpoint: done once both artists have reached it (not necessarily at the same time).</summary>
     [RequireComponent(typeof(Collider))]
-    public class ReachZone : MonoBehaviour, IDeliverable
+    public class ReachZone : MonoBehaviour, IDeliverable, IDebugSkippable
     {
         public string label = "Test render";
         readonly HashSet<Avatar> _in = new HashSet<Avatar>();
@@ -14,6 +14,14 @@ namespace Pipeline
         public bool Done { get; private set; }
 
         void Awake() => GetComponent<Collider>().isTrigger = true;
+
+        /// <summary>Debug (Shift+J): counts as passed.</summary>
+        public void DebugComplete()
+        {
+            if (Done) return;
+            Done = true;
+            Stage.Current?.Report($"{label} passed");
+        }
 
         void OnTriggerEnter(Collider c)
         {

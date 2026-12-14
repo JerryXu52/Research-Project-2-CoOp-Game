@@ -46,7 +46,13 @@ namespace Pipeline
         MaterialPropertyBlock _mpb;
         static readonly int Emission = Shader.PropertyToID("_EmissionColor");
 
-        protected virtual void OnEnable() => All.Add(this);
+        /// <summary>
+        /// Has been enabled at least once, so its Awake has run and <see cref="Capture"/> is valid even
+        /// while it's hidden. (PLAYTEST #10: autosaves also keep parts a switch has hidden.)
+        /// </summary>
+        public bool Seen { get; private set; }
+
+        protected virtual void OnEnable() { All.Add(this); Seen = true; }
         protected virtual void OnDisable()
         {
             All.Remove(this);
@@ -65,6 +71,12 @@ namespace Pipeline
 
         /// <summary>How far above or below an artist an object can still be operated.</summary>
         public const float MaxVertical = 3.5f;
+
+        [Tooltip("How far above or below an artist this part can still be operated. 0 = MaxVertical (3.5 m).")]
+        public float verticalReach;
+        /// <summary>This part's vertical reach: <see cref="verticalReach"/> if set, else <see cref="MaxVertical"/>.
+        /// (TongLin, PLAYTEST #13: the Animation lift rises 5 m, out of Polly's reach from the floor.)</summary>
+        public float VerticalReach => verticalReach > 0f ? verticalReach : MaxVertical;
 
         Collider[] _solids;
 
@@ -99,7 +111,7 @@ namespace Pipeline
         }
 
         /// <summary>Within reach of an artist standing at <paramref name="p"/>. Reach 0 = only through a control.</summary>
-        public bool InReach(Vector3 p) => reach > 0f && DistanceFrom(p, out float v) <= reach && v <= MaxVertical;
+        public bool InReach(Vector3 p) => reach > 0f && DistanceFrom(p, out float v) <= reach && v <= VerticalReach;
 
         public virtual bool CanSelect(Avatar a) => !Locked && !Constrained && Operator == null && isActiveAndEnabled && !Kitten.IsNappingOn(this);
 

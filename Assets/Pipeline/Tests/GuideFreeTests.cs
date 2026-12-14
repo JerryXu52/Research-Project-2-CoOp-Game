@@ -31,6 +31,53 @@ namespace Pipeline.Tests
             }
         }
 
+        /// <summary>
+        /// PLAYTEST #4 (TongLin): targets stay hidden, but T buys the current room's targets for 30 s of the
+        /// deadline. Only that room's, once, and each ghost goes again when its part is in place.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator BuyingTheTarget_ShowsThisRoomsGhosts_CostsTime_AndGoesWhenDone()
+        {
+            yield return Load("1_Modeling");
+            yield return null;
+            yield return null;
+            var head = SlotNamed("Head");
+            var body = SlotNamed("Body");
+            Assert.IsFalse(head.ghost[0].enabled, "targets start hidden");
+            Assert.IsTrue(TargetHint.Current.Available);
+
+            float before = Level.Remaining;
+            Assert.IsTrue(TargetHint.Current.Buy());
+            Assert.IsTrue(head.Revealed && head.ghost[0].enabled, "the head's target shows");
+            Assert.AreEqual(before - TargetHint.Cost, Level.Remaining, 0.5f, "it cost 30 s of the deadline");
+            Assert.IsFalse(body.ghost[0].enabled, "only the current room's targets");
+            Assert.IsFalse(TargetHint.Current.Buy(), "nothing more to buy in this room");
+
+            Find<Grabbable>("HeadBlock").TryMoveTo(new Vector3(0, -1, 7));
+            head.Check();
+            Assert.IsTrue(head.Done);
+            Assert.IsFalse(head.ghost[0].enabled, "the target goes once the part is in place");
+        }
+
+        /// <summary>PLAYTEST #5 (TongLin): an opened door leaves no ghost; a part a switch will show keeps one.</summary>
+        [UnityTest]
+        public IEnumerator OpenedDoor_LeavesNoGhost_HiddenPartsKeepTheirs()
+        {
+            yield return Load("0_GettingStarted");
+            var door = Find<Visibility>("DoorWall");
+            Assert.IsTrue(door.solid.activeSelf, "the door starts shut");
+            Assert.IsFalse(door.ghost.enabled);
+            door.AddPower(true);
+            yield return null;
+            Assert.IsFalse(door.solid.activeSelf, "the door opened");
+            Assert.IsFalse(door.ghost.enabled, "an opened door leaves no ghost behind");
+
+            yield return Load("1_Modeling");
+            var plank = Find<Visibility>("Plank");
+            Assert.IsFalse(plank.solid.activeSelf, "the plank starts hidden");
+            Assert.IsTrue(plank.ghost.enabled, "a hidden part still shows what its switch brings back");
+        }
+
         [UnityTest]
         public IEnumerator HeadBlock_LocksTheMomentItArrives_WithoutConfirming()
         {

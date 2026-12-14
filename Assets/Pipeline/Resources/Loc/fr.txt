@@ -450,3 +450,7 @@ done	terminé
 no deadline	pas d'échéance
 published {0}	publié {0}
 {0}/3 paws	{0}/3 pattes
+T show the target	T afficher la cible
+Target shown	Cible affichée
+Not enough time left for a target hint	Pas assez de temps pour afficher la cible
+Already keyed at frame 1: pose it and key it at frame 48	Déjà une clé à l'image 1 : placez-le et posez une clé à l'image 48

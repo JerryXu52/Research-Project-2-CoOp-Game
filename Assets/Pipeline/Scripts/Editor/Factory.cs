@@ -155,7 +155,10 @@ namespace Pipeline.Building
             k.Wing("Lookout", 1, 70f, 80f, 7f, 3f);                // shape: a lookout off the review deck
             var tip = k.Column("TailTip", new Vector3(-0.5f, 3, 64), new Vector2(2, 2), 1f, 0.5f, 4.5f);
             var tipGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(-0.5f, 4.5f, 64), new Vector3(2.02f, 3f, 2.02f));
-            k.Slot("Tail tip", new[] { tipGhost }, true, Value(tip, Slot.Kind.Height, 3f, 0.13f));
+            // The tip is a stepping stone first (1 m, Polly's way onto the haunch), so like Modeling's tail
+            // column it never locks: locking on arrival stranded Polly on the rack when she raised it to its
+            // full height before climbing (PLAYTEST #10).
+            k.Slot("Tail tip", new[] { tipGhost }, false, Value(tip, Slot.Kind.Height, 3f, 0.13f));
             var showTip = k.HideUntilShown("TailTipHidden", tip.gameObject);
             k.Button("ShowTailTip", new Vector3(3, 7, 67.5f), "Show tail tip", toggle: true, showTip);
             k.Publish(new Vector3(1.5f, 7, 76));
@@ -224,7 +227,8 @@ namespace Pipeline.Building
             k.Block("Shelf", new Vector3(0, -2, 39), new Vector3(14, 10, 10), k.Clay); // top 3, z 34..44
 
             // ---- Room 3, "Tail": a rig control swings the tail and carries Polly; her weight shows Rick's islands. ----
-            k.Room("Tail", 2, 34, 72, new Vector3(-1, 3, 36), new Vector3(1, 3, 36), yaw: -32f, pitch: 50f, maxDistance: 28f, floorY: 3f);
+            var tailRoom = k.Room("Tail", 2, 34, 72, new Vector3(-1, 3, 36), new Vector3(1, 3, 36), yaw: -32f, pitch: 50f, maxDistance: 28f, floorY: 3f);
+            tailRoom.leash = 28f;   // Polly reaches the weight pin from anywhere Rick stands on the shelf (PLAYTEST #11)
             k.Block("TailPost", new Vector3(0, -2.3f, 51), new Vector3(1, 9.5f, 1), k.ClayDark);
             var tail = k.Bone("TailBone", new Vector3(0, 3, 51), Quaternion.identity, 6f, 2.5f, Vector3.up, 0f, 180f, label: "Pose tail");
             tail.startAngle = 180f;
@@ -241,7 +245,7 @@ namespace Pipeline.Building
             // ---- Room 4, "Pounce" (review): a whip, a two-bone foreleg and a weight pin, in order. ----
             // The tibia has no weights until Polly stands on the pin on the far side, so Polly must be
             // swung over first; then Rick poses the femur, walks it and poses the tibia from its tip.
-            k.Room("Pounce", 3, 70, 100, new Vector3(-1, 3, 70.5f), new Vector3(1, 3, 70.5f), yaw: 24f, pitch: 48f, maxDistance: 30f, floorY: 3f);
+            k.Room("Pounce", 3, 70, 100, new Vector3(-1, 3, 70.5f), new Vector3(1, 3, 70.5f), yaw: 24f, pitch: 48f, maxDistance: 30f, floorY: 3f).leash = 24f;   // the solution splits the artists past 17 m (leash audit)
             var femur = k.Bone("Femur", new Vector3(-4, 3, 72), Quaternion.identity, 7f, 2.5f, Vector3.right, -90f, 0f, label: "Pose femur");
             femur.startAngle = -80f;
             var tibia = k.Bone("Tibia", new Vector3(-4, 3, 79), Quaternion.identity, 7f, 2.5f, Vector3.right, -10f, 90f,
@@ -314,6 +318,11 @@ namespace Pipeline.Building
             var liftSize = new Vector3(2.5f, 0.5f, 2.5f);
             var lift = k.Keyed("Lift", new Vector3(4, -0.25f, 26), liftSize, new Vector3(4, -0.25f, 26), new Vector3(4, 4.75f, 26), false, true, false);
             k.Check("Lift", lift, new Vector3(4, -0.25f, 26), new Vector3(4, 4.75f, 26), liftSize);
+            // It rises 5 m: let Polly (move) and Rick (key) reach it from the floor too, so a lift left up
+            // there by mistake can always be brought back down (PLAYTEST #13).
+            lift.verticalReach = 6f;
+            lift.GetComponent<Grabbable>().verticalReach = 6f;
+            lift.pinStart = true;   // comes keyed low at frame 1: "go to start" always brings it down
             k.Block("Shelf", new Vector3(4.5f, 0, 29.5f), new Vector3(5, 10, 3), k.Clay); // top 5, z 28..31
             var paw = k.Keyed("Paw", new Vector3(4.5f, 4.75f, 35.5f), plate, new Vector3(4.5f, 4.75f, 32.5f), new Vector3(4.5f, 4.75f, 35.5f), false, false, true, reach: 5.5f);
             k.Check("Paw", paw, new Vector3(4.5f, 4.75f, 35.5f), new Vector3(4.5f, 4.75f, 32.5f), plate);
@@ -321,7 +330,8 @@ namespace Pipeline.Building
             k.TimelineButtons(new Vector3(2.9f, 5, 30.4f), new Vector3(1.2f, 0, 0));
 
             // ---- Room 3, "Relay": two paws keyed in opposite phase carry the artists over 18 m. ----
-            k.Room("Relay", 2, 37, 74, new Vector3(-1, 5, 39), new Vector3(1, 5, 39), yaw: -28f, pitch: 46f, maxDistance: 30f, floorY: 5f);
+            var relayRoom = k.Room("Relay", 2, 37, 74, new Vector3(-1, 5, 39), new Vector3(1, 5, 39), yaw: -28f, pitch: 46f, maxDistance: 30f, floorY: 5f);
+            relayRoom.leash = 30f;   // one artist on each deck, 18 m of void between (PLAYTEST #15)
             k.Block("Deck", new Vector3(0, 0, 40.5f), new Vector3(14, 10, 7), k.Clay);     // top 5, z 37..44
             k.TimelineButtons(new Vector3(3.6f, 5, 38.4f), new Vector3(1.2f, 0, 0));
             var pawA = k.Keyed("PawA", new Vector3(-2.5f, 4.75f, 48.5f), plate, new Vector3(-2.5f, 4.75f, 45.5f), new Vector3(-2.5f, 4.75f, 51.5f), false, false, true, reach: 8f);
@@ -405,11 +415,11 @@ namespace Pipeline.Building
             var door = k.Hidden("Door", new Vector3(0, 3, 30.5f), new Vector3(2.5f, 6, 1), startVisible: true);
             var exposure = k.Lamp("ExposureLamp", new Vector3(-4, 1.2f, 22), new Vector3(-4, 1.0f, 29.7f), 14f, 24f);
             k.Block("LampStand", new Vector3(-4, 0.4f, 21.8f), new Vector3(0.3f, 0.8f, 0.3f), k.ClayDark);
-            k.Sensor(new Vector3(-4, 1.0f, 29.7f), door);
+            k.Sensor(new Vector3(-4, 1.0f, 29.7f), door).armOnFirstLight = true;   // no flicker open before the lamp's first light
             k.Button("LampOff", new Vector3(2.5f, 0, 33.5f), "Lamp off", toggle: true, exposure);
 
             // ---- Room 3, "Three-Point": key, fill and rim must all reach the cat at once. ----
-            k.Room("ThreePoint", 2, 33, 72, new Vector3(-1, 0, 35), new Vector3(1, 0, 35), yaw: -20f, pitch: 48f, maxDistance: 30f);
+            k.Room("ThreePoint", 2, 33, 72, new Vector3(-1, 0, 35), new Vector3(1, 0, 35), yaw: -20f, pitch: 48f, maxDistance: 30f).leash = 24f;   // the solution splits the artists past 17 m (leash audit)
             // shape: the set has a pit in its front corner; a strip runs past it on the outside
             k.Floor("Set", 31, 36);
             k.Floor("SetWest", 36, 41, 0f, 4.25f, -2.75f);
@@ -433,7 +443,7 @@ namespace Pipeline.Building
             // the island; the second half from beside the island or, aimed back, from the terrace; the hero
             // shot only from the terrace. No setting lights both halves (tested), only Polly slides it and
             // only Rick aims it, so whoever crosses first must have the light sent ahead and turn it back.
-            k.Room("GoldenHour", 3, 70, 106, new Vector3(-1, 0, 70.5f), new Vector3(1, 0, 70.5f), yaw: 24f, pitch: 48f, maxDistance: 30f);
+            k.Room("GoldenHour", 3, 70, 106, new Vector3(-1, 0, 70.5f), new Vector3(1, 0, 70.5f), yaw: 24f, pitch: 48f, maxDistance: 30f).leash = 26f;   // the solution splits the artists past 17 m (leash audit)
             for (int i = 0; i < 3; i++)
                 k.LitTile($"SunTileA{i}", new Vector3(0, -0.2f, 73 + i * 2f), new Vector3(3f, 0.4f, 2f));      // z 72..78
             k.Block("Island", new Vector3(0, -1, 79.5f), new Vector3(4, 2, 3), k.Clay);                         // top 0, z 78..81
@@ -450,7 +460,7 @@ namespace Pipeline.Building
             k.Block("StageWallL", new Vector3(-4.125f, 3, 95.5f), new Vector3(5.75f, 6, 1), k.Clay);
             k.Block("StageWallR", new Vector3(4.125f, 3, 95.5f), new Vector3(5.75f, 6, 1), k.Clay);
             var stageDoor = k.Hidden("StageDoor", new Vector3(0, 3, 95.5f), new Vector3(2.5f, 6, 1), startVisible: true);
-            k.Sensor(new Vector3(1f, 1.0f, 90f), stageDoor);
+            k.Sensor(new Vector3(1f, 1.0f, 90f), stageDoor).armOnFirstLight = true;   // shut until the sun first reaches it (PLAYTEST #16)
             k.Button("HoldDoor", new Vector3(2.5f, 0, 97f), "Hold door", toggle: true, stageDoor);
 
             // ---- Room 5, "The Tower" (finale): a round 13 m shaft, one floor per craft, publish on the roof. ----
@@ -546,7 +556,7 @@ namespace Pipeline.Building
             k.Artists(new Vector3(-1, 0, -3), new Vector3(1, 0, -3));
 
             // ---- Room 1, "Clip Range": a 5 m clip window walks each artist across, run by the other. ----
-            k.Room("ClipRange", 0, -7, 18, new Vector3(-1, 0, -3), new Vector3(1, 0, -3), yaw: 0f, pitch: 52f);
+            k.Room("ClipRange", 0, -7, 18, new Vector3(-1, 0, -3), new Vector3(1, 0, -3), yaw: 0f, pitch: 52f).leash = 22f;   // the solution splits the artists past 17 m (leash audit)
             k.Floor("Start", -7, 4);
             k.Wing("Terrace", -1, -6.5f, 0f, 1f, 3f);              // shape: a raised terrace
             var clipGo = new GameObject("ClipWindow");
@@ -561,7 +571,7 @@ namespace Pipeline.Building
             k.Checkpoint("Clip test", new Vector3(0, 0, 17.5f), new Vector3(14, 3, 2));
 
             // ---- Room 2, "Frustum": diagonal tiles exist only inside the camera's frame. ----
-            k.Room("Frustum", 1, 18, 44, new Vector3(-1, 0, 19), new Vector3(1, 0, 19), yaw: 0f, pitch: 55f, maxDistance: 26f);
+            k.Room("Frustum", 1, 18, 44, new Vector3(-1, 0, 19), new Vector3(1, 0, 19), yaw: 0f, pitch: 55f, maxDistance: 26f).leash = 28f;   // the solution splits the artists past 17 m (leash audit)
             k.Floor("Studio", 16, 26);
             k.Wing("Bay", 1, 18f, 24f, -1f);                      // shape: a sunken bay
             var cam2 = k.RenderCamera("DollyCam", new Vector3(0, 4, 20), new Vector3(0, 0, 32), 17f, dolly: true, railMin: -6f, railMax: 6f, pan: true, startPan: 0f);
@@ -596,7 +606,7 @@ namespace Pipeline.Building
             // (near side) and the dolly, Rick the clip dial (far side) and the pan. The camera is worked
             // remotely, like a viewport camera, from anywhere in the room; the clip controls are not, so
             // Rick must cross first (Polly carries him with slider + dolly) and then carry her back.
-            k.Room("Turntable", 3, 74, 108, new Vector3(-1, 0, 75.5f), new Vector3(1, 0, 75.5f), yaw: -24f, pitch: 50f, maxDistance: 30f);
+            k.Room("Turntable", 3, 74, 108, new Vector3(-1, 0, 75.5f), new Vector3(1, 0, 75.5f), yaw: -24f, pitch: 50f, maxDistance: 30f).leash = 24f;   // the solution splits the artists past 17 m (leash audit)
             var clip2Go = new GameObject("TurntableClip");
             var clip2 = clip2Go.AddComponent<ClipWindow>();
             clip2.depth = 3.5f; clip2.minStart = 76.5f; clip2.maxStart = 85f;

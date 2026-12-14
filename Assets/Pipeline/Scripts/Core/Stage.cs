@@ -81,6 +81,7 @@ namespace Pipeline
             if (GetComponent<PauseMenu>() == null) gameObject.AddComponent<PauseMenu>();
             if (GetComponent<Banter>() == null) gameObject.AddComponent<Banter>();
             if (GetComponent<Ping>() == null) gameObject.AddComponent<Ping>();
+            if (GetComponent<TargetHint>() == null) gameObject.AddComponent<TargetHint>();
         }
 
         void Start()
@@ -124,12 +125,44 @@ namespace Pipeline
             if (undo && Time.timeScale > 0f) { Session.Undos++; Undo(); }
             if (kb != null && kb.rKey.wasPressedThisFrame && !kb.leftCtrlKey.isPressed && Time.timeScale > 0f) Restart();
             if (kb != null && kb.nKey.wasPressedThisFrame && kb.leftShiftKey.isPressed) LoadNext(); // debug skip
+            if (kb != null && kb.jKey.wasPressedThisFrame && kb.leftShiftKey.isPressed) SkipRoom();  // debug: next room (TongLin)
+        }
+
+        /// <summary>
+        /// Debug (Shift+J, TongLin): finishes the room the artists are in (every part placed and keyed, as
+        /// if solved) and puts both at the next room's start, so a playtest can pick up in the middle of a
+        /// department and still publish at the end.
+        /// </summary>
+        public void SkipRoom()
+        {
+            var here = Room.At(Midpoint()) ?? CurrentRoom;
+            if (here == null) return;
+            Room next = null;
+            foreach (var r in Room.All)
+                if (r.order > here.order && (next == null || r.order < next.order)) next = r;
+            if (next == null) { Report("Debug: no room after this one (Shift+N skips the department)"); return; }
+            var goals = here.GetComponent<RoomGuide>() is RoomGuide guide && guide.goals != null && guide.goals.Length > 0
+                ? guide.goals
+                : FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Where(m => m is IDeliverable && here.Bounds.Contains(m.transform.position)).ToArray();
+            foreach (var m in goals)
+                if (m is IDebugSkippable d && !((IDeliverable)m).Done) d.DebugComplete();
+            foreach (var a in Avatars)
+            {
+                a.GetComponent<ToolBelt>()?.Abort();
+                a.ForgetSafeSpot();
+                a.Revert(next.SpawnFor(a) + Vector3.up * (a.HalfHeight + 0.05f));
+            }
+            Autosave(next);
+            Report($"Debug: skipped to {(next.GetComponent<RoomGuide>() is RoomGuide g && g.title.Length > 0 ? g.title : next.name.Replace("Room_", ""))}");
         }
 
         public void Autosave(Room room)
         {
             if (room != null) CurrentRoom = room;
-            _save = Selectable.All.Where(s => !s.Locked).ToDictionary(s => s, s => s.Capture());
+            // Hidden parts too (PLAYTEST #10): Turnaround's tail tip is hidden when the room autosaves,
+            // and Selectable.All only lists enabled parts, so undo couldn't put it back after it was shown.
+            _save = FindObjectsByType<Selectable>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Where(s => !s.Locked && s.Seen).ToDictionary(s => s, s => s.Capture());
             _doneAtSave = new HashSet<IDeliverable>(Deliverables.Where(d => d.Done));
             if (room != null && _elapsed > 0.5f) Report($"Autosave: {(room.GetComponent<RoomGuide>() is RoomGuide g && g.title.Length > 0 ? g.title : room.name.Replace("Room_", ""))}");
         }

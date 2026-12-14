@@ -7045,6 +7045,7 @@ MonoBehaviour:
   maxDistance: 24
   pollySpawn: {fileID: 902588935}
   rickSpawn: {fileID: 449588236}
+  leash: 22
 --- !u!65 &335151335
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -23303,6 +23304,7 @@ MonoBehaviour:
   maxDistance: 26
   pollySpawn: {fileID: 770800673}
   rickSpawn: {fileID: 2080017071}
+  leash: 28
 --- !u!65 &1245240162
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -37522,6 +37524,7 @@ MonoBehaviour:
   maxDistance: 30
   pollySpawn: {fileID: 897458310}
   rickSpawn: {fileID: 1511921911}
+  leash: 24
 --- !u!65 &2049751019
 BoxCollider:
   m_ObjectHideFlags: 0
