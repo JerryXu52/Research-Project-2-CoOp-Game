@@ -77,18 +77,24 @@ namespace Pipeline.Tests
             yield return Act(Rick);
             Assert.Greater(Count(Sfx.Cue.Denied), denied, "a failed act explains itself with a sound");
 
-            // Select, confirm, and the snap when the head block matches its ghost.
+            // Select and confirm short of the spot; then the snap when the head block arrives (it locks itself).
             int select = Count(Sfx.Cue.Select), confirm = Count(Sfx.Cue.Confirm), snap = Count(Sfx.Cue.Snap);
             var head = Find<Grabbable>("HeadBlock");
             Put(Polly, -4f, 0f, 3.2f);
             yield return new WaitForSeconds(0.2f);
             yield return Act(Polly);
             Assert.Greater(Count(Sfx.Cue.Select), select, "selecting plays a sound");
-            head.TryMoveTo(new Vector3(0, -1, 7));
-            bursts = Fx.Bursts;
+            head.TryMoveTo(new Vector3(-2, -1, 7));
             yield return Act(Polly);
             Assert.Greater(Count(Sfx.Cue.Confirm), confirm, "confirming plays a sound");
-            Assert.Greater(Count(Sfx.Cue.Snap), snap, "a matched part snaps with a chime");
+            yield return Act(Polly);
+            Assert.AreEqual(head, Belt(Polly).Active);
+            bursts = Fx.Bursts;
+            head.TryMoveTo(new Vector3(0, -1, 7));
+            for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
+            yield return null;
+            Assert.IsNull(Belt(Polly).Active, "arriving ends the operation");
+            Assert.Greater(Count(Sfx.Cue.Snap), snap, "a part that arrives snaps with a chime");
             Assert.Greater(Fx.Bursts, bursts, "and a sparkle");
         }
     }

@@ -162,21 +162,21 @@ namespace Pipeline.Building
             k.Cat(new Vector3(-4.5f, 7, 79f), 0.8f);
             k.Can(new Vector3(5f, 7, 78f));
 
-            k.Guide("Head", "Head", "Close the 6 m gap: the head block belongs in its ghost.",
+            k.Guide("Head", "Head", "Close the 6 m gap: the head block belongs in the middle of it.",
                 "Polly holds Move, Resize and Extrude here; Rick is the assistant: he fixes file glitches (the flickering bits, one per room) and snaps Polly's parts home when they're almost there (Enter). Polly: walk to the bright block, E to select, WASD to drive it, E to confirm (Space cancels).",
-                "Drive it right, then forward, until it sits inside the white ghost in the middle of the gap. It snaps in and turns green.");
+                "Drive it right, then forward, into the middle of the gap. When it reaches the right spot it locks in place.");
             k.Guide("Body", "Body", "Get both of you onto the 4 m wall.",
-                "Polly: resize the body box (E, then W/S) until it matches its ghost. Rick can jump from its top onto the wall.",
+                "Polly: resize the body box (E, then W/S). It locks when it reaches the right size, and Rick can jump from its top onto the wall.",
                 "Up on the wall, Rick: press the button (Enter) to show the hidden steps for Polly.",
-                "The box must be exactly ghost size. Overshot? Resize back down, or Ctrl+Z to undo the room.");
+                "Grow it to about twice its size and it locks there. Ctrl+Z undoes the room if anything goes wrong.");
             k.Guide("Tail", "Tail", "Reach the exit platform. The tail must end 2 m above the floor.",
-                "Polly jumps about 1 m, Rick about 2.4 m. The tail column grows out of the void (Extrude), and it doesn't have to go straight to its ghost height.",
+                "Polly jumps about 1 m, Rick about 2.4 m. The tail column grows out of the void (Extrude), and it doesn't have to go straight to its full height.",
                 "A low column is a stepping stone for Rick. Up at the exit there's a button only he can reach.",
-                "Polly: extrude the column to about 1 m. Rick jumps from it to the exit and presses the button to show a ledge for Polly. From the exit, Polly extrudes the tail up to its ghost.");
-            k.Guide("Turnaround", "Turnaround (review)", "Climb to the review deck. Every part must match its ghost.",
+                "Polly: extrude the column to about 1 m. Rick jumps from it to the exit and presses the button to show a ledge for Polly. From the exit, Polly extrudes the tail until its top is 2 m above the floor.");
+            k.Guide("Turnaround", "Turnaround (review)", "Climb to the review deck. Every part must lock into place.",
                 "Everything you learned, in one climb. Every part you finish is somewhere to stand, so the order matters: who needs to be up high first?",
                 "Start with the jaw: it's Rick's step up to the rack. Buttons up high show parts for Polly, and the tail tip waits to be shown from the very top.",
-                "Polly slides the jaw into its ghost; Rick jumps to the rack and shows the plank. Polly resizes the haunch for Rick to climb to the deck, where he shows the tail tip. Polly extrudes the tip to 1 m to climb onto the haunch, then extrudes it to its ghost and steps up.");
+                "Polly slides the jaw into the middle of the gap; Rick jumps to the rack and shows the plank. Polly resizes the haunch for Rick to climb to the deck, where he shows the tail tip. Polly extrudes the tip to 1 m to climb onto the haunch, then extrudes it until it locks and steps up.");
             k.Kitten(20f, 45f, 60f, 18f, pounces: false);
             k.Finish(0, "Modeling", "Cat blockout", "23:47", "01:30", 645f,
                      polly: Op.Grab | Op.Scale | Op.Extrude, rick: Op.None);
@@ -267,16 +267,16 @@ namespace Pipeline.Building
 
             k.Guide("Spine", "Spine", "Bridge the 8 m void with the spine.",
                 "Rick owns Rigging. Rick: walk up next to the upright bone, press Enter, then the up/down arrows to pose it. Polly is the assistant here: she fixes the file glitches (E) and snaps almost-matched bones home.",
-                "Lay it flat like its ghost and confirm with Enter. The see-through wall on the far side only clears when the spine matches, so jumping off a half-posed spine won't work.",
-                "Both cross together once the ghost turns green.");
+                "Lay it flat across the void: it locks when it's flat. The see-through wall on the far side only clears when the spine matches, so jumping off a half-posed spine won't work.",
+                "Both cross together once it has locked.");
             k.Guide("Leg", "Leg", "Turn the leg into a ramp up to the 3 m shelf.",
-                "Match both ghosts and the leg becomes a ramp. A red lamp means a bone has no weights: it won't pose until somebody fixes that.",
+                "Each bone locks when it reaches its pose, and together they make a ramp. A red lamp means a bone has no weights: it won't pose until somebody fixes that.",
                 "An orange weight pin only works while someone stands on it. Rick can only pose what he can reach, and the shin is out past the knee.",
                 "Rick raises the thigh about 30°. Polly stands on the weight pin (the lamp turns orange). Rick walks up the thigh to the knee, poses the shin flat, and you both walk up the ramp.");
             k.Guide("Tail", "Tail", "Cross 14 m to the landing.",
                 "14 m is too far for either of you to jump. The tail points at Polly, and a bone carries whoever stands on it.",
                 "The blue ring swings the tail. Whoever lands first will find a weight pin there that opens a way for the other.",
-                "Polly steps onto the tail; Rick turns the ring (left/right) to swing her over. On the landing she stands on the weight pin, and two islands appear for Rick. Leave the ring at 0° (its ghost) before he jumps.");
+                "Polly steps onto the tail; Rick turns the ring (left/right) to swing her over. On the landing she stands on the weight pin, and two islands appear for Rick. Leave the ring at 0° (the tail pointing at the landing, where it locks) before he jumps.");
             k.Guide("Pounce", "Pounce (review)", "Get both of you to the den, with the whole foreleg posed.",
                 "The tibia has no weights (red lamp) until Polly stands on the pin in the den. How does Polly get there first?",
                 "Polly: step onto the whip. Rick: turn the whip control to swing her over, then Polly stands on the pin.",
@@ -361,13 +361,13 @@ namespace Pipeline.Building
                 "Press play: keyed objects follow the timeline. Polly can only cross by riding the playback.");
             k.Guide("LiftAndPaw", "Lift and Paw", "Climb to the shelf and cross the 6 m gap.",
                 "Same workflow: pose, key frame 1, go to end, pose, key frame 48, play.",
-                "Ghosts are colour-coded: warm = frame 1, cool = frame 48. Lift: low at 1, high at 48. Paw: by the exit at 1, by the shelf at 48.",
+                "Lift: low at frame 1, high at frame 48. Paw: by the exit at frame 1, by the shelf at frame 48.",
                 "Rick reaches poses far away by riding what Polly moves, then keying from where he lands.");
             k.Guide("Relay", "Relay", "Cross 18 m on two paws keyed in opposite phase.",
                 "One paw can't cover 18 m, but two can if they meet in the middle at the same moment. (Here you can select the paws from up to 8 m away.)",
-                "Look at the ghosts: warm is frame 1, cool is frame 48. Both cool ghosts sit side by side in the middle, and playback rests a second at each end.",
+                "At frame 48 both paws must sit side by side in the middle, and playback rests a second at each end.",
                 "Paw A: key frame 1 at this deck, frame 48 in the middle. Paw B: frame 48 in the middle, frame 1 at the far deck. Ride A and hop sideways onto B at frame 48.");
-            k.Guide("Cycle", "Cycle (review)", "Get both of you up to the ridge, with the hoist and the stride keyed to their ghosts.",
+            k.Guide("Cycle", "Cycle (review)", "Get both of you up to the ridge, with the hoist and the stride keyed.",
                 "You can't key what you stand on, and Polly can only pose what she can reach. The perch up top has its own timeline buttons.",
                 "Hoist: low at frame 1, high at 48. Ride it up while Polly raises it, then key it from the perch. Key the stride at 48 next to the perch too.",
                 "Bring Polly up by playback. At frame 1 she slides the stride to the ridge with Rick aboard; Rick keys it there. Play: the stride carries Polly over.");
@@ -514,7 +514,7 @@ namespace Pipeline.Building
             k.Guide("KeyLight", "Key Light", "Make the light-only bridge real.",
                 "Only lit geometry exists. Polly slides lamps on rails (Move); Rick aims them (Rotate, left/right).",
                 "Polly: slide the lamp to the end of its rail first. Rick: then aim it straight down the bridge.",
-                "Lit tiles turn solid white; ghost tiles can't hold you.");
+                "Lit tiles turn solid white; unlit, see-through tiles can't hold you.");
             k.Guide("Exposure", "Exposure", "Get through the door.",
                 "The door only opens while its sensor (the glowing ball) is in shadow. Rick casts no shadow; Polly does.",
                 "Polly: stand in the beam between the lamp and the sensor. Rick: go through the open door.",
@@ -530,7 +530,7 @@ namespace Pipeline.Building
             k.Guide("Tower", "The Tower (finale)", "Climb the tower, floor by floor, and publish from the roof.",
                 "Three floors, three crafts. Build a way up, rig a way up, then light a way up. Light-only ledges spiral round the top, and nobody can steer a light from a ledge.",
                 "Whoever climbs the ledges first needs the work light on the floor slid along under them. Up on the roof, a ring turns the hanging pendant round the shaft for whoever is still below.",
-                "Polly: slide the crate into its ghost. Rick: climb it and show Polly the step. Polly stands on the weight pin; Rick poses the ramp to the gallery and goes up. Polly: back on the floor, slide the work light left so he can jump to the second ledge, then back right as he climbs. Rick, on the roof: turn the ring to follow Polly round the ledges.");
+                "Polly: push the crate flush against the middle of the mezzanine (it locks there). Rick: climb it and show Polly the step. Polly stands on the weight pin; Rick poses the ramp to the gallery and goes up. Polly: back on the floor, slide the work light left so he can jump to the second ledge, then back right as he climbs. Rick, on the roof: turn the ring to follow Polly round the ledges.");
             k.Kitten(15f, 32f, 46f, 22f, pounces: true);
             k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 990f, polly: Op.Grab, rick: Op.Rotate, dark: true);
         }
@@ -659,15 +659,15 @@ namespace Pipeline.Building
                 "The door opens with the button on the high ledge to the right. Polly jumps about 1 m; Rick jumps about 2.4 m, so only Rick gets up there.",
                 "Rick: from the step, jump onto the ledge, walk up to the button and press Enter (Rick's act key).");
 
-            // ---- Room 2, "Selecting": Polly drives a block into its ghost. ----
+            // ---- Room 2, "Selecting": Polly drives a block into the middle of the gap. ----
             k.Room("Selecting", 1, 15.5f, 30, new Vector3(-1, 1, 17), new Vector3(1, 1, 17), yaw: 0f, pitch: 50f);
             var block = k.Grab("PracticeBlock", new Vector3(-3, 0.5f, 21), new Vector3(2, 1, 2), new Vector3(-3, 0.5f, 21), new Vector3(3, 0.5f, 25));
             var ghost = k.GhostShape(PrimitiveType.Cube, new Vector3(0, 0.5f, 23), new Vector3(2, 1, 2));
             k.Slot("Practice block", new[] { ghost }, true, At(block, new Vector3(0, 0.5f, 23)));
             k.Floor("Far", 26, 34, top: 1f, thickness: 3f);
-            k.Guide("Selecting", "2 · Selecting and moving", "Fill the gap: put the block into its white ghost.",
+            k.Guide("Selecting", "2 · Selecting and moving", "Fill the gap: put the block in the middle of it.",
                 "Polly: walk up to the bright block until a prompt appears, then press E to select it. Now WASD drives the block, not you. Press E again to confirm, Space to cancel.",
-                "Line the block up with the ghost in the middle of the gap and confirm: it snaps in and turns green.",
+                "Drive the block into the middle of the gap. When it reaches the right spot it locks in place.",
                 "Only Polly can move blocks. In each department, its owner holds the tools and the other artist gets across.");
 
             // ---- Room 3, "Hand-off": Polly ferries Rick; Rick lowers the bridge for Polly. ----
@@ -681,17 +681,17 @@ namespace Pipeline.Building
             k.Guide("HandOff", "3 · Hand-off", "Cross the 10 m void together.",
                 "Rick: stand on the platform. Polly: select it and drive it across, and Rick rides along.",
                 "Nobody can operate what they stand on, so Polly can't ferry herself. Rick holds Rotate: on the far side, walk up next to the raised bridge, press Enter, then the up/down arrows to lower it, Enter to confirm.",
-                "Lower the bridge until it matches its flat ghost. Then Polly walks across.");
+                "Lower the bridge until it's flat: it locks there. Then Polly walks across.");
 
             // ---- Room 4, "Publish": a last part, undo, and the publish pad. ----
             k.Room("Publish", 3, 46, 66, new Vector3(-1, 1, 47), new Vector3(1, 1, 47), yaw: -12f, pitch: 48f);
             var cube = k.Grab("DefaultCube", new Vector3(-4, 1.5f, 52), Vector3.one, new Vector3(-5, 1.5f, 48), new Vector3(5, 1.5f, 60));
-            var cubeGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(2, 1.5f, 56), Vector3.one);
-            k.Slot("Cube", new[] { cubeGhost }, true, At(cube, new Vector3(2, 1.5f, 56)));
+            var cubeGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(-5, 1.5f, 60), Vector3.one);   // its rail's far corner, by the cat
+            k.Slot("Cube", new[] { cubeGhost }, true, At(cube, new Vector3(-5, 1.5f, 60)));
             k.Publish(new Vector3(0, 1, 62));
             k.Cat(new Vector3(-4.5f, 1, 63), 0.8f, 160f);
-            k.Guide("Publish", "4 · Undo and publish", "Put the cube into its ghost, then both step onto the publish pad.",
-                "Every department ends by publishing its deliverable: fill every ghost (progress is bottom right), then stand on the pad together. It glows green when it's ready.",
+            k.Guide("Publish", "4 · Undo and publish", "Push the cube into the far corner by the cat, then both step onto the publish pad.",
+                "Every department ends by publishing its deliverable: finish every part (progress is bottom right), then stand on the pad together. It glows green when it's ready.",
                 "Made a mess? Ctrl+Z or Backspace (pad: View) puts the room back the way it was when you entered. R reopens the whole file.",
                 "In the real departments a clock runs (bottom right). Miss the deadline and Blender crashes back to the autosave (Settings can make it gentler or harsher). Hidden off the path in every room: a golden MEOW-MUNCH treat.");
 

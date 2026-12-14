@@ -188,7 +188,7 @@ namespace Pipeline.Tests
             Assert.IsTrue(SlotNamed("Bridge").Done, $"bridge angle {Find<Rotatable>("BridgeBone").Angle}");
 
             // Room 4: the cube, then publish.
-            Find<Grabbable>("DefaultCube").TryMoveTo(new Vector3(2, 1.5f, 56));
+            Find<Grabbable>("DefaultCube").TryMoveTo(new Vector3(-5, 1.5f, 60));
             SlotNamed("Cube").Check();
             Put(Polly, -1f, 1f, 62f);
             Put(Rick, 1f, 1f, 62f);

@@ -77,7 +77,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 4. **Player build:** **File ▸ Build Profiles ▸ Build** into `Builds/` (git-ignored). To check a build before showing it, launch it with `-smoke <folder>`. It tours every scene by itself, saves a screenshot of each plus the end card, logs `[Smoke]` lines and any errors to the player log, and quits. On macOS: `"Builds/macOS/MEOW-MUNCH.app/Contents/MacOS/Out of Frame" -screen-fullscreen 0 -smoke ~/Desktop/smoke`.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 105 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline modes, publishing, the tutorial, the guidance system, treats, high fives, the room intro, banter, the end card, pings, the ghost feedback, the client rating, the treat model, the set dressing's colours, the hint ladders, the room shapes, glitches and snapping, and the Tower finale. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 109 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline modes, publishing, the tutorial, the guidance system, treats, high fives, the room intro, banter, the end card, pings, the ghost feedback, the client rating, the treat model, the set dressing's colours, the hint ladders, the room shapes, glitches and snapping, the Tower finale, and parts locking on arrival with no see-through guides. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -111,6 +111,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.32.0` | No see-through guides: targets aren't drawn; parts lock the moment they arrive, parts that keep moving never lock |
 | `v0.31.0` | The Tower: Lighting's finale, a round 13 m shaft climbed floor by floor (crate, ramp bone, a spiral of light-only ledges) |
 | `v0.30.0` | Room shapes (balconies, terraces, sunken bays, L-wings, a yard with a hole) and the assistant's verbs: snap and fix glitches |
 | `v0.29.0` | Producer review: hint ladders, warmer/colder ghosts, pings, client rating (1–3 paws), calm set dressing, Blender treat token |

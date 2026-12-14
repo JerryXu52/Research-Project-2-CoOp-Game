@@ -141,6 +141,9 @@ namespace Pipeline
             var reopened = new List<string>();
             foreach (var d in Deliverables)
                 if (d.Done && !_doneAtSave.Contains(d) && d is IReopenable r) { r.Reopen(); reopened.Add(d.Label); }
+            // Parts that locked on arrival since the autosave (v0.32) go back too; earlier ones stay put.
+            foreach (var d in Deliverables)
+                if (d is Slot slot && !slot.Done) slot.ReleaseHolds(x => _save.ContainsKey(x));
             foreach (var kv in _save)
                 if (kv.Key != null && !kv.Key.Locked) kv.Key.Restore(kv.Value);
             foreach (var a in Avatars) { a.ForgetSafeSpot(); RevertAvatar(a, false, toSafeSpot: false); }

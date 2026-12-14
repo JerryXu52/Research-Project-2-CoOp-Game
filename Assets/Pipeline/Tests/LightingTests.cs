@@ -400,7 +400,7 @@ namespace Pipeline.Tests
         public IEnumerator Tower_BuildRigAndLightTheWayToTheRoof()
         {
             yield return Load(Scene);
-            // Modeling floor: Polly slides the crate into its ghost.
+            // Modeling floor: Polly slides the crate into place.
             var crate = Find<Grabbable>("Crate");
             Put(Polly, 3.6f, 0f, 108f, 270f);
             Put(Rick, 0f, 0f, 105f);
@@ -409,8 +409,8 @@ namespace Pipeline.Tests
             Assert.AreEqual(crate, Belt(Polly).Active, $"Polly should be moving the crate, targets {Belt(Polly).Target}");
             yield return DriveUntil(Polly, Vector3.left, () => crate.Position.x <= -3.3f);
             yield return DriveUntil(Polly, Vector3.forward, () => crate.Position.z >= 109.3f);
-            yield return Act(Polly);
-            Assert.IsTrue(SlotNamed("Crate").Done, $"crate in its ghost (at {crate.Position})");
+            yield return ConfirmIfActive(Polly);                         // it locks the moment it arrives
+            Assert.IsTrue(SlotNamed("Crate").Done, $"crate in place (at {crate.Position})");
 
             // Rick climbs it and shows Polly the step.
             yield return Leap(Rick, new Vector3(-3.5f, 0f, 106.6f), Vector3.forward, 0.3f); yield return Land(Rick);
@@ -443,7 +443,7 @@ namespace Pipeline.Tests
             Rick.ScriptMove = new Vector2(0, sign);
             for (int i = 0; i < 600 && ramp.Angle > -29f; i++) yield return new WaitForFixedUpdate();
             Rick.ScriptMove = Vector2.zero;
-            yield return Act(Rick);
+            yield return ConfirmIfActive(Rick);
             Assert.IsTrue(SlotNamed("Ramp").Done, $"the ramp is posed (at {ramp.Angle}°)");
 
             // Rick walks up to the gallery. Polly, back on the floor, slides the work light under him.

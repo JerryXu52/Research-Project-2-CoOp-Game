@@ -15,6 +15,20 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-14: No see-through guides (v0.32.0)
+**Who:** Jerry (with Claude)
+**Did:** Jerry asked to remove the transparent guides from all interactive parts. Parts that go to one fixed place should lock there; parts that move repeatedly just lose the guide.
+- Slot ghosts, Animation's key-pose ghosts and the onion skins are no longer drawn.
+- Locking slots now lock each part the moment it arrives, with no confirm press.
+- The tail column, the whip and keyed objects never lock.
+- Hints were rewritten to say where things go.
+**Decided:**
+- Targets had to be findable without a picture. Size, height and angle targets are found by moving until the part clicks into place. Gap fillers belong in the middle of their gap, and the tower crate goes flush against the mezzanine.
+- The tutorial cube's spot was arbitrary, so it moved to the far corner by the cat.
+- Unlit light-only tiles, see-through barriers and the outlines of hidden steps stay as they are. They show the state of the world, not where to put a part.
+**Problems:** Undo skips locked parts, so a bone that locked on arrival after the autosave would have stayed stuck. Undo now lets go of those first. Test helpers no longer press confirm after a part has locked itself.
+**Next:** playtest. Without the guides, are the targets still easy to find?
+
 ## 2026-12-14: The Tower, Lighting's finale (v0.31.0)
 **Who:** Jerry (with Claude)
 **Did:** Jerry asked for the "tall shaft" idea from the v0.30 notes, then for it to be a final stage: a round, towering shaft, climbed through every craft, in the Lighting level.

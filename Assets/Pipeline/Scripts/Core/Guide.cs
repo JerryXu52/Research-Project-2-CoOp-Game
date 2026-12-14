@@ -236,7 +236,7 @@ namespace Pipeline
                     "<b>Treats</b>: one hidden in every room. Touch it to pick it up; a treat keeps the kitten busy.\n" +
                     "<b>High five</b>: stand side by side and both press act.\n" +
                     "<b>Ping</b>: Polly Q · Rick / or Right Ctrl · pad RB. Points out whatever you face to your partner.\n" +
-                    "<b>Ghosts</b> warm up as a part gets close, and pulse when it's almost there.\n" +
+                    "<b>Parts lock</b> into place the moment they reach the right spot; \"almost!\" means you're close.\n" +
                     "<b>Assistant</b>: whoever has no tools here (or isn't busy) snaps an 'almost' part home with act,\n" +
                     "   and fixes the flickering file glitches in each room (+0:10 each).\n\n" +
                     "C (pad Y) hold: see the whole room · H (pad LB): next hint / tips on-off\n" +

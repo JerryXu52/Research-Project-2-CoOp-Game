@@ -19,6 +19,16 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.32.0, 2026-12-14: no see-through guides; parts lock on arrival
+Requested by Jerry: remove the transparent guides from every interactive part. Parts that go to one fixed place lock as soon as they get there; parts that keep moving lose their guide and nothing more.
+- **No guides drawn anywhere:** slot ghosts (every department and the tutorial), Animation's key-pose ghosts and the onion skins of your own keys. The targets still exist, unseen (`Slot.ShowGuides` turns them back on for debugging).
+- **Lock on arrival:** a part of a locking slot that reaches its pose while being moved snaps exactly into place, ends the operation (nothing to confirm) and locks. Two-part slots (Rigging's Leg and Foreleg) lock each bone as it arrives.
+- **Keep moving:** Modeling's tail column (a stepping stone first), Rigging's whip (it fetches Polly again) and Animation's keyed objects never lock.
+- **Undo** lets go of parts that locked since the autosave and puts them back, so a room can't get stuck.
+- **Hints** describe where parts go instead of pointing at ghosts (e.g. "the middle of the gap", "flush against the middle of the mezzanine", "it locks when it's flat"). The "almost!" readout and the assistant's snap still work.
+- **Getting Started:** the practice cube's target moved to the far corner by the cat, which you find by pushing it as far as it goes, instead of an unmarked spot.
+- 4 new tests; 109 in all.
+
 ## v0.31.0, 2026-12-14: The Tower, Lighting's finale
 Requested after v0.30: "build a tall shaft", then "a final level, built within a towering vertical shaft, like the end-stage encounters of games built around circular formations", to sit in the Lighting level.
 - **New fifth Lighting room, "The Tower" (finale):** a round 13 m shaft after Golden Hour, its wall open toward the camera. You climb it floor by floor, one craft per floor, and publish from the roof. The publish pad and a cat moved up there from Golden Hour.

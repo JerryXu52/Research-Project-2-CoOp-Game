@@ -73,7 +73,7 @@ namespace Pipeline.Tests
             yield return Load("0_GettingStarted");
             Find<Grabbable>("PracticeBlock").TryMoveTo(new Vector3(0, 0.5f, 23));
             Find<Rotatable>("BridgeBone").Set(0f);
-            Find<Grabbable>("DefaultCube").TryMoveTo(new Vector3(2, 1.5f, 56));
+            Find<Grabbable>("DefaultCube").TryMoveTo(new Vector3(-5, 1.5f, 60));
             yield return new WaitForFixedUpdate();
             foreach (var s in Object.FindObjectsByType<Slot>(FindObjectsSortMode.None)) s.Check();
             foreach (var z in Object.FindObjectsByType<ReachZone>(FindObjectsSortMode.None))

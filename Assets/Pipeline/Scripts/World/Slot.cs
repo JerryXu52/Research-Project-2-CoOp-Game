@@ -18,10 +18,11 @@ namespace Pipeline
     }
 
     /// <summary>
-    /// A ghost of what the artists must make: one or more objects in a required pose (position,
-    /// size, height or angle). When every requirement matches after an operation is confirmed, the
-    /// objects snap exactly into place and lock, the ghost turns green, and the slot powers its
-    /// targets (e.g. it shows the next stretch of path).
+    /// What the artists must make: one or more objects in a required pose (position, size, height
+    /// or angle). Since v0.32 the target ("ghost") is not drawn: it only marks where the part goes.
+    /// A part of a locking slot locks the moment it reaches its pose while being moved; when every
+    /// requirement matches the slot is done and powers its targets (e.g. it shows the next stretch
+    /// of path). Slots that don't lock (parts that keep moving) just complete on a match.
     /// </summary>
     public class Slot : MonoBehaviour, IDeliverable, IReopenable
     {
@@ -47,11 +48,79 @@ namespace Pipeline
         public bool Done { get; private set; }
         public event Action<Slot> Completed;
 
+        /// <summary>Draw the targets as see-through guides (off since v0.32; a debugging aid).</summary>
+        public static bool ShowGuides = false;
+
+        /// <summary>Parts that locked on arrival while the rest of the slot isn't finished yet.</summary>
+        readonly HashSet<Requirement> _held = new HashSet<Requirement>();
+
         void Start()
         {
             foreach (var r in requirements)
                 if (r.subject != null) r.subject.Committed += _ => Check();
+            if (!ShowGuides && ghost != null)
+                foreach (var g in ghost) if (g != null) g.enabled = false;
             Paint();
+        }
+
+        /// <summary>Is this requirement's part locked in place, by the whole slot or on its own?</summary>
+        public bool Holds(Selectable s)
+        {
+            foreach (var r in requirements) if (r.subject == s) return (Done && lockOnMatch) || _held.Contains(r);
+            return false;
+        }
+
+        static void SetExact(Requirement r)
+        {
+            switch (r.subject)
+            {
+                case Grabbable g: g.TryMoveTo(r.position); break;
+                case Scalable s: s.TrySet(r.value); break;
+                case Extrudable e: e.TrySet(r.value); break;
+                case Rotatable t: t.Set(r.value); break;
+            }
+        }
+
+        // Lock on arrival (v0.32): a part being moved locks the moment it reaches its pose.
+        void LockArrivals()
+        {
+            if (!lockOnMatch) return;
+            foreach (var r in requirements)
+            {
+                if (Done) return;
+                if (r.subject == null || r.subject.Operator == null || _held.Contains(r) || !Matches(r)) continue;
+                SetExact(r);
+                _held.Add(r);
+                r.subject.Confirm();                // ends the operation; its commit runs Check()
+                if (Done) return;
+                r.subject.Locked = true;
+                Stage.Current?.Report($"{label}: that part locked in place");
+                Sfx.Play(Sfx.Cue.Snap);
+                Fx.Snap(r.subject.Anchor);
+            }
+        }
+
+        /// <summary>Undo: lets go of the parts that locked on arrival and that <paramref name="which"/> picks.</summary>
+        public void ReleaseHolds(Func<Selectable, bool> which)
+        {
+            if (_held.Count == 0) return;
+            _held.RemoveWhere(r =>
+            {
+                if (r.subject == null || !which(r.subject)) return false;
+                r.subject.Locked = false;
+                return true;
+            });
+        }
+
+        // Undo can put a held part back where it was: then it isn't in place any more, so let it go.
+        void ReleaseStrays()
+        {
+            if (_held.Count == 0) return;
+            List<Requirement> gone = null;
+            foreach (var r in _held)
+                if (r.subject != null && !Matches(r)) (gone ??= new List<Requirement>()).Add(r);
+            if (gone == null) return;
+            foreach (var r in gone) { r.subject.Locked = false; _held.Remove(r); }
         }
 
         public void Check()
@@ -103,7 +172,7 @@ namespace Pipeline
 
         static readonly List<Slot> _all = new List<Slot>();
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() => _all.Clear();
+        static void ResetStatics() { _all.Clear(); ShowGuides = false; }
         void OnEnable() => _all.Add(this);
         void OnDisable() => _all.Remove(this);
 
@@ -111,7 +180,7 @@ namespace Pipeline
 
         /// <summary>
         /// The assistant's snap (v0.30): while your partner drives a part and it is "almost" in its
-        /// ghost, you (not them) press act within <see cref="SnapReach"/> of it to snap it home.
+        /// target, you (not them) press act within <see cref="SnapReach"/> of it to snap it home.
         /// </summary>
         public static bool TrySnap(Avatar a)
         {
@@ -133,21 +202,12 @@ namespace Pipeline
 
         void SnapBy(Avatar by, Avatar driver)
         {
-            foreach (var r in requirements)
-            {
-                switch (r.subject)
-                {
-                    case Grabbable g: g.TryMoveTo(r.position); break;
-                    case Scalable s: s.TrySet(r.value); break;
-                    case Extrudable e: e.TrySet(r.value); break;
-                    case Rotatable t: t.Set(r.value); break;
-                }
-            }
+            foreach (var r in requirements) SetExact(r);
             foreach (var r in requirements) if (r.subject != null && r.subject.Operator != null) r.subject.Confirm();
             Check();
             if (!Done) return;
             Session.Snaps++;
-            Stage.Current?.Report($"{by.artist} snapped {label} into its ghost for {driver.artist}");
+            Stage.Current?.Report($"{by.artist} snapped {label} into place for {driver.artist}");
             if (Session.Snaps == 1)
                 Banter.Say(by.artist, by.artist == Artist.Rick ? "Snap! Teamwork." : "Got it. You were close.", 2.2f);
         }
@@ -163,7 +223,10 @@ namespace Pipeline
 
         void Update()
         {
-            if (Done || ghost == null) { if (_warm) { _warm = false; Paint(); } return; }
+            if (Done) { if (_warm) { _warm = false; Closeness = 0f; Almost = false; Paint(); } return; }
+            ReleaseStrays();
+            LockArrivals();
+            if (Done) return;
             if (!Operated) { if (_warm) { _warm = false; Closeness = 0f; Almost = false; Paint(); } return; }
             float sum = 0f; bool almost = true;
             foreach (var r in requirements) { sum += Error(r, out bool a); almost &= a; }
@@ -174,6 +237,7 @@ namespace Pipeline
             Color c = Color.Lerp(Palette.Ghost, Palette.GhostDone, k * 0.85f);
             c.a = Mathf.Lerp(Palette.Ghost.a, 0.6f, k);
             if (Almost) c.a += 0.15f * (0.5f + 0.5f * Mathf.Sin(Time.time * 12f));
+            if (ghost == null || !ShowGuides) return;
             var mpb = new MaterialPropertyBlock();
             foreach (var g in ghost)
             {
@@ -203,15 +267,10 @@ namespace Pipeline
         void Complete()
         {
             Done = true;
+            _held.Clear();
             foreach (var r in requirements)
             {
-                switch (r.subject)
-                {
-                    case Grabbable g: g.TryMoveTo(r.position); break;
-                    case Scalable s: s.TrySet(r.value); break;
-                    case Extrudable e: e.TrySet(r.value); break;
-                    case Rotatable t: t.Set(r.value); break;
-                }
+                SetExact(r);
                 if (lockOnMatch) r.subject.Locked = true;
             }
             if (targets != null)
@@ -221,12 +280,14 @@ namespace Pipeline
             Completed?.Invoke(this);
             Stage.Current?.Report($"{label} done");
             Sfx.Play(Sfx.Cue.Snap);
-            Fx.Snap(ghost != null && ghost.Length > 0 && ghost[0] != null ? ghost[0].bounds.center : transform.position);
+            Fx.Snap(ghost != null && ghost.Length > 0 && ghost[0] != null ? ghost[0].transform.position : transform.position);
         }
 
         /// <summary>Undo: back to unfinished. Unlocks its parts and withdraws the power it gave.</summary>
         public void Reopen()
         {
+            foreach (var r in _held) if (r.subject != null) r.subject.Locked = false;
+            _held.Clear();
             if (!Done) return;
             Done = false;
             foreach (var r in requirements)
@@ -239,7 +300,7 @@ namespace Pipeline
 
         void Paint()
         {
-            if (ghost == null) return;
+            if (ghost == null || !ShowGuides) return;
             var mpb = new MaterialPropertyBlock();
             foreach (var g in ghost)
             {

@@ -3,8 +3,8 @@ using UnityEngine;
 namespace Pipeline
 {
     /// <summary>
-    /// Animation deliverable: an object keyed at the first and last frame in the poses its two
-    /// onion-skin ghosts show. When both keys match it locks (no more posing or keying).
+    /// Animation deliverable: an object keyed at the first and last frame in two target poses
+    /// (since v0.32 the targets aren't drawn; the room's hints say where they are). When both keys match it locks (no more posing or keying).
     /// </summary>
     public class KeyCheck : MonoBehaviour, IDeliverable, IReopenable
     {
@@ -21,6 +21,8 @@ namespace Pipeline
         {
             subject.Committed += _ => Check();
             subject.GetComponent<Grabbable>().Committed += _ => Check();
+            if (!Slot.ShowGuides && ghost != null)
+                foreach (var g in ghost) if (g != null) g.enabled = false;   // no see-through guides (v0.32)
             Paint();
         }
 
@@ -53,7 +55,7 @@ namespace Pipeline
 
         void Paint()
         {
-            if (ghost == null) return;
+            if (ghost == null || !Slot.ShowGuides) return;
             var mpb = new MaterialPropertyBlock();
             foreach (var g in ghost)
             {

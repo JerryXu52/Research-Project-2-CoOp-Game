@@ -232,6 +232,13 @@ From [PRODUCER_REVIEW.md](PRODUCER_REVIEW.md).
 
 The shapes give the assistant somewhere to go while the operator works, and the glitches give them a reason to go there.
 
+## 8f. No see-through guides (v0.32)
+Targets are no longer drawn: there are no slot ghosts, key-pose ghosts or onion skins. Where this document says "ghost", read "target".
+- **One fixed place:** the part locks the moment it reaches its pose while being moved. It snaps exactly into place and the operation ends; there's nothing to confirm. Two-part slots lock each part as it arrives.
+- **Repeated movement:** the tail column, the whip and keyed objects never lock.
+- **Finding targets:** size, height and angle targets are found by moving until the part clicks into place. Gap fillers go in the middle of their gap, and the hints say the rest. The "almost!" readout and the assistant's snap still help.
+- **Undo** puts back parts that locked since the autosave.
+
 ## 8e. The Tower, Lighting's finale (v0.31)
 A round 13 m shaft after Golden Hour, open toward the camera. Each floor uses a different craft, and the publish pad is on the roof:
 1. **Modeling floor (0 → 3 m):** Polly slides a crate into its ghost. Rick climbs it to the mezzanine and shows Polly a hidden step (step, crate, mezzanine).

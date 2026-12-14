@@ -8,7 +8,8 @@ namespace Pipeline
     /// I: insert a keyframe. Records the object's current position at the timeline's current frame.
     /// With keys, the object follows the timeline whenever the frame changes (eased between keys,
     /// like Blender's default Bézier interpolation); posing it without keying is lost on the next
-    /// frame change, exactly as in Blender. Every key leaves an onion-skin ghost in the scene.
+    /// frame change, exactly as in Blender. (Onion-skin ghosts of the keys were removed in v0.32 with
+    /// the other see-through guides; Slot.ShowGuides brings them back for debugging.)
     /// </summary>
     [RequireComponent(typeof(Grabbable))]
     public class Animated : Selectable
@@ -51,6 +52,7 @@ namespace Pipeline
         void ShowOnion(int frame, Vector3 p)
         {
             if (_onion.TryGetValue(frame, out var old)) Destroy(old);
+            if (!Slot.ShowGuides) { _onion.Remove(frame); return; }
             var src = GetComponentInChildren<MeshFilter>();
             var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
             g.name = $"Onion_{name}_f{frame}";

@@ -126,16 +126,26 @@ namespace Pipeline.Tests
         {
             yield return Act(a);
             Assert.IsNotNull(Belt(a).Active, $"{a.artist} did not start an operation (target: {Belt(a).Target})");
-            yield return Hold(a, stick, seconds);
-            yield return Act(a);
+            // A part that reaches its target locks there and ends the operation by itself (v0.32).
+            a.ScriptMove = stick;
+            for (float t = 0f; t < seconds && Belt(a).Active != null; t += Time.fixedDeltaTime) yield return new WaitForFixedUpdate();
+            a.ScriptMove = Vector2.zero;
+            yield return new WaitForFixedUpdate();
+            yield return ConfirmIfActive(a);
             Assert.IsNull(Belt(a).Active, "operation should be confirmed");
+        }
+
+        /// <summary>Confirms the running operation, unless the part already locked in place and ended it.</summary>
+        public static IEnumerator ConfirmIfActive(Avatar a)
+        {
+            if (Belt(a).Active != null) yield return Act(a);
         }
 
         /// <summary>While an operation runs, steer in a world direction until <paramref name="until"/> holds.</summary>
         public static IEnumerator DriveUntil(Avatar a, Vector3 worldDir, System.Func<bool> until, float timeout = 8f)
         {
             float t = 0f;
-            while (!until() && t < timeout)
+            while (!until() && t < timeout && Belt(a).Active != null)   // stops when a part locks on arrival
             {
                 var cam = Camera.main.transform;
                 Vector3 f = Vector3.ProjectOnPlane(cam.forward, Vector3.up).normalized;

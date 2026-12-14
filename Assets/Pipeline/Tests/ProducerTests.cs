@@ -10,7 +10,7 @@ namespace Pipeline.Tests
 {
     /// <summary>
     /// v0.29 (producer review, docs/PRODUCER_REVIEW.md): feedback, communication, replay goals and art.
-    /// - Ghosts warm up as a part nears its target and say "almost".
+    /// - A part reads warmer as it nears its target and says "almost" (the target itself isn't drawn since v0.32).
     /// - Pings point things out to your partner.
     /// - The client rates every delivery 1-3 paws (delivered, on time, every treat).
     /// - The treat is the Blender token; set dressing no longer uses the gameplay colours.
@@ -31,7 +31,7 @@ namespace Pipeline.Tests
         }
 
         [UnityTest]
-        public IEnumerator Ghost_WarmsUpAsThePartGetsClose_AndSaysAlmost()
+        public IEnumerator Closeness_RisesAsThePartGetsClose_AndSaysAlmost()
         {
             yield return Load(Modeling);
             var head = Find<Grabbable>("HeadBlock");
@@ -45,21 +45,21 @@ namespace Pipeline.Tests
             yield return null;
             Assert.IsTrue(slot.Operated);
             float far = slot.Closeness;
-            Assert.IsFalse(slot.Almost, "the head starts 4.5 m from its ghost");
+            Assert.IsFalse(slot.Almost, "the head starts 4.5 m from its spot");
 
             yield return Hold(Polly, Vector2.right, 4f / 3.5f + 0.05f);
             float halfway = slot.Closeness;
-            Assert.Greater(halfway, far + 0.3f, "closer to the ghost = warmer");
+            Assert.Greater(halfway, far + 0.3f, "closer to its spot = warmer");
 
-            yield return Hold(Polly, Vector2.up, 2f / 3.5f + 0.05f);
-            Assert.IsTrue(slot.Almost, $"right next to the ghost it says almost ({head.Position})");
+            yield return Hold(Polly, Vector2.up, 2f / 3.5f - 0.15f);              // short of the spot, or it locks
+            Assert.IsTrue(slot.Almost, $"right next to its spot it says almost ({head.Position})");
             Assert.Greater(slot.Closeness, halfway);
             Assert.AreSame(slot, Slot.For(head));
 
             yield return Cancel(Polly);
             yield return null;
             Assert.IsFalse(slot.Operated);
-            Assert.AreEqual(0f, slot.Closeness, "the ghost cools down when nobody drives the part");
+            Assert.AreEqual(0f, slot.Closeness, "it cools down when nobody drives the part");
         }
 
         [UnityTest]
