@@ -232,6 +232,16 @@ From [PRODUCER_REVIEW.md](PRODUCER_REVIEW.md).
 
 The shapes give the assistant somewhere to go while the operator works, and the glitches give them a reason to go there.
 
+## 8e. The Tower, Lighting's finale (v0.31)
+A round 13 m shaft after Golden Hour, open toward the camera. Each floor uses a different craft, and the publish pad is on the roof:
+1. **Modeling floor (0 → 3 m):** Polly slides a crate into its ghost. Rick climbs it to the mezzanine and shows Polly a hidden step (step, crate, mezzanine).
+2. **Rigging floor (3 → 6 m):** the ramp bone is unweighted until Polly stands on its pin. Rick poses it to 30° to reach the gallery.
+3. **Lighting floor (6 → 13 m):** six light-only ledges spiral round the wall. Nobody can steer a light from a ledge, so each artist lights the other's climb:
+   - **Rick first.** Polly slides the floor work light along its rail to keep the ledges ahead of him lit. He skips the first ledge and jumps 2 m at a time.
+   - **Polly second.** From the roof, Rick turns a ring that swings the hanging pendant round the shaft, keeping her ledge lit while the next one comes on.
+
+**Rules (tested):** with the pendant still at its start, no work-light stop lights Rick's whole climb. No setting of both lights lights Polly's. Neither light is in reach from the gallery or the ledges.
+
 ## 8. Story beats in the clock
 The status-bar clock runs over each department's budget:
 

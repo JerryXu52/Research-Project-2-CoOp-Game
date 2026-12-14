@@ -452,7 +452,64 @@ namespace Pipeline.Building
             var stageDoor = k.Hidden("StageDoor", new Vector3(0, 3, 95.5f), new Vector3(2.5f, 6, 1), startVisible: true);
             k.Sensor(new Vector3(1f, 1.0f, 90f), stageDoor);
             k.Button("HoldDoor", new Vector3(2.5f, 0, 97f), "Hold door", toggle: true, stageDoor);
-            k.Publish(new Vector3(0, 0, 101));
+
+            // ---- Room 5, "The Tower" (finale): a round 13 m shaft, one floor per craft, publish on the roof. ----
+            // Modeling floor: Polly slides a crate into its ghost; Rick climbs it to the mezzanine and shows
+            //   her a hidden step. Rigging floor: the ramp bone is unweighted until Polly stands on its pin;
+            //   Rick poses it up to the gallery. Lighting floor: six light-only ledges spiral round the wall.
+            //   Rick goes first while Polly, back on the floor, slides the work light to keep the ledges
+            //   ahead of him lit; from the roof, Rick turns the hanging pendant round to light Polly's
+            //   way up, ledge by ledge. No light setting lets either artist climb alone (tested).
+            Vector3 C = new Vector3(0, 0, 116);                  // the shaft's axis; inner radius 6, wall to 7.5
+            const float TowerTop = 13f;
+            k.Room("Tower", 4, 104, 130, new Vector3(-1, 0, 105.5f), new Vector3(1, 0, 105.5f), yaw: -18f, pitch: 30f, maxDistance: 34f);
+            k.Floor("TowerBase", 106, 124);
+            k.Wing("Porch", 1, 106f, 110f, 0f);                  // shape: a side porch by the tower door
+            for (int i = 0; i < 18; i++)                         // a 270° wall, open toward the camera
+            {
+                float th = -127.5f + i * 15f;
+                var seg = k.Block($"TowerWall{i:00}", C + Quaternion.Euler(0, th, 0) * new Vector3(0, TowerTop * 0.5f, 6.75f),
+                                  new Vector3(2f, TowerTop, 1.5f), k.Clay);
+                seg.transform.rotation = Quaternion.Euler(0, th, 0);
+            }
+            k.Block("Roof", new Vector3(0, TowerTop - 0.5f, 125.5f), new Vector3(14, 1, 5), k.Clay);    // top 13, z 123..128
+
+            // Modeling floor: crate, mezzanine (top 3), the hidden step.
+            k.Block("Mezzanine", new Vector3(-3.5f, 1.5f, 112.5f), new Vector3(5, 3, 4), k.Clay);       // x -6..-1, z 110.5..114.5
+            var crate = k.Grab("Crate", new Vector3(2, 1, 108), Vector3.one * 2f, new Vector3(-4.5f, 1, 106.5f), new Vector3(3.5f, 1, 110.5f));
+            var crateGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(-3.5f, 1, 109.5f), Vector3.one * 2.02f);
+            k.Slot("Crate", new[] { crateGhost }, true, At(crate, new Vector3(-3.5f, 1, 109.5f)));
+            var step = k.Hidden("TowerStep", new Vector3(-1.3f, 0.5f, 109.5f), new Vector3(2, 1, 2));
+            k.Button("ShowStep", new Vector3(-1.7f, 3, 111.2f), "Show step", toggle: true, step);
+
+            // Rigging floor: the ramp bone, its weight pin, the gallery (top 6).
+            k.Block("Gallery", new Vector3(-3.5f, 5.5f, 120.6f), new Vector3(2.5f, 1, 2), k.Clay);      // a slab: x -4.75..-2.25, z 119.6..121.6, where the ramp tops out
+            var ramp = k.Bone("RampBone", new Vector3(-3.5f, 3, 114.5f), Quaternion.identity, 6f, 2.5f, Vector3.right, -45f, 0f, label: "Pose ramp");
+            var rampGhost = k.GhostShape(PrimitiveType.Cube, new Vector3(-3.5f, 4.28f, 117.22f), new Vector3(2.55f, 0.5f, 6f), Quaternion.Euler(-30, 0, 0));
+            k.Slot("Ramp", new[] { rampGhost }, true, Value(ramp, Slot.Kind.Angle, -30f, 4f));
+            var rampLock = k.Lock(ramp, new Vector3(-5.6f, 4.4f, 114f));
+            k.Plate(new Vector3(-5f, 3, 111.5f), rampLock);
+
+            // Lighting floor: six ledges, 22° apart, each 1 m higher, from the back-left round to the right.
+            for (int i = 0; i < 6; i++)
+            {
+                float th = -15f + i * 22f;
+                var ledge = k.LitTile($"TowerLedge{i + 1}", C + Quaternion.Euler(0, th, 0) * new Vector3(0, 6.8f + i, 5.2f), new Vector3(2f, 0.4f, 1.6f));
+                ledge.transform.rotation = Quaternion.Euler(0, th, 0);
+            }
+            Vector3 work = new Vector3(3, 2.5f, 112);              // on the floor's rail (clear of the mezzanine), for Polly
+            k.Lamp("WorkLight", work, work + new Vector3(0, Mathf.Sin(45f * Mathf.Deg2Rad), Mathf.Cos(45f * Mathf.Deg2Rad)),
+                   18f, 34f, rail: true, railMin: 0f, railMax: 3f);
+            Vector3 pend = new Vector3(0, 18f, 116);               // hangs over the shaft, turned from the roof
+            var pendant = k.Lamp("Pendant", pend, pend + new Vector3(0, -Mathf.Sin(50f * Mathf.Deg2Rad), Mathf.Cos(50f * Mathf.Deg2Rad)),
+                                 20f, 34f, aim: true, startYaw: -120f);
+            var pendantAim = pendant.GetComponent<Rotatable>();
+            pendantAim.reach = 0f; pendantAim.minAngle = -135f; pendantAim.maxAngle = 135f; // only through its ring
+            k.Block("PendantCable", new Vector3(0, 19.9f, 116), new Vector3(0.08f, 3.2f, 0.08f), k.ClayDark, null, false);
+            k.Block("Gantry", new Vector3(0, 21.6f, 116), new Vector3(15f, 0.35f, 0.35f), k.ClayDark, null, false);
+            k.Control("PendantRing", new Vector3(3.5f, TowerTop, 124.5f), -135f, 135f, -120f, "Turn pendant", pendantAim).snap = 7.5f;
+            k.Publish(new Vector3(0, TowerTop, 126));
+            k.Cat(new Vector3(-4.5f, TowerTop, 127f), 1f, 160f);
 
             k.Guide("KeyLight", "Key Light", "Make the light-only bridge real.",
                 "Only lit geometry exists. Polly slides lamps on rails (Move); Rick aims them (Rotate, left/right).",
@@ -470,8 +527,12 @@ namespace Pipeline.Building
                 "One sun on a rail does everything, and no setting lights both halves of the bridge. Cross together and nobody can reach the sun to move it on.",
                 "Rick crosses first. Polly sends the sun ahead along the rail; Rick turns it back to light her way. Do it once per half.",
                 "From the terrace, aim the sun at the cat. The door opens while its sensor is in shadow: Polly stands just in front of the sensor, Rick goes through and presses 'Hold door'.");
+            k.Guide("Tower", "The Tower (finale)", "Climb the tower, floor by floor, and publish from the roof.",
+                "Three floors, three crafts. Build a way up, rig a way up, then light a way up. Light-only ledges spiral round the top, and nobody can steer a light from a ledge.",
+                "Whoever climbs the ledges first needs the work light on the floor slid along under them. Up on the roof, a ring turns the hanging pendant round the shaft for whoever is still below.",
+                "Polly: slide the crate into its ghost. Rick: climb it and show Polly the step. Polly stands on the weight pin; Rick poses the ramp to the gallery and goes up. Polly: back on the floor, slide the work light left so he can jump to the second ledge, then back right as he climbs. Rick, on the roof: turn the ring to follow Polly round the ledges.");
             k.Kitten(15f, 32f, 46f, 22f, pounces: true);
-            k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 825f, polly: Op.Grab, rick: Op.Rotate, dark: true);
+            k.Finish(3, "Lighting", "Lit shot", "05:00", "07:00", 990f, polly: Op.Grab, rick: Op.Rotate, dark: true);
         }
 
         // =====================================================================================

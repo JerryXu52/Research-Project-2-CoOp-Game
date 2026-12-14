@@ -19,6 +19,17 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.31.0, 2026-12-14: The Tower, Lighting's finale
+Requested after v0.30: "build a tall shaft", then "a final level, built within a towering vertical shaft, like the end-stage encounters of games built around circular formations", to sit in the Lighting level.
+- **New fifth Lighting room, "The Tower" (finale):** a round 13 m shaft after Golden Hour, its wall open toward the camera. You climb it floor by floor, one craft per floor, and publish from the roof. The publish pad and a cat moved up there from Golden Hour.
+  - **Modeling floor:** Polly slides a crate into its ghost. Rick climbs it to the mezzanine (3 m) and shows Polly a hidden step.
+  - **Rigging floor:** the ramp bone has no weights until Polly stands on its pin. Rick poses it to 30° and it reaches the gallery (6 m).
+  - **Lighting floor:** six light-only ledges spiral round the wall, 22° apart and 1 m higher each. Rick goes first: Polly, back on the floor, slides a **work light** along its rail to keep the next ledges under him lit. From the roof, Rick turns a ring that swings the **hanging pendant** round the shaft, ledge by ledge, for Polly. Nobody can steer a light from a ledge.
+- **Tested:** the whole climb, played by both artists (crate, step, pin, ramp, both light-led climbs, out onto the rim). Also: no setting of the two lights lets either artist climb alone (every work-light stop, and every 2.5° of the pendant with it), and neither light is in reach from the gallery or the ledges.
+- **Designed by simulation first:** a small script swept lamp heights, angles and cones against both artists' jumps to find a layout where each climb needs the partner to follow along. The game's own lamps then matched the script's lit tables.
+- Lighting's deadline is 16:30 (was 13:45). It has a fifth glitch (on a porch by the tower door) and a 22nd treat (out on the rim).
+- 2 new tests; 105 in all.
+
 ## TongLin: fixes for the v0.27.0 issue list (not yet released)
 Commit `94fe5fb`. Fixes issues 1, 3, 4, 5 and 7 from Jerry's test of the visual pass (see DEVLOG 2026-12-08).
 - **Art no longer hides the players.** The kit set (tiles, edges, side shading, cat toys), the cat beds / bags / tails and the MEOW-MUNCH billboards now join the camera's see-through list (`Pipeline.Decor`), so `ShotCamera` fades them when they stand between the camera and Polly or Rick, and `CameraTests` checks them like Jerry's own decor. The billboard fades out as one piece instead of leaving a hole. Measured with the same placements as `CameraTests`: art hid a player 74 times in Getting Started and 235 times in Lighting before, 0 after.

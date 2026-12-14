@@ -58,6 +58,7 @@ namespace Pipeline
                 new Vector3(-5.6f, 0.9f, 27.5f), // Exposure: in the corner by the lamp's sensor
                 new Vector3(-5.3f, 4.8f, 63f),   // Three-Point: on the rim ledge (light the stair first)
                 new Vector3(-6.4f, 0.9f, 88.5f), // Golden Hour: behind the hero cat on the terrace
+                new Vector3(-6.75f, 13.9f, 116f), // The Tower: out on the rim, over the shaft
             },
             ["5_Rendering"] = new[]
             {

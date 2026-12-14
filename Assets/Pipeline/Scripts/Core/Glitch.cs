@@ -34,7 +34,7 @@ namespace Pipeline
             { "1_Modeling",  new[] { new Vector3(-8.5f, 3.0f, -3.75f), new Vector3(8.5f, -0.2f, 15f), new Vector3(-8.5f, 0.8f, 29.5f), new Vector3(8.5f, 7.8f, 75f) } },
             { "2_Rigging",   new[] { new Vector3(8.5f, 2.0f, -5f), new Vector3(-6.25f, 0.8f, 18f), new Vector3(8.5f, 2.8f, 65.5f), new Vector3(8.5f, 5.8f, 95f) } },
             { "3_Animation", new[] { new Vector3(-8.5f, 1.8f, -3.25f), new Vector3(-8.5f, -0.2f, 18f), new Vector3(8.5f, 5.8f, 68f), new Vector3(-8.5f, 11.8f, 97f) } },
-            { "4_Lighting",  new[] { new Vector3(-8.5f, 0.8f, -2.5f), new Vector3(8.5f, -0.2f, 21.5f), new Vector3(6.25f, 0.8f, 38.5f), new Vector3(-8.5f, -0.2f, 89.5f) } },
+            { "4_Lighting",  new[] { new Vector3(-8.5f, 0.8f, -2.5f), new Vector3(8.5f, -0.2f, 21.5f), new Vector3(6.25f, 0.8f, 38.5f), new Vector3(-8.5f, -0.2f, 89.5f), new Vector3(8.5f, 0.8f, 108f) } },
             { "5_Rendering", new[] { new Vector3(-8.5f, 1.8f, -3.25f), new Vector3(8.5f, -0.2f, 21f), new Vector3(8.5f, 0.8f, 52f), new Vector3(8.5f, 0.8f, 100f) } },
         };
 

@@ -15,6 +15,22 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-14: The Tower, Lighting's finale (v0.31.0)
+**Who:** Jerry (with Claude)
+**Did:** Jerry asked for the "tall shaft" idea from the v0.30 notes, then for it to be a final stage: a round, towering shaft, climbed through every craft, in the Lighting level.
+- "The Tower" is Lighting's fifth room, after Golden Hour. It's a round 13 m shaft, open toward the camera, with one floor each for Modeling (crate and hidden step), Rigging (a weighted ramp bone) and Lighting (a spiral of light-only ledges). The publish pad is on the roof.
+- On the light spiral each artist lights the other's climb: Polly slides the floor work light under Rick, then Rick turns the hanging pendant round the shaft for Polly.
+**Decided:**
+- The first version was a square light well inside Lighting, between Three-Point and Golden Hour. Jerry then asked for a round, final, all-crafts tower in the Lighting level, so the well became the tower's top floor, and Golden Hour went back exactly where it was.
+- Animation and Rendering floors were left out: Lighting's artists only hold Move and Rotate, and there's no keyframe tool or render camera in this level.
+- The order is forced: Rick climbs first. A straight rail at the top can't follow a climber round a curve, but a floor rail can follow Rick, and only someone on the roof can reach the pendant's ring.
+- The layout came from simulating the lamps (heights, angles, cones, rail spots) against both artists' jumps before building anything.
+**Problems:**
+- Several test hops landed on a ledge's very edge, and the artist slid off while waiting. Longer run-ups fixed it.
+- The work light's first rail end overlapped the tower wall, so it couldn't move.
+- The ramp passed under the gallery's front lip, leaving a 0.4 m step. The gallery moved back to where the ramp tops out.
+**Next:** a playtest of the tower with real pairs. Is following the climber with the light fun, or fiddly?
+
 ## 2026-12-13: Room shapes and the assistant's verbs (v0.30.0)
 **Who:** Jerry (with Claude)
 **Did:** Jerry asked for more varied room shapes and for things the artist without tools can do along the way.
