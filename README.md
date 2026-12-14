@@ -10,6 +10,9 @@
 >
 > **Current version:** see [Releases](../../releases) and [CHANGELOG.md](CHANGELOG.md). **Dev log:** [docs/DEVLOG.md](docs/DEVLOG.md). All work happens on `main`; every version is tagged and can be restored (see the changelog).
 
+## Play it
+Download the latest build from [Releases](../../releases): `MEOW-MUNCH-…-mac.zip` (macOS, Apple Silicon and Intel) or `MEOW-MUNCH-…-windows.zip` (Windows 10/11, 64-bit). Two players share one keyboard or use gamepads. The builds aren't code-signed, so the first launch needs one extra click; each zip's READ-ME-FIRST.txt says where.
+
 ## The game
 A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from a high-angle shared camera.
 
@@ -111,6 +114,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.33.1` | Lightweight test builds: macOS 44 MB / Windows 35 MB zipped, attached to the release (code stripping + `link.xml`, LZ4HC) |
 | `v0.33.0` | Eight languages (Settings → Language): Simplified/Traditional Chinese, US/UK English, Korean, French, Arabic (right to left), Italian; rounded CJK font; same UI size in every language; head key guides in the tutorial only |
 | `v0.32.0` | No see-through guides: targets aren't drawn; parts lock the moment they arrive, parts that keep moving never lock |
 | `v0.31.0` | The Tower: Lighting's finale, a round 13 m shaft climbed floor by floor (crate, ramp bone, a spiral of light-only ledges) |

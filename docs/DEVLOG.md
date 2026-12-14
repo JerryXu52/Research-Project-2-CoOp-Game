@@ -15,6 +15,27 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-14: Lightweight test builds (v0.33.1)
+**Who:** Jerry (with Claude)
+**Did:** Built the smallest practical Mac and Windows test builds to send a friend, and attached them to the release.
+**Decided:**
+- Mono with High stripping, plus a `link.xml` that keeps the game's own code. IL2CPP can't cross-build Windows from a Mac.
+- The Mac build stays Universal. An Apple Silicon–only build would save about 30 MB, but wouldn't run on an Intel Mac.
+- The builds aren't code-signed (no developer account), so the READ-ME-FIRST explains Open Anyway (macOS) and Run anyway (Windows).
+**Problems:** the stripping level set from a script was lost when the build switched platform, until the settings were saved to disk first.
+**Next:** a test on a real Windows PC; collect the friend's feedback.
+
+**The session in one place (Dec 13 evening to Dec 14, v0.28 to v0.33.1):**
+- v0.28 benchmark review: room intro camera, hints on request, deadline modes, banter, treats, high fives, end card, first macOS build.
+- v0.29 producer review: hint ladders, warmer/colder ghosts, pings, client rating, calm set dressing, Blender treat token.
+- v0.30 room shapes: a side area in every room, plus the assistant's verbs (snap, fix glitches).
+- v0.31 The Tower: Lighting's finale.
+- v0.32 no see-through guides: parts lock on arrival.
+- v0.33 eight languages with rounded CJK fonts; head key guides in the tutorial only.
+- v0.33.1 test builds.
+
+Tests went from 77 to 117.
+
 ## 2026-12-14: Eight languages (v0.33.0)
 **Who:** Jerry (with Claude)
 **Did:** Added a language switch with Simplified and Traditional Chinese, US and UK English, Korean, French, Arabic and Italian.

@@ -1,0 +1,7 @@
+<!-- Keeps the game's own code whole when the player build strips unused code (Managed Stripping Level:
+     High, v0.34). LevelTitle reaches TitleScreen by reflection, and the logo/billboard atlases are read with
+     JsonUtility; neither is visible to the stripper. Unity's and .NET's libraries are still stripped. -->
+<linker>
+  <assembly fullname="Pipeline.Runtime" preserve="all"/>
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+</linker>

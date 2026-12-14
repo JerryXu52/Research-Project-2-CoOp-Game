@@ -19,6 +19,15 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.33.1, 2026-12-14: lightweight test builds
+Requested by Jerry: the lightest possible build, for Mac and Windows, to send a friend for testing.
+- **Managed Stripping Level: High** (Standalone). Unity's and .NET's unused code is removed from player builds; the Mac build's code went from 33 MB to 15 MB.
+- **`Assets/link.xml`** keeps the game's own assemblies (`Pipeline.Runtime`, `Assembly-CSharp`) whole. `LevelTitle` reaches `TitleScreen` by reflection, and the logo/billboard atlases are read with `JsonUtility`; the stripper can't see either.
+- Builds use **LZ4HC** compression; the Windows build drops Burst's `DoNotShip` debug folder.
+- Sizes: macOS (Universal, Apple Silicon + Intel) 142 → 99 MB, **44 MB zipped**; Windows x64 81 MB, **35 MB zipped**. Both zips are attached to this release, each with a READ-ME-FIRST (opening an unsigned build; controls).
+- Checked: the Mac build tours every scene with 0 errors, and its title screen and Modeling screenshots draw correctly. The Windows build is cross-built from the Mac with no errors but hasn't been run on Windows yet.
+- No gameplay change; 117 tests.
+
 ## v0.33.0, 2026-12-14: eight languages
 Requested by Jerry: a language switch with Simplified Chinese, Traditional Chinese, English (US), English (UK), Korean, French, Arabic and Italian. Then: keep the UI the same size in every language, keep the typeface consistent, and give both Chinese scripts a rounded font.
 - **Settings → Language** comes first in the title screen's and the pause menu's settings. Left/right or confirm cycles the languages, each shown by its own name. The choice is saved, and the first launch follows the system language.
