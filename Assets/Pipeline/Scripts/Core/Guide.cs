@@ -10,14 +10,17 @@ namespace Pipeline
     ///   (with no hint waiting, H hides or shows the panel). Settings can make hints automatic again;
     /// - floating prompts above whatever each artist can use ("E · Move") and over the object being
     ///   operated (which keys drive, confirm and cancel);
-    /// - name tags with each artist's keys (first seconds of a level, always in the tutorial);
+    /// - name tags with each artist's keys over their heads: in the tutorial only (v0.33; they used to show
+    ///   for the first 20 s of every level);
     /// - a feedback bubble when an action fails, saying why;
     /// - a full controls card while Tab or F1 is held (and at the start of the tutorial).
     /// </summary>
     public class Guide : MonoBehaviour
     {
         public bool tutorial;
-        public float nameTagSeconds = 20f;
+
+        /// <summary>The key guides over the artists' heads show in the tutorial and nowhere else.</summary>
+        public bool ShowsNameTags => tutorial;
 
         public bool PanelVisible { get; private set; } = true;
         /// <summary>Where the room panel was drawn last (empty when hidden), so speech can keep clear of it.</summary>
@@ -115,7 +118,7 @@ namespace Pipeline
             bool ready = HintReady;
             string body = (string.IsNullOrEmpty(g.goal) ? "" : $"<b>{g.goal}</b>\n") + g.TipsUpTo(tier);
             float w = 390 * u, pad = 14 * u;
-            float h = _panelText.CalcHeight(new GUIContent(body), w - 2 * pad) + 52 * u;
+            float h = Loc.Height(_panelText, body, w - 2 * pad) + 52 * u;
             var r = new Rect(12 * u, 42 * u, w, h);
             PanelRect = new Rect(r.x, r.y, r.width, r.height + 24 * u);
             UiSkin.Round(r, Palette.WithAlpha(Palette.PlumDeep, 0.93f), 16 * u);
@@ -123,22 +126,22 @@ namespace Pipeline
             // header: paw + room title, and a badge for the hint tier or "done"
             Color accent = g.Solved ? Palette.Mint : tier >= 3 ? Palette.Coral : tier == 2 ? Palette.Butter : Palette.Lavender;
             UiSkin.Icon(new Rect(r.x + pad, r.y + 11 * u, 18 * u, 18 * u), UiSkin.Paw, accent);
-            GUI.Label(new Rect(r.x + pad + 24 * u, r.y + 8 * u, w - 140 * u, 24 * u), g.title, _panelTitle);
+            Loc.Label(new Rect(r.x + pad + 24 * u, r.y + 8 * u, w - 140 * u, 24 * u), g.title, _panelTitle);
             string badge = g.Solved ? "done" : ready ? "hint ready · H" : tier > 1 ? $"hint {tier}" : "";
             if (ready) accent = Color.Lerp(Palette.Butter, Palette.Coral, 0.5f + 0.5f * Mathf.Sin(Time.time * 5f));
             if (badge.Length > 0)
             {
                 _badge.fontSize = Mathf.RoundToInt(12 * u);
-                float bw = _badge.CalcSize(new GUIContent(badge)).x + 20 * u;
+                float bw = Loc.Size(_badge, badge).x + 20 * u;
                 var br = new Rect(r.xMax - pad - bw, r.y + 10 * u, bw, 20 * u);
                 UiSkin.Pill(br, accent);
-                GUI.Label(br, badge, _badge);
+                Loc.Label(br, badge, _badge);
             }
             UiSkin.Fill(new Rect(r.x + pad, r.y + 38 * u, w - 2 * pad, 1.5f * u), Palette.WithAlpha(Palette.Lavender, 0.35f));
-            GUI.Label(new Rect(r.x + pad, r.y + 44 * u, w - 2 * pad, h - 48 * u), body, _panelText);
+            Loc.Label(new Rect(r.x + pad, r.y + 44 * u, w - 2 * pad, h - 48 * u), body, _panelText);
 
             _hint.fontSize = Mathf.RoundToInt(12 * u);
-            GUI.Label(new Rect(r.x + 6 * u, r.yMax + 4 * u, w, 18 * u),
+            Loc.Label(new Rect(r.x + 6 * u, r.yMax + 4 * u, w, 18 * u),
                 ready ? "H show the next hint · hold C to look around · hold Tab for controls"
                       : "H hide tips · hold C to look around · hold Tab for controls", _hint);
         }
@@ -164,7 +167,7 @@ namespace Pipeline
 
             if (belt != null && Time.time - belt.FeedbackTime < 3f && !string.IsNullOrEmpty(belt.Feedback))
                 Bubble(a.transform.position + Vector3.up * 2.1f, belt.Feedback, Palette.Warn, u, warn: true);
-            else if (tutorial || Time.timeSinceLevelLoad < nameTagSeconds)
+            else if (ShowsNameTags)
                 Bubble(a.transform.position + Vector3.up * (a.slot == 0 ? 1.6f : 2.5f),
                        $"<b>{a.artist}</b>  {keys.move} · {keys.jump} jump · {keys.act} act", a.artist == Artist.Polly ? Palette.Polly : Palette.Rick, u, small: true, tag: true);
         }
@@ -202,8 +205,7 @@ namespace Pipeline
             if (sp.z <= 0f) return;
             _bubble.fontSize = Mathf.RoundToInt((small ? 12 : 14) * u);
             _bubble.normal.textColor = UiSkin.Ui(tag ? Palette.Cream : Palette.Ink);
-            var content = new GUIContent(text);
-            Vector2 size = _bubble.CalcSize(content) + new Vector2(22, 10) * u;
+            Vector2 size = Loc.Size(_bubble, text) + new Vector2(22, 10) * u;
             var r = new Rect(sp.x - size.x * 0.5f, Screen.height - sp.y - size.y - 6 * u, size.x, size.y);
             r.x = Mathf.Clamp(r.x, 6, Screen.width - r.width - 6);
             r.y = Mathf.Clamp(r.y, 40 * u, Screen.height - r.height - 40 * u);
@@ -212,7 +214,7 @@ namespace Pipeline
             else UiSkin.Sticker(r, warn ? Palette.Butter : Palette.WithAlpha(Palette.Cream, 0.97f), warn ? Palette.Coral : accent, rim);
             float d = 7 * u;
             UiSkin.Pill(new Rect(r.center.x - d * 0.5f, r.yMax + rim + 1 * u, d, d), tag ? Palette.Ink : warn ? Palette.Coral : accent);
-            GUI.Label(r, text, _bubble);
+            Loc.Label(r, text, _bubble);
         }
 
         // ---------------- controls card ----------------
@@ -242,24 +244,24 @@ namespace Pipeline
                     "C (pad Y) hold: see the whole room · H (pad LB): next hint / tips on-off\n" +
                     "Ctrl+Z / Backspace: undo to the room's autosave · R: reopen the file";
             float w = 640 * u, pad = 22 * u;
-            float h = _card.CalcHeight(new GUIContent(text), w - 2 * pad) + 2 * pad;
+            float h = Loc.Height(_card, text, w - 2 * pad) + 2 * pad;
             var r = new Rect((Screen.width - w) * 0.5f, (Screen.height - h) * 0.5f, w, h);
             UiSkin.Round(new Rect(r.x - 4 * u, r.y - 4 * u, r.width + 8 * u, r.height + 8 * u), Palette.Coral, 24 * u);
             UiSkin.Round(r, Palette.WithAlpha(Palette.PlumDeep, 0.97f), 20 * u);
             UiSkin.Icon(new Rect(r.xMax - pad - 26 * u, r.y + pad - 2 * u, 26 * u, 26 * u), UiSkin.Paw, Palette.Coral);
-            GUI.Label(new Rect(r.x + pad, r.y + pad, w - 2 * pad, h - 2 * pad), text, _card);
+            Loc.Label(new Rect(r.x + pad, r.y + pad, w - 2 * pad, h - 2 * pad), text, _card);
         }
 
         static string Tools(Op tools)
         {
             if (tools == Op.None) return "switches only (you're the one moving through the scene)";
             var parts = new System.Collections.Generic.List<string>();
-            if ((tools & Op.Grab) != 0) parts.Add("Move");
-            if ((tools & Op.Scale) != 0) parts.Add("Resize");
-            if ((tools & Op.Extrude) != 0) parts.Add("Extrude");
-            if ((tools & Op.Rotate) != 0) parts.Add("Rotate/aim");
-            if ((tools & Op.Keyframe) != 0) parts.Add("Insert keyframe");
-            return string.Join(", ", parts) + " + switches";
+            if ((tools & Op.Grab) != 0) parts.Add(Loc.T("Move"));
+            if ((tools & Op.Scale) != 0) parts.Add(Loc.T("Resize"));
+            if ((tools & Op.Extrude) != 0) parts.Add(Loc.T("Extrude"));
+            if ((tools & Op.Rotate) != 0) parts.Add(Loc.T("Rotate/aim"));
+            if ((tools & Op.Keyframe) != 0) parts.Add(Loc.T("Insert keyframe"));
+            return Loc.Keep(Loc.F("{0} + switches", string.Join(Loc.T(", "), parts)));
         }
 
         // ---------------- helpers ----------------

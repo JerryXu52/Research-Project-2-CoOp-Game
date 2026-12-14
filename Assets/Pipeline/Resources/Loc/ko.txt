@@ -1,0 +1,452 @@
+# MEOW-MUNCH: Korean. One line per text: US English <tab> translation (\n = line break).
+# A key with {0}, {1}... is a template; keep every {n} in the translation. Names, keys and file names stay as they are.
+Warm-up	워밍업
+Practice block	연습 블록
+Bridge	다리
+Cube	큐브
+Open door	문 열기
+Pose bridge	다리 포즈
+1 · Moving	1 · 이동
+Get both artists through the door.	두 아티스트 모두 문을 통과하세요.
+Polly: WASD to move, Space to jump. Rick: arrow keys to move, Right Shift to jump. (Gamepad: left stick + A.) Jump onto the 1 m step.	Polly: WASD로 이동, Space로 점프. Rick: 방향키로 이동, Right Shift로 점프. (게임패드: 왼쪽 스틱 + A.) 1m 높이의 계단에 뛰어오르세요.
+The door opens with the button on the high ledge to the right. Polly jumps about 1 m; Rick jumps about 2.4 m, so only Rick gets up there.	문은 오른쪽 높은 턱 위의 버튼으로 열립니다. Polly는 약 1m, Rick은 약 2.4m를 뛰므로 Rick만 올라갈 수 있어요.
+Rick: from the step, jump onto the ledge, walk up to the button and press Enter (Rick's act key).	Rick: 계단에서 턱으로 뛰어올라 버튼으로 걸어가 Enter(Rick의 액션 키)를 누르세요.
+Done! Head on to the next room.	완료! 다음 방으로 가세요.
+2 · Selecting and moving	2 · 선택하고 움직이기
+Fill the gap: put the block in the middle of it.	틈을 메우세요: 블록을 틈 한가운데에 놓으세요.
+Polly: walk up to the bright block until a prompt appears, then press E to select it. Now WASD drives the block, not you. Press E again to confirm, Space to cancel.	Polly: 밝게 빛나는 블록에 다가가 안내가 뜨면 E를 눌러 선택하세요. 이제 WASD는 당신이 아니라 블록을 움직입니다. E를 다시 누르면 확정, Space는 취소예요.
+Drive the block into the middle of the gap. When it reaches the right spot it locks in place.	블록을 틈 한가운데로 움직이세요. 올바른 위치에 닿으면 그 자리에 고정됩니다.
+Only Polly can move blocks. In each department, its owner holds the tools and the other artist gets across.	블록은 Polly만 움직일 수 있어요. 부서마다 그 부서의 주인이 도구를 쥐고, 다른 아티스트는 길을 건넙니다.
+3 · Hand-off	3 · 넘겨주기
+Cross the 10 m void together.	10m 허공을 함께 건너세요.
+Rick: stand on the platform. Polly: select it and drive it across, and Rick rides along.	Rick: 플랫폼 위에 서세요. Polly: 플랫폼을 선택해 건너편으로 움직이면 Rick도 함께 건너갑니다.
+Nobody can operate what they stand on, so Polly can't ferry herself. Rick holds Rotate: on the far side, walk up next to the raised bridge, press Enter, then the up/down arrows to lower it, Enter to confirm.	아무도 자기가 서 있는 것은 조작할 수 없어서, Polly는 혼자 건너갈 수 없어요. Rick은 회전을 쥐고 있어요: 건너편에서 세워진 다리 옆으로 가 Enter를 누르고, 위/아래 방향키로 내린 다음 Enter로 확정하세요.
+Lower the bridge until it's flat: it locks there. Then Polly walks across.	다리가 평평해질 때까지 내리세요: 그 자리에 고정됩니다. 그다음 Polly가 걸어서 건너요.
+4 · Undo and publish	4 · 실행 취소와 퍼블리시
+Push the cube into the far corner by the cat, then both step onto the publish pad.	큐브를 고양이 옆 맨 끝 구석으로 밀고, 둘이 함께 퍼블리시 패드에 올라서세요.
+Every department ends by publishing its deliverable: finish every part (progress is bottom right), then stand on the pad together. It glows green when it's ready.	모든 부서는 결과물을 퍼블리시하며 끝납니다: 모든 파트를 완성하고(진행 상황은 오른쪽 아래), 둘이 함께 패드에 서세요. 준비되면 초록색으로 빛나요.
+Made a mess? Ctrl+Z or Backspace (pad: View) puts the room back the way it was when you entered. R reopens the whole file.	엉망이 됐나요? Ctrl+Z 또는 Backspace(패드: View)를 누르면 방이 들어왔을 때 상태로 돌아갑니다. R은 파일 전체를 다시 엽니다.
+In the real departments a clock runs (bottom right). Miss the deadline and Blender crashes back to the autosave (Settings can make it gentler or harsher). Hidden off the path in every room: a golden MEOW-MUNCH treat.	실제 부서에서는 시계가 돌아갑니다(오른쪽 아래). 마감을 놓치면 Blender가 크래시 나서 자동 저장으로 돌아가요(설정에서 더 너그럽게 또는 더 엄격하게 바꿀 수 있어요). 방마다 길에서 벗어난 곳에 황금색 MEOW-MUNCH 간식이 숨어 있어요.
+Getting Started	시작하기
+Practice file	연습 파일
+Head	머리
+Body	몸통
+Tail	꼬리
+Jaw	턱
+Haunch	뒷다리
+Tail tip	꼬리 끝
+Show steps	계단 보이기
+Show ledge	턱 보이기
+Show plank	판자 보이기
+Show tail tip	꼬리 끝 보이기
+Close the 6 m gap: the head block belongs in the middle of it.	6m 틈을 메우세요: 머리 블록은 틈 한가운데에 들어가야 해요.
+Polly holds Move, Resize and Extrude here; Rick is the assistant: he fixes file glitches (the flickering bits, one per room) and snaps Polly's parts home when they're almost there (Enter). Polly: walk to the bright block, E to select, WASD to drive it, E to confirm (Space cancels).	여기서는 Polly가 이동, 크기 조절, 돌출을 쥐고 있어요. Rick은 어시스턴트예요: 파일 글리치(깜박이는 조각, 방마다 하나)를 고치고, Polly의 파트가 거의 다 왔을 때 제자리에 스냅해 줍니다(Enter). Polly: 빛나는 블록으로 가서 E로 선택, WASD로 움직이고, E로 확정(Space는 취소).
+Drive it right, then forward, into the middle of the gap. When it reaches the right spot it locks in place.	오른쪽으로, 그다음 앞으로 움직여 틈 한가운데에 넣으세요. 올바른 위치에 닿으면 그 자리에 고정됩니다.
+Get both of you onto the 4 m wall.	둘 다 4m 높이의 벽 위로 올라가세요.
+Polly: resize the body box (E, then W/S). It locks when it reaches the right size, and Rick can jump from its top onto the wall.	Polly: 몸통 상자의 크기를 조절하세요(E, 그다음 W/S). 알맞은 크기가 되면 고정되고, Rick은 그 위에서 벽으로 뛰어오를 수 있어요.
+Up on the wall, Rick: press the button (Enter) to show the hidden steps for Polly.	벽 위에 올라가면, Rick: 버튼(Enter)을 눌러 Polly를 위해 숨겨진 계단을 보이게 하세요.
+Grow it to about twice its size and it locks there. Ctrl+Z undoes the room if anything goes wrong.	원래 크기의 두 배쯤으로 키우면 그 자리에 고정돼요. 뭔가 잘못되면 Ctrl+Z로 방을 되돌릴 수 있어요.
+Reach the exit platform. The tail must end 2 m above the floor.	출구 플랫폼에 도착하세요. 꼬리 끝은 바닥보다 2m 높아야 해요.
+Polly jumps about 1 m, Rick about 2.4 m. The tail column grows out of the void (Extrude), and it doesn't have to go straight to its full height.	Polly는 약 1m, Rick은 약 2.4m를 뜁니다. 꼬리 기둥은 허공에서 자라나며(돌출), 한 번에 끝까지 키울 필요는 없어요.
+A low column is a stepping stone for Rick. Up at the exit there's a button only he can reach.	낮은 기둥은 Rick의 디딤돌이에요. 출구 위쪽에는 그만 닿을 수 있는 버튼이 있어요.
+Polly: extrude the column to about 1 m. Rick jumps from it to the exit and presses the button to show a ledge for Polly. From the exit, Polly extrudes the tail until its top is 2 m above the floor.	Polly: 기둥을 약 1m까지 돌출하세요. Rick은 기둥에서 출구로 뛰어가 버튼을 눌러 Polly를 위한 턱을 보이게 합니다. 출구에서 Polly는 꼬리 끝이 바닥보다 2m 높아질 때까지 돌출하세요.
+Turnaround (review)	턴어라운드 (복습)
+Climb to the review deck. Every part must lock into place.	리뷰 데크까지 올라가세요. 모든 파트가 제자리에 고정되어야 해요.
+Everything you learned, in one climb. Every part you finish is somewhere to stand, so the order matters: who needs to be up high first?	배운 모든 것을 한 번의 등반에. 완성한 파트는 모두 발판이 되니 순서가 중요해요: 누가 먼저 높이 올라가야 할까요?
+Start with the jaw: it's Rick's step up to the rack. Buttons up high show parts for Polly, and the tail tip waits to be shown from the very top.	턱부터 시작하세요: Rick이 선반으로 올라가는 계단이에요. 높은 곳의 버튼은 Polly를 위한 파트를 보이게 하고, 꼬리 끝은 맨 꼭대기에서 보이게 해야 해요.
+Polly slides the jaw into the middle of the gap; Rick jumps to the rack and shows the plank. Polly resizes the haunch for Rick to climb to the deck, where he shows the tail tip. Polly extrudes the tip to 1 m to climb onto the haunch, then extrudes it until it locks and steps up.	Polly가 턱을 틈 한가운데로 밀고, Rick은 선반으로 뛰어올라 판자를 보이게 합니다. Polly가 뒷다리 크기를 조절하면 Rick이 데크로 올라가 꼬리 끝을 보이게 해요. Polly는 꼬리 끝을 1m로 돌출해 뒷다리에 오른 다음, 고정될 때까지 돌출하고 올라섭니다.
+Modeling	모델링
+Cat blockout	고양이 블록아웃
+Spine	척추
+Leg	다리
+Foreleg	앞다리
+Whip	채찍
+Pose spine	척추 포즈
+Pose thigh	허벅지 포즈
+Pose shin	정강이 포즈
+Pose tail	꼬리 포즈
+Tail control	꼬리 컨트롤
+Pose femur	대퇴골 포즈
+Pose tibia	경골 포즈
+Pose whip	채찍 포즈
+Whip control	채찍 컨트롤
+Bridge the 8 m void with the spine.	척추로 8m 허공에 다리를 놓으세요.
+Rick owns Rigging. Rick: walk up next to the upright bone, press Enter, then the up/down arrows to pose it. Polly is the assistant here: she fixes the file glitches (E) and snaps almost-matched bones home.	리깅은 Rick 담당이에요. Rick: 서 있는 본 옆으로 가서 Enter를 누르고, 위/아래 방향키로 포즈를 잡으세요. 여기서는 Polly가 어시스턴트예요: 파일 글리치를 고치고(E), 거의 맞춰진 본을 제자리에 스냅합니다.
+Lay it flat across the void: it locks when it's flat. The see-through wall on the far side only clears when the spine matches, so jumping off a half-posed spine won't work.	허공을 가로질러 평평하게 눕히세요: 평평해지면 고정됩니다. 건너편의 반투명 벽은 척추가 맞춰져야만 사라지니, 반쯤 포즈 잡은 척추에서 뛰어서는 안 돼요.
+Both cross together once it has locked.	고정되면 둘이 함께 건너가세요.
+Turn the leg into a ramp up to the 3 m shelf.	다리를 3m 선반으로 오르는 경사로로 만드세요.
+Each bone locks when it reaches its pose, and together they make a ramp. A red lamp means a bone has no weights: it won't pose until somebody fixes that.	각 본은 포즈에 닿으면 고정되고, 합쳐서 경사로가 됩니다. 빨간 램프는 본에 웨이트가 없다는 뜻이에요: 누군가 해결하기 전까진 포즈를 잡을 수 없어요.
+An orange weight pin only works while someone stands on it. Rick can only pose what he can reach, and the shin is out past the knee.	주황색 웨이트 핀은 누군가 그 위에 서 있을 때만 작동해요. Rick은 손이 닿는 것만 포즈를 잡을 수 있는데, 정강이는 무릎 너머에 있어요.
+Rick raises the thigh about 30°. Polly stands on the weight pin (the lamp turns orange). Rick walks up the thigh to the knee, poses the shin flat, and you both walk up the ramp.	Rick이 허벅지를 약 30° 들어 올립니다. Polly는 웨이트 핀 위에 섭니다(램프가 주황색으로 바뀜). Rick은 허벅지를 따라 무릎까지 걸어가 정강이를 평평하게 포즈 잡고, 둘이 경사로를 걸어 올라가요.
+Cross 14 m to the landing.	14m를 건너 착지대로 가세요.
+14 m is too far for either of you to jump. The tail points at Polly, and a bone carries whoever stands on it.	14m는 둘 중 누구도 뛰어넘기엔 너무 멀어요. 꼬리는 Polly를 가리키고, 본은 그 위에 선 사람을 태워 갑니다.
+The blue ring swings the tail. Whoever lands first will find a weight pin there that opens a way for the other.	파란 링이 꼬리를 휘두릅니다. 먼저 착지한 사람은 그곳에서 다른 사람에게 길을 열어 줄 웨이트 핀을 찾게 될 거예요.
+Polly steps onto the tail; Rick turns the ring (left/right) to swing her over. On the landing she stands on the weight pin, and two islands appear for Rick. Leave the ring at 0° (the tail pointing at the landing, where it locks) before he jumps.	Polly가 꼬리에 올라서면 Rick이 링을 돌려(왼쪽/오른쪽) 그녀를 건너편으로 보냅니다. 착지대에서 그녀가 웨이트 핀에 서면 Rick 앞에 섬 두 개가 나타나요. 그가 뛰기 전에 링을 0°(꼬리가 착지대를 가리키고 고정되는 각도)에 두세요.
+Pounce (review)	덮치기 (복습)
+Get both of you to the den, with the whole foreleg posed.	앞다리 전체의 포즈를 잡은 채로 둘 다 굴에 도착하세요.
+The tibia has no weights (red lamp) until Polly stands on the pin in the den. How does Polly get there first?	Polly가 굴 안의 핀에 서기 전까지 경골에는 웨이트가 없어요(빨간 램프). Polly는 어떻게 먼저 거기 갈까요?
+Polly: step onto the whip. Rick: turn the whip control to swing her over, then Polly stands on the pin.	Polly: 채찍에 올라서세요. Rick: 채찍 컨트롤을 돌려 그녀를 건너편으로 보내면, Polly가 핀 위에 섭니다.
+Rick: pose the femur flat, walk out to its tip, and pose the tibia flat to complete the bridge.	Rick: 대퇴골을 평평하게 포즈 잡고 그 끝까지 걸어가, 경골도 평평하게 포즈 잡아 다리를 완성하세요.
+Rigging	리깅
+Cat rig	고양이 리그
+Carrier	운반대
+Lift	리프트
+Paw	발
+Hoist	호이스트
+Stride	스트라이드
+Two Keys	키 두 개
+Key the carrier across the 10 m void and ride it.	운반대에 키를 넣어 10m 허공을 타고 건너세요.
+Polly poses objects (Move); Rick inserts keyframes (Enter at an object). The three buttons are the timeline: go to start, play/pause, go to end. The frame is shown bottom right.	Polly는 오브젝트의 포즈를 잡고(이동), Rick은 키프레임을 넣어요(오브젝트 앞에서 Enter). 버튼 세 개가 타임라인이에요: 처음으로, 재생/일시정지, 끝으로. 현재 프레임은 오른쪽 아래에 표시돼요.
+Rick: key the carrier at frame 1. Press 'go to end' (frame 48). Ride it while Polly slides it across, hop off, key it again.	Rick: 1프레임에서 운반대에 키를 넣으세요. '끝으로'(48프레임)를 누르세요. Polly가 건너편으로 미는 동안 타고 가서, 내린 다음 다시 키를 넣으세요.
+Press play: keyed objects follow the timeline. Polly can only cross by riding the playback.	재생을 누르세요: 키가 들어간 오브젝트는 타임라인을 따라 움직여요. Polly는 재생을 타고서만 건널 수 있어요.
+Lift and Paw	리프트와 발
+Climb to the shelf and cross the 6 m gap.	선반에 올라가 6m 틈을 건너세요.
+Same workflow: pose, key frame 1, go to end, pose, key frame 48, play.	같은 작업 흐름: 포즈, 1프레임 키, 끝으로, 포즈, 48프레임 키, 재생.
+Lift: low at frame 1, high at frame 48. Paw: by the exit at frame 1, by the shelf at frame 48.	리프트: 1프레임에 낮게, 48프레임에 높게. 발: 1프레임에 출구 옆, 48프레임에 선반 옆.
+Rick reaches poses far away by riding what Polly moves, then keying from where he lands.	Rick은 Polly가 움직이는 것을 타고 먼 곳의 포즈 위치에 간 다음, 내린 자리에서 키를 넣어요.
+Relay	릴레이
+Cross 18 m on two paws keyed in opposite phase.	반대 위상으로 키를 넣은 발 두 개를 타고 18m를 건너세요.
+One paw can't cover 18 m, but two can if they meet in the middle at the same moment. (Here you can select the paws from up to 8 m away.)	발 하나로는 18m를 못 가지만, 둘이 같은 순간 한가운데서 만나면 가능해요. (여기선 최대 8m 떨어진 곳에서 발을 선택할 수 있어요.)
+At frame 48 both paws must sit side by side in the middle, and playback rests a second at each end.	48프레임에서 두 발이 한가운데에 나란히 있어야 하고, 재생은 양 끝에서 1초씩 멈춰요.
+Paw A: key frame 1 at this deck, frame 48 in the middle. Paw B: frame 48 in the middle, frame 1 at the far deck. Ride A and hop sideways onto B at frame 48.	발 A: 이쪽 데크에서 1프레임, 한가운데에서 48프레임. 발 B: 한가운데에서 48프레임, 먼 데크에서 1프레임. A를 타고 가다 48프레임에 B로 옆으로 뛰어 옮기세요.
+Cycle (review)	사이클 (복습)
+Get both of you up to the ridge, with the hoist and the stride keyed.	호이스트와 스트라이드에 키를 넣고, 둘 다 능선까지 올라가세요.
+You can't key what you stand on, and Polly can only pose what she can reach. The perch up top has its own timeline buttons.	자기가 서 있는 것엔 키를 넣을 수 없고, Polly는 손이 닿는 것만 포즈를 잡을 수 있어요. 꼭대기의 횃대에는 자체 타임라인 버튼이 있어요.
+Hoist: low at frame 1, high at 48. Ride it up while Polly raises it, then key it from the perch. Key the stride at 48 next to the perch too.	호이스트: 1프레임에 낮게, 48프레임에 높게. Polly가 올리는 동안 타고 올라가, 횃대에서 키를 넣으세요. 횃대 옆에서 스트라이드에도 48프레임 키를 넣으세요.
+Bring Polly up by playback. At frame 1 she slides the stride to the ridge with Rick aboard; Rick keys it there. Play: the stride carries Polly over.	재생으로 Polly를 데려오세요. 1프레임에서 그녀가 Rick이 탄 스트라이드를 능선으로 밀고, Rick이 거기서 키를 넣어요. 재생: 스트라이드가 Polly를 태워 건너편으로 갑니다.
+Animation	애니메이션
+Walk cycle	걷기 사이클
+Key test	키 테스트
+Three-point	3점 조명
+Golden hour	골든 아워
+Crate	상자
+Ramp	경사로
+Aim lamp	램프 조준
+Lamp off	램프 끄기
+Hold door	문 붙잡기
+Show step	계단 보이기
+Pose ramp	경사로 포즈
+Turn pendant	펜던트 돌리기
+Key Light	키 라이트
+Make the light-only bridge real.	빛으로만 존재하는 다리를 실체로 만드세요.
+Only lit geometry exists. Polly slides lamps on rails (Move); Rick aims them (Rotate, left/right).	빛을 받은 지오메트리만 존재해요. Polly는 레일 위의 램프를 밀고(이동), Rick은 램프를 조준해요(회전, 왼쪽/오른쪽).
+Polly: slide the lamp to the end of its rail first. Rick: then aim it straight down the bridge.	Polly: 먼저 램프를 레일 끝까지 미세요. Rick: 그다음 다리 정면으로 곧게 조준하세요.
+Lit tiles turn solid white; unlit, see-through tiles can't hold you.	빛을 받은 타일은 단단한 흰색이 되고, 빛을 받지 못한 반투명 타일은 당신을 버티지 못해요.
+Exposure	노출
+Get through the door.	문을 통과하세요.
+The door only opens while its sensor (the glowing ball) is in shadow. Rick casts no shadow; Polly does.	문은 센서(빛나는 구슬)가 그림자 속에 있을 때만 열려요. Rick은 그림자가 없고, Polly는 있어요.
+Polly: stand in the beam between the lamp and the sensor. Rick: go through the open door.	Polly: 램프와 센서 사이의 빛줄기 속에 서세요. Rick: 열린 문으로 들어가세요.
+Inside, Rick: press 'Lamp off'. The sensor stays dark and the door stays open for Polly.	안에서 Rick: '램프 끄기'를 누르세요. 센서는 계속 어둡고, 문은 Polly를 위해 열려 있어요.
+Three-Point	3점 조명
+Light the cat with key, fill and rim at the same time.	키, 필, 림 라이트로 동시에 고양이를 비추세요.
+Key, fill and rim must all light the cat at once. The rim lamp is out of reach, and lit tiles are solid.	키, 필, 림이 한꺼번에 고양이를 비춰야 해요. 림 램프는 손이 닿지 않는 곳에 있고, 빛을 받은 타일은 단단해요.
+Spend the fill on a stair first, then on the cat. Polly casts a shadow: where she stands matters.	필 라이트를 먼저 계단에 쓰고, 그다음 고양이에 쓰세요. Polly는 그림자를 드리우니, 그녀가 서는 위치가 중요해요.
+Rick aims the fill at the white stair tile, climbs to the rim lamp and aims the rim at the cat, then turns the fill to the cat (jump down as the stair vanishes). Polly slides the key lamp, Rick aims it, and Polly stays out of its beam.	Rick이 필 라이트를 흰 계단 타일에 조준하고, 림 램프로 올라가 림을 고양이에 조준한 다음, 필을 고양이로 돌려요(계단이 사라지면 뛰어내리세요). Polly는 키 램프를 밀고, Rick이 조준하며, Polly는 그 빛줄기를 피해 있어요.
+Golden Hour (review)	골든 아워 (복습)
+Cross on light, light the hero cat, and get both of you through the stage door.	빛을 밟고 건너, 주인공 고양이를 비추고, 둘 다 무대 문을 통과하세요.
+One sun on a rail does everything, and no setting lights both halves of the bridge. Cross together and nobody can reach the sun to move it on.	레일 위의 태양 하나가 모든 걸 해요. 하지만 어떤 설정도 다리의 양쪽 절반을 동시에 비추진 못해요. 함께 건너면 태양을 계속 옮길 사람이 없어요.
+Rick crosses first. Polly sends the sun ahead along the rail; Rick turns it back to light her way. Do it once per half.	Rick이 먼저 건너요. Polly가 태양을 레일을 따라 앞으로 보내면, Rick이 그것을 돌려 그녀의 길을 비춰요. 절반마다 한 번씩.
+From the terrace, aim the sun at the cat. The door opens while its sensor is in shadow: Polly stands just in front of the sensor, Rick goes through and presses 'Hold door'.	테라스에서 태양을 고양이에게 조준하세요. 문은 센서가 그림자 속에 있을 때 열려요: Polly는 센서 바로 앞에 서고, Rick이 통과해 '문 붙잡기'를 누르세요.
+The Tower (finale)	탑 (피날레)
+Climb the tower, floor by floor, and publish from the roof.	한 층씩 탑을 올라, 옥상에서 퍼블리시하세요.
+Three floors, three crafts. Build a way up, rig a way up, then light a way up. Light-only ledges spiral round the top, and nobody can steer a light from a ledge.	세 층, 세 가지 기술. 길을 만들어 오르고, 길을 리깅해 오르고, 길을 비춰 오르세요. 빛으로만 존재하는 턱이 꼭대기를 나선형으로 두르고 있고, 턱 위에서는 아무도 조명을 조종할 수 없어요.
+Whoever climbs the ledges first needs the work light on the floor slid along under them. Up on the roof, a ring turns the hanging pendant round the shaft for whoever is still below.	먼저 턱을 오르는 사람에겐 바닥의 작업등을 발밑으로 따라 밀어 줄 사람이 필요해요. 옥상에선 링 하나가 매달린 펜던트를 수직 통로를 따라 아직 아래에 있는 사람 쪽으로 돌려요.
+Polly: push the crate flush against the middle of the mezzanine (it locks there). Rick: climb it and show Polly the step. Polly stands on the weight pin; Rick poses the ramp to the gallery and goes up. Polly: back on the floor, slide the work light left so he can jump to the second ledge, then back right as he climbs. Rick, on the roof: turn the ring to follow Polly round the ledges.	Polly: 상자를 메자닌 한가운데에 딱 붙게 미세요(거기서 고정돼요). Rick: 그 위로 올라가 Polly에게 계단을 보이게 하세요. Polly는 웨이트 핀에 서고, Rick은 경사로를 갤러리까지 포즈 잡아 올라가요. Polly: 바닥으로 돌아가 작업등을 왼쪽으로 밀어 그가 두 번째 턱으로 뛸 수 있게 하고, 그가 오르는 동안 다시 오른쪽으로 미세요. 옥상의 Rick: 링을 돌려 턱을 도는 Polly를 따라가세요.
+Lighting	라이팅
+Lit shot	조명 샷
+Clip test	클립 테스트
+Camera test	카메라 테스트
+Turntable test	턴테이블 테스트
+Clip start	클립 시작
+Pan camera	카메라 팬
+Clip Range	클립 범위
+Cross where only a 5 m clip range exists.	5m 클립 범위만 존재하는 곳을 건너세요.
+Only geometry between the red clip lines is rendered. Polly's orange slider (Move) and Rick's dial (Rotate) both move it.	빨간 클립 선 사이의 지오메트리만 렌더링돼요. Polly의 주황 슬라이더(이동)와 Rick의 다이얼(회전) 모두 그것을 움직여요.
+Polly: walk the clip range forward under Rick as he crosses. Then Rick: turn the dial on the far side to walk it back under Polly.	Polly: Rick이 건너는 동안 클립 범위를 그의 발밑으로 앞으로 옮기세요. 그다음 Rick: 건너편에서 다이얼을 돌려 Polly의 발밑으로 되돌려 주세요.
+Whoever moves the window can't cross at the same time: take turns.	창을 움직이는 사람은 동시에 건널 수 없어요: 번갈아 하세요.
+Frustum	절두체
+Cross the diagonal path that exists only inside the camera's frame.	카메라 프레임 안에서만 존재하는 대각선 길을 건너세요.
+The white lines show what the dolly camera sees. Polly moves the dolly (Move); Rick pans (Rotate).	흰 선은 달리 카메라가 보는 범위예요. Polly는 달리를 움직이고(이동), Rick은 팬을 해요(회전).
+No single setup frames the whole path. Frame a few tiles, cross them, then re-frame.	한 번의 세팅으로는 길 전체를 담을 수 없어요. 타일 몇 개를 담고, 건너고, 다시 프레이밍하세요.
+While Rick walks, Polly dollies; while Polly walks, Rick pans.	Rick이 걸을 땐 Polly가 달리를 밀고, Polly가 걸을 땐 Rick이 팬을 해요.
+Final Frame	최종 프레임
+Render the commercial's final frame.	광고의 최종 프레임을 렌더링하세요.
+The client wants the cat, the bowl and the MEOW-MUNCH can together in one frame. Polly shows up in renders; Rick never does.	클라이언트는 고양이, 그릇, MEOW-MUNCH 캔이 한 프레임에 함께 담기길 원해요. Polly는 렌더에 나오고, Rick은 절대 안 나와요.
+Polly moves the props; Rick pans the film camera. The white lines show what it sees, and the render takes 4 seconds.	Polly는 소품을 옮기고, Rick은 필름 카메라를 팬해요. 흰 선은 카메라가 보는 범위이고, 렌더는 4초 걸려요.
+Polly: move the bowl and the can next to the cat, then walk behind the camera. Rick: pan until all three are inside the frame lines and press Render. Polly stays out of the shot until it's done.	Polly: 그릇과 캔을 고양이 옆으로 옮긴 뒤 카메라 뒤로 가세요. Rick: 셋 모두 프레임 선 안에 들어올 때까지 팬한 다음 렌더를 누르세요. 끝날 때까지 Polly는 화면 밖에 있어야 해요.
+Turntable (review)	턴테이블 (복습)
+Both of you cross where a tile only exists inside the clip range and the camera's frame.	클립 범위와 카메라 프레임 안에서만 존재하는 타일을 둘 다 건너세요.
+Each tile needs both: between the red clip lines and inside the white frame lines. Every step takes two moves from your partner.	타일마다 두 조건이 모두 필요해요: 빨간 클립 선 사이, 그리고 흰 프레임 선 안. 한 걸음마다 파트너의 조작이 두 번 필요해요.
+Rick crosses first: Polly works the clip slider and dollies the camera along beside him.	Rick이 먼저 건너요: Polly가 클립 슬라이더를 조작하고 카메라를 그의 옆으로 따라 달리해요.
+Then Polly: Rick works the clip dial and pans the camera. Park the camera mid-rail first, so panning can frame every tile.	그다음 Polly: Rick이 클립 다이얼을 조작하고 카메라를 팬해요. 먼저 카메라를 레일 중간에 세워 두면 팬으로 모든 타일을 담을 수 있어요.
+Rendering	렌더링
+Final frame	최종 프레임
+Title	타이틀
+PIPELINE COMPLETE!	파이프라인 완료!
+{0} CLEAR!	{0} 클리어!
+BACK TO THE TITLE  ▶	타이틀로 돌아가기  ▶
+NEXT  ▶  {0}	다음  ▶  {0}
+Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter	Jerry Xu & TongLin · 2인 협동 퍼즐 게임 · Polly: WASD, Space, E · Rick: 방향키, Right Shift, Enter
+Polly and Rick are stuck inside the file. Finish the commercial before the 08:59 deadline.	Polly와 Rick이 파일 안에 갇혔어요. 08:59 마감 전에 광고를 완성하세요.
+Inserted keyframe at frame {0}	{0}프레임에 키프레임 삽입
+Insert keyframe	키프레임 삽입
+Motion	모션
+{0} animated	{0} 애니메이션 완료
+Jump to start	처음으로
+Jump to end	끝으로
+Play / pause	재생 / 일시정지
+Uh... Polly? Why is the viewport so... big?	어… Polly? 뷰포트가 왜 이렇게… 커?
+We're IN the file, rookie. Don't touch anything you can't undo.	우린 파일 안에 있어, 신입. 되돌릴 수 없는 건 건드리지 마.
+Okay. Okay! Walking. I can do walking.	알았어. 알았다고! 걷기. 걷기는 할 수 있어.
+Client wants the cat by nine. Blockout first. I model, you climb.	클라이언트가 아홉 시까지 고양이를 원해. 블록아웃부터. 나는 모델링, 너는 등반.
+I've got no tools here?	나는 여기서 도구가 없어?
+You've got legs. Go where I can't. And clean up those stray vertices.	다리가 있잖아. 내가 못 가는 데로 가. 그리고 저 떠도는 버텍스 좀 치워.
+Assistant duty. And if you're almost there, I'll snap it in.	어시스턴트 업무지. 거의 다 왔으면 내가 스냅해 줄게.
+My department! Bones, controls, all mine.	내 부서다! 본, 컨트롤, 전부 내 거야.
+And I'm the weight paint. Wonderful.	그럼 나는 웨이트 페인트네. 멋지다.
+Stand on the pins and the bones listen. You're essential!	핀 위에 서면 본이 말을 들어. 넌 꼭 필요한 존재야!
+Fine. I'll fix your flipped joints while I'm at it.	좋아. 하는 김에 네 뒤집힌 관절도 고쳐 줄게.
+Animation. Nothing moves unless it's keyed.	애니메이션. 키를 안 넣으면 아무것도 안 움직여.
+Pose it, I key it, the timeline carries us. Easy.	네가 포즈 잡고, 내가 키 넣고, 타임라인이 우릴 태워 가. 쉽지.
+Nobody keys what they stand on. Remember that.	아무도 자기가 서 있는 건 키를 못 넣어. 기억해.
+It's so dark... the floor's only real where the light hits it?	너무 어두워… 빛이 닿는 곳만 바닥이 진짜라고?
+And I cast a shadow. You don't. Use that.	그리고 나는 그림자가 생기지. 너는 안 생기고. 그걸 이용해.
+Your shadow, my aim. Got it.	네 그림자, 내 조준. 알겠어.
+Last department. Only what the camera sees is real.	마지막 부서. 카메라가 보는 것만 진짜야.
+And you show up in renders. Don't photobomb the cat.	그리고 넌 렌더에 나와. 고양이 사진 망치지 마.
+Says the guy who's invisible. Let's finish this.	투명인간이 할 소리는 아니지. 끝내 버리자.
+Practice file done. Now the real one.	연습 파일 끝. 이제 진짜야.
+That's a cat! A very square cat.	고양이다! 아주 네모난 고양이.
+Clean rig, Rick. Really.	리그 깔끔하네, Rick. 진짜로.
+That's a walk cycle. Ship it to Lighting.	이게 걷기 사이클이지. 라이팅으로 넘겨.
+Golden hour. Even I'll admit it's pretty.	골든 아워. 나도 예쁘다는 건 인정할게.
+Turntable's clean. Pad, now. Let's deliver.	턴테이블 깔끔해. 패드로, 지금. 납품하자.
+Wait, is that... the cat? The STAR is in here?	잠깐, 저거… 그 고양이야? 주인공이 여기 있어?
+Shoo it off the parts. Gently.	파트에서 쫓아내. 살살.
+Kitty! We're SO close, please...	야옹아! 우리 거의 다 됐어, 제발…
+The kitten's back!	새끼 고양이가 돌아왔어!
+We're running out of night, Rick.	밤이 얼마 안 남았어, Rick.
+Then let's move!	그럼 서두르자!
+We did it! Delivered!	해냈다! 납품했어!
+...Good work, partner.	…수고했어, 파트너.
+Okay. You're not useless.	좋아. 너 쓸모없진 않네.
+That's the nicest thing you've ever said!	네가 한 말 중에 제일 다정한 말이야!
+Published! Next department.	퍼블리시 완료! 다음 부서.
+Careful! There's no Ctrl+Z for falling... oh wait, there is.	조심해! 떨어지는 덴 Ctrl+Z가 없… 아 잠깐, 있구나.
+Back on solid ground. Breathe.	다시 단단한 땅이야. 숨 쉬어.
+Gravity's still on, apparently.	중력은 아직 켜져 있나 봐.
+MEOW-MUNCH_final.blend reached the client at 08:59. Polly and Rick are out of the file.	MEOW-MUNCH_final.blend가 08:59에 클라이언트에게 도착했어요. Polly와 Rick은 파일 밖으로 나왔어요.
+(your final frame plays here)	(여기서 최종 프레임이 재생돼요)
+<b>MEOW-MUNCH</b>   Every bite a pounce.	<b>MEOW-MUNCH</b>   한 입마다 덮치기.
+Your commercial: the final frame, as you composed it.	여러분의 광고: 직접 구성한 최종 프레임.
+<b>The night in numbers</b>	<b>숫자로 보는 오늘 밤</b>
+Client rating  {0}/15 paws    Treats found  {1}/{2}	클라이언트 평점  {0}/15 발바닥    찾은 간식  {1}/{2}
+Kitten shoos  {0}    High fives  {1}	고양이 쫓기  {0}    하이파이브  {1}
+Glitches fixed  {0}    Parts snapped  {1}	고친 글리치  {0}    스냅한 파트  {1}
+Falls  {0}    Undos  {1}	추락  {0}    실행 취소  {1}
+Crash recoveries  {0}	크래시 복구  {0}
+Play time this session  {0} min	이번 플레이 시간  {0}분
+<b>A game by Jerry Xu & TongLin</b>	<b>Jerry Xu & TongLin의 게임</b>
+Jerry Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI	Jerry Xu: 플레이어 컨트롤, 협동 메커니즘, 레벨 제작, 게임 흐름 · TongLin: 캐릭터 및 환경 아트, 애니메이션, UI
+Made in Unity, set in a fictional Blender file. MEOW-MUNCH is a made-up brand. SVA, Research Project 2, 2026.	Unity로 제작, 가상의 Blender 파일이 무대예요. MEOW-MUNCH는 가상의 브랜드입니다. SVA, Research Project 2, 2026.
+<b>Press any key</b> for the title screen	<b>아무 키나 누르면</b> 타이틀 화면으로
+stray vertices	떠도는 버텍스
+flipped joint	뒤집힌 관절
+jittery key	떨리는 키
+light leak	빛 새는 곳
+Fixing glitches is {0}'s job here: you hold the tools.	여기서 글리치 수리는 {0}의 일이에요: 도구는 당신이 쥐고 있잖아요.
+{0} fixed the {1} · +0:{2} on the clock	{0}이(가) {1} 수리 · 시계 +0:{2}
+Cleaned that up. I'm basically tech support now.	깨끗이 치웠어. 난 거의 기술 지원팀이야.
+Fixed. Somebody has to keep this file tidy.	고쳤어. 누군가는 이 파일을 깔끔하게 유지해야지.
+Enter	Enter
+{0} · fix the {1} (+0:{2})	{0} · {1} 수리 (+0:{2})
+{0}'s job: fix the {1}	{0}의 일: {1} 수리
+Left stick	왼쪽 스틱
+Space	Space
+Arrows	방향키
+Right Shift	Right Shift
+hint ready · H	힌트 있음 · H
+hint {0}	힌트 {0}
+H show the next hint · hold C to look around · hold Tab for controls	H 다음 힌트 보기 · C 누르고 있기: 둘러보기 · Tab 누르고 있기: 조작법
+H hide tips · hold C to look around · hold Tab for controls	H 팁 숨기기 · C 누르고 있기: 둘러보기 · Tab 누르고 있기: 조작법
+<b>{0}</b>\n{1}: drive · {2}: confirm · {3}: cancel	<b>{0}</b>\n{1}: 조종 · {2}: 확정 · {3}: 취소
+<b>{0}</b>  {1} · {2} jump · {3} act	<b>{0}</b>  {1} · {2} 점프 · {3} 액션
+{0} · shoo	{0} · 쫓기
+<i>zzz</i>	<i>쿨쿨</i>
+{0}: shoo the kitten! ({1})	{0}: 고양이를 쫓아 줘! ({1})
+<size={0}><b>Controls</b></size>	<size={0}><b>조작법</b></size>
+move {0} · jump {1} · act {2}	이동 {0} · 점프 {1} · 액션 {2}
+tools here: {0}	여기서 쓰는 도구: {0}
+<b>The kitten</b>: it naps on parts (they can't be used) and rides on heads (slow, no jumping).	<b>새끼 고양이</b>: 파트 위에서 낮잠을 자고(그 파트는 못 써요) 머리 위에 올라타요(느려지고 점프 불가).
+Walk up to it and press act to shoo it. Only your partner can shoo it off your head.	다가가서 액션 키를 누르면 쫓을 수 있어요. 당신 머리 위의 고양이는 파트너만 쫓을 수 있어요.
+<b>Using a tool</b>: stand next to it, press act to select. Your move keys now drive it.	<b>도구 쓰기</b>: 옆에 서서 액션 키로 선택하세요. 이제 이동 키가 그것을 움직여요.
+Press act again to confirm, jump to cancel. You can't operate what you stand on.	액션 키를 다시 누르면 확정, 점프는 취소예요. 자기가 서 있는 것은 조작할 수 없어요.
+<b>Treats</b>: one hidden in every room. Touch it to pick it up; a treat keeps the kitten busy.	<b>간식</b>: 방마다 하나씩 숨어 있어요. 닿으면 주워요. 간식 하나면 고양이가 한동안 바빠요.
+<b>High five</b>: stand side by side and both press act.	<b>하이파이브</b>: 나란히 서서 둘 다 액션 키를 누르세요.
+<b>Ping</b>: Polly Q · Rick / or Right Ctrl · pad RB. Points out whatever you face to your partner.	<b>핑</b>: Polly Q · Rick / 또는 Right Ctrl · 패드 RB. 바라보는 대상을 파트너에게 가리켜요.
+<b>Parts lock</b> into place the moment they reach the right spot; "almost!" means you're close.	<b>파트 고정</b>: 알맞은 자리에 닿는 순간 고정돼요. "almost!"는 거의 다 왔다는 뜻이에요.
+<b>Assistant</b>: whoever has no tools here (or isn't busy) snaps an 'almost' part home with act,	<b>어시스턴트</b>: 여기서 도구가 없는(또는 바쁘지 않은) 사람이 액션 키로 '거의 다 온' 파트를 스냅하고,
+and fixes the flickering file glitches in each room (+0:10 each).	방마다 깜박이는 파일 글리치도 고쳐요(하나당 +0:10).
+C (pad Y) hold: see the whole room · H (pad LB): next hint / tips on-off	C(패드 Y) 누르고 있기: 방 전체 보기 · H(패드 LB): 다음 힌트 / 팁 켜기·끄기
+Ctrl+Z / Backspace: undo to the room's autosave · R: reopen the file	Ctrl+Z / Backspace: 방의 자동 저장으로 되돌리기 · R: 파일 다시 열기
+switches only (you're the one moving through the scene)	스위치만(당신이 장면 속을 누비는 쪽이에요)
+Move	이동
+Resize	크기 조절
+Extrude	돌출
+E confirm · Space cancel	E 확정 · Space 취소
+Enter confirm · R-Shift cancel	Enter 확정 · R-Shift 취소
+no deadline (practice)	마감 없음 (연습)
+{0}  (relaxed: no time limit)	{0}  (여유: 시간 제한 없음)
+{0}  ({1}:{2} left)	{0}  ({1}:{2} 남음)
+treats {0}/{1}	간식 {0}/{1}
+Frame {0}  {1}	프레임 {0}  {1}
+Deadline	마감
+Published	퍼블리시 완료
+Crash recovered	크래시 복구됨
+Missed the deadline: back to the autosave, +2:00 from the client	마감을 놓쳤어요: 자동 저장으로 돌아가고, 클라이언트가 2:00 더 줬어요
+Deliver: {0}   ·   due {1}	납품: {0}   ·   마감 {1}
+Deliver: {0}   ·   take your time	납품: {0}   ·   천천히 하세요
+insert keyframe	키프레임 삽입
+on time	제시간
+every treat	간식 전부
+treats missed	놓친 간식
+The kitten wandered into the file! Walk up to it and press act to shoo it.	새끼 고양이가 파일 안으로 들어왔어요! 다가가서 액션 키를 눌러 쫓으세요.
+The kitten is riding on {0}'s head: {1}, shoo it off!	새끼 고양이가 {0}의 머리 위에 타고 있어요: {1}, 쫓아 주세요!
+The kitten is napping on a part: shoo it before you can use it.	새끼 고양이가 파트 위에서 낮잠 중이에요: 쫓아야 쓸 수 있어요.
+{0} shooed the kitten away.	{0}이(가) 새끼 고양이를 쫓아냈어요.
+Paused	일시정지
+Resume	계속하기
+Undo to the room's start	방 시작 상태로 되돌리기
+Restart department	부서 다시 시작
+Controls	조작법
+Settings	설정
+Title screen	타이틀 화면
+Back	뒤로
+Left/right to change.	왼쪽/오른쪽으로 변경.
+Music	음악
+Sound effects	효과음
+Chatter: on	수다: 켜짐
+Chatter: off	수다: 꺼짐
+Polly and Rick talk	Polly와 Rick의 대화
+Sound: off	소리: 꺼짐
+Sound: on	소리: 켜짐
+Hints: on request	힌트: 요청 시
+Hints: automatic	힌트: 자동
+press H when you want one	원할 때 H를 누르세요
+they appear by themselves	저절로 나타나요
+key this	여기에 키 넣기
+this	이것
+publish here	여기서 퍼블리시
+treat!	간식!
+here!	여기!
+Room	방
+Deadline: relaxed	마감: 여유
+Deadline: crunch	마감: 크런치
+Deadline: studio	마감: 스튜디오
+no time limit	시간 제한 없음
+miss it: restart the department	놓치면: 부서 다시 시작
+miss it: back to the autosave, +2 min	놓치면: 자동 저장으로, +2분
+Autosave: {0}	자동 저장: {0}
+Undo: back to autosave (reopened {0})	실행 취소: 자동 저장으로 (다시 연 항목: {0})
+Undo: back to autosave	실행 취소: 자동 저장으로
+{0} fell: back on solid ground · stuck? Ctrl+Z / Backspace undoes the room	{0} 추락: 단단한 땅으로 복귀 · 막혔나요? Ctrl+Z / Backspace로 방 되돌리기
+{0} fell: back to the room start · stuck? Ctrl+Z / Backspace undoes the room	{0} 추락: 방 시작 지점으로 · 막혔나요? Ctrl+Z / Backspace로 방 되돌리기
+Saved MEOW-MUNCH_final.blend · delivered to the client at 08:59 · you're out!	MEOW-MUNCH_final.blend 저장 · 08:59에 클라이언트에게 납품 · 탈출 성공!
+Published {0} to the next department	{0}을(를) 다음 부서로 퍼블리시했어요
+client rating {0}/3	클라이언트 평점 {0}/3
+Deadline! Blender closed without saving. Reopening the file...	마감! Blender가 저장하지 않고 닫혔어요. 파일을 다시 여는 중…
+Deadline missed! Blender crashed and recovered the autosave · the client gave you 2 more minutes	마감 놓침! Blender가 크래시 후 자동 저장을 복구했어요 · 클라이언트가 2분 더 줬어요
+Continue	이어하기
+New game	새 게임
+Chapters	챕터
+Quit	종료
+Each department of the pipeline is one chapter. Publish one to open the next.	파이프라인의 각 부서가 하나의 챕터예요. 하나를 퍼블리시하면 다음이 열려요.
+delivered {0}	납품 {0}
+rating {0}/3	평점 {0}/3
+{0} found a MEOW-MUNCH treat ({1}/{2} here)	{0}이(가) MEOW-MUNCH 간식을 찾았어요 (여기서 {1}/{2})
+tossed to the kitten: it'll leave you alone for a while	새끼 고양이에게 던져 줬어요: 한동안 귀찮게 하지 않을 거예요
+Treat! Into the pocket.	간식! 주머니에 쏙.
+Treat! Ha, mine!	간식! 하, 내 거야!
+{0} approved	{0} 승인
+Test render	테스트 렌더
+{0} passed	{0} 통과
+Can't render: {0}	렌더 불가: {0}
+Rendering final frame...	최종 프레임 렌더링 중…
+{0} is out of frame	{0}이(가) 프레임 밖에 있어요
+{0} is in the shot	{0}이(가) 화면 안에 있어요
+Render failed: {0}	렌더 실패: {0}
+Rendering final frame... {0}	최종 프레임 렌더링 중… {0}
+Final frame rendered	최종 프레임 렌더 완료
+Rendering {0}	렌더링 {0}
+Render (F12)	렌더 (F12)
+Extrude   {0} m	돌출   {0} m
+Rotate	회전
+Resize   {0}	크기 조절   {0}
+You can't reach the kitten on your own head: {0} has to shoo it.	자기 머리 위의 고양이엔 손이 닿지 않아요: {0}이(가) 쫓아야 해요.
+Nothing to use here. Walk up to an object or button.	여기엔 쓸 게 없어요. 오브젝트나 버튼에 다가가세요.
+That part is finished and locked.	그 파트는 완성되어 고정됐어요.
+The kitten is napping on that: get close to it and press act to shoo it.	새끼 고양이가 거기서 낮잠 중이에요: 가까이 가서 액션 키로 쫓으세요.
+This bone has no weights yet: Polly must stand on its weight pin.	이 본엔 아직 웨이트가 없어요: Polly가 웨이트 핀 위에 서야 해요.
+Only {0} can {1} in this department.	이 부서에서는 {0}만 {1}할 수 있어요.
+Nobody can {0} in this department.	이 부서에서는 아무도 {0}할 수 없어요.
+You can't operate what you're standing on: step off, or let your partner do it.	자기가 서 있는 건 조작할 수 없어요: 내려오거나 파트너에게 맡기세요.
+{0} is already using that.	{0}이(가) 이미 쓰고 있어요.
+That's too high up from here: climb up closer to it.	여기선 너무 높아요: 더 가까이 올라가세요.
+That's too far below you: get down closer to it.	너무 아래에 있어요: 더 가까이 내려가세요.
+Get a little closer (about {0} m more).	조금 더 가까이 (약 {0} m 더).
+High five!	하이파이브!
+Up top! Ha!	위로! 하!
+High five? {0}: press act together!	하이파이브? {0}: 같이 액션 키!
+Part	파트
+{0}: that part locked in place	{0}: 파트가 제자리에 고정됐어요
+{0} snapped {1} into place for {2}	{0}이(가) {2}을(를) 위해 {1}을(를) 스냅했어요
+Snap! Teamwork.	스냅! 팀워크.
+Got it. You were close.	됐어. 거의 다 왔었네.
+{0} done	{0} 완료
+Toggle	토글
+Delivered.	납품 완료.
+Rotate/aim	회전/조준
+almost!	almost!
+almost! {0}: act to snap it	almost! {0}: 액션 키로 스냅
+Ctrl+Z / Backspace undo to autosave · R reopen file	Ctrl+Z / Backspace 자동 저장으로 되돌리기 · R 파일 다시 열기
+playing	재생 중
+paused	일시정지됨
+Frame {0}	프레임 {0}
+move	이동
+resize	크기 조절
+extrude	돌출
+rotate	회전
+use	사용
+shoo the kitten	고양이 쫓기
+Enter {0}	Enter {0}
+delivered	납품
+late	지각
+Look how high I jump!	내가 얼마나 높이 뛰는지 봐!
+Select, drive, confirm. Just like the real thing.	선택, 조종, 확정. 진짜랑 똑같네.
+You carry me, I carry you. Teamwork!	네가 날 태우고, 내가 널 태우고. 팀워크!
+Head's blocked in. Next.	머리 블록 완성. 다음.
+Thanks for the steps... I mean, the body.	계단 고마워… 아니, 몸통.
+Tail at two meters. Exactly on spec.	꼬리 2미터. 사양 그대로야.
+Spine posed. She bends!	척추 포즈 완료. 허리가 휘어!
+Huh. Being the weight paint isn't so bad.	흠. 웨이트 페인트도 나쁘지 않네.
+Did you enjoy the ride?	타고 가는 거 재밌었어?
+Two keys and it moves. Animation is magic.	키 두 개면 움직여. 애니메이션은 마법이야.
+Phases lined up. Good timing.	위상이 딱 맞았어. 타이밍 좋네.
+Hop! Did you see that hand-off?	폴짝! 방금 그 넘겨주기 봤어?
+Key light approved! I'm aiming like a pro.	키 라이트 승인! 나 조준 프로 같지.
+My shadow held the door. You're welcome.	내 그림자가 문을 붙잡았지. 천만에.
+Key, fill, rim. Look at those eyes glow.	키, 필, 림. 저 눈빛 좀 봐.
+Clip test passed. Only what's in range exists!	클립 테스트 통과. 범위 안에 있는 것만 존재해!
+Camera test done. Stay in frame, Rick.	카메라 테스트 완료. 프레임 안에 있어, Rick.
+Rendered! And you weren't in it.	렌더 완료! 그리고 넌 안 나왔어.
+Language	언어
+{0} + switches	{0} + 스위치
+, 	, 
+E {0}	E {0}
+locked	잠김
+done	완료
+{0} this	{0} 이것
+{0} ({1}:{2} left)	{0} ({1}:{2} 남음)
+no deadline	마감 없음
+published {0}	퍼블리시 {0}
+{0}/3 paws	발바닥 {0}/3

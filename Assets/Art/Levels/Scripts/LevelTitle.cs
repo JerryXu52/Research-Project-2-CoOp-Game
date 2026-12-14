@@ -487,7 +487,7 @@ public class LevelTitle : MonoBehaviour
         float strip = 30 * u;
         UiSkin.Fill(new Rect(0, Screen.height - strip, Screen.width, strip), Palette.WithAlpha(Palette.Ink, 0.75f));
         _foot.normal.textColor = UiSkin.Ui(Palette.WithAlpha(Palette.LavenderSoft, 0.95f));
-        GUI.Label(new Rect(0, Screen.height - strip, Screen.width, strip),
+        Loc.Label(new Rect(0, Screen.height - strip, Screen.width, strip),
             "Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter", _foot);
 
         // the story line under the logo
@@ -498,11 +498,11 @@ public class LevelTitle : MonoBehaviour
         {
             string line = "Polly and Rick are stuck inside the file. Finish the commercial before the 08:59 deadline.";
             float tw = Mathf.Min(lw * 0.95f, 560 * u);
-            float thh = _tag.CalcHeight(new GUIContent(line), tw - 30 * u) + 12 * u;
+            float thh = Loc.Height(_tag, line, tw - 30 * u) + 12 * u;
             var tr = new Rect(_logoX - tw * 0.5f, Screen.height - strip - thh - 12 * u, tw, thh);
             UiSkin.Round(tr, Palette.WithAlpha(Palette.PlumDeep, 0.8f * ta), 14 * u);
             _tag.normal.textColor = UiSkin.Ui(Palette.WithAlpha(Palette.Cream, ta));
-            GUI.Label(new Rect(tr.x + 15 * u, tr.y, tr.width - 30 * u, tr.height), line, _tag);
+            Loc.Label(new Rect(tr.x + 15 * u, tr.y, tr.width - 30 * u, tr.height), line, _tag);
         }
     }
 

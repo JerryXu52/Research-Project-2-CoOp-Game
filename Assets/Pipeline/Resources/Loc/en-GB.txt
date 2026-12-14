@@ -1,0 +1,7 @@
+# MEOW-MUNCH: English (UK). One line per text: US English <tab> translation (\n = line break).
+# A key with {0}, {1}... is a template; keep every {n} in the translation. Names, keys and file names stay as they are.
+# UK English lists only what differs from US English.
+Modeling	Modelling
+{0} CLEAR!	{0} CLEAR!
+NEXT  ▶  {0}	NEXT  ▶  {0}
+Tail at two meters. Exactly on spec.	Tail at two metres. Exactly on spec.

@@ -226,11 +226,11 @@ namespace Pipeline
             bool can = IsAssistant(who);
             string key = who.slot == 0 ? "E" : "Enter";
             string text = can ? $"{key} · fix the {Label} (+0:{Bonus:00})" : $"{who.partner?.artist}'s job: fix the {Label}";
-            var size = _style.CalcSize(new GUIContent(text));
+            var size = Loc.Size(_style, text);
             var r = new Rect(sp.x - size.x * 0.5f - 12 * u, Screen.height - sp.y + 6 * u, size.x + 24 * u, size.y + 8 * u);
             UiSkin.Pill(r, can ? Palette.Butter : Palette.WithAlpha(Palette.PlumDeep, 0.9f));
             _style.normal.textColor = UiSkin.Ui(can ? Palette.Ink : Palette.LavenderSoft);
-            GUI.Label(r, text, _style);
+            Loc.Label(r, text, _style);
         }
     }
 }

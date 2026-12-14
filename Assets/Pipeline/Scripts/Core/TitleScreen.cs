@@ -58,7 +58,7 @@ namespace Pipeline
                 int treats = Treat.Total(scene);
                 if (open && treats > 0) note = (note.Length > 0 ? note + " · " : "") + $"treats {Treat.Found(scene)}/{treats}";
                 if (Progress.Rating(c) > 0 && c > Progress.FirstChapter) note = $"rating {Progress.Rating(c)}/3 · " + note;
-                _menu.Add($"{c - 1}. {Chapters[c - 1]}", () => Transition.Load(chapter), note, open);
+                _menu.Add(Loc.Keep($"{c - 1}. {Loc.T(Chapters[c - 1])}"), () => Transition.Load(chapter), note, open);
             }
             _menu.Add("Back", Root);
             _menu.back = Root;
@@ -114,13 +114,13 @@ namespace Pipeline
             _big.normal.textColor = UiSkin.Ui(Palette.Cream);
             GUI.Label(head, "MEOW-MUNCH_final.blend", _big);
             _small.normal.textColor = UiSkin.Ui(Palette.Cream);
-            GUI.Label(new Rect(0, plate.yMax + 14 * u, Screen.width, 26 * u),
+            Loc.Label(new Rect(0, plate.yMax + 14 * u, Screen.width, 26 * u),
                 "Polly and Rick are stuck inside the file. Finish the commercial before the 08:59 deadline.", _small);
 
             _menu.Draw(0.62f, 400f);
 
             _small.normal.textColor = UiSkin.Ui(Palette.WithAlpha(Palette.LavenderSoft, 0.9f));
-            GUI.Label(new Rect(0, Screen.height - 34 * u, Screen.width, 24 * u),
+            Loc.Label(new Rect(0, Screen.height - 34 * u, Screen.width, 24 * u),
                 "Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter", _small);
         }
     }

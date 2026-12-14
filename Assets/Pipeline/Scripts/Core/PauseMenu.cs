@@ -84,6 +84,10 @@ namespace Pipeline
         /// <summary>Volume sliders and mute, shared with the title screen.</summary>
         public static void SettingsItems(MenuUi menu, System.Action back)
         {
+            // Language first (v0.33), so it's easy to find in a language you can't read.
+            MenuUi.Item language = null;
+            language = menu.Add("Language", () => { Loc.Current = Loc.Next(Loc.Current); language.note = Loc.Native(Loc.Current); }, Loc.Native(Loc.Current));
+            language.adjust = d => { Loc.Current = Loc.Next(Loc.Current, d); language.note = Loc.Native(Loc.Current); };
             var music = menu.Add("Music", null);
             music.value = () => Music.Volume / 0.7f;
             music.adjust = d => { Music.Volume = Mathf.Clamp(Music.Volume + d * 0.07f, 0f, 0.7f); Progress.MusicVolume = Music.Volume; };

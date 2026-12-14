@@ -115,7 +115,7 @@ namespace Pipeline
                 case "1_Modeling":
                     if (t.Contains("Head")) return "Head's blocked in. Next.";
                     if (t.Contains("Body")) { who = R; return "Thanks for the steps... I mean, the body."; }
-                    if (t.Contains("Tail")) return "Tail at two metres. Exactly on spec.";
+                    if (t.Contains("Tail")) return "Tail at two meters. Exactly on spec.";
                     who = R; return "That's a cat! A very square cat.";
                 case "2_Rigging":
                     if (t.Contains("Spine")) { who = R; return "Spine posed. She bends!"; }
@@ -228,8 +228,8 @@ namespace Pipeline
             // Above the name tags (Polly's at 1.6 m, Rick's at 2.5 m over the centre).
             Vector3 sp = cam.WorldToScreenPoint(who.transform.position + Vector3.up * (who.slot == 0 ? 3.0f : 3.6f));
             if (sp.z <= 0f) return;
-            float w = Mathf.Min(300 * u, _style.CalcSize(new GUIContent(line.text)).x + 28 * u);
-            float h = _style.CalcHeight(new GUIContent(line.text), w - 24 * u) + 26 * u;
+            float w = Mathf.Min(300 * u, Loc.Size(_style, line.text).x + 28 * u);
+            float h = Loc.Height(_style, line.text, w - 24 * u) + 26 * u;
             // Speech goes to the speaker's outer side so the two never cover each other.
             bool left = line.who == P;
             float x = left ? sp.x - w + 30 * u : sp.x - 30 * u;
@@ -252,8 +252,8 @@ namespace Pipeline
             float tx = Mathf.Clamp(sp.x, r.x + 14 * u, r.xMax - 14 * u);
             UiSkin.Pill(new Rect(tx - 5 * u, r.yMax + 2 * u, 10 * u, 10 * u), accent);
             UiSkin.Pill(new Rect(tx - 3 * u + (left ? 6 : -6) * u, r.yMax + 13 * u, 6 * u, 6 * u), accent);
-            GUI.Label(new Rect(r.x + 12 * u, r.y + 3 * u, r.width - 24 * u, 14 * u), line.who.ToString().ToUpper(), _name);
-            GUI.Label(new Rect(r.x + 12 * u, r.y + 15 * u, r.width - 24 * u, r.height - 18 * u), line.text, _style);
+            Loc.Label(new Rect(r.x + 12 * u, r.y + 3 * u, r.width - 24 * u, 14 * u), line.who.ToString().ToUpper(), _name);
+            Loc.Label(new Rect(r.x + 12 * u, r.y + 15 * u, r.width - 24 * u, r.height - 18 * u), line.text, _style);
             GUI.color = c;
         }
     }

@@ -117,7 +117,7 @@ namespace Pipeline
             _note.fontSize = Mathf.RoundToInt(13 * u);
 
             float w = width * u, row = 40 * u, gap = 8 * u, pad = 22 * u;
-            float head = (string.IsNullOrEmpty(title) ? 0 : 40 * u) + (string.IsNullOrEmpty(subtitle) ? 0 : _sub.CalcHeight(new GUIContent(subtitle), w - 2 * pad) + 8 * u);
+            float head = (string.IsNullOrEmpty(title) ? 0 : 40 * u) + (string.IsNullOrEmpty(subtitle) ? 0 : Loc.Height(_sub, subtitle, w - 2 * pad) + 8 * u);
             float h = pad * 2 + head + items.Count * (row + gap) - gap;
             var card = new Rect((Screen.width - w) * 0.5f, Screen.height * centerY - h * 0.5f, w, h);
             UiSkin.Round(new Rect(card.x - 4 * u, card.y - 4 * u, card.width + 8 * u, card.height + 8 * u), Palette.Coral, 26 * u);
@@ -127,14 +127,14 @@ namespace Pipeline
             if (!string.IsNullOrEmpty(title))
             {
                 _title.normal.textColor = UiSkin.Ui(Palette.Cream);
-                GUI.Label(new Rect(card.x, y, w, 36 * u), title, _title);
+                Loc.Label(new Rect(card.x, y, w, 36 * u), title, _title);
                 y += 40 * u;
             }
             if (!string.IsNullOrEmpty(subtitle))
             {
-                float sh = _sub.CalcHeight(new GUIContent(subtitle), w - 2 * pad);
+                float sh = Loc.Height(_sub, subtitle, w - 2 * pad);
                 _sub.normal.textColor = UiSkin.Ui(Palette.LavenderSoft);
-                GUI.Label(new Rect(card.x + pad, y, w - 2 * pad, sh), subtitle, _sub);
+                Loc.Label(new Rect(card.x + pad, y, w - 2 * pad, sh), subtitle, _sub);
                 y += sh + 8 * u;
             }
 
@@ -151,7 +151,7 @@ namespace Pipeline
                 UiSkin.Pill(r, sel ? Palette.Coral : Palette.WithAlpha(Palette.Plum, it.enabled ? 0.9f : 0.45f));
                 if (sel) UiSkin.Icon(new Rect(r.x + 10 * u, r.y + 10 * u, row - 20 * u, row - 20 * u), UiSkin.Paw, Palette.Ink);
                 _item.normal.textColor = UiSkin.Ui(sel ? Palette.Ink : it.enabled ? Palette.Cream : Palette.WithAlpha(Palette.LavenderSoft, 0.6f));
-                GUI.Label(new Rect(r.x + (sel ? 36 : 18) * u, r.y, r.width - 60 * u, row), it.label, _item);
+                Loc.Label(new Rect(r.x + (sel ? 36 : 18) * u, r.y, r.width - 60 * u, row), it.label, _item);
                 if (it.value != null)
                 {
                     float bw = 120 * u, bh = 8 * u;
@@ -162,7 +162,7 @@ namespace Pipeline
                 else if (!string.IsNullOrEmpty(it.note))
                 {
                     _note.normal.textColor = UiSkin.Ui(sel ? Palette.Ink : Palette.LavenderSoft);
-                    GUI.Label(new Rect(r.x, r.y, r.width - 18 * u, row), it.note, _note);
+                    Loc.Label(new Rect(r.x, r.y, r.width - 18 * u, row), it.note, _note);
                 }
                 y += row + gap;
             }

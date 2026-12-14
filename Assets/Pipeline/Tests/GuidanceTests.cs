@@ -28,6 +28,19 @@ namespace Pipeline.Tests
             Assert.AreEqual("1 · Moving", G.CurrentGuide.title);
         }
 
+        /// <summary>v0.33: the key guides over the artists' heads belong to the tutorial only.</summary>
+        [UnityTest]
+        public IEnumerator HeadGuides_OnlyInTheTutorial()
+        {
+            yield return Load(Tutorial);
+            Assert.IsTrue(G.ShowsNameTags, "Getting Started teaches the keys over each artist's head");
+            foreach (var scene in new[] { "1_Modeling", "2_Rigging", "3_Animation", "4_Lighting", "5_Rendering" })
+            {
+                yield return Load(scene);
+                Assert.IsFalse(G.ShowsNameTags, $"{scene}: no key guides over the artists' heads");
+            }
+        }
+
         /// <summary>
         /// Reported: in Getting Started, Rick stood right next to the raised bridge, pressed Enter and was
         /// told to get closer. Reach used to be measured to the bridge's hinge at one end; now it's

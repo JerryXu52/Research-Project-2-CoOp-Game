@@ -15,6 +15,21 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-14: Eight languages (v0.33.0)
+**Who:** Jerry (with Claude)
+**Did:** Added a language switch with Simplified and Traditional Chinese, US and UK English, Korean, French, Arabic and Italian.
+- Text is translated at the screen (`Loc`), and every IMGUI label goes through it.
+- 450 texts per language: room guides, hints, labels, messages, menus, chatter and credits.
+- Arabic gets its own shaping and right-to-left layout.
+- Settings → Language comes first in both settings menus.
+**Decided:**
+- Translate on the way to the screen, not in the data. Tests, reports and save data stay English, and composed messages still translate because their templates ({0}, {1}) match the text built from them.
+- The catalogue was built from three sources: the scenes' saved strings, the runtime code's literals, and a harvest run. In the harvest run the Editor plays in French and logs every text the tables miss; it found 42.
+- Fonts: Jerry saw the UI grow and the type change when switching. OS fallback fonts have line heights of 1.45–2.1 em against the built-in 1.15, and they mixed with Arial on the same line. Now Resource Han Rounded (a rounded face, as Jerry asked for Chinese; Korean too, for one CJK family) and Noto Sans Arabic are bundled. They are subset to the characters used, and their line metrics are set to the built-in font's.
+**Problems:** Fonts created from the OS at runtime made every label read "Gizmos" in the Editor on a Chinese system, so that approach was dropped. One-line labels mirrored to the right overlapped the hint badge, so only wrapped paragraphs align right.
+Also, at Jerry's request: the key guides over the artists' heads now show in the tutorial only.
+**Next:** a native speaker's pass over each language; re-cut the fonts after editing a table.
+
 ## 2026-12-14: No see-through guides (v0.32.0)
 **Who:** Jerry (with Claude)
 **Did:** Jerry asked to remove the transparent guides from all interactive parts. Parts that go to one fixed place should lock there; parts that move repeatedly just lose the guide.

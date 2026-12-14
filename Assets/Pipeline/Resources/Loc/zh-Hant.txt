@@ -1,0 +1,452 @@
+# MEOW-MUNCH: Traditional Chinese. One line per text: US English <tab> translation (\n = line break).
+# A key with {0}, {1}... is a template; keep every {n} in the translation. Names, keys and file names stay as they are.
+Warm-up	暖身
+Practice block	練習方塊
+Bridge	橋
+Cube	立方體
+Open door	開門
+Pose bridge	擺橋
+1 · Moving	1 · 移動
+Get both artists through the door.	讓兩位美術師都穿過那扇門。
+Polly: WASD to move, Space to jump. Rick: arrow keys to move, Right Shift to jump. (Gamepad: left stick + A.) Jump onto the 1 m step.	Polly：WASD 移動，Space 跳躍。Rick：方向鍵移動，Right Shift 跳躍。（手把：左搖桿 + A。）跳上 1 公尺高的台階。
+The door opens with the button on the high ledge to the right. Polly jumps about 1 m; Rick jumps about 2.4 m, so only Rick gets up there.	門由右側高台上的按鈕打開。Polly 能跳約 1 公尺，Rick 能跳約 2.4 公尺，所以只有 Rick 上得去。
+Rick: from the step, jump onto the ledge, walk up to the button and press Enter (Rick's act key).	Rick：從台階跳上高台，走到按鈕旁按 Enter（Rick 的互動鍵）。
+Done! Head on to the next room.	完成！前往下一個房間。
+2 · Selecting and moving	2 · 選取與移動
+Fill the gap: put the block in the middle of it.	填補缺口：把方塊放到缺口正中間。
+Polly: walk up to the bright block until a prompt appears, then press E to select it. Now WASD drives the block, not you. Press E again to confirm, Space to cancel.	Polly：走近發亮的方塊，直到出現提示，再按 E 選取它。現在 WASD 操控的是方塊，而不是你。再按 E 確認，按 Space 取消。
+Drive the block into the middle of the gap. When it reaches the right spot it locks in place.	把方塊開到缺口正中間。到達正確位置時，它會鎖定在原處。
+Only Polly can move blocks. In each department, its owner holds the tools and the other artist gets across.	只有 Polly 能移動方塊。每個部門裡，由部門的主人掌握工具，另一位美術師負責過關。
+3 · Hand-off	3 · 交接
+Cross the 10 m void together.	一起穿越 10 公尺寬的虛空。
+Rick: stand on the platform. Polly: select it and drive it across, and Rick rides along.	Rick：站到平台上。Polly：選取平台並把它開過去，Rick 就跟著過去了。
+Nobody can operate what they stand on, so Polly can't ferry herself. Rick holds Rotate: on the far side, walk up next to the raised bridge, press Enter, then the up/down arrows to lower it, Enter to confirm.	誰都不能操作自己腳下的東西，所以 Polly 沒辦法把自己運過去。Rick 掌握旋轉：到了對岸，走到豎起的橋旁按 Enter，再用上/下方向鍵把它放下，按 Enter 確認。
+Lower the bridge until it's flat: it locks there. Then Polly walks across.	把橋放到水平為止：它會鎖定在那裡。然後 Polly 走過去。
+4 · Undo and publish	4 · 復原與發布
+Push the cube into the far corner by the cat, then both step onto the publish pad.	把立方體推到貓旁邊最遠的角落，然後兩人一起站上發布台。
+Every department ends by publishing its deliverable: finish every part (progress is bottom right), then stand on the pad together. It glows green when it's ready.	每個部門的結尾都要發布它的交付物：完成所有部件（進度在右下角），然後兩人一起站上發布台。準備好時它會亮綠燈。
+Made a mess? Ctrl+Z or Backspace (pad: View) puts the room back the way it was when you entered. R reopens the whole file.	搞砸了？Ctrl+Z 或 Backspace（手把：View）會把房間恢復成你們進來時的樣子。R 會重新開啟整個檔案。
+In the real departments a clock runs (bottom right). Miss the deadline and Blender crashes back to the autosave (Settings can make it gentler or harsher). Hidden off the path in every room: a golden MEOW-MUNCH treat.	正式部門裡有時鐘在走（右下角）。錯過截止時間，Blender 就會當機並回到自動存檔（可在設定裡調寬鬆或調嚴格）。每個房間的路線外都藏著一包金色的 MEOW-MUNCH 零食。
+Getting Started	入門
+Practice file	練習檔案
+Head	頭部
+Body	身體
+Tail	尾巴
+Jaw	下巴
+Haunch	後腿
+Tail tip	尾尖
+Show steps	顯示台階
+Show ledge	顯示高台
+Show plank	顯示木板
+Show tail tip	顯示尾尖
+Close the 6 m gap: the head block belongs in the middle of it.	填補 6 公尺的缺口：頭部方塊應放在缺口正中間。
+Polly holds Move, Resize and Extrude here; Rick is the assistant: he fixes file glitches (the flickering bits, one per room) and snaps Polly's parts home when they're almost there (Enter). Polly: walk to the bright block, E to select, WASD to drive it, E to confirm (Space cancels).	這裡 Polly 掌握移動、縮放和擠出；Rick 是助手：他負責修復檔案故障（閃爍的碎塊，每個房間一個），並在 Polly 的部件快到位時把它吸附到位（Enter）。Polly：走到發亮的方塊旁，E 選取，WASD 操控，E 確認（Space 取消）。
+Drive it right, then forward, into the middle of the gap. When it reaches the right spot it locks in place.	先往右開，再往前開，開到缺口正中間。到達正確位置時，它會鎖定在原處。
+Get both of you onto the 4 m wall.	讓你們兩人都登上 4 公尺高的牆。
+Polly: resize the body box (E, then W/S). It locks when it reaches the right size, and Rick can jump from its top onto the wall.	Polly：縮放身體方塊（E，然後 W/S）。到達正確大小時它會鎖定，Rick 就能從它頂上跳上牆。
+Up on the wall, Rick: press the button (Enter) to show the hidden steps for Polly.	到了牆上，Rick：按下按鈕（Enter），為 Polly 顯示隱藏的台階。
+Grow it to about twice its size and it locks there. Ctrl+Z undoes the room if anything goes wrong.	把它放大到原來的兩倍左右，它就會鎖定。出了問題可以用 Ctrl+Z 復原整個房間。
+Reach the exit platform. The tail must end 2 m above the floor.	到達出口平台。尾巴的頂端必須比地面高 2 公尺。
+Polly jumps about 1 m, Rick about 2.4 m. The tail column grows out of the void (Extrude), and it doesn't have to go straight to its full height.	Polly 能跳約 1 公尺，Rick 約 2.4 公尺。尾巴柱從虛空中長出來（擠出），不必一下子長到全高。
+A low column is a stepping stone for Rick. Up at the exit there's a button only he can reach.	矮柱子是 Rick 的墊腳石。出口上方有個只有他搆得到的按鈕。
+Polly: extrude the column to about 1 m. Rick jumps from it to the exit and presses the button to show a ledge for Polly. From the exit, Polly extrudes the tail until its top is 2 m above the floor.	Polly：把柱子擠出到約 1 公尺。Rick 從柱子跳到出口，按下按鈕為 Polly 顯示一塊高台。Polly 從出口把尾巴擠出到頂端比地面高 2 公尺。
+Turnaround (review)	轉身（複習）
+Climb to the review deck. Every part must lock into place.	爬上審核台。每個部件都必須鎖定到位。
+Everything you learned, in one climb. Every part you finish is somewhere to stand, so the order matters: who needs to be up high first?	把學過的一切用在一次攀爬裡。你完成的每個部件都是落腳點，所以順序很重要：誰需要先到高處？
+Start with the jaw: it's Rick's step up to the rack. Buttons up high show parts for Polly, and the tail tip waits to be shown from the very top.	從下巴開始：它是 Rick 登上架子的台階。高處的按鈕會為 Polly 顯示部件，尾尖要從最頂上才能顯示。
+Polly slides the jaw into the middle of the gap; Rick jumps to the rack and shows the plank. Polly resizes the haunch for Rick to climb to the deck, where he shows the tail tip. Polly extrudes the tip to 1 m to climb onto the haunch, then extrudes it until it locks and steps up.	Polly 把下巴推到缺口正中間；Rick 跳上架子，顯示木板。Polly 縮放後腿，讓 Rick 爬上審核台，他在那裡顯示尾尖。Polly 把尾尖擠出到 1 公尺，爬上後腿，再繼續擠出直到它鎖定，然後登上去。
+Modeling	建模
+Cat blockout	貓咪白模
+Spine	脊椎
+Leg	腿
+Foreleg	前腿
+Whip	長鞭
+Pose spine	擺脊椎
+Pose thigh	擺大腿
+Pose shin	擺小腿
+Pose tail	擺尾巴
+Tail control	尾巴控制器
+Pose femur	擺股骨
+Pose tibia	擺脛骨
+Pose whip	擺長鞭
+Whip control	長鞭控制器
+Bridge the 8 m void with the spine.	用脊椎架起跨越 8 公尺虛空的橋。
+Rick owns Rigging. Rick: walk up next to the upright bone, press Enter, then the up/down arrows to pose it. Polly is the assistant here: she fixes the file glitches (E) and snaps almost-matched bones home.	綁定歸 Rick 管。Rick：走到豎立的骨骼旁按 Enter，再用上/下方向鍵擺姿勢。這裡 Polly 是助手：她負責修復檔案故障（E），並把快對準的骨骼吸附到位。
+Lay it flat across the void: it locks when it's flat. The see-through wall on the far side only clears when the spine matches, so jumping off a half-posed spine won't work.	把它平放橫跨虛空：放平時它會鎖定。對岸的半透明牆只有在脊椎對準時才會消失，所以從擺了一半的脊椎上跳過去是行不通的。
+Both cross together once it has locked.	鎖定之後，兩人一起過去。
+Turn the leg into a ramp up to the 3 m shelf.	把腿變成一條通往 3 公尺高架子的坡道。
+Each bone locks when it reaches its pose, and together they make a ramp. A red lamp means a bone has no weights: it won't pose until somebody fixes that.	每根骨骼到達姿勢時會鎖定，合起來就是一條坡道。紅燈表示骨骼還沒有權重：在有人解決之前，它擺不動。
+An orange weight pin only works while someone stands on it. Rick can only pose what he can reach, and the shin is out past the knee.	橘色的權重釘只在有人站在上面時才有作用。Rick 只能擺他搆得到的東西，而小腿在膝蓋的另一頭。
+Rick raises the thigh about 30°. Polly stands on the weight pin (the lamp turns orange). Rick walks up the thigh to the knee, poses the shin flat, and you both walk up the ramp.	Rick 把大腿抬起約 30°。Polly 站上權重釘（燈變成橘色）。Rick 沿大腿走到膝蓋，把小腿擺平，然後你們倆一起走上坡道。
+Cross 14 m to the landing.	跨越 14 公尺到達平台。
+14 m is too far for either of you to jump. The tail points at Polly, and a bone carries whoever stands on it.	14 公尺對你們誰來說都太遠了，跳不過去。尾巴指向 Polly，骨骼會載著站在上面的人。
+The blue ring swings the tail. Whoever lands first will find a weight pin there that opens a way for the other.	藍色圓環可以甩動尾巴。先落地的人會在那裡找到一個權重釘，為另一個人開路。
+Polly steps onto the tail; Rick turns the ring (left/right) to swing her over. On the landing she stands on the weight pin, and two islands appear for Rick. Leave the ring at 0° (the tail pointing at the landing, where it locks) before he jumps.	Polly 站上尾巴；Rick 轉動圓環（左/右）把她甩過去。在平台上她站到權重釘上，Rick 面前就出現兩座小島。在他起跳前，把圓環留在 0°（尾巴指向平台，在那裡鎖定）。
+Pounce (review)	猛撲（複習）
+Get both of you to the den, with the whole foreleg posed.	讓你們兩人都到達巢穴，並擺好整條前腿。
+The tibia has no weights (red lamp) until Polly stands on the pin in the den. How does Polly get there first?	在 Polly 站上巢穴裡的釘子之前，脛骨沒有權重（紅燈）。Polly 要怎麼先到那裡？
+Polly: step onto the whip. Rick: turn the whip control to swing her over, then Polly stands on the pin.	Polly：站上長鞭。Rick：轉動長鞭控制器把她甩過去，然後 Polly 站上釘子。
+Rick: pose the femur flat, walk out to its tip, and pose the tibia flat to complete the bridge.	Rick：把股骨擺平，走到它的末端，再把脛骨擺平，完成這座橋。
+Rigging	綁定
+Cat rig	貓咪綁定
+Carrier	運載台
+Lift	升降台
+Paw	爪子
+Hoist	吊台
+Stride	跨步台
+Two Keys	兩個關鍵影格
+Key the carrier across the 10 m void and ride it.	幫運載台設關鍵影格，讓它載著你跨過 10 公尺的虛空。
+Polly poses objects (Move); Rick inserts keyframes (Enter at an object). The three buttons are the timeline: go to start, play/pause, go to end. The frame is shown bottom right.	Polly 擺放物件（移動）；Rick 插入關鍵影格（在物件旁按 Enter）。三個按鈕就是時間軸：跳到開頭、播放/暫停、跳到結尾。目前影格顯示在右下角。
+Rick: key the carrier at frame 1. Press 'go to end' (frame 48). Ride it while Polly slides it across, hop off, key it again.	Rick：在第 1 影格幫運載台設關鍵影格。按「跳到結尾」（第 48 影格）。Polly 把它推過去時你站在上面，跳下來後再設一次關鍵影格。
+Press play: keyed objects follow the timeline. Polly can only cross by riding the playback.	按播放：設了關鍵影格的物件會跟著時間軸走。Polly 只能搭著播放過去。
+Lift and Paw	升降台與爪子
+Climb to the shelf and cross the 6 m gap.	爬上架子，越過 6 公尺的缺口。
+Same workflow: pose, key frame 1, go to end, pose, key frame 48, play.	同樣的流程：擺姿勢，在第 1 影格設關鍵影格，跳到結尾，擺姿勢，在第 48 影格設關鍵影格，播放。
+Lift: low at frame 1, high at frame 48. Paw: by the exit at frame 1, by the shelf at frame 48.	升降台：第 1 影格在低處，第 48 影格在高處。爪子：第 1 影格在出口旁，第 48 影格在架子旁。
+Rick reaches poses far away by riding what Polly moves, then keying from where he lands.	Rick 搭著 Polly 移動的東西去到遠處的姿勢位置，再在落腳處設關鍵影格。
+Relay	接力
+Cross 18 m on two paws keyed in opposite phase.	踩著兩隻相位相反的爪子跨越 18 公尺。
+One paw can't cover 18 m, but two can if they meet in the middle at the same moment. (Here you can select the paws from up to 8 m away.)	一隻爪子跨不了 18 公尺，但如果兩隻在同一時刻在中間碰頭就行。（這裡你可以在最遠 8 公尺外選取爪子。）
+At frame 48 both paws must sit side by side in the middle, and playback rests a second at each end.	在第 48 影格，兩隻爪子必須並排停在中間，播放在兩端各停頓一秒。
+Paw A: key frame 1 at this deck, frame 48 in the middle. Paw B: frame 48 in the middle, frame 1 at the far deck. Ride A and hop sideways onto B at frame 48.	爪子 A：在這邊平台設第 1 影格，在中間設第 48 影格。爪子 B：在中間設第 48 影格，在遠端平台設第 1 影格。搭上 A，在第 48 影格側跳到 B 上。
+Cycle (review)	循環（複習）
+Get both of you up to the ridge, with the hoist and the stride keyed.	讓你們兩人都登上山脊，並幫吊台和跨步台設好關鍵影格。
+You can't key what you stand on, and Polly can only pose what she can reach. The perch up top has its own timeline buttons.	你不能幫自己腳下的東西設關鍵影格，Polly 也只能擺她搆得到的東西。頂上的棲台有自己的時間軸按鈕。
+Hoist: low at frame 1, high at 48. Ride it up while Polly raises it, then key it from the perch. Key the stride at 48 next to the perch too.	吊台：第 1 影格在低處，第 48 影格在高處。Polly 把它升起時你站在上面，再從棲台幫它設關鍵影格。也在棲台旁幫跨步台設第 48 影格。
+Bring Polly up by playback. At frame 1 she slides the stride to the ridge with Rick aboard; Rick keys it there. Play: the stride carries Polly over.	用播放把 Polly 帶上來。在第 1 影格，她把載著 Rick 的跨步台推到山脊；Rick 在那裡設關鍵影格。播放：跨步台把 Polly 送過去。
+Animation	動畫
+Walk cycle	行走循環
+Key test	關鍵影格測試
+Three-point	三點打光
+Golden hour	黃金時刻
+Crate	木箱
+Ramp	坡道
+Aim lamp	對準燈
+Lamp off	關燈
+Hold door	撐住門
+Show step	顯示台階
+Pose ramp	擺坡道
+Turn pendant	轉動吊燈
+Key Light	主光
+Make the light-only bridge real.	讓只靠光存在的橋變成實體。
+Only lit geometry exists. Polly slides lamps on rails (Move); Rick aims them (Rotate, left/right).	只有被照亮的幾何體才存在。Polly 沿軌道滑動燈（移動）；Rick 調整燈的方向（旋轉，左/右）。
+Polly: slide the lamp to the end of its rail first. Rick: then aim it straight down the bridge.	Polly：先把燈滑到軌道盡頭。Rick：再把它對準橋的正前方。
+Lit tiles turn solid white; unlit, see-through tiles can't hold you.	被照亮的地磚會變成實心的白色；沒被照亮的半透明地磚撐不住你。
+Exposure	曝光
+Get through the door.	穿過那扇門。
+The door only opens while its sensor (the glowing ball) is in shadow. Rick casts no shadow; Polly does.	門只在感測器（發光的球）處於陰影中時才會打開。Rick 沒有影子，Polly 有。
+Polly: stand in the beam between the lamp and the sensor. Rick: go through the open door.	Polly：站到燈和感測器之間的光束裡。Rick：穿過打開的門。
+Inside, Rick: press 'Lamp off'. The sensor stays dark and the door stays open for Polly.	進去之後，Rick：按下「關燈」。感測器保持黑暗，門會為 Polly 一直開著。
+Three-Point	三點打光
+Light the cat with key, fill and rim at the same time.	同時用主光、補光和輪廓光照亮那隻貓。
+Key, fill and rim must all light the cat at once. The rim lamp is out of reach, and lit tiles are solid.	主光、補光和輪廓光必須同時照到貓。輪廓光燈搆不到，而被照亮的地磚是實心的。
+Spend the fill on a stair first, then on the cat. Polly casts a shadow: where she stands matters.	先把補光用在一級台階上，再用到貓身上。Polly 會投下影子：她站在哪裡很重要。
+Rick aims the fill at the white stair tile, climbs to the rim lamp and aims the rim at the cat, then turns the fill to the cat (jump down as the stair vanishes). Polly slides the key lamp, Rick aims it, and Polly stays out of its beam.	Rick 把補光對準白色的台階磚，爬到輪廓光燈那裡把輪廓光對準貓，再把補光轉向貓（台階消失時跳下來）。Polly 滑動主光燈，Rick 調整它的方向，Polly 別擋住它的光束。
+Golden Hour (review)	黃金時刻（複習）
+Cross on light, light the hero cat, and get both of you through the stage door.	踩著光過橋，照亮主角貓，並讓你們兩人都穿過舞台門。
+One sun on a rail does everything, and no setting lights both halves of the bridge. Cross together and nobody can reach the sun to move it on.	軌道上的一個太陽包辦一切，但沒有任何設定能同時照亮橋的兩半。一起過去的話，就沒人搆得到太陽去繼續移動它了。
+Rick crosses first. Polly sends the sun ahead along the rail; Rick turns it back to light her way. Do it once per half.	Rick 先過。Polly 把太陽沿軌道往前送；Rick 把它轉回來，為她照亮道路。每一半各做一次。
+From the terrace, aim the sun at the cat. The door opens while its sensor is in shadow: Polly stands just in front of the sensor, Rick goes through and presses 'Hold door'.	在露台上，把太陽對準那隻貓。門在感測器處於陰影中時打開：Polly 站在感測器正前方，Rick 穿過去並按下「撐住門」。
+The Tower (finale)	高塔（終章）
+Climb the tower, floor by floor, and publish from the roof.	一層一層爬上高塔，從塔頂發布。
+Three floors, three crafts. Build a way up, rig a way up, then light a way up. Light-only ledges spiral round the top, and nobody can steer a light from a ledge.	三層樓，三門手藝。搭一條路上去，綁一條路上去，再照一條路上去。只靠光存在的台階繞著塔頂盤旋，而站在台階上誰也調不了燈。
+Whoever climbs the ledges first needs the work light on the floor slid along under them. Up on the roof, a ring turns the hanging pendant round the shaft for whoever is still below.	誰先爬台階，就需要有人在地面上把工作燈沿著他腳下滑動。到了塔頂，有一個圓環可以把懸吊的吊燈繞著豎井轉向還在下面的人。
+Polly: push the crate flush against the middle of the mezzanine (it locks there). Rick: climb it and show Polly the step. Polly stands on the weight pin; Rick poses the ramp to the gallery and goes up. Polly: back on the floor, slide the work light left so he can jump to the second ledge, then back right as he climbs. Rick, on the roof: turn the ring to follow Polly round the ledges.	Polly：把木箱推到緊貼夾層正中間（它會鎖定在那裡）。Rick：爬上去，為 Polly 顯示台階。Polly 站上權重釘；Rick 把坡道擺到迴廊，然後上去。Polly：回到地面，把工作燈往左滑，讓他能跳上第二級台階，他往上爬時再往右滑。Rick 到了塔頂：轉動圓環，跟著 Polly 繞著台階走。
+Lighting	燈光
+Lit shot	打光鏡頭
+Clip test	裁切測試
+Camera test	攝影機測試
+Turntable test	轉台測試
+Clip start	裁切起點
+Pan camera	搖鏡頭
+Clip Range	裁切範圍
+Cross where only a 5 m clip range exists.	從只存在 5 公尺裁切範圍的地方穿過去。
+Only geometry between the red clip lines is rendered. Polly's orange slider (Move) and Rick's dial (Rotate) both move it.	只有紅色裁切線之間的幾何體會被渲染。Polly 的橘色滑桿（移動）和 Rick 的旋鈕（旋轉）都能移動它。
+Polly: walk the clip range forward under Rick as he crosses. Then Rick: turn the dial on the far side to walk it back under Polly.	Polly：在 Rick 過去時，把裁切範圍往前推到他腳下。然後 Rick：在對岸轉動旋鈕，把它推回到 Polly 腳下。
+Whoever moves the window can't cross at the same time: take turns.	移動視窗的人不能同時過去：輪流來。
+Frustum	視錐
+Cross the diagonal path that exists only inside the camera's frame.	穿過只存在於攝影機畫面內的斜向小路。
+The white lines show what the dolly camera sees. Polly moves the dolly (Move); Rick pans (Rotate).	白線顯示推軌攝影機看到的範圍。Polly 移動推軌（移動）；Rick 搖鏡頭（旋轉）。
+No single setup frames the whole path. Frame a few tiles, cross them, then re-frame.	沒有一個機位能拍到整條路。拍幾塊磚，走過去，再重新取景。
+While Rick walks, Polly dollies; while Polly walks, Rick pans.	Rick 走的時候 Polly 推軌；Polly 走的時候 Rick 搖鏡頭。
+Final Frame	最終影格
+Render the commercial's final frame.	渲染廣告的最終影格。
+The client wants the cat, the bowl and the MEOW-MUNCH can together in one frame. Polly shows up in renders; Rick never does.	客戶要貓、碗和 MEOW-MUNCH 罐頭一起出現在同一個畫面裡。Polly 會出現在渲染中；Rick 永遠不會。
+Polly moves the props; Rick pans the film camera. The white lines show what it sees, and the render takes 4 seconds.	Polly 移動道具；Rick 搖電影攝影機。白線顯示它看到的範圍，渲染需要 4 秒。
+Polly: move the bowl and the can next to the cat, then walk behind the camera. Rick: pan until all three are inside the frame lines and press Render. Polly stays out of the shot until it's done.	Polly：把碗和罐頭挪到貓旁邊，然後走到攝影機後面。Rick：搖鏡頭，直到三樣都在畫框線內，然後按渲染。在完成之前，Polly 別進入畫面。
+Turntable (review)	轉台（複習）
+Both of you cross where a tile only exists inside the clip range and the camera's frame.	你們兩人都要從只存在於裁切範圍和攝影機畫面內的磚上穿過去。
+Each tile needs both: between the red clip lines and inside the white frame lines. Every step takes two moves from your partner.	每塊磚兩個條件都要滿足：在紅色裁切線之間，並且在白色畫框線內。每一步都需要搭檔做兩次操作。
+Rick crosses first: Polly works the clip slider and dollies the camera along beside him.	Rick 先過：Polly 操作裁切滑桿，並推著攝影機在他身旁一起走。
+Then Polly: Rick works the clip dial and pans the camera. Park the camera mid-rail first, so panning can frame every tile.	然後是 Polly：Rick 操作裁切旋鈕並搖鏡頭。先把攝影機停在軌道中間，這樣搖鏡頭才能拍到每一塊磚。
+Rendering	渲染
+Final frame	最終影格
+Title	標題
+PIPELINE COMPLETE!	流程全部完成！
+{0} CLEAR!	{0} 過關！
+BACK TO THE TITLE  ▶	回到標題  ▶
+NEXT  ▶  {0}	下一關  ▶  {0}
+Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter	Jerry Xu & TongLin · 雙人合作解謎遊戲 · Polly：WASD、Space、E · Rick：方向鍵、Right Shift、Enter
+Polly and Rick are stuck inside the file. Finish the commercial before the 08:59 deadline.	Polly 和 Rick 被困在檔案裡了。在 08:59 截止前完成這支廣告。
+Inserted keyframe at frame {0}	已在第 {0} 影格插入關鍵影格
+Insert keyframe	插入關鍵影格
+Motion	運動
+{0} animated	{0} 動畫完成
+Jump to start	跳到開頭
+Jump to end	跳到結尾
+Play / pause	播放 / 暫停
+Uh... Polly? Why is the viewport so... big?	呃……Polly？視埠怎麼這麼……大？
+We're IN the file, rookie. Don't touch anything you can't undo.	我們在檔案裡面，菜鳥。復原不了的東西別碰。
+Okay. Okay! Walking. I can do walking.	好吧。好吧！走路。走路我還是會的。
+Client wants the cat by nine. Blockout first. I model, you climb.	客戶九點前要貓。先做白模。我建模，你爬。
+I've got no tools here?	我在這裡沒有工具？
+You've got legs. Go where I can't. And clean up those stray vertices.	你有腿啊。去我去不了的地方。順便把那些游離頂點清掉。
+Assistant duty. And if you're almost there, I'll snap it in.	助手的工作。要是你差一點就到位，我幫你吸附進去。
+My department! Bones, controls, all mine.	我的部門！骨骼、控制器，全歸我。
+And I'm the weight paint. Wonderful.	那我就是權重繪製了。好極了。
+Stand on the pins and the bones listen. You're essential!	站在釘子上，骨骼就會聽話。你可是關鍵人物！
+Fine. I'll fix your flipped joints while I'm at it.	好吧。順便幫你修修翻轉的關節。
+Animation. Nothing moves unless it's keyed.	動畫。不設關鍵影格，什麼都不會動。
+Pose it, I key it, the timeline carries us. Easy.	你擺姿勢，我設關鍵影格，時間軸載著我們走。簡單。
+Nobody keys what they stand on. Remember that.	誰也不能幫自己腳下的東西設關鍵影格。記住了。
+It's so dark... the floor's only real where the light hits it?	好暗喔……地板只有被光照到的地方才是真的？
+And I cast a shadow. You don't. Use that.	而且我有影子。你沒有。好好利用。
+Your shadow, my aim. Got it.	你的影子，我的瞄準。了解。
+Last department. Only what the camera sees is real.	最後一個部門。只有攝影機看到的才是真的。
+And you show up in renders. Don't photobomb the cat.	而你會出現在渲染裡。別搶貓的鏡頭。
+Says the guy who's invisible. Let's finish this.	說這話的是個隱形人。我們把它做完吧。
+Practice file done. Now the real one.	練習檔案完成。現在來真的。
+That's a cat! A very square cat.	是一隻貓！一隻非常方的貓。
+Clean rig, Rick. Really.	綁得真乾淨，Rick。說真的。
+That's a walk cycle. Ship it to Lighting.	這就是行走循環。交給燈光部吧。
+Golden hour. Even I'll admit it's pretty.	黃金時刻。連我都承認挺美的。
+Turntable's clean. Pad, now. Let's deliver.	轉台很乾淨。上發布台，現在。交件吧。
+Wait, is that... the cat? The STAR is in here?	等等，那是……那隻貓？主角就在這裡面？
+Shoo it off the parts. Gently.	把它從部件上趕走。輕一點。
+Kitty! We're SO close, please...	貓貓！我們就差一點了，拜託……
+The kitten's back!	小貓又回來了！
+We're running out of night, Rick.	夜晚快用完了，Rick。
+Then let's move!	那就快走！
+We did it! Delivered!	我們做到了！交件了！
+...Good work, partner.	……做得好，搭檔。
+Okay. You're not useless.	好吧。你也不是一無是處。
+That's the nicest thing you've ever said!	這是你說過最好聽的話！
+Published! Next department.	發布了！下一個部門。
+Careful! There's no Ctrl+Z for falling... oh wait, there is.	小心！掉下去可沒有 Ctrl+Z……喔等等，其實有。
+Back on solid ground. Breathe.	回到實地了。深呼吸。
+Gravity's still on, apparently.	看來重力還開著。
+MEOW-MUNCH_final.blend reached the client at 08:59. Polly and Rick are out of the file.	MEOW-MUNCH_final.blend 已於 08:59 送達客戶。Polly 和 Rick 離開了檔案。
+(your final frame plays here)	（你的最終影格在這裡播放）
+<b>MEOW-MUNCH</b>   Every bite a pounce.	<b>MEOW-MUNCH</b>   每一口都是一次猛撲。
+Your commercial: the final frame, as you composed it.	你們的廣告：你們親手構圖的最終影格。
+<b>The night in numbers</b>	<b>今晚的數據</b>
+Client rating  {0}/15 paws    Treats found  {1}/{2}	客戶評分  {0}/15 爪    找到零食  {1}/{2}
+Kitten shoos  {0}    High fives  {1}	趕走小貓  {0}    擊掌  {1}
+Glitches fixed  {0}    Parts snapped  {1}	修復故障  {0}    吸附部件  {1}
+Falls  {0}    Undos  {1}	跌落  {0}    復原  {1}
+Crash recoveries  {0}	當機復原  {0}
+Play time this session  {0} min	本次遊戲時間  {0} 分鐘
+<b>A game by Jerry Xu & TongLin</b>	<b>由 Jerry Xu 與 TongLin 製作</b>
+Jerry Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI	Jerry Xu：玩家控制、合作機制、關卡建構、遊戲流程 · TongLin：角色與場景美術、動畫、介面
+Made in Unity, set in a fictional Blender file. MEOW-MUNCH is a made-up brand. SVA, Research Project 2, 2026.	使用 Unity 製作，故事發生在一個虛構的 Blender 檔案裡。MEOW-MUNCH 是虛構品牌。SVA，Research Project 2，2026。
+<b>Press any key</b> for the title screen	<b>按任意鍵</b>回到標題畫面
+stray vertices	游離頂點
+flipped joint	翻轉關節
+jittery key	抖動的關鍵影格
+light leak	漏光
+Fixing glitches is {0}'s job here: you hold the tools.	這裡修復故障是 {0} 的工作：工具在你手上。
+{0} fixed the {1} · +0:{2} on the clock	{0} 修好了{1} · 時鐘 +0:{2}
+Cleaned that up. I'm basically tech support now.	清理乾淨了。我簡直是技術支援了。
+Fixed. Somebody has to keep this file tidy.	修好了。總得有人保持檔案整潔。
+Enter	Enter
+{0} · fix the {1} (+0:{2})	{0} · 修復{1}（+0:{2}）
+{0}'s job: fix the {1}	{0} 的工作：修復{1}
+Left stick	左搖桿
+Space	Space
+Arrows	方向鍵
+Right Shift	Right Shift
+hint ready · H	有提示 · H
+hint {0}	提示 {0}
+H show the next hint · hold C to look around · hold Tab for controls	H 顯示下一則提示 · 按住 C 環顧四周 · 按住 Tab 查看操作
+H hide tips · hold C to look around · hold Tab for controls	H 隱藏提示 · 按住 C 環顧四周 · 按住 Tab 查看操作
+<b>{0}</b>\n{1}: drive · {2}: confirm · {3}: cancel	<b>{0}</b>\n{1}：操控 · {2}：確認 · {3}：取消
+<b>{0}</b>  {1} · {2} jump · {3} act	<b>{0}</b>  {1} · {2} 跳躍 · {3} 互動
+{0} · shoo	{0} · 趕走
+<i>zzz</i>	<i>呼嚕嚕</i>
+{0}: shoo the kitten! ({1})	{0}：快把小貓趕走！（{1}）
+<size={0}><b>Controls</b></size>	<size={0}><b>操作說明</b></size>
+move {0} · jump {1} · act {2}	移動 {0} · 跳躍 {1} · 互動 {2}
+tools here: {0}	這裡的工具：{0}
+<b>The kitten</b>: it naps on parts (they can't be used) and rides on heads (slow, no jumping).	<b>小貓</b>：牠會在部件上打盹（部件就不能用），還會騎在頭上（變慢，不能跳）。
+Walk up to it and press act to shoo it. Only your partner can shoo it off your head.	走到牠旁邊按互動鍵就能把牠趕走。只有搭檔能把牠從你頭上趕下來。
+<b>Using a tool</b>: stand next to it, press act to select. Your move keys now drive it.	<b>使用工具</b>：站在它旁邊，按互動鍵選取。現在你的移動鍵操控的是它。
+Press act again to confirm, jump to cancel. You can't operate what you stand on.	再按一次互動鍵確認，按跳躍取消。你不能操作自己腳下的東西。
+<b>Treats</b>: one hidden in every room. Touch it to pick it up; a treat keeps the kitten busy.	<b>零食</b>：每個房間藏著一包。碰到就能撿起來；一包零食能讓小貓忙一陣子。
+<b>High five</b>: stand side by side and both press act.	<b>擊掌</b>：兩人並排站好，同時按互動鍵。
+<b>Ping</b>: Polly Q · Rick / or Right Ctrl · pad RB. Points out whatever you face to your partner.	<b>標記</b>：Polly 按 Q · Rick 按 / 或 Right Ctrl · 手把 RB。把你面對的東西指給搭檔看。
+<b>Parts lock</b> into place the moment they reach the right spot; "almost!" means you're close.	<b>部件到位即鎖定</b>：一到達正確位置就鎖定；顯示「almost!」表示已經很接近了。
+<b>Assistant</b>: whoever has no tools here (or isn't busy) snaps an 'almost' part home with act,	<b>助手</b>：在這裡沒有工具（或者沒在忙）的人，用互動鍵把「差一點」的部件吸附到位，
+and fixes the flickering file glitches in each room (+0:10 each).	並修復每個房間裡閃爍的檔案故障（每個 +0:10）。
+C (pad Y) hold: see the whole room · H (pad LB): next hint / tips on-off	C（手把 Y）按住：查看整個房間 · H（手把 LB）：下一則提示 / 開關提示
+Ctrl+Z / Backspace: undo to the room's autosave · R: reopen the file	Ctrl+Z / Backspace：復原到房間的自動存檔 · R：重新開啟檔案
+switches only (you're the one moving through the scene)	只有開關（你是在場景裡穿梭的那個人）
+Move	移動
+Resize	縮放
+Extrude	擠出
+E confirm · Space cancel	E 確認 · Space 取消
+Enter confirm · R-Shift cancel	Enter 確認 · R-Shift 取消
+no deadline (practice)	無截止時間（練習）
+{0}  (relaxed: no time limit)	{0}  （寬鬆：不限時）
+{0}  ({1}:{2} left)	{0}  （剩餘 {1}:{2}）
+treats {0}/{1}	零食 {0}/{1}
+Frame {0}  {1}	第 {0} 影格  {1}
+Deadline	截止時間
+Published	已發布
+Crash recovered	已從當機中復原
+Missed the deadline: back to the autosave, +2:00 from the client	錯過了截止時間：回到自動存檔，客戶多給了 2:00
+Deliver: {0}   ·   due {1}	交付：{0}   ·   截止 {1}
+Deliver: {0}   ·   take your time	交付：{0}   ·   慢慢來
+insert keyframe	插入關鍵影格
+on time	準時
+every treat	全部零食
+treats missed	漏了零食
+The kitten wandered into the file! Walk up to it and press act to shoo it.	一隻小貓溜進了檔案！走到牠旁邊按互動鍵把牠趕走。
+The kitten is riding on {0}'s head: {1}, shoo it off!	小貓騎在 {0} 的頭上：{1}，快把牠趕走！
+The kitten is napping on a part: shoo it before you can use it.	小貓正在一個部件上打盹：先把牠趕走才能使用。
+{0} shooed the kitten away.	{0} 把小貓趕走了。
+Paused	已暫停
+Resume	繼續遊戲
+Undo to the room's start	復原到房間開始時
+Restart department	重新開始本部門
+Controls	操作說明
+Settings	設定
+Title screen	標題畫面
+Back	返回
+Left/right to change.	左/右切換。
+Music	音樂
+Sound effects	音效
+Chatter: on	閒聊：開
+Chatter: off	閒聊：關
+Polly and Rick talk	Polly 和 Rick 會聊天
+Sound: off	聲音：關
+Sound: on	聲音：開
+Hints: on request	提示：需要時顯示
+Hints: automatic	提示：自動顯示
+press H when you want one	想要提示時按 H
+they appear by themselves	它們會自己出現
+key this	幫這個設關鍵影格
+this	這個
+publish here	在這裡發布
+treat!	零食！
+here!	這裡！
+Room	房間
+Deadline: relaxed	截止時間：寬鬆
+Deadline: crunch	截止時間：趕工
+Deadline: studio	截止時間：工作室
+no time limit	不限時
+miss it: restart the department	錯過：重新開始本部門
+miss it: back to the autosave, +2 min	錯過：回到自動存檔，+2 分鐘
+Autosave: {0}	自動存檔：{0}
+Undo: back to autosave (reopened {0})	復原：回到自動存檔（重新開啟了 {0}）
+Undo: back to autosave	復原：回到自動存檔
+{0} fell: back on solid ground · stuck? Ctrl+Z / Backspace undoes the room	{0} 掉下去了：回到實地 · 卡住了？Ctrl+Z / Backspace 復原整個房間
+{0} fell: back to the room start · stuck? Ctrl+Z / Backspace undoes the room	{0} 掉下去了：回到房間起點 · 卡住了？Ctrl+Z / Backspace 復原整個房間
+Saved MEOW-MUNCH_final.blend · delivered to the client at 08:59 · you're out!	已儲存 MEOW-MUNCH_final.blend · 08:59 送達客戶 · 你們出來了！
+Published {0} to the next department	已將{0}發布到下一個部門
+client rating {0}/3	客戶評分 {0}/3
+Deadline! Blender closed without saving. Reopening the file...	截止時間到！Blender 沒存檔就關閉了。正在重新開啟檔案……
+Deadline missed! Blender crashed and recovered the autosave · the client gave you 2 more minutes	錯過截止時間！Blender 當機並復原了自動存檔 · 客戶多給了你們 2 分鐘
+Continue	繼續
+New game	新遊戲
+Chapters	章節
+Quit	離開
+Each department of the pipeline is one chapter. Publish one to open the next.	流程中的每個部門就是一章。發布一章即可開啟下一章。
+delivered {0}	已交付 {0}
+rating {0}/3	評分 {0}/3
+{0} found a MEOW-MUNCH treat ({1}/{2} here)	{0} 找到一包 MEOW-MUNCH 零食（本部門 {1}/{2}）
+tossed to the kitten: it'll leave you alone for a while	丟給了小貓：牠會有一陣子不來煩你
+Treat! Into the pocket.	零食！收進口袋。
+Treat! Ha, mine!	零食！哈，我的！
+{0} approved	{0} 已通過
+Test render	測試渲染
+{0} passed	{0} 已通過
+Can't render: {0}	無法渲染：{0}
+Rendering final frame...	正在渲染最終影格……
+{0} is out of frame	{0} 不在畫面內
+{0} is in the shot	{0} 在畫面裡
+Render failed: {0}	渲染失敗：{0}
+Rendering final frame... {0}	正在渲染最終影格……{0}
+Final frame rendered	最終影格已渲染
+Rendering {0}	正在渲染 {0}
+Render (F12)	渲染（F12）
+Extrude   {0} m	擠出   {0} 公尺
+Rotate	旋轉
+Resize   {0}	縮放   {0}
+You can't reach the kitten on your own head: {0} has to shoo it.	你搆不到自己頭上的小貓：得由 {0} 來趕走牠。
+Nothing to use here. Walk up to an object or button.	這裡沒有可用的東西。走到物件或按鈕旁邊。
+That part is finished and locked.	這個部件已完成並鎖定。
+The kitten is napping on that: get close to it and press act to shoo it.	小貓正在上面打盹：走近牠，按互動鍵把牠趕走。
+This bone has no weights yet: Polly must stand on its weight pin.	這根骨骼還沒有權重：Polly 必須站在它的權重釘上。
+Only {0} can {1} in this department.	在這個部門，只有 {0} 能{1}。
+Nobody can {0} in this department.	在這個部門，誰都不能{0}。
+You can't operate what you're standing on: step off, or let your partner do it.	你不能操作自己腳下的東西：下來，或者讓搭檔來做。
+{0} is already using that.	{0} 正在使用它。
+That's too high up from here: climb up closer to it.	從這裡搆不到，太高了：爬近一點。
+That's too far below you: get down closer to it.	它在你下方太遠了：下去靠近一點。
+Get a little closer (about {0} m more).	再靠近一點（大約還差 {0} 公尺）。
+High five!	擊掌！
+Up top! Ha!	舉高高！哈！
+High five? {0}: press act together!	擊掌？{0}：一起按互動鍵！
+Part	部件
+{0}: that part locked in place	{0}：部件已鎖定到位
+{0} snapped {1} into place for {2}	{0} 幫 {2} 把{1}吸附到位
+Snap! Teamwork.	吸附！團隊合作。
+Got it. You were close.	搞定。你就差一點了。
+{0} done	{0} 完成
+Toggle	開關
+Delivered.	交件完成。
+Rotate/aim	旋轉/瞄準
+almost!	almost!
+almost! {0}: act to snap it	almost! {0}：按互動鍵吸附
+Ctrl+Z / Backspace undo to autosave · R reopen file	Ctrl+Z / Backspace 復原到自動存檔 · R 重新開啟檔案
+playing	播放中
+paused	已暫停
+Frame {0}	第 {0} 影格
+move	移動
+resize	縮放
+extrude	擠出
+rotate	旋轉
+use	使用
+shoo the kitten	趕走小貓
+Enter {0}	Enter {0}
+delivered	已交付
+late	遲了
+Look how high I jump!	看我跳得多高！
+Select, drive, confirm. Just like the real thing.	選取、操控、確認。跟真的一樣。
+You carry me, I carry you. Teamwork!	你載我，我載你。團隊合作！
+Head's blocked in. Next.	頭部白模完成。下一個。
+Thanks for the steps... I mean, the body.	謝謝你的台階……我是說，身體。
+Tail at two meters. Exactly on spec.	尾巴 2 公尺。完全符合規格。
+Spine posed. She bends!	脊椎擺好了。她會彎腰了！
+Huh. Being the weight paint isn't so bad.	嗯，當權重繪製其實也不賴。
+Did you enjoy the ride?	坐得開心嗎？
+Two keys and it moves. Animation is magic.	兩個關鍵影格它就動了。動畫真是魔法。
+Phases lined up. Good timing.	相位對上了。時機不錯。
+Hop! Did you see that hand-off?	跳！看到那次交接了嗎？
+Key light approved! I'm aiming like a pro.	主光通過！我瞄得像個專家。
+My shadow held the door. You're welcome.	是我的影子撐住了門。不客氣。
+Key, fill, rim. Look at those eyes glow.	主光、補光、輪廓光。看那雙眼睛在發光。
+Clip test passed. Only what's in range exists!	裁切測試通過。只有範圍內的東西才存在！
+Camera test done. Stay in frame, Rick.	攝影機測試完成。待在畫面裡，Rick。
+Rendered! And you weren't in it.	渲染好了！而且你不在裡面。
+Language	語言
+{0} + switches	{0} + 開關
+, 	、
+E {0}	E {0}
+locked	已鎖定
+done	完成
+{0} this	{0}這個
+{0} ({1}:{2} left)	{0}（剩餘 {1}:{2}）
+no deadline	無截止時間
+published {0}	已發布 {0}
+{0}/3 paws	{0}/3 爪

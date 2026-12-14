@@ -64,8 +64,8 @@ namespace Pipeline
                 UiSkin.Icon(new Rect(x, y, s, s), UiSkin.Paw, Palette.WithAlpha(i % 3 == 0 ? Palette.Coral : Palette.Lavender, 0.18f));
             }
 
-            GUI.Label(new Rect(0, 26 * u, Screen.width, 56 * u), "Delivered.", _h1);
-            GUI.Label(new Rect(0, 80 * u, Screen.width, 26 * u),
+            Loc.Label(new Rect(0, 26 * u, Screen.width, 56 * u), "Delivered.", _h1);
+            Loc.Label(new Rect(0, 80 * u, Screen.width, 26 * u),
                 "MEOW-MUNCH_final.blend reached the client at 08:59. Polly and Rick are out of the file.", _body);
 
             // ---- the commercial, in a TV ----
@@ -83,14 +83,14 @@ namespace Pipeline
             else
             {
                 UiSkin.Fill(tv, Palette.Plum);
-                GUI.Label(tv, "(your final frame plays here)", _body);
+                Loc.Label(tv, "(your final frame plays here)", _body);
             }
             // lower third
             var bar = new Rect(tv.x, tv.yMax - 46 * u, tv.width, 46 * u);
             UiSkin.Fill(bar, Palette.WithAlpha(Palette.Ink, 0.75f));
             UiSkin.Icon(new Rect(bar.x + 12 * u, bar.y + 9 * u, 28 * u, 28 * u), UiSkin.Paw, Palette.Coral);
-            GUI.Label(new Rect(bar.x + 48 * u, bar.y, bar.width, bar.height), "<b>MEOW-MUNCH</b>   Every bite a pounce.", _h2);
-            GUI.Label(new Rect(tv.x, tv.yMax + 22 * u, tv.width, 22 * u), "Your commercial: the final frame, as you composed it.", _small);
+            Loc.Label(new Rect(bar.x + 48 * u, bar.y, bar.width, bar.height), "<b>MEOW-MUNCH</b>   Every bite a pounce.", _h2);
+            Loc.Label(new Rect(tv.x, tv.yMax + 22 * u, tv.width, 22 * u), "Your commercial: the final frame, as you composed it.", _small);
 
             // ---- the night in numbers ----
             var panel = new Rect(Screen.width * 0.56f, 130 * u, Screen.width * 0.38f, tvH + 4 * u);
@@ -109,17 +109,17 @@ namespace Pipeline
                      $"Falls  {Session.Falls}    Undos  {Session.Undos}" +
                      (Session.Recoveries > 0 ? $"    Crash recoveries  {Session.Recoveries}" : "") +
                      (mins > 0 ? $"\nPlay time this session  {mins} min" : "");
-            GUI.Label(new Rect(panel.x + 20 * u, panel.y + 14 * u, panel.width - 40 * u, panel.height - 28 * u), stats, _body2);
+            Loc.Label(new Rect(panel.x + 20 * u, panel.y + 14 * u, panel.width - 40 * u, panel.height - 28 * u), stats, _body2);
 
             // ---- credits ----
             float cy = tv.yMax + 62 * u;
-            GUI.Label(new Rect(0, cy, Screen.width, 24 * u), "<b>A game by Jerry Xu & TongLin</b>", _h2c);
-            GUI.Label(new Rect(0, cy + 26 * u, Screen.width, 22 * u),
+            Loc.Label(new Rect(0, cy, Screen.width, 24 * u), "<b>A game by Jerry Xu & TongLin</b>", _h2c);
+            Loc.Label(new Rect(0, cy + 26 * u, Screen.width, 22 * u),
                 "Jerry Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI", _small);
-            GUI.Label(new Rect(0, cy + 48 * u, Screen.width, 22 * u),
+            Loc.Label(new Rect(0, cy + 48 * u, Screen.width, 22 * u),
                 "Made in Unity, set in a fictional Blender file. MEOW-MUNCH is a made-up brand. SVA, Research Project 2, 2026.", _small);
             if (_t > 2.5f)
-                GUI.Label(new Rect(0, Screen.height - 40 * u, Screen.width, 24 * u),
+                Loc.Label(new Rect(0, Screen.height - 40 * u, Screen.width, 24 * u),
                     $"<b>Press any key</b> for the title screen", _small);
             GUI.color = old;
         }

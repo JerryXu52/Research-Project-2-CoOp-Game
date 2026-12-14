@@ -184,7 +184,7 @@ namespace Pipeline
                 if (m == null || m.gem == null) continue;
                 float t = Time.time - m.at;
                 float alpha = Mathf.Clamp01((Life - t) / 0.5f);
-                string text = m.by.artist + (m.what != null ? ": " + m.what : ": here!");
+                string text = Loc.Keep(m.by.artist + ": " + Loc.T(m.what ?? "here!"));
                 Vector3 sp = cam.WorldToScreenPoint(m.Point + Vector3.up * 0.45f);
                 bool behind = sp.z < 0f;
                 if (behind) sp = -sp;
@@ -197,12 +197,12 @@ namespace Pipeline
                     y = Mathf.Clamp(y, margin, Screen.height - margin);
                     text = (x <= margin ? "◀ " : x >= Screen.width - margin ? "" : "") + text + (x >= Screen.width - margin ? " ▶" : "");
                 }
-                var size = _style.CalcSize(new GUIContent(text));
+                var size = Loc.Size(_style, text);
                 var r = new Rect(x - size.x * 0.5f - 12 * u, y - size.y * 0.5f - 4 * u, size.x + 24 * u, size.y + 8 * u);
                 Color c = Selectable.OperatorColor(m.by.artist);
                 UiSkin.Pill(r, Palette.WithAlpha(c, alpha));
                 _style.normal.textColor = UiSkin.Ui(Palette.WithAlpha(Palette.Ink, alpha));
-                GUI.Label(r, text, _style);
+                Loc.Label(r, text, _style);
             }
         }
     }

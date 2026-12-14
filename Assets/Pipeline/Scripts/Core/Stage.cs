@@ -131,7 +131,7 @@ namespace Pipeline
             if (room != null) CurrentRoom = room;
             _save = Selectable.All.Where(s => !s.Locked).ToDictionary(s => s, s => s.Capture());
             _doneAtSave = new HashSet<IDeliverable>(Deliverables.Where(d => d.Done));
-            if (room != null && _elapsed > 0.5f) Report($"Autosave: {room.name.Replace("Room_", "")}");
+            if (room != null && _elapsed > 0.5f) Report($"Autosave: {(room.GetComponent<RoomGuide>() is RoomGuide g && g.title.Length > 0 ? g.title : room.name.Replace("Room_", ""))}");
         }
 
         public void Undo()

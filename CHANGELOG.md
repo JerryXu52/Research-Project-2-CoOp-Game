@@ -19,6 +19,19 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## v0.33.0, 2026-12-14: eight languages
+Requested by Jerry: a language switch with Simplified Chinese, Traditional Chinese, English (US), English (UK), Korean, French, Arabic and Italian. Then: keep the UI the same size in every language, keep the typeface consistent, and give both Chinese scripts a rounded font.
+- **Settings → Language** comes first in the title screen's and the pause menu's settings. Left/right or confirm cycles the languages, each shown by its own name. The choice is saved, and the first launch follows the system language.
+- **Translated on screen only** (`Loc`): game text stays US English inside the game, so saves, tests and reports don't change. Every label goes through `Loc.Label/Size/Height`. Templates such as "Published {0} to the next department" translate their filled-in parts too ("Cat blockout"). Composed text is translated line by line, between rich-text tags, and piece by piece around " · ".
+- **Tables** in `Assets/Pipeline/Resources/Loc/<code>.txt` (US English, a tab, then the translation; 450 texts each): every room guide, hint, part, label, message, menu, chatter line, card and the credits. UK English lists only what differs ("Modelling", "metres").
+- **Arabic** is shaped (joined letter forms, lam-alef) and laid out right to left: lines are wrapped by hand, Latin names, keys and numbers keep their order, brackets mirror, and paragraphs align right.
+- **Fonts**: Chinese (both scripts) and Korean use **Resource Han Rounded**, Arabic uses Noto Sans Arabic. Both are bundled under the SIL OFL and cut down to the characters the game uses (about 1 MB in all). Their line height matches the built-in font, so panels, bubbles and pills stay the size they are in English. OS fallback fonts had made them about 25% taller, and one line could mix typefaces. French and Italian keep the game's font.
+- **Head guides in the tutorial only** (requested by Jerry): the key guides over Polly's and Rick's heads ("WASD · Space jump · E act") now show only in Getting Started. They used to show for the first 20 seconds of every level. Feedback bubbles ("why that didn't work") still show everywhere.
+- Fixed: an Arabic line with a lam-alef ligature inside rich-text tags crashed the reordering.
+- Autosave messages name the room by its title ("Autosave: 2 · Selecting and moving") instead of its internal id.
+- Fixed: the cat's eyes (`CatEyes`) could throw a null error if `LateUpdate` ran before `Start`.
+- 8 new tests; 117 in all.
+
 ## v0.32.0, 2026-12-14: no see-through guides; parts lock on arrival
 Requested by Jerry: remove the transparent guides from every interactive part. Parts that go to one fixed place lock as soon as they get there; parts that keep moving lose their guide and nothing more.
 - **No guides drawn anywhere:** slot ghosts (every department and the tutorial), Animation's key-pose ghosts and the onion skins of your own keys. The targets still exist, unseen (`Slot.ShowGuides` turns them back on for debugging).

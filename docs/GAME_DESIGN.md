@@ -119,7 +119,7 @@ Players are never left guessing what to press:
 - **Floating prompts:**
   - Above the object an artist can use, with their key (e.g. `E · move`).
   - Above an object being operated: the live readout plus which keys drive, confirm and cancel.
-  - Name tags with each artist's keys, for the first 20 s of a level (always in the tutorial).
+  - Name tags with each artist's keys, in the tutorial only (v0.33; before, also the first 20 s of every level).
 - **Why it didn't work:** pressing Act without a valid target shows a short explanation above the artist:
   - "Only Polly can move in this department."
   - "You can't operate what you're standing on."
@@ -231,6 +231,11 @@ From [PRODUCER_REVIEW.md](PRODUCER_REVIEW.md).
 - **Fix the file glitch:** one per room, flickering, themed per department, mostly in the side areas. +10 s on the deadline each, which also counts towards "on time" in relaxed mode. Where one artist has no tools, only that artist can fix them.
 
 The shapes give the assistant somewhere to go while the operator works, and the glitches give them a reason to go there.
+
+## 8g. Languages (v0.33)
+Settings → Language: English (US), English (UK), 简体中文, 繁體中文, 한국어, Français, العربية, Italiano. The first launch follows the system language. The game's text is written in US English and translated only as it's drawn, so everything a player reads in a room (goal, tips, part names, prompts, messages, chatter) appears in the chosen language. Names (Polly, Rick, MEOW-MUNCH) and key names stay as they are. Chinese and Korean use a rounded typeface to match the game's soft, sticker-like UI; every language keeps the same panel sizes.
+
+The key guides over the artists' heads ("WASD · Space jump · E act") are tutorial only from v0.33. Later departments rely on the controls card (hold Tab) and the prompts over objects.
 
 ## 8f. No see-through guides (v0.32)
 Targets are no longer drawn: there are no slot ghosts, key-pose ghosts or onion skins. Where this document says "ghost", read "target".

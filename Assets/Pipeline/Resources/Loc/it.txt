@@ -1,0 +1,452 @@
+# MEOW-MUNCH: Italian. One line per text: US English <tab> translation (\n = line break).
+# A key with {0}, {1}... is a template; keep every {n} in the translation. Names, keys and file names stay as they are.
+Warm-up	Riscaldamento
+Practice block	Blocco di prova
+Bridge	Ponte
+Cube	Cubo
+Open door	Apri la porta
+Pose bridge	Posa il ponte
+1 · Moving	1 · Muoversi
+Get both artists through the door.	Fate passare entrambi gli artisti dalla porta.
+Polly: WASD to move, Space to jump. Rick: arrow keys to move, Right Shift to jump. (Gamepad: left stick + A.) Jump onto the 1 m step.	Polly: WASD per muoversi, Space per saltare. Rick: frecce per muoversi, Right Shift per saltare. (Gamepad: levetta sinistra + A.) Saltate sul gradino da 1 m.
+The door opens with the button on the high ledge to the right. Polly jumps about 1 m; Rick jumps about 2.4 m, so only Rick gets up there.	La porta si apre con il pulsante sulla sporgenza alta a destra. Polly salta circa 1 m; Rick circa 2,4 m, quindi solo Rick può arrivarci.
+Rick: from the step, jump onto the ledge, walk up to the button and press Enter (Rick's act key).	Rick: dal gradino salta sulla sporgenza, raggiungi il pulsante e premi Enter (il tasto azione di Rick).
+Done! Head on to the next room.	Fatto! Passate alla stanza successiva.
+2 · Selecting and moving	2 · Selezionare e spostare
+Fill the gap: put the block in the middle of it.	Riempite il vuoto: mettete il blocco nel mezzo.
+Polly: walk up to the bright block until a prompt appears, then press E to select it. Now WASD drives the block, not you. Press E again to confirm, Space to cancel.	Polly: avvicinati al blocco luminoso finché non appare un suggerimento, poi premi E per selezionarlo. Ora WASD muove il blocco, non te. Premi di nuovo E per confermare, Space per annullare.
+Drive the block into the middle of the gap. When it reaches the right spot it locks in place.	Porta il blocco nel mezzo del vuoto. Quando raggiunge il punto giusto, si blocca in posizione.
+Only Polly can move blocks. In each department, its owner holds the tools and the other artist gets across.	Solo Polly può spostare i blocchi. In ogni reparto il responsabile ha gli strumenti e l'altro artista attraversa.
+3 · Hand-off	3 · Passaggio di consegne
+Cross the 10 m void together.	Attraversate insieme il vuoto di 10 m.
+Rick: stand on the platform. Polly: select it and drive it across, and Rick rides along.	Rick: sali sulla piattaforma. Polly: selezionala e portala dall'altra parte, e Rick viaggia con lei.
+Nobody can operate what they stand on, so Polly can't ferry herself. Rick holds Rotate: on the far side, walk up next to the raised bridge, press Enter, then the up/down arrows to lower it, Enter to confirm.	Nessuno può manovrare ciò su cui sta in piedi, quindi Polly non può trasportare se stessa. Rick ha la rotazione: dall'altra parte, avvicinati al ponte sollevato, premi Enter, poi le frecce su/giù per abbassarlo, Enter per confermare.
+Lower the bridge until it's flat: it locks there. Then Polly walks across.	Abbassa il ponte finché non è piatto: lì si blocca. Poi Polly lo attraversa a piedi.
+4 · Undo and publish	4 · Annullare e pubblicare
+Push the cube into the far corner by the cat, then both step onto the publish pad.	Spingete il cubo nell'angolo in fondo vicino al gatto, poi salite entrambi sulla pedana di pubblicazione.
+Every department ends by publishing its deliverable: finish every part (progress is bottom right), then stand on the pad together. It glows green when it's ready.	Ogni reparto finisce pubblicando il suo lavoro: completate tutte le parti (avanzamento in basso a destra), poi state insieme sulla pedana. Diventa verde quando è pronta.
+Made a mess? Ctrl+Z or Backspace (pad: View) puts the room back the way it was when you entered. R reopens the whole file.	Avete combinato un pasticcio? Ctrl+Z o Backspace (gamepad: View) riporta la stanza com'era quando siete entrati. R riapre l'intero file.
+In the real departments a clock runs (bottom right). Miss the deadline and Blender crashes back to the autosave (Settings can make it gentler or harsher). Hidden off the path in every room: a golden MEOW-MUNCH treat.	Nei reparti veri scorre un orologio (in basso a destra). Mancate la scadenza e Blender va in crash e torna al salvataggio automatico (le Impostazioni possono renderlo più gentile o più severo). Nascosto fuori dal percorso in ogni stanza: uno snack MEOW-MUNCH dorato.
+Getting Started	Primi passi
+Practice file	File di prova
+Head	Testa
+Body	Corpo
+Tail	Coda
+Jaw	Mascella
+Haunch	Coscia
+Tail tip	Punta della coda
+Show steps	Mostra i gradini
+Show ledge	Mostra la sporgenza
+Show plank	Mostra l'asse
+Show tail tip	Mostra la punta della coda
+Close the 6 m gap: the head block belongs in the middle of it.	Chiudete il vuoto di 6 m: il blocco della testa va nel mezzo.
+Polly holds Move, Resize and Extrude here; Rick is the assistant: he fixes file glitches (the flickering bits, one per room) and snaps Polly's parts home when they're almost there (Enter). Polly: walk to the bright block, E to select, WASD to drive it, E to confirm (Space cancels).	Qui Polly ha Sposta, Ridimensiona ed Estrudi; Rick è l'assistente: ripara i glitch del file (i frammenti che lampeggiano, uno per stanza) e aggancia le parti di Polly quando sono quasi a posto (Enter). Polly: vai al blocco luminoso, E per selezionare, WASD per muoverlo, E per confermare (Space annulla).
+Drive it right, then forward, into the middle of the gap. When it reaches the right spot it locks in place.	Portalo a destra, poi avanti, nel mezzo del vuoto. Quando raggiunge il punto giusto, si blocca in posizione.
+Get both of you onto the 4 m wall.	Salite entrambi sul muro di 4 m.
+Polly: resize the body box (E, then W/S). It locks when it reaches the right size, and Rick can jump from its top onto the wall.	Polly: ridimensiona la scatola del corpo (E, poi W/S). Si blocca quando raggiunge la misura giusta, e Rick può saltare dalla sua cima sul muro.
+Up on the wall, Rick: press the button (Enter) to show the hidden steps for Polly.	Una volta sul muro, Rick: premi il pulsante (Enter) per mostrare i gradini nascosti per Polly.
+Grow it to about twice its size and it locks there. Ctrl+Z undoes the room if anything goes wrong.	Ingrandiscila fino a circa il doppio e si blocca lì. Ctrl+Z annulla la stanza se qualcosa va storto.
+Reach the exit platform. The tail must end 2 m above the floor.	Raggiungete la piattaforma d'uscita. La coda deve finire 2 m sopra il pavimento.
+Polly jumps about 1 m, Rick about 2.4 m. The tail column grows out of the void (Extrude), and it doesn't have to go straight to its full height.	Polly salta circa 1 m, Rick circa 2,4 m. La colonna della coda cresce dal vuoto (Estrudi), e non deve arrivare subito all'altezza piena.
+A low column is a stepping stone for Rick. Up at the exit there's a button only he can reach.	Una colonna bassa è un trampolino per Rick. In alto, all'uscita, c'è un pulsante che solo lui può raggiungere.
+Polly: extrude the column to about 1 m. Rick jumps from it to the exit and presses the button to show a ledge for Polly. From the exit, Polly extrudes the tail until its top is 2 m above the floor.	Polly: estrudi la colonna a circa 1 m. Rick salta da lì all'uscita e preme il pulsante per mostrare una sporgenza per Polly. Dall'uscita, Polly estrude la coda finché la cima non è 2 m sopra il pavimento.
+Turnaround (review)	Turnaround (ripasso)
+Climb to the review deck. Every part must lock into place.	Arrampicatevi fino alla piattaforma di revisione. Ogni parte deve bloccarsi in posizione.
+Everything you learned, in one climb. Every part you finish is somewhere to stand, so the order matters: who needs to be up high first?	Tutto ciò che avete imparato, in una sola scalata. Ogni parte finita è un appoggio, quindi l'ordine conta: chi deve salire per primo?
+Start with the jaw: it's Rick's step up to the rack. Buttons up high show parts for Polly, and the tail tip waits to be shown from the very top.	Iniziate dalla mascella: è il gradino di Rick verso lo scaffale. I pulsanti in alto mostrano parti per Polly, e la punta della coda si mostra solo dalla cima.
+Polly slides the jaw into the middle of the gap; Rick jumps to the rack and shows the plank. Polly resizes the haunch for Rick to climb to the deck, where he shows the tail tip. Polly extrudes the tip to 1 m to climb onto the haunch, then extrudes it until it locks and steps up.	Polly spinge la mascella nel mezzo del vuoto; Rick salta sullo scaffale e mostra l'asse. Polly ridimensiona la coscia perché Rick salga sulla piattaforma, dove mostra la punta della coda. Polly la estrude a 1 m per salire sulla coscia, poi la estrude finché non si blocca e ci sale.
+Modeling	Modellazione
+Cat blockout	Bozza del gatto
+Spine	Colonna vertebrale
+Leg	Zampa
+Foreleg	Zampa anteriore
+Whip	Frusta
+Pose spine	Posa la colonna
+Pose thigh	Posa la coscia
+Pose shin	Posa lo stinco
+Pose tail	Posa la coda
+Tail control	Controllo della coda
+Pose femur	Posa il femore
+Pose tibia	Posa la tibia
+Pose whip	Posa la frusta
+Whip control	Controllo della frusta
+Bridge the 8 m void with the spine.	Collegate il vuoto di 8 m con la colonna vertebrale.
+Rick owns Rigging. Rick: walk up next to the upright bone, press Enter, then the up/down arrows to pose it. Polly is the assistant here: she fixes the file glitches (E) and snaps almost-matched bones home.	Il rigging è di Rick. Rick: avvicinati all'osso in piedi, premi Enter, poi le frecce su/giù per metterlo in posa. Qui Polly è l'assistente: ripara i glitch del file (E) e aggancia le ossa quasi allineate.
+Lay it flat across the void: it locks when it's flat. The see-through wall on the far side only clears when the spine matches, so jumping off a half-posed spine won't work.	Stendila piatta sopra il vuoto: si blocca quando è piatta. Il muro trasparente dall'altra parte sparisce solo quando la colonna combacia, quindi saltare da una colonna posata a metà non funziona.
+Both cross together once it has locked.	Attraversate insieme una volta che si è bloccata.
+Turn the leg into a ramp up to the 3 m shelf.	Trasformate la zampa in una rampa fino allo scaffale di 3 m.
+Each bone locks when it reaches its pose, and together they make a ramp. A red lamp means a bone has no weights: it won't pose until somebody fixes that.	Ogni osso si blocca quando raggiunge la sua posa, e insieme formano una rampa. Una luce rossa significa che un osso non ha pesi: non si muove finché qualcuno non risolve.
+An orange weight pin only works while someone stands on it. Rick can only pose what he can reach, and the shin is out past the knee.	Un perno dei pesi arancione funziona solo mentre qualcuno ci sta sopra. Rick può mettere in posa solo ciò che raggiunge, e lo stinco è oltre il ginocchio.
+Rick raises the thigh about 30°. Polly stands on the weight pin (the lamp turns orange). Rick walks up the thigh to the knee, poses the shin flat, and you both walk up the ramp.	Rick alza la coscia di circa 30°. Polly sta sul perno dei pesi (la luce diventa arancione). Rick risale la coscia fino al ginocchio, mette lo stinco piatto, e salite entrambi sulla rampa.
+Cross 14 m to the landing.	Attraversate 14 m fino al pianerottolo.
+14 m is too far for either of you to jump. The tail points at Polly, and a bone carries whoever stands on it.	14 m sono troppi per saltare, per entrambi. La coda punta verso Polly, e un osso trasporta chi ci sta sopra.
+The blue ring swings the tail. Whoever lands first will find a weight pin there that opens a way for the other.	L'anello blu fa oscillare la coda. Chi atterra per primo troverà lì un perno dei pesi che apre la strada all'altro.
+Polly steps onto the tail; Rick turns the ring (left/right) to swing her over. On the landing she stands on the weight pin, and two islands appear for Rick. Leave the ring at 0° (the tail pointing at the landing, where it locks) before he jumps.	Polly sale sulla coda; Rick gira l'anello (sinistra/destra) per farla passare. Sul pianerottolo lei sta sul perno dei pesi, e appaiono due isole per Rick. Lasciate l'anello a 0° (la coda punta al pianerottolo, dove si blocca) prima che lui salti.
+Pounce (review)	Balzo (ripasso)
+Get both of you to the den, with the whole foreleg posed.	Raggiungete entrambi la tana, con tutta la zampa anteriore in posa.
+The tibia has no weights (red lamp) until Polly stands on the pin in the den. How does Polly get there first?	La tibia non ha pesi (luce rossa) finché Polly non sta sul perno nella tana. Come ci arriva Polly per prima?
+Polly: step onto the whip. Rick: turn the whip control to swing her over, then Polly stands on the pin.	Polly: sali sulla frusta. Rick: gira il controllo della frusta per farla passare, poi Polly sta sul perno.
+Rick: pose the femur flat, walk out to its tip, and pose the tibia flat to complete the bridge.	Rick: metti il femore piatto, cammina fino alla sua punta e metti la tibia piatta per completare il ponte.
+Rigging	Rigging
+Cat rig	Rig del gatto
+Carrier	Navetta
+Lift	Montacarichi
+Paw	Zampa
+Hoist	Paranco
+Stride	Falcata
+Two Keys	Due chiavi
+Key the carrier across the 10 m void and ride it.	Animate la navetta attraverso il vuoto di 10 m e salite a bordo.
+Polly poses objects (Move); Rick inserts keyframes (Enter at an object). The three buttons are the timeline: go to start, play/pause, go to end. The frame is shown bottom right.	Polly mette in posa gli oggetti (Sposta); Rick inserisce i fotogrammi chiave (Enter davanti a un oggetto). I tre pulsanti sono la timeline: vai all'inizio, play/pausa, vai alla fine. Il fotogramma corrente è in basso a destra.
+Rick: key the carrier at frame 1. Press 'go to end' (frame 48). Ride it while Polly slides it across, hop off, key it again.	Rick: metti una chiave sulla navetta al fotogramma 1. Premi «vai alla fine» (fotogramma 48). Restaci sopra mentre Polly la fa scorrere, scendi e metti di nuovo la chiave.
+Press play: keyed objects follow the timeline. Polly can only cross by riding the playback.	Premete play: gli oggetti animati seguono la timeline. Polly può attraversare solo cavalcando la riproduzione.
+Lift and Paw	Montacarichi e zampa
+Climb to the shelf and cross the 6 m gap.	Salite sullo scaffale e attraversate il vuoto di 6 m.
+Same workflow: pose, key frame 1, go to end, pose, key frame 48, play.	Stesso procedimento: posa, chiave al fotogramma 1, vai alla fine, posa, chiave al fotogramma 48, play.
+Lift: low at frame 1, high at frame 48. Paw: by the exit at frame 1, by the shelf at frame 48.	Montacarichi: basso al fotogramma 1, alto al 48. Zampa: vicino all'uscita al fotogramma 1, vicino allo scaffale al 48.
+Rick reaches poses far away by riding what Polly moves, then keying from where he lands.	Rick raggiunge le pose lontane salendo su ciò che Polly sposta, poi mette le chiavi da dove atterra.
+Relay	Staffetta
+Cross 18 m on two paws keyed in opposite phase.	Attraversate 18 m su due zampe animate in fase opposta.
+One paw can't cover 18 m, but two can if they meet in the middle at the same moment. (Here you can select the paws from up to 8 m away.)	Una zampa non copre 18 m, ma due sì, se si incontrano nel mezzo nello stesso istante. (Qui potete selezionare le zampe fino a 8 m di distanza.)
+At frame 48 both paws must sit side by side in the middle, and playback rests a second at each end.	Al fotogramma 48 entrambe le zampe devono stare affiancate nel mezzo, e la riproduzione si ferma un secondo a ogni estremità.
+Paw A: key frame 1 at this deck, frame 48 in the middle. Paw B: frame 48 in the middle, frame 1 at the far deck. Ride A and hop sideways onto B at frame 48.	Zampa A: chiave al fotogramma 1 su questa piattaforma, 48 nel mezzo. Zampa B: 48 nel mezzo, 1 sulla piattaforma opposta. Salite su A e saltate di lato su B al fotogramma 48.
+Cycle (review)	Ciclo (ripasso)
+Get both of you up to the ridge, with the hoist and the stride keyed.	Salite entrambi fino al crinale, con il paranco e la falcata animati.
+You can't key what you stand on, and Polly can only pose what she can reach. The perch up top has its own timeline buttons.	Non si può animare ciò su cui si sta in piedi, e Polly può mettere in posa solo ciò che raggiunge. Il trespolo in cima ha i suoi pulsanti della timeline.
+Hoist: low at frame 1, high at 48. Ride it up while Polly raises it, then key it from the perch. Key the stride at 48 next to the perch too.	Paranco: basso al fotogramma 1, alto al 48. Saliteci mentre Polly lo alza, poi mettete la chiave dal trespolo. Mettete anche la chiave 48 della falcata vicino al trespolo.
+Bring Polly up by playback. At frame 1 she slides the stride to the ridge with Rick aboard; Rick keys it there. Play: the stride carries Polly over.	Portate su Polly con la riproduzione. Al fotogramma 1 lei fa scorrere la falcata fino al crinale con Rick a bordo; Rick ci mette la chiave. Play: la falcata porta Polly dall'altra parte.
+Animation	Animazione
+Walk cycle	Ciclo di camminata
+Key test	Test delle chiavi
+Three-point	Tre punti
+Golden hour	Ora d'oro
+Crate	Cassa
+Ramp	Rampa
+Aim lamp	Orienta la lampada
+Lamp off	Spegni la lampada
+Hold door	Tieni la porta
+Show step	Mostra il gradino
+Pose ramp	Posa la rampa
+Turn pendant	Gira il pendente
+Key Light	Luce principale
+Make the light-only bridge real.	Rendete reale il ponte fatto di sola luce.
+Only lit geometry exists. Polly slides lamps on rails (Move); Rick aims them (Rotate, left/right).	Esiste solo la geometria illuminata. Polly fa scorrere le lampade sulle rotaie (Sposta); Rick le orienta (Ruota, sinistra/destra).
+Polly: slide the lamp to the end of its rail first. Rick: then aim it straight down the bridge.	Polly: fai scorrere prima la lampada in fondo alla rotaia. Rick: poi puntala dritta lungo il ponte.
+Lit tiles turn solid white; unlit, see-through tiles can't hold you.	Le piastrelle illuminate diventano bianche e solide; quelle trasparenti non illuminate non vi reggono.
+Exposure	Esposizione
+Get through the door.	Passate dalla porta.
+The door only opens while its sensor (the glowing ball) is in shadow. Rick casts no shadow; Polly does.	La porta si apre solo mentre il suo sensore (la sfera luminosa) è in ombra. Rick non proietta ombra; Polly sì.
+Polly: stand in the beam between the lamp and the sensor. Rick: go through the open door.	Polly: mettiti nel fascio tra la lampada e il sensore. Rick: passa dalla porta aperta.
+Inside, Rick: press 'Lamp off'. The sensor stays dark and the door stays open for Polly.	Dentro, Rick: premi «Spegni la lampada». Il sensore resta al buio e la porta resta aperta per Polly.
+Three-Point	Tre punti
+Light the cat with key, fill and rim at the same time.	Illuminate il gatto con luce principale, di riempimento e di contorno insieme.
+Key, fill and rim must all light the cat at once. The rim lamp is out of reach, and lit tiles are solid.	Principale, riempimento e contorno devono illuminare il gatto tutte insieme. La lampada di contorno è fuori portata, e le piastrelle illuminate sono solide.
+Spend the fill on a stair first, then on the cat. Polly casts a shadow: where she stands matters.	Usate prima il riempimento su un gradino, poi sul gatto. Polly proietta un'ombra: conta dove si mette.
+Rick aims the fill at the white stair tile, climbs to the rim lamp and aims the rim at the cat, then turns the fill to the cat (jump down as the stair vanishes). Polly slides the key lamp, Rick aims it, and Polly stays out of its beam.	Rick punta il riempimento sulla piastrella-gradino bianca, sale alla lampada di contorno e la punta sul gatto, poi gira il riempimento verso il gatto (saltate giù quando il gradino sparisce). Polly fa scorrere la lampada principale, Rick la orienta, e Polly resta fuori dal suo fascio.
+Golden Hour (review)	Ora d'oro (ripasso)
+Cross on light, light the hero cat, and get both of you through the stage door.	Attraversate sulla luce, illuminate il gatto protagonista e passate entrambi dalla porta del palco.
+One sun on a rail does everything, and no setting lights both halves of the bridge. Cross together and nobody can reach the sun to move it on.	Un solo sole su una rotaia fa tutto, ma nessuna posizione illumina entrambe le metà del ponte. Se attraversate insieme, nessuno può più raggiungere il sole per spostarlo.
+Rick crosses first. Polly sends the sun ahead along the rail; Rick turns it back to light her way. Do it once per half.	Rick attraversa per primo. Polly manda il sole avanti lungo la rotaia; Rick lo gira indietro per illuminarle la strada. Una volta per metà.
+From the terrace, aim the sun at the cat. The door opens while its sensor is in shadow: Polly stands just in front of the sensor, Rick goes through and presses 'Hold door'.	Dalla terrazza, puntate il sole sul gatto. La porta si apre mentre il sensore è in ombra: Polly sta proprio davanti al sensore, Rick passa e preme «Tieni la porta».
+The Tower (finale)	La Torre (finale)
+Climb the tower, floor by floor, and publish from the roof.	Scalate la torre piano per piano e pubblicate dal tetto.
+Three floors, three crafts. Build a way up, rig a way up, then light a way up. Light-only ledges spiral round the top, and nobody can steer a light from a ledge.	Tre piani, tre mestieri. Costruite una via, riggate una via, poi illuminate una via. Sporgenze di sola luce girano a spirale intorno alla cima, e da una sporgenza nessuno può orientare una luce.
+Whoever climbs the ledges first needs the work light on the floor slid along under them. Up on the roof, a ring turns the hanging pendant round the shaft for whoever is still below.	Chi sale per primo sulle sporgenze ha bisogno che la lampada da lavoro sul pavimento gli scorra sotto. Sul tetto, un anello fa girare il pendente intorno al pozzo verso chi è ancora giù.
+Polly: push the crate flush against the middle of the mezzanine (it locks there). Rick: climb it and show Polly the step. Polly stands on the weight pin; Rick poses the ramp to the gallery and goes up. Polly: back on the floor, slide the work light left so he can jump to the second ledge, then back right as he climbs. Rick, on the roof: turn the ring to follow Polly round the ledges.	Polly: spingi la cassa ben contro il centro del soppalco (lì si blocca). Rick: salici sopra e mostra il gradino a Polly. Polly sta sul perno dei pesi; Rick mette in posa la rampa verso la galleria e sale. Polly: tornata al pavimento, fai scorrere la lampada da lavoro a sinistra perché lui salti sulla seconda sporgenza, poi di nuovo a destra mentre sale. Rick, sul tetto: gira l'anello per seguire Polly intorno alle sporgenze.
+Lighting	Illuminazione
+Lit shot	Inquadratura illuminata
+Clip test	Test di clipping
+Camera test	Test della camera
+Turntable test	Test del giradischi
+Clip start	Inizio clipping
+Pan camera	Panoramica
+Clip Range	Intervallo di clipping
+Cross where only a 5 m clip range exists.	Attraversate dove esiste solo un intervallo di clipping di 5 m.
+Only geometry between the red clip lines is rendered. Polly's orange slider (Move) and Rick's dial (Rotate) both move it.	Viene renderizzata solo la geometria tra le linee rosse di clipping. Il cursore arancione di Polly (Sposta) e la manopola di Rick (Ruota) lo spostano entrambi.
+Polly: walk the clip range forward under Rick as he crosses. Then Rick: turn the dial on the far side to walk it back under Polly.	Polly: fai avanzare l'intervallo di clipping sotto Rick mentre attraversa. Poi Rick: gira la manopola dall'altra parte per riportarlo sotto Polly.
+Whoever moves the window can't cross at the same time: take turns.	Chi sposta la finestra non può attraversare nello stesso momento: fate a turno.
+Frustum	Frustum
+Cross the diagonal path that exists only inside the camera's frame.	Attraversate il sentiero diagonale che esiste solo dentro l'inquadratura della camera.
+The white lines show what the dolly camera sees. Polly moves the dolly (Move); Rick pans (Rotate).	Le linee bianche mostrano cosa vede la camera sul carrello. Polly muove il carrello (Sposta); Rick fa la panoramica (Ruota).
+No single setup frames the whole path. Frame a few tiles, cross them, then re-frame.	Nessuna impostazione inquadra tutto il sentiero. Inquadrate qualche piastrella, attraversatela, poi reinquadrate.
+While Rick walks, Polly dollies; while Polly walks, Rick pans.	Mentre Rick cammina, Polly muove il carrello; mentre Polly cammina, Rick fa la panoramica.
+Final Frame	Fotogramma finale
+Render the commercial's final frame.	Renderizzate il fotogramma finale dello spot.
+The client wants the cat, the bowl and the MEOW-MUNCH can together in one frame. Polly shows up in renders; Rick never does.	Il cliente vuole il gatto, la ciotola e la lattina MEOW-MUNCH insieme in un'unica inquadratura. Polly appare nei render; Rick mai.
+Polly moves the props; Rick pans the film camera. The white lines show what it sees, and the render takes 4 seconds.	Polly sposta gli oggetti di scena; Rick fa la panoramica con la cinepresa. Le linee bianche mostrano cosa vede, e il render dura 4 secondi.
+Polly: move the bowl and the can next to the cat, then walk behind the camera. Rick: pan until all three are inside the frame lines and press Render. Polly stays out of the shot until it's done.	Polly: metti la ciotola e la lattina accanto al gatto, poi vai dietro la camera. Rick: fai la panoramica finché tutti e tre non sono dentro le linee dell'inquadratura e premi Render. Polly resta fuori campo finché non è finito.
+Turntable (review)	Giradischi (ripasso)
+Both of you cross where a tile only exists inside the clip range and the camera's frame.	Attraversate entrambi dove una piastrella esiste solo dentro l'intervallo di clipping e l'inquadratura della camera.
+Each tile needs both: between the red clip lines and inside the white frame lines. Every step takes two moves from your partner.	Ogni piastrella le richiede entrambe: tra le linee rosse di clipping e dentro le linee bianche dell'inquadratura. Ogni passo richiede due mosse del partner.
+Rick crosses first: Polly works the clip slider and dollies the camera along beside him.	Rick attraversa per primo: Polly manovra il cursore di clipping e fa scorrere la camera accanto a lui.
+Then Polly: Rick works the clip dial and pans the camera. Park the camera mid-rail first, so panning can frame every tile.	Poi Polly: Rick manovra la manopola di clipping e fa la panoramica. Prima parcheggiate la camera a metà rotaia, così la panoramica può inquadrare ogni piastrella.
+Rendering	Rendering
+Final frame	Fotogramma finale
+Title	Titolo
+PIPELINE COMPLETE!	PIPELINE COMPLETATA!
+{0} CLEAR!	{0} SUPERATO!
+BACK TO THE TITLE  ▶	TORNA AL TITOLO  ▶
+NEXT  ▶  {0}	AVANTI  ▶  {0}
+Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter	Jerry Xu & TongLin · un puzzle cooperativo per due giocatori · Polly: WASD, Space, E · Rick: frecce, Right Shift, Enter
+Polly and Rick are stuck inside the file. Finish the commercial before the 08:59 deadline.	Polly e Rick sono bloccati dentro il file. Finite lo spot prima della scadenza delle 08:59.
+Inserted keyframe at frame {0}	Fotogramma chiave inserito al fotogramma {0}
+Insert keyframe	Inserisci fotogramma chiave
+Motion	Movimento
+{0} animated	{0} animato
+Jump to start	Vai all'inizio
+Jump to end	Vai alla fine
+Play / pause	Play / pausa
+Uh... Polly? Why is the viewport so... big?	Ehm… Polly? Perché la vista è così… grande?
+We're IN the file, rookie. Don't touch anything you can't undo.	Siamo DENTRO il file, novellino. Non toccare niente che non puoi annullare.
+Okay. Okay! Walking. I can do walking.	Ok. Ok! Camminare. Camminare lo so fare.
+Client wants the cat by nine. Blockout first. I model, you climb.	Il cliente vuole il gatto per le nove. Prima la bozza. Io modello, tu arrampichi.
+I've got no tools here?	Io qui non ho strumenti?
+You've got legs. Go where I can't. And clean up those stray vertices.	Hai le gambe. Va' dove io non arrivo. E pulisci quei vertici sparsi.
+Assistant duty. And if you're almost there, I'll snap it in.	Lavoro da assistente. E se ci sei quasi, te lo aggancio io.
+My department! Bones, controls, all mine.	Il mio reparto! Ossa, controlli, tutto mio.
+And I'm the weight paint. Wonderful.	E io sono la pittura dei pesi. Magnifico.
+Stand on the pins and the bones listen. You're essential!	Sta' sui perni e le ossa ubbidiscono. Sei indispensabile!
+Fine. I'll fix your flipped joints while I'm at it.	Va bene. Già che ci sono ti sistemo le articolazioni capovolte.
+Animation. Nothing moves unless it's keyed.	Animazione. Niente si muove senza chiavi.
+Pose it, I key it, the timeline carries us. Easy.	Tu metti in posa, io metto la chiave, la timeline ci porta. Facile.
+Nobody keys what they stand on. Remember that.	Nessuno anima ciò su cui sta in piedi. Ricordatelo.
+It's so dark... the floor's only real where the light hits it?	È così buio… il pavimento esiste solo dove arriva la luce?
+And I cast a shadow. You don't. Use that.	E io faccio ombra. Tu no. Sfruttalo.
+Your shadow, my aim. Got it.	La tua ombra, la mia mira. Ricevuto.
+Last department. Only what the camera sees is real.	Ultimo reparto. È reale solo ciò che vede la camera.
+And you show up in renders. Don't photobomb the cat.	E tu compari nei render. Non rovinare la foto al gatto.
+Says the guy who's invisible. Let's finish this.	Detto da quello invisibile. Finiamola.
+Practice file done. Now the real one.	File di prova finito. Adesso quello vero.
+That's a cat! A very square cat.	È un gatto! Un gatto molto squadrato.
+Clean rig, Rick. Really.	Rig pulito, Rick. Davvero.
+That's a walk cycle. Ship it to Lighting.	Ecco un ciclo di camminata. Mandalo all'illuminazione.
+Golden hour. Even I'll admit it's pretty.	L'ora d'oro. Persino io ammetto che è bella.
+Turntable's clean. Pad, now. Let's deliver.	Il giradischi è pulito. Sulla pedana, ora. Consegniamo.
+Wait, is that... the cat? The STAR is in here?	Aspetta, quello è… il gatto? La STAR è qui dentro?
+Shoo it off the parts. Gently.	Mandalo via dalle parti. Con delicatezza.
+Kitty! We're SO close, please...	Micio! Ci siamo QUASI, ti prego…
+The kitten's back!	È tornato il gattino!
+We're running out of night, Rick.	La notte sta finendo, Rick.
+Then let's move!	Allora muoviamoci!
+We did it! Delivered!	Ce l'abbiamo fatta! Consegnato!
+...Good work, partner.	…Bel lavoro, socio.
+Okay. You're not useless.	Ok. Non sei inutile.
+That's the nicest thing you've ever said!	È la cosa più carina che tu mi abbia mai detto!
+Published! Next department.	Pubblicato! Prossimo reparto.
+Careful! There's no Ctrl+Z for falling... oh wait, there is.	Attento! Non c'è Ctrl+Z per le cadute… ah no, aspetta, c'è.
+Back on solid ground. Breathe.	Di nuovo sulla terraferma. Respira.
+Gravity's still on, apparently.	La gravità è ancora attiva, a quanto pare.
+MEOW-MUNCH_final.blend reached the client at 08:59. Polly and Rick are out of the file.	MEOW-MUNCH_final.blend è arrivato al cliente alle 08:59. Polly e Rick sono fuori dal file.
+(your final frame plays here)	(qui scorre il tuo fotogramma finale)
+<b>MEOW-MUNCH</b>   Every bite a pounce.	<b>MEOW-MUNCH</b>   Ogni morso, un balzo.
+Your commercial: the final frame, as you composed it.	Il vostro spot: il fotogramma finale, come l'avete composto.
+<b>The night in numbers</b>	<b>La notte in numeri</b>
+Client rating  {0}/15 paws    Treats found  {1}/{2}	Voto del cliente  {0}/15 zampe    Snack trovati  {1}/{2}
+Kitten shoos  {0}    High fives  {1}	Gattini scacciati  {0}    Batti cinque  {1}
+Glitches fixed  {0}    Parts snapped  {1}	Glitch riparati  {0}    Parti agganciate  {1}
+Falls  {0}    Undos  {1}	Cadute  {0}    Annullamenti  {1}
+Crash recoveries  {0}	Ripristini dopo crash  {0}
+Play time this session  {0} min	Tempo di gioco della sessione  {0} min
+<b>A game by Jerry Xu & TongLin</b>	<b>Un gioco di Jerry Xu & TongLin</b>
+Jerry Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI	Jerry Xu: controlli dei giocatori, meccaniche cooperative, costruzione dei livelli, flusso di gioco · TongLin: arte di personaggi e ambienti, animazione, interfaccia
+Made in Unity, set in a fictional Blender file. MEOW-MUNCH is a made-up brand. SVA, Research Project 2, 2026.	Realizzato con Unity, ambientato in un file Blender immaginario. MEOW-MUNCH è un marchio inventato. SVA, Research Project 2, 2026.
+<b>Press any key</b> for the title screen	<b>Premi un tasto</b> per tornare alla schermata del titolo
+stray vertices	vertici sparsi
+flipped joint	articolazione capovolta
+jittery key	chiave tremolante
+light leak	perdita di luce
+Fixing glitches is {0}'s job here: you hold the tools.	Qui riparare i glitch è compito di {0}: gli strumenti li hai tu.
+{0} fixed the {1} · +0:{2} on the clock	{0} ha riparato: {1} · +0:{2} sull'orologio
+Cleaned that up. I'm basically tech support now.	Ripulito. Ormai sono praticamente l'assistenza tecnica.
+Fixed. Somebody has to keep this file tidy.	Riparato. Qualcuno deve pur tenere in ordine questo file.
+Enter	Enter
+{0} · fix the {1} (+0:{2})	{0} · ripara: {1} (+0:{2})
+{0}'s job: fix the {1}	Compito di {0}: riparare {1}
+Left stick	Levetta sinistra
+Space	Space
+Arrows	Frecce
+Right Shift	Right Shift
+hint ready · H	suggerimento pronto · H
+hint {0}	suggerimento {0}
+H show the next hint · hold C to look around · hold Tab for controls	H prossimo suggerimento · tieni premuto C per guardarti intorno · tieni premuto Tab per i comandi
+H hide tips · hold C to look around · hold Tab for controls	H nascondi i consigli · tieni premuto C per guardarti intorno · tieni premuto Tab per i comandi
+<b>{0}</b>\n{1}: drive · {2}: confirm · {3}: cancel	<b>{0}</b>\n{1}: guida · {2}: conferma · {3}: annulla
+<b>{0}</b>  {1} · {2} jump · {3} act	<b>{0}</b>  {1} · {2} salta · {3} azione
+{0} · shoo	{0} · scaccia
+<i>zzz</i>	<i>zzz</i>
+{0}: shoo the kitten! ({1})	{0}: scaccia il gattino! ({1})
+<size={0}><b>Controls</b></size>	<size={0}><b>Comandi</b></size>
+move {0} · jump {1} · act {2}	muovi {0} · salta {1} · azione {2}
+tools here: {0}	strumenti qui: {0}
+<b>The kitten</b>: it naps on parts (they can't be used) and rides on heads (slow, no jumping).	<b>Il gattino</b>: schiaccia pisolini sulle parti (non si possono usare) e sale sulle teste (lenti, niente salti).
+Walk up to it and press act to shoo it. Only your partner can shoo it off your head.	Avvicinati e premi azione per scacciarlo. Solo il partner può scacciarlo dalla tua testa.
+<b>Using a tool</b>: stand next to it, press act to select. Your move keys now drive it.	<b>Usare uno strumento</b>: mettiti accanto, premi azione per selezionare. Ora i tasti di movimento lo guidano.
+Press act again to confirm, jump to cancel. You can't operate what you stand on.	Premi di nuovo azione per confermare, salto per annullare. Non puoi manovrare ciò su cui stai in piedi.
+<b>Treats</b>: one hidden in every room. Touch it to pick it up; a treat keeps the kitten busy.	<b>Snack</b>: uno nascosto in ogni stanza. Toccalo per raccoglierlo; uno snack tiene occupato il gattino.
+<b>High five</b>: stand side by side and both press act.	<b>Batti cinque</b>: mettetevi fianco a fianco e premete entrambi azione.
+<b>Ping</b>: Polly Q · Rick / or Right Ctrl · pad RB. Points out whatever you face to your partner.	<b>Ping</b>: Polly Q · Rick / o Right Ctrl · gamepad RB. Indica al partner ciò che stai guardando.
+<b>Parts lock</b> into place the moment they reach the right spot; "almost!" means you're close.	<b>Le parti si bloccano</b> in posizione appena raggiungono il punto giusto; «almost!» vuol dire che ci sei quasi.
+<b>Assistant</b>: whoever has no tools here (or isn't busy) snaps an 'almost' part home with act,	<b>Assistente</b>: chi qui non ha strumenti (o non è occupato) aggancia con azione una parte «quasi» a posto,
+and fixes the flickering file glitches in each room (+0:10 each).	e ripara i glitch lampeggianti del file in ogni stanza (+0:10 ciascuno).
+C (pad Y) hold: see the whole room · H (pad LB): next hint / tips on-off	C (gamepad Y) tieni premuto: vedi tutta la stanza · H (gamepad LB): suggerimento successivo / consigli sì-no
+Ctrl+Z / Backspace: undo to the room's autosave · R: reopen the file	Ctrl+Z / Backspace: torna al salvataggio automatico della stanza · R: riapri il file
+switches only (you're the one moving through the scene)	solo interruttori (sei tu quello che attraversa la scena)
+Move	Sposta
+Resize	Ridimensiona
+Extrude	Estrudi
+E confirm · Space cancel	E conferma · Space annulla
+Enter confirm · R-Shift cancel	Enter conferma · R-Shift annulla
+no deadline (practice)	nessuna scadenza (prova)
+{0}  (relaxed: no time limit)	{0}  (rilassato: nessun limite)
+{0}  ({1}:{2} left)	{0}  (mancano {1}:{2})
+treats {0}/{1}	snack {0}/{1}
+Frame {0}  {1}	Fotogramma {0}  {1}
+Deadline	Scadenza
+Published	Pubblicato
+Crash recovered	Ripristino dopo crash
+Missed the deadline: back to the autosave, +2:00 from the client	Scadenza mancata: si torna al salvataggio automatico, +2:00 dal cliente
+Deliver: {0}   ·   due {1}	Consegna: {0}   ·   entro le {1}
+Deliver: {0}   ·   take your time	Consegna: {0}   ·   con calma
+insert keyframe	inserisci fotogramma chiave
+on time	in orario
+every treat	tutti gli snack
+treats missed	snack mancati
+The kitten wandered into the file! Walk up to it and press act to shoo it.	Il gattino è entrato nel file! Avvicinati e premi azione per scacciarlo.
+The kitten is riding on {0}'s head: {1}, shoo it off!	Il gattino è sulla testa di {0}: {1}, scaccialo!
+The kitten is napping on a part: shoo it before you can use it.	Il gattino schiaccia un pisolino su una parte: scaccialo prima di poterla usare.
+{0} shooed the kitten away.	{0} ha scacciato il gattino.
+Paused	In pausa
+Resume	Riprendi
+Undo to the room's start	Torna all'inizio della stanza
+Restart department	Ricomincia il reparto
+Controls	Comandi
+Settings	Impostazioni
+Title screen	Schermata del titolo
+Back	Indietro
+Left/right to change.	Sinistra/destra per cambiare.
+Music	Musica
+Sound effects	Effetti sonori
+Chatter: on	Chiacchiere: sì
+Chatter: off	Chiacchiere: no
+Polly and Rick talk	Polly e Rick parlano
+Sound: off	Audio: no
+Sound: on	Audio: sì
+Hints: on request	Suggerimenti: su richiesta
+Hints: automatic	Suggerimenti: automatici
+press H when you want one	premi H quando ne vuoi uno
+they appear by themselves	compaiono da soli
+key this	anima questo
+this	questo
+publish here	pubblica qui
+treat!	snack!
+here!	qui!
+Room	Stanza
+Deadline: relaxed	Scadenza: rilassata
+Deadline: crunch	Scadenza: corsa contro il tempo
+Deadline: studio	Scadenza: studio
+no time limit	nessun limite di tempo
+miss it: restart the department	se la manchi: ricomincia il reparto
+miss it: back to the autosave, +2 min	se la manchi: torna al salvataggio automatico, +2 min
+Autosave: {0}	Salvataggio automatico: {0}
+Undo: back to autosave (reopened {0})	Annulla: torna al salvataggio automatico (riaperto: {0})
+Undo: back to autosave	Annulla: torna al salvataggio automatico
+{0} fell: back on solid ground · stuck? Ctrl+Z / Backspace undoes the room	{0} è caduto: di nuovo sulla terraferma · bloccati? Ctrl+Z / Backspace annulla la stanza
+{0} fell: back to the room start · stuck? Ctrl+Z / Backspace undoes the room	{0} è caduto: di nuovo all'inizio della stanza · bloccati? Ctrl+Z / Backspace annulla la stanza
+Saved MEOW-MUNCH_final.blend · delivered to the client at 08:59 · you're out!	Salvato MEOW-MUNCH_final.blend · consegnato al cliente alle 08:59 · siete fuori!
+Published {0} to the next department	{0} pubblicato per il reparto successivo
+client rating {0}/3	voto del cliente {0}/3
+Deadline! Blender closed without saving. Reopening the file...	Scadenza! Blender si è chiuso senza salvare. Riapertura del file…
+Deadline missed! Blender crashed and recovered the autosave · the client gave you 2 more minutes	Scadenza mancata! Blender è andato in crash e ha recuperato il salvataggio automatico · il cliente vi dà altri 2 minuti
+Continue	Continua
+New game	Nuova partita
+Chapters	Capitoli
+Quit	Esci
+Each department of the pipeline is one chapter. Publish one to open the next.	Ogni reparto della pipeline è un capitolo. Pubblicane uno per aprire il successivo.
+delivered {0}	consegnato {0}
+rating {0}/3	voto {0}/3
+{0} found a MEOW-MUNCH treat ({1}/{2} here)	{0} ha trovato uno snack MEOW-MUNCH ({1}/{2} qui)
+tossed to the kitten: it'll leave you alone for a while	lanciato al gattino: vi lascerà in pace per un po'
+Treat! Into the pocket.	Snack! In tasca.
+Treat! Ha, mine!	Snack! Ah, mio!
+{0} approved	{0} approvato
+Test render	Render di prova
+{0} passed	{0} superato
+Can't render: {0}	Impossibile renderizzare: {0}
+Rendering final frame...	Rendering del fotogramma finale…
+{0} is out of frame	{0} è fuori inquadratura
+{0} is in the shot	{0} è nell'inquadratura
+Render failed: {0}	Render fallito: {0}
+Rendering final frame... {0}	Rendering del fotogramma finale… {0}
+Final frame rendered	Fotogramma finale renderizzato
+Rendering {0}	Rendering {0}
+Render (F12)	Render (F12)
+Extrude   {0} m	Estrudi   {0} m
+Rotate	Ruota
+Resize   {0}	Ridimensiona   {0}
+You can't reach the kitten on your own head: {0} has to shoo it.	Non puoi raggiungere il gattino sulla tua testa: deve scacciarlo {0}.
+Nothing to use here. Walk up to an object or button.	Niente da usare qui. Avvicinati a un oggetto o a un pulsante.
+That part is finished and locked.	Quella parte è finita e bloccata.
+The kitten is napping on that: get close to it and press act to shoo it.	Il gattino ci sta schiacciando un pisolino: avvicinati e premi azione per scacciarlo.
+This bone has no weights yet: Polly must stand on its weight pin.	Quest'osso non ha ancora pesi: Polly deve stare sul suo perno dei pesi.
+Only {0} can {1} in this department.	In questo reparto solo {0} può {1}.
+Nobody can {0} in this department.	In questo reparto nessuno può {0}.
+You can't operate what you're standing on: step off, or let your partner do it.	Non puoi manovrare ciò su cui stai in piedi: scendi, o lascia fare al partner.
+{0} is already using that.	{0} lo sta già usando.
+That's too high up from here: climb up closer to it.	Da qui è troppo in alto: sali più vicino.
+That's too far below you: get down closer to it.	È troppo sotto di te: scendi più vicino.
+Get a little closer (about {0} m more).	Avvicinati ancora un po' (circa {0} m).
+High five!	Batti cinque!
+Up top! Ha!	Qua la mano! Ah!
+High five? {0}: press act together!	Batti cinque? {0}: premete azione insieme!
+Part	Parte
+{0}: that part locked in place	{0}: parte bloccata in posizione
+{0} snapped {1} into place for {2}	{0} ha agganciato {1} per {2}
+Snap! Teamwork.	Agganciato! Lavoro di squadra.
+Got it. You were close.	Fatto. C'eri quasi.
+{0} done	{0} completato
+Toggle	Interruttore
+Delivered.	Consegnato.
+Rotate/aim	Ruota/orienta
+almost!	almost!
+almost! {0}: act to snap it	almost! {0}: azione per agganciarla
+Ctrl+Z / Backspace undo to autosave · R reopen file	Ctrl+Z / Backspace torna al salvataggio automatico · R riapri il file
+playing	in riproduzione
+paused	in pausa
+Frame {0}	Fotogramma {0}
+move	spostare
+resize	ridimensionare
+extrude	estrudere
+rotate	ruotare
+use	usare
+shoo the kitten	scaccia il gattino
+Enter {0}	Enter {0}
+delivered	consegnato
+late	in ritardo
+Look how high I jump!	Guarda quanto salto in alto!
+Select, drive, confirm. Just like the real thing.	Seleziona, guida, conferma. Proprio come il programma vero.
+You carry me, I carry you. Teamwork!	Tu porti me, io porto te. Lavoro di squadra!
+Head's blocked in. Next.	La testa è abbozzata. Avanti.
+Thanks for the steps... I mean, the body.	Grazie per i gradini… cioè, per il corpo.
+Tail at two meters. Exactly on spec.	Coda a due metri. Esattamente da specifica.
+Spine posed. She bends!	Colonna in posa. Si piega!
+Huh. Being the weight paint isn't so bad.	Mah. Fare la pittura dei pesi non è poi così male.
+Did you enjoy the ride?	Ti è piaciuto il passaggio?
+Two keys and it moves. Animation is magic.	Due chiavi e si muove. L'animazione è magia.
+Phases lined up. Good timing.	Fasi allineate. Bel tempismo.
+Hop! Did you see that hand-off?	Hop! Hai visto che passaggio di consegne?
+Key light approved! I'm aiming like a pro.	Luce principale approvata! Miro come un professionista.
+My shadow held the door. You're welcome.	È stata la mia ombra a tenere la porta. Prego.
+Key, fill, rim. Look at those eyes glow.	Principale, riempimento, contorno. Guarda come brillano quegli occhi.
+Clip test passed. Only what's in range exists!	Test di clipping superato. Esiste solo ciò che è nell'intervallo!
+Camera test done. Stay in frame, Rick.	Test della camera finito. Resta nell'inquadratura, Rick.
+Rendered! And you weren't in it.	Renderizzato! E tu non c'eri.
+Language	Lingua
+{0} + switches	{0} + interruttori
+, 	, 
+E {0}	E {0}
+locked	bloccato
+done	fatto
+{0} this	{0} questo
+{0} ({1}:{2} left)	{0} (mancano {1}:{2})
+no deadline	nessuna scadenza
+published {0}	pubblicato {0}
+{0}/3 paws	{0}/3 zampe

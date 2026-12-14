@@ -353,9 +353,9 @@ public class LevelInterlude : MonoBehaviour
         st.fontSize = Mathf.Max(8, Mathf.RoundToInt(size));
         st.normal.textColor = UiSkin.Ui(WithA(Palette.Ink, c.a * 0.6f));
         float o = Mathf.Max(1f, size * 0.05f);
-        GUI.Label(new Rect(r.x + o, r.y + o, r.width, r.height), s, st);
+        Loc.Label(new Rect(r.x + o, r.y + o, r.width, r.height), s, st);
         st.normal.textColor = UiSkin.Ui(c);
-        GUI.Label(r, s, st);
+        Loc.Label(r, s, st);
     }
 
     // ------------------------------------------------------------------ helpers

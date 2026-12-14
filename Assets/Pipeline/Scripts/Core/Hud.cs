@@ -37,18 +37,18 @@ namespace Pipeline
             UiSkin.Fill(new Rect(0, bar - 2 * u, Screen.width, 2 * u), Palette.Plum);
             UiSkin.Icon(new Rect(10 * u, 6 * u, bar - 12 * u, bar - 12 * u), UiSkin.Paw, Palette.Coral);
             _file.normal.textColor = UiSkin.Ui(Palette.Cream);
-            GUI.Label(new Rect(10 * u + bar - 6 * u, 0, 260 * u, bar), "MEOW-MUNCH_final.blend", _file);
+            GUI.Label(new Rect(10 * u + bar - 6 * u, 0, 260 * u, bar), "MEOW-MUNCH_final.blend", _file);   // the file name: same in every language
             float x = 250 * u;
             int current = s.index + 1;
             for (int i = 0; i < Workspaces.Length; i++)
             {
                 _tab.fontStyle = i == current ? FontStyle.Bold : FontStyle.Normal;
-                float w = _tab.CalcSize(new GUIContent(Workspaces[i])).x + 26 * u;
+                float w = Loc.Size(_tab, Workspaces[i]).x + 26 * u;
                 var r = new Rect(x, 5 * u, w, bar - 10 * u);
                 if (i == current) UiSkin.Pill(r, Palette.Coral);
                 else if (i < current) UiSkin.Pill(r, Palette.WithAlpha(Palette.Plum, 0.9f));
                 _tab.normal.textColor = UiSkin.Ui(i == current ? Palette.Ink : i < current ? Palette.Cream : Palette.WithAlpha(Palette.LavenderSoft, 0.5f));
-                GUI.Label(r, Workspaces[i], _tab);
+                Loc.Label(r, Workspaces[i], _tab);
                 x += w + 6 * u;
             }
 
@@ -82,7 +82,7 @@ namespace Pipeline
             }
             if (left.Length == 0 && Time.time - s.MessageTime < 3.5f) left = Palette.Tag(s.Message, Palette.Cream);
             else if (left.Length == 0) left = Palette.Tag("Ctrl+Z / Backspace undo to autosave · R reopen file", Palette.TextDim);
-            GUI.Label(new Rect(12 * u, status.y, Screen.width * 0.55f, bar), left, _text);
+            Loc.Label(new Rect(12 * u, status.y, Screen.width * 0.55f, bar), left, _text);
 
             // right side, drawn right-to-left: clock pill, paw pips, deliverable name, frame
             float rx = Screen.width - 12 * u;
@@ -91,11 +91,11 @@ namespace Pipeline
                 : $"{s.Clock}  ({Mathf.CeilToInt(s.Remaining) / 60}:{Mathf.CeilToInt(s.Remaining) % 60:00} left)";
             Color clockCol = !s.HasDeadline || s.Relaxed ? Palette.Plum : s.Remaining < 60f ? Palette.Error : s.Remaining < 180f ? Palette.Butter : Palette.Plum;
             _tab.fontStyle = FontStyle.Bold;
-            float cw = _tab.CalcSize(new GUIContent(clock)).x + 24 * u;
+            float cw = Loc.Size(_tab, clock).x + 24 * u;
             var clockRect = new Rect(rx - cw, status.y + 5 * u, cw, bar - 10 * u);
             UiSkin.Pill(clockRect, clockCol);
             _tab.normal.textColor = UiSkin.Ui(clockCol == Palette.Plum ? Palette.Cream : Palette.Ink);
-            GUI.Label(clockRect, clock, _tab);
+            Loc.Label(clockRect, clock, _tab);
             rx = clockRect.x - 14 * u;
 
             int total = s.Deliverables.Count, done = s.DoneCount;
@@ -112,30 +112,30 @@ namespace Pipeline
             {
                 string tt = $"treats {Treat.Found(scene)}/{treats}";
                 _tab.fontStyle = FontStyle.Normal;
-                float tw = _tab.CalcSize(new GUIContent(tt)).x + 18 * u;
+                float tw = Loc.Size(_tab, tt).x + 18 * u;
                 rx -= tw + 10 * u;
                 var tr = new Rect(rx, status.y + 6 * u, tw, bar - 12 * u);
                 UiSkin.Pill(tr, Palette.WithAlpha(Palette.Coral, Treat.Found(scene) == treats ? 0.9f : 0.28f));
                 _tab.normal.textColor = UiSkin.Ui(Treat.Found(scene) == treats ? Palette.Ink : Palette.Cream);
-                GUI.Label(tr, tt, _tab);
+                Loc.Label(tr, tt, _tab);
                 rx -= 4 * u;
             }
             string deliv = $"{s.deliverable}  {done}/{total}";
-            float dw = _text.CalcSize(new GUIContent(deliv)).x;
+            float dw = Loc.Size(_text, deliv).x;
             rx -= dw + 8 * u;
             _text.normal.textColor = UiSkin.Ui(Palette.Cream);
-            GUI.Label(new Rect(rx, status.y, dw + 4, bar), deliv, _text);
+            Loc.Label(new Rect(rx, status.y, dw + 4, bar), deliv, _text);
 
             var tl = Timeline.Current;
             if (tl != null)
             {
                 string frame = $"Frame {tl.FrameInt,2}  {(tl.Playing ? "playing" : "paused")}";
                 _tab.fontStyle = FontStyle.Bold;
-                float fw = _tab.CalcSize(new GUIContent(frame)).x + 22 * u;
+                float fw = Loc.Size(_tab, frame).x + 22 * u;
                 var fr = new Rect(rx - fw - 14 * u, status.y + 5 * u, fw, bar - 10 * u);
                 UiSkin.Pill(fr, tl.Playing ? Palette.Butter : Palette.Plum);
                 _tab.normal.textColor = UiSkin.Ui(tl.Playing ? Palette.Ink : Palette.Butter);
-                GUI.Label(fr, frame, _tab);
+                Loc.Label(fr, frame, _tab);
             }
 
             // ---- messages that matter ----
@@ -193,7 +193,7 @@ namespace Pipeline
                 UiSkin.Icon(new Rect(cx - sz * 0.5f, panel.y + 10 * u + (pw - sz) * 0.5f, sz, sz), UiSkin.Paw,
                             Palette.WithAlpha(got[i] ? Palette.Butter : Palette.TextDim, k * (got[i] ? 1f : 0.45f)));
                 _sub.normal.textColor = UiSkin.Ui(Palette.WithAlpha(got[i] ? Palette.Cream : Palette.TextDim, k));
-                GUI.Label(new Rect(cx - cell * 0.5f, panel.y + pw + 18 * u, cell, 30 * u), why[i], _sub);
+                Loc.Label(new Rect(cx - cell * 0.5f, panel.y + pw + 18 * u, cell, 30 * u), why[i], _sub);
             }
         }
 
@@ -203,8 +203,8 @@ namespace Pipeline
         /// <summary>A sticker-style title card: a plum pill with a coloured rim, paws either side.</summary>
         void Card(string title, string sub, Color accent, float alpha, float u)
         {
-            var tc = _title.CalcSize(new GUIContent(title));
-            var sc = _sub.CalcSize(new GUIContent(sub));
+            var tc = Loc.Size(_title, title);
+            var sc = Loc.Size(_sub, sub);
             float w = Mathf.Max(tc.x + 140 * u, sc.x + 80 * u), h = 112 * u;
             var r = new Rect((Screen.width - w) * 0.5f, Screen.height * 0.17f, w, h);
             if (alpha > 0.05f) CardRect = r;
@@ -214,9 +214,9 @@ namespace Pipeline
             UiSkin.Icon(new Rect(r.x + 22 * u, r.y + 20 * u, pw, pw), UiSkin.Paw, Palette.WithAlpha(accent, alpha));
             UiSkin.Icon(new Rect(r.xMax - 22 * u - pw, r.y + 20 * u, pw, pw), UiSkin.Paw, Palette.WithAlpha(accent, alpha));
             _title.normal.textColor = UiSkin.Ui(Palette.WithAlpha(Palette.Cream, alpha));
-            GUI.Label(new Rect(r.x, r.y + 8 * u, r.width, 58 * u), title, _title);
+            Loc.Label(new Rect(r.x, r.y + 8 * u, r.width, 58 * u), title, _title);
             _sub.normal.textColor = UiSkin.Ui(Palette.WithAlpha(Palette.LavenderSoft, alpha));
-            GUI.Label(new Rect(r.x, r.y + 66 * u, r.width, 32 * u), sub, _sub);
+            Loc.Label(new Rect(r.x, r.y + 66 * u, r.width, 32 * u), sub, _sub);
         }
     }
 }

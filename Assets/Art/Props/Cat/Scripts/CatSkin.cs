@@ -112,6 +112,7 @@ public class CatEyes : MonoBehaviour
     void LateUpdate()
     {
         if (source == null) { enabled = false; return; }
+        _b ??= new MaterialPropertyBlock();   // LateUpdate can run before Start when the cat is set up mid-frame
         source.GetPropertyBlock(_b);
         if (_b.isEmpty) return;
         var c = _b.GetColor("_EmissionColor");
