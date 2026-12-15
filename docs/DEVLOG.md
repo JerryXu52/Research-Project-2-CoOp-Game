@@ -22,6 +22,12 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 **Problems:** not run in Unity yet.
 **Next:** check in Play mode (decals on the right faces, pencils on the floor behind each publish pad).
 
+| TongLin's sketches | Modelled by `make_props.py` |
+|:---:|:---:|
+| ![TongLin's prop sketches](art/prop-sketches.jpg) | ![The props rendered in Blender](../Blender/previews/props.png) |
+
+**Later (2026-12-15):** the first look in the game found the depth reversed (the pencils stood in front of the publish pad); fixed by mirroring Blender Y on export. The rotate gizmo is the sketch's red and blue rings.
+
 ## 2026-12-14: Release of the playtest fixes (v0.34.0)
 **Who:** Jerry (with Claude)
 **Did:** Pulled TongLin's playtest fixes, re-cut the fonts for their new texts, ran the whole suite (129 tests) and released it.
