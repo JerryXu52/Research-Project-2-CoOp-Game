@@ -1,10 +1,12 @@
-# Research Project 2: Co-op Puzzle-Platformer (working title TBD)
+# MEOW-MUNCH
+
+*A two-player co-op puzzle-platformer set inside Blender. Research Project 2.*
 
 **English** | [中文](README.zh-CN.md)
 
 **Team:** Jianrui Xu & TongLin
 **Engine:** Unity 6.3 LTS (`6000.3.29f1`), 3D (URP), C#
-**Category:** Go somewhere unfamiliar. This is our first full game built in Unity.
+**Category:** Go somewhere unfamiliar. Our first full 3D game, and our first built as a team.
 
 > **Notice:** this is a non-commercial student project. It's set inside a Blender-like interface as an homage, but it isn't affiliated with or endorsed by the Blender Foundation. MEOW-MUNCH is a fictional brand. See [NOTICE.md](NOTICE.md).
 >
@@ -178,6 +180,14 @@ The editor package **MCP for Unity** (used to drive the editor from Claude Code)
 - **Automated tests prove a puzzle can be solved, not that it can be understood.** Play-mode tests drive Polly and Rick through every room and check there is no shortcut (for example, no single camera setup frames the whole Frustum path). They caught real bugs, such as a decorative prop named "Can" that broke the Final Frame test. But the playtest with real players (docs/PLAYTEST.md) found what the tests couldn't: nobody knew where a box should go, the two artists were held too close together in several rooms, and the timeline's start and end buttons looked the same.
 - **Commit small and tag before changing direction.** We tried three directions in one night (2D prototype, a *Biped*-style greybox, a *Pode*-style demo) before the Blender pipeline story. Tagging each one first meant we could always go back.
 - **Pull before you start, and write down what changed.** With two people on one `main`, a file edited on both sides blocks the next pull. Pulling first, and keeping CHANGELOG, DEVLOG and PLAYTEST up to date, let each of us see what the other had done without asking.
+
+### Jianrui: lessons learned and reflections
+Before this I knew C# and had made one Unity game on my own: a single-player 2D pixel-art puzzle game. This was my first 3D game, my first co-op game, and my first time building one with a partner.
+
+- **Throw it away early.** I dropped three early versions before rebuilding the game around one rule: every action is a real 3D production step. Tagging each version made that safe.
+- **Passing tests doesn't mean it's playable.** I hid the target guides, and our automated tests still passed. Then TongLin watched real players, and nobody knew where the box went. Now they can spend 30 seconds of the deadline to see the targets.
+- **Test from where the player stands.** Recording a full playthrough showed that Rick couldn't reach a camera he needs in the last room. Our test had missed it because it checked from higher than he stands. I fixed both.
+- **AI is fast, but it only checks what you ask.** Claude Code wrote most of my code while I directed the design. The most useful problems still came from my partner and from players, so next time I'd playtest in the first week.
 
 ### TongLin
 - **My first real teamwork.** This was the first time I built something this big with a partner. We each owned our part (Jianrui the gameplay and levels, me the characters, art and playtesting). I learned that good communication has to be timely and concrete: a screenshot with an arrow, what happened and what should have happened, logged in PLAYTEST, and a line in the CHANGELOG for everything I changed. When my idea was different from Jianrui's, I talked it over with him right away, and we tried to merge both ideas so the game came out more complete. For example, he hid the targets on purpose and I wanted players to have a way out when they're stuck, so we kept them hidden and added a hint that costs time.
