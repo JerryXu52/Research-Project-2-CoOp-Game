@@ -12,6 +12,11 @@
 >
 > **Current version:** see [Releases](../../releases) and [CHANGELOG.md](CHANGELOG.md). **Dev log:** [docs/DEVLOG.md](docs/DEVLOG.md). All work happens on `main`; every version is tagged and can be restored (see the changelog).
 
+## Watch the demo
+[![Watch the MEOW-MUNCH demo on YouTube](docs/screenshots/readme_video.jpg)](https://youtu.be/IZYMUyNXTZo)
+
+**[▶ Watch on YouTube](https://youtu.be/IZYMUyNXTZo)** (12:45): the whole game from the title screen to the credits, including the settings and all eight languages. Both characters are played by a script. Jump to: [Getting Started](https://youtu.be/IZYMUyNXTZo?t=41) · [Modeling](https://youtu.be/IZYMUyNXTZo?t=105) · [Rigging](https://youtu.be/IZYMUyNXTZo?t=207) · [Animation](https://youtu.be/IZYMUyNXTZo?t=291) · [Lighting](https://youtu.be/IZYMUyNXTZo?t=436) · [Rendering](https://youtu.be/IZYMUyNXTZo?t=611)
+
 ## Screenshots
 | ![Title screen](docs/screenshots/readme_title.jpg) | ![Modeling: Polly slides a box into place as a step](docs/screenshots/readme_modeling.jpg) |
 |:---:|:---:|

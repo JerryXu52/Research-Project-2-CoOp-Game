@@ -12,6 +12,11 @@
 >
 > **当前版本：** 见 [Releases](../../releases) 和 [CHANGELOG.md](CHANGELOG.md)。**开发日志：** [docs/DEVLOG.md](docs/DEVLOG.md)。所有工作都在 `main` 分支上进行；每个版本都打了标签，可以随时恢复（见更新日志）。
 
+## 观看演示
+[![在 YouTube 上观看 MEOW-MUNCH 演示](docs/screenshots/readme_video.jpg)](https://youtu.be/IZYMUyNXTZo)
+
+**[▶ 在 YouTube 上观看](https://youtu.be/IZYMUyNXTZo)**（12:45）：从标题画面到片尾的完整流程，包括设置菜单和全部八种语言。两个角色都由脚本操作。跳转到：[入门](https://youtu.be/IZYMUyNXTZo?t=41) · [建模](https://youtu.be/IZYMUyNXTZo?t=105) · [绑定](https://youtu.be/IZYMUyNXTZo?t=207) · [动画](https://youtu.be/IZYMUyNXTZo?t=291) · [灯光](https://youtu.be/IZYMUyNXTZo?t=436) · [渲染](https://youtu.be/IZYMUyNXTZo?t=611)
+
 ## 游戏截图
 | ![标题画面](docs/screenshots/readme_title.jpg) | ![建模： Polly 把箱子推到位当台阶](docs/screenshots/readme_modeling.jpg) |
 |:---:|:---:|
