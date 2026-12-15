@@ -12,6 +12,15 @@
 >
 > **Current version:** see [Releases](../../releases) and [CHANGELOG.md](CHANGELOG.md). **Dev log:** [docs/DEVLOG.md](docs/DEVLOG.md). All work happens on `main`; every version is tagged and can be restored (see the changelog).
 
+## Screenshots
+| ![Title screen](docs/screenshots/readme_title.jpg) | ![Modeling: Polly slides a box into place as a step](docs/screenshots/readme_modeling.jpg) |
+|:---:|:---:|
+| Title screen | **Modeling:** Polly slides a box into place as a step |
+| ![Rigging: Rick poses leg bones into a ramp](docs/screenshots/readme_rigging.jpg) | ![Animation: Rick keyframes a paw that will carry them across](docs/screenshots/readme_animation.jpg) |
+| **Rigging:** Rick poses leg bones into a ramp | **Animation:** Rick keyframes a paw that will carry them across |
+| ![Lighting: only what the lamp lights is solid](docs/screenshots/readme_lighting.jpg) | ![Rendering: tiles exist only inside the camera's view](docs/screenshots/readme_rendering.jpg) |
+| **Lighting:** only what the lamp lights is solid | **Rendering:** tiles exist only inside the camera's view |
+
 ## Play it
 Download the latest packaged build from [v0.33.1](../../releases/tag/v0.33.1) (later versions are source only for now): `MEOW-MUNCH-…-mac.zip` (macOS, Apple Silicon and Intel) or `MEOW-MUNCH-…-windows.zip` (Windows 10/11, 64-bit). Two players share one keyboard or use gamepads. The builds aren't code-signed, so the first launch needs one extra click; each zip's READ-ME-FIRST.txt says where.
 

@@ -12,6 +12,15 @@
 >
 > **当前版本：** 见 [Releases](../../releases) 和 [CHANGELOG.md](CHANGELOG.md)。**开发日志：** [docs/DEVLOG.md](docs/DEVLOG.md)。所有工作都在 `main` 分支上进行；每个版本都打了标签，可以随时恢复（见更新日志）。
 
+## 游戏截图
+| ![标题画面](docs/screenshots/readme_title.jpg) | ![建模： Polly 把箱子推到位当台阶](docs/screenshots/readme_modeling.jpg) |
+|:---:|:---:|
+| 标题画面 | **建模：** Polly 把箱子推到位当台阶 |
+| ![绑定： Rick 把腿骨摆成坡道](docs/screenshots/readme_rigging.jpg) | ![动画： Rick 给载人过去的爪子打关键帧](docs/screenshots/readme_animation.jpg) |
+| **绑定：** Rick 把腿骨摆成坡道 | **动画：** Rick 给载人过去的爪子打关键帧 |
+| ![灯光： 只有被灯照到的地方才是实体](docs/screenshots/readme_lighting.jpg) | ![渲染： 只有在摄像机画面里的地砖才存在](docs/screenshots/readme_rendering.jpg) |
+| **灯光：** 只有被灯照到的地方才是实体 | **渲染：** 只有在摄像机画面里的地砖才存在 |
+
 ## 试玩
 在 [v0.33.1](../../releases/tag/v0.33.1) 下载最新的打包版本（之后的版本暂时只有源码）：`MEOW-MUNCH-…-mac.zip`（macOS，Apple 芯片和 Intel 均可）或 `MEOW-MUNCH-…-windows.zip`（Windows 10/11，64 位）。两人共用一个键盘，或使用手柄。安装包未做代码签名，第一次打开需要多点一步，见压缩包里的 READ-ME-FIRST.txt。
 
