@@ -153,6 +153,25 @@ We're both on **Unity 6.3 LTS, `6000.3.29f1`** (changeset `96d2fe17529c`). Openi
 
 The editor package **MCP for Unity** (used to drive the editor from Claude Code) is pinned to a fixed commit in `Packages/manifest.json`, so both machines resolve the same version.
 
+## What we set out to do, and how it changed
+**The proposal** ([v0.1.0](../../tree/v0.1.0)): *Out of Frame*, a **2D side-scrolling** two-player co-op puzzle-platformer in the spirit of *Pico Park*: an animator is pulled into their own 3D software and clears one level per pipeline stage (Modeling → Rigging → Animation → Lighting → Rendering) to finish the film. CalArts-style 2D sprites, Pico Park rules (stand on each other's heads, one key, one door). The smallest version that would still count: two complete levels, a title screen and a story intro.
+
+**What stayed:** two-player local co-op where neither player can win alone, one department per level in pipeline order, and mechanics taken from real production work.
+
+**What changed, and why:**
+- **2D became 3D, and the world became Blender itself.** The mechanics we wanted (extrude a platform, pose a bone, key a frame, aim a light, frame a camera) are 3D operations. In 2D they could only be imitated, so we moved to a 3D world seen from a high shared camera and set it inside a Blender-like interface, with the rule that every interaction is a real operation of that department. We tried three directions in one night before settling (the 2D prototype, a *Biped*-style greybox, a *Pode*-style demo); each is tagged.
+- **Pico Park rules became two roles.** Instead of two identical players stacking on each other, Polly (modeler) moves and scales and Rick (rigger and animator) rotates and keys. Each room needs both skills, which makes the co-op about talking to each other, not only standing in the right place.
+- **A story with no villain.** The two artists are making a TV commercial for MEOW-MUNCH, a fictional cat food, and the only enemy is the deadline. Missing it sends you back to the room's autosave, not to game over.
+- **2D sprites became 3D characters**, modelled and textured for a high camera.
+- **Bigger than the smallest version:** a tutorial, all five departments with several rooms each, a finale tower and an end card, in eight languages, with a playtest with real players and the fixes from it.
+
+## What doesn't work yet
+- **PLAYTEST #14 (Animation ▸ Relay):** keying paw B at frame 1 only works by one awkward route. Still open.
+- **Two places players get stuck without a bug:** at the top of the Tower nothing says that Rick jumps from the fifth ledge onto the wall; in Frustum the first tile can only be framed with the camera pushed far away.
+- **The props from TongLin's sketches** (Meow box, bones, weight plate, publish stage, rotate gizmo) are new and not yet checked in every room.
+- **The newest packaged builds are v0.33.1;** later versions run from the Unity project only.
+- **Not started:** accessibility (text size, key rebinding) and voice blips for the banter.
+
 ## What we learned
 ### Together
 - **Keep the art apart from the gameplay.** Jerry's code builds the puzzles; TongLin's art goes on at runtime (`KitSkin`, `CatSkin`, the `Level…` scripts) and leaves the colliders and scenes alone. That let two people work on one game at the same time without one breaking the other's puzzles, and K switches the art off to compare.
