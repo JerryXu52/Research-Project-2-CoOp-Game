@@ -153,6 +153,20 @@ We're both on **Unity 6.3 LTS, `6000.3.29f1`** (changeset `96d2fe17529c`). Openi
 
 The editor package **MCP for Unity** (used to drive the editor from Claude Code) is pinned to a fixed commit in `Packages/manifest.json`, so both machines resolve the same version.
 
+## What we learned
+### Together
+- **Keep the art apart from the gameplay.** Jerry's code builds the puzzles; TongLin's art goes on at runtime (`KitSkin`, `CatSkin`, the `Level…` scripts) and leaves the colliders and scenes alone. That let two people work on one game at the same time without one breaking the other's puzzles, and K switches the art off to compare.
+- **Automated tests prove a puzzle can be solved, not that it can be understood.** Play-mode tests drive Polly and Rick through every room and check there is no shortcut (for example, no single camera setup frames the whole Frustum path). They caught real bugs, such as a decorative prop named "Can" that broke the Final Frame test. But the playtest with real players (docs/PLAYTEST.md) found what the tests couldn't: nobody knew where a box should go, the two artists were held too close together in several rooms, and the timeline's start and end buttons looked the same.
+- **Commit small and tag before changing direction.** We tried three directions in one night (2D prototype, a *Biped*-style greybox, a *Pode*-style demo) before the Blender pipeline story. Tagging each one first meant we could always go back.
+- **Pull before you start, and write down what changed.** With two people on one `main`, a file edited on both sides blocks the next pull. Pulling first, and keeping CHANGELOG, DEVLOG and PLAYTEST up to date, let each of us see what the other had done without asking.
+
+### TongLin
+- **My first real teamwork.** This was the first time I built something this big with a partner. We each owned our part (Jerry the gameplay and levels, me the characters, art and playtesting). I learned that good communication has to be timely and concrete: a screenshot with an arrow, what happened and what should have happened, logged in PLAYTEST, and a line in the CHANGELOG for everything I changed. When my idea was different from Jerry's, I talked it over with him right away, and we tried to merge both ideas so the game came out more complete. For example, he hid the targets on purpose and I wanted players to have a way out when they're stuck, so we kept them hidden and added a hint that costs time.
+- **I drew, a script modelled.** For the props I drew sketches first (the Meow box, the bones, the weight plate, the publish stage, the rotate gizmo), and a Blender Python script built them. When I want another colour or shape, I change a line and run it again. The part I didn't expect: the export to Unity reversed front and back, and the pencils that should stand behind the publish stage stood in front of it. I only saw it by playing.
+- **Watching real players taught me the most.** I played with other people and took a screenshot every time someone got stuck. Most of the time nothing was broken; they just couldn't tell what to do. So most of my fixes show more (a 3D cursor where the tutorial cube goes, a target hint you pay for with time, coloured timeline buttons, light beams) instead of making puzzles easier.
+- **Git in PowerShell.** I can pull, stash, deal with untracked files that block a merge, and push on my own now. The rule I keep: pull before I start.
+- **Working with an AI assistant.** It wrote most of my scripts. It worked best when I was specific: a sketch or a screenshot, an arrow on the problem, and what I expected to see. I still had to check everything in Unity myself, because some mistakes (the reversed pencils, the magenta light beams) only showed up when I played.
+
 ## Next steps
 See [docs/PRODUCER_REVIEW.md](docs/PRODUCER_REVIEW.md#still-open-recommended-order). In short:
 - Playtest with 3–5 pairs at the showcase (two gamepads recommended); log solve times, hint use and ratings.
