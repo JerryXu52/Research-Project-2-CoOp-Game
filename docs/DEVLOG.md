@@ -15,7 +15,13 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
-## 2026-12-14: Real-player playtest: issues and fixes (unreleased)
+## 2026-12-14: Release of the playtest fixes (v0.34.0)
+**Who:** Jerry (with Claude)
+**Did:** Pulled TongLin's playtest fixes, re-cut the fonts for their new texts, ran the whole suite (129 tests) and released it.
+**Problems:** one new test compared colours exactly and failed on rounding; fixed in the test.
+**Next:** PLAYTEST #14 (Relay, paw B's frame-1 key) is still open. Build new test versions when they're needed; the zips on v0.33.1 predate these fixes.
+
+## 2026-12-14: Real-player playtest: issues and fixes (v0.34.0)
 **Who:** TongLin (with Claude)
 **Did:**
 - Playtested v0.33.1 with players and logged three issues (PLAYTEST #4, #5, #10): no sign of where a box goes, the opened tutorial door's ghost, and a blocker in Turnaround. (#6–#9 were art notes, dropped from the list.)
@@ -39,7 +45,7 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 - Added a debug key, Shift+J: skip to the next room. At first it only moved the artists, so a department skipped into could never publish ("Walk cycle 1/7"); now it finishes the skipped room's parts first.
 **Next:** run the test suite in Unity (new tests in `ModelingTests`, `GuideFreeTests`, `RiggingTests` and `AnimationTests`), and check the revealed platforms' tint. The other Animation rooms' hand-keyed routes are untested the same way (Cycle, the review room).
 
-## 2026-12-14: A 3D cursor for the tutorial cube (unreleased)
+## 2026-12-14: A 3D cursor for the tutorial cube (v0.34.0)
 **Who:** TongLin (with Claude)
 **Did:**
 - Pulled v0.33.1 and played Getting Started in Simplified Chinese. In room 4 there was no sign of where the cube goes: the target isn't drawn since v0.32, and the cat and the far corner the tip names were off screen. Logged as PLAYTEST #3.

@@ -108,11 +108,18 @@ namespace Pipeline.Tests
             yield return null;
             var start = Find<TimelineButton>("Timeline_ToStart");
             var end = Find<TimelineButton>("Timeline_ToEnd");
-            Assert.AreEqual(Palette.OnionFirst, Selectable.ShownColor(start.icon), "go to start: the first frame's colour");
-            Assert.AreEqual(Palette.OnionLast, Selectable.ShownColor(end.icon), "go to end: the last frame's colour");
+            AssertColor(Palette.OnionFirst, Selectable.ShownColor(start.icon), "go to start: the first frame's colour");
+            AssertColor(Palette.OnionLast, Selectable.ShownColor(end.icon), "go to end: the last frame's colour");
             Assert.AreEqual("jump to start", Hud.Verb(start));
             Assert.AreEqual("jump to end", Hud.Verb(end));
         }
+
+        // A colour read back from a MaterialPropertyBlock has been through gamma -> linear -> gamma, so it's a rounding error off.
+        static void AssertColor(Color expected, Color actual, string message)
+        {
+            for (int i = 0; i < 4; i++) Assert.AreEqual(expected[i], actual[i], 0.002f, message);
+        }
+
         static Timeline TL => Timeline.Current;
 
         [TearDown] public void TearDown() => Release();

@@ -19,7 +19,14 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
-## TongLin: real-player playtest, 2026-12-14: issues and fixes (not yet released)
+## v0.34.0, 2026-12-14: real-player playtest fixes
+- **Includes TongLin's work** (entry below): fixes for the issues found playtesting v0.33.1 with real players.
+- **Fonts re-cut** for the new texts: 目 (Simplified), 夠 (Traditional), 볼 and 족 (Korean) and the minus sign in "−0:30" were missing from the bundled fonts, so they would have come from a system font. Symbols used in the game's code are now included too.
+- **Test fix:** `Playtest12_…` compared a colour read back from a material property block exactly; it now allows for rounding.
+- 12 new tests; 129 in all. The full run passed 128; the one failure was that test, and the Animation tests pass with the fix.
+- No new player builds: the Mac and Windows zips on v0.33.1 don't have these fixes.
+
+## TongLin: real-player playtest, 2026-12-14: issues and fixes (released in v0.34.0)
 Found by playtesting v0.33.1 with real players; each issue is in [docs/PLAYTEST.md](docs/PLAYTEST.md) (#3–#17) with a screenshot and a note.
 
 **Playtest issues fixed**
@@ -41,7 +48,7 @@ Found by playtesting v0.33.1 with real players; each issue is in [docs/PLAYTEST.
 - **Leash audit:** every room's solution checked for splits past 17 m. Besides Tail and Relay: Rigging ▸ Pounce 24 m, Lighting ▸ Three-Point 24 m and Golden Hour 26 m, Rendering ▸ Clip Range 22 m, Frustum 28 m and Turntable 24 m. Every other room keeps 17 m (`LeashTests`).
 - **Revealed platforms are dressed** (`KitSkin.DressRevealed`): Rick's hidden steps in Body, the Turnaround plank and the exit ledge get the kit's tiles in their own tint (`RevealedTint`).
 - **Debug: Shift+J** finishes the current room (every part placed and keyed) and moves both artists to the next room, for playtesting mid-department.
-- 13 new tests (`Playtest…` in `ModelingTests`, `RiggingTests`, `AnimationTests`, `LightingTests`, `GuideFreeTests`; `LeashTests`; `DebugSkipRoom_…`). Not yet run in Unity.
+- 12 new tests (`Playtest…` in `ModelingTests`, `RiggingTests`, `AnimationTests`, `LightingTests`, `GuideFreeTests`; `LeashTests`; `DebugSkipRoom_…`). Run for v0.34.0.
 
 ## v0.33.1, 2026-12-14: lightweight test builds
 Requested by Jerry: the lightest possible build, for Mac and Windows, to send a friend for testing.

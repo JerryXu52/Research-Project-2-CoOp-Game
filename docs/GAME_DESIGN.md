@@ -232,6 +232,12 @@ From [PRODUCER_REVIEW.md](PRODUCER_REVIEW.md).
 
 The shapes give the assistant somewhere to go while the operator works, and the glitches give them a reason to go there.
 
+## 8h. Playtest changes (v0.34)
+- **Targets for time:** targets stay hidden (8f), but T (pad: left trigger) shows the current room's unfinished targets for 0:30 of the deadline (free without one).
+- **Leash:** artists may be 17 m apart; rooms whose solution splits them further allow 22–30 m.
+- **Golden Hour:** the stage door stays shut until the sun first lights its sensor.
+- **Lift and Paw:** the lift comes keyed low at frame 1, and that key can't be replaced.
+
 ## 8g. Languages (v0.33)
 Settings → Language: English (US), English (UK), 简体中文, 繁體中文, 한국어, Français, العربية, Italiano. The first launch follows the system language. The game's text is written in US English and translated only as it's drawn, so everything a player reads in a room (goal, tips, part names, prompts, messages, chatter) appears in the chosen language. Names (Polly, Rick, MEOW-MUNCH) and key names stay as they are. Chinese and Korean use a rounded typeface to match the game's soft, sticker-like UI; every language keeps the same panel sizes.
 

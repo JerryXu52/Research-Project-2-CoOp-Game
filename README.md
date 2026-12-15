@@ -11,7 +11,7 @@
 > **Current version:** see [Releases](../../releases) and [CHANGELOG.md](CHANGELOG.md). **Dev log:** [docs/DEVLOG.md](docs/DEVLOG.md). All work happens on `main`; every version is tagged and can be restored (see the changelog).
 
 ## Play it
-Download the latest build from [Releases](../../releases): `MEOW-MUNCH-…-mac.zip` (macOS, Apple Silicon and Intel) or `MEOW-MUNCH-…-windows.zip` (Windows 10/11, 64-bit). Two players share one keyboard or use gamepads. The builds aren't code-signed, so the first launch needs one extra click; each zip's READ-ME-FIRST.txt says where.
+Download the latest packaged build from [v0.33.1](../../releases/tag/v0.33.1) (later versions are source only for now): `MEOW-MUNCH-…-mac.zip` (macOS, Apple Silicon and Intel) or `MEOW-MUNCH-…-windows.zip` (Windows 10/11, 64-bit). Two players share one keyboard or use gamepads. The builds aren't code-signed, so the first launch needs one extra click; each zip's READ-ME-FIRST.txt says where.
 
 ## The game
 A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from a high-angle shared camera.
@@ -80,7 +80,7 @@ A **3D, two-player local co-op puzzle-platformer** set inside Blender, seen from
 4. **Player build:** **File ▸ Build Profiles ▸ Build** into `Builds/` (git-ignored). To check a build before showing it, launch it with `-smoke <folder>`. It tours every scene by itself, saves a screenshot of each plus the end card, logs `[Smoke]` lines and any errors to the player log, and quits. On macOS: `"Builds/macOS/MEOW-MUNCH.app/Contents/MacOS/Out of Frame" -screen-fullscreen 0 -smoke ~/Desktop/smoke`.
 
 ### Tests
-`Assets/Pipeline/Tests` holds 117 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline modes, publishing, the tutorial, the guidance system, treats, high fives, the room intro, banter, the end card, pings, the ghost feedback, the client rating, the treat model, the set dressing's colours, the hint ladders, the room shapes, glitches and snapping, the Tower finale, parts locking on arrival with no see-through guides, and the eight languages. Run them from **Window → General → Test Runner → PlayMode** before pushing.
+`Assets/Pipeline/Tests` holds 129 play-mode tests: the camera (both artists in view in every room), the kitten, each department's tools and limits, every room's solution, the shortcuts that must stay impossible, undo, the deadline modes, publishing, the tutorial, the guidance system, treats, high fives, the room intro, banter, the end card, pings, the ghost feedback, the client rating, the treat model, the set dressing's colours, the hint ladders, the room shapes, glitches and snapping, the Tower finale, parts locking on arrival with no see-through guides, the eight languages, and the playtest fixes. Run them from **Window → General → Test Runner → PlayMode** before pushing.
 
 ### Project layout
 ```
@@ -114,6 +114,7 @@ Every milestone is a **version tag** with a **GitHub Release**. The full list, w
 | `v0.18.0` | Spine shortcut blocked; camera sweep proves both artists are visible in every room |
 | `v0.19.0` | PLAYTEST #2: falls return to safe footing; undo reopens parts finished since the autosave |
 | `v0.20.0` | Everything in the poster's style: re-themed palette, ink outlines on the set, rounded plum/coral UI |
+| `v0.34.0` | Real-player playtest fixes (TongLin): T shows a room's targets for 0:30, tutorial 3D cursor, longer leash where rooms need it, clearer timeline buttons, lamp beams |
 | `v0.33.1` | Lightweight test builds: macOS 44 MB / Windows 35 MB zipped, attached to the release (code stripping + `link.xml`, LZ4HC) |
 | `v0.33.0` | Eight languages (Settings → Language): Simplified/Traditional Chinese, US/UK English, Korean, French, Arabic (right to left), Italian; rounded CJK font; same UI size in every language; head key guides in the tutorial only |
 | `v0.32.0` | No see-through guides: targets aren't drawn; parts lock the moment they arrive, parts that keep moving never lock |
