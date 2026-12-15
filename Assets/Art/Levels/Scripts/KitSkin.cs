@@ -8,6 +8,10 @@ using UnityEngine.SceneManagement;
 //     a stepped edge along each side and a corner piece at each corner;
 //   - Jerry's floating decor props are swapped for this department's Blender props
 //     (gizmo, 3D cursor, bones, keyframes, lamps, camera frustum...);
+//   - TongLin's sketched props (Blender/make_props.py, own palette Textures/Kit_Props): scale boxes and
+//     extrude columns are taped "Meow" cardboard boxes, Rick's bones are tapered cones with joint balls
+//     (the spine in four vertebrae), weight plates are orange pads with a floating pink dot, the publish
+//     pad gets a frame of bones with pencils behind it, and rig controls are Blender's rotate gizmo;
 //   - parts the artists operate get cat-themed looks: flat moving / keyed platforms become cat beds
 //     (five kinds: round, donut, cardboard box, basket, pillow),
 //     anything that floats or fills a gap is a cat bed too, small blocks resting on the floor
@@ -148,13 +152,14 @@ public static class KitSkin
         foreach (var b in slabBounds) decos += Furnish(b, slabBounds);
         int props = SwapDecor(dept);
         int parts = SwapParts();
+        int sketched = SwapSketchedProps();
         // The camera's see-through list (Jerry's Decor): ShotCamera fades any of these that come between it and
         // Polly or Rick, and CameraTests checks them like Jerry's own decor. Leaving the kit off this list is
         // what let raised platforms' tiles and the cat tails hide the players. Turning the kit off (K)
         // deactivates the root, which takes these renderers off the list again.
         _root.AddComponent<Pipeline.Decor>();
         Show(Enabled);
-        Debug.Log($"KitSkin {dept}: {slabs} slabs, {revealed} revealed platforms, {tiles} pieces, {decos} decos, {props} props, {parts} parts");
+        Debug.Log($"KitSkin {dept}: {slabs} slabs, {revealed} revealed platforms, {tiles} pieces, {decos} decos, {props} props, {parts} parts, {sketched} sketched props");
     }
 
     // ------------------------------------------------------------------ revealed platforms
@@ -662,6 +667,278 @@ public static class KitSkin
                 var joint = rot.transform.Find("Joint");
                 Skin(r, tail, joint != null ? joint.GetComponent<Renderer>() : null); n++;
             }
+        return n;
+    }
+
+    // ------------------------------------------------------------------ TongLin's sketched props (2026-12-14)
+    static Material _propMat;
+
+    static int SwapSketchedProps()
+    {
+        var tex = Resources.Load<Texture2D>("Textures/Kit_Props");
+        if (tex == null) { Debug.LogWarning("KitSkin: Textures/Kit_Props missing (run Blender/make_props.py)"); return 0; }
+        _propMat = new Material(_mat) { name = "Kit_Props" };
+        _propMat.SetTexture("_BaseMap", tex);
+        _propMat.SetTexture("_EmissionMap", tex);
+        var kitMat = _mat;
+        _mat = _propMat;                       // Piece() and Skin() paint with _mat
+        int n = 0;
+        try { n = MeowBoxes() + Bones() + Plates() + Stages() + Controls(); }
+        finally { _mat = kitMat; }
+        return n;
+    }
+
+    // a holder that K switches with the kit (Show() toggles every "KitProp"), on the camera's see-through list
+    static Transform PropHolder(Transform parent)
+    {
+        var h = new GameObject("KitProp").transform;
+        h.SetParent(parent, false);
+        h.gameObject.AddComponent<Pipeline.Decor>();
+        return h;
+    }
+
+    // renderers drawn by Jerry's code that one of our pieces stands in for, plus their ink outlines
+    static Renderer[] WithInk(params Renderer[] rs)
+    {
+        var all = new List<Renderer>();
+        foreach (var r in rs) if (r != null) all.Add(r);
+        foreach (var ink in Object.FindObjectsByType<Pipeline.InkOutline>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (all.Contains(ink.source) && ink.TryGetComponent<Renderer>(out var ir)) all.Add(ir);
+        return all.ToArray();
+    }
+
+    // the new piece copies the selection glow and operator tint of src, and hides the listed renderers
+    static void Follow(GameObject piece, Renderer src, Renderer[] hide)
+    {
+        var m = piece.AddComponent<Mirror>();
+        m.src = src; m.hidden = hide;
+        var ink = piece.transform.Find("Ink");
+        m.ink = ink != null ? ink.GetComponent<Renderer>() : null;
+        m.selfLight = SceneManager.GetActiveScene().name.Contains("Lighting") ? 0.07f : 0.12f;
+    }
+
+    // --- the "Meow" box: Polly's scale boxes and extrude columns
+    static int MeowBoxes()
+    {
+        var body = MeshOf("Kit_MeowBox_Body");
+        var tape = MeshOf("Kit_MeowBox_Tape");
+        var meow = MeshOf("Kit_MeowBox_Meow");
+        var paw = MeshOf("Kit_MeowBox_Paw");
+        var cat = MeshOf("Kit_MeowBox_Cat");
+        if (body == null || tape == null) return 0;
+        int n = 0;
+        foreach (var s in Object.FindObjectsByType<Pipeline.Selectable>(FindObjectsSortMode.None))
+        {
+            if (!(s is Pipeline.Scalable || s is Pipeline.Extrudable)) continue;
+            var r = s.GetComponent<MeshRenderer>();
+            var mf = s.GetComponent<MeshFilter>();
+            if (r == null || mf == null || mf.sharedMesh == null || !mf.sharedMesh.name.StartsWith("Cube")) continue;
+            Skin(r, body, null);
+            var kv = r.transform.Find("KitVisual");
+            if (kv == null || kv.GetComponent<MeowBox>() != null) continue;
+            var box = kv.gameObject.AddComponent<MeowBox>();
+            box.tape = Piece(tape, Vector3.zero, Quaternion.identity, Vector3.one, kv, ink: false).transform;
+            var decals = new List<Transform>();
+            foreach (int side in new[] { 1, -1 })
+            {
+                if (meow != null) decals.Add(Piece(meow, Vector3.zero, Quaternion.identity, Vector3.one, kv, ink: false).transform);
+                if (paw != null) decals.Add(Piece(paw, Vector3.zero, Quaternion.identity, Vector3.one, kv, ink: false).transform);
+                if (cat != null) decals.Add(Piece(cat, Vector3.zero, Quaternion.identity, Vector3.one, kv, ink: false).transform);
+            }
+            box.decals = decals.ToArray();
+            box.perSide = decals.Count / 2;
+            n++;
+        }
+        return n;
+    }
+
+    // keeps the tape 0.32 m wide and the lettering, paw print and cat face at a fixed size on both
+    // side faces (Unity +X and -X) however the box is scaled or extruded
+    class MeowBox : MonoBehaviour
+    {
+        public Transform tape;
+        public Transform[] decals;
+        public int perSide;
+        MeshRenderer _self;
+        Renderer[] _mine;
+
+        void LateUpdate()
+        {
+            _self ??= GetComponent<MeshRenderer>();
+            if (_mine == null)
+            {
+                var list = new List<Renderer>();
+                if (tape != null) list.Add(tape.GetComponent<Renderer>());
+                foreach (var d in decals) list.Add(d.GetComponent<Renderer>());
+                _mine = list.ToArray();
+            }
+            foreach (var r in _mine) r.enabled = _self.enabled;      // Mirror decides (hidden, ghost, kit off)
+            if (!_self.enabled) return;
+            Vector3 S = transform.lossyScale;
+            if (S.x < 0.01f || S.y < 0.01f || S.z < 0.01f) return;
+            if (tape != null) tape.localScale = new Vector3(Mathf.Min(1f, 0.32f / S.x), 1f, 1f);
+            float m = Mathf.Min(S.y, S.z);                          // the side face is S.z wide, S.y tall
+            for (int i = 0; i < decals.Length; i++)
+            {
+                int side = i < perSide ? 1 : -1;                   // +X face first, then -X
+                string kind = decals[i].name;
+                float w; Vector2 at;                               // world width; (right, up) in face fractions of m
+                if (kind.EndsWith("Meow")) { w = 0.39f * m; at = new Vector2(0f, 0f); }
+                else if (kind.EndsWith("Paw")) { w = 0.17f * m; at = new Vector2(0.5f * S.z - 0.2f * m, 0.5f * S.y - 0.16f * m); }
+                else { w = 0.17f * m; at = new Vector2(-0.5f * S.z + 0.2f * m, -0.5f * S.y + 0.15f * m); }
+                // the viewer facing the +X face has +Z on their right; facing -X, -Z
+                decals[i].localPosition = new Vector3(side * (0.5f + 0.012f / S.x), at.y / S.y, side * at.x / S.z);
+                decals[i].localRotation = Quaternion.Euler(0f, -90f * side, 0f);
+                decals[i].localScale = new Vector3(w / S.z, w / S.y, w / S.x);   // decal x lies along the box's z
+            }
+        }
+    }
+
+    // --- Rick's bones: a tapered cone (head at the pivot) with joint balls; the spine in four vertebrae
+    static int Bones()
+    {
+        var cone = MeshOf("Kit_Bone_Cone");
+        var spine = MeshOf("Kit_Bone_Spine");
+        var ball = MeshOf("Kit_Bone_Ball");
+        if (cone == null || ball == null) return 0;
+        int n = 0;
+        foreach (var rot in Object.FindObjectsByType<Pipeline.Rotatable>(FindObjectsSortMode.None))
+        {
+            string name = rot.name;
+            if (name.Contains("Bridge") || name.Contains("Tail") || name.Contains("Whip")) continue;   // cat tails
+            var slab = rot.transform.Find("Slab");
+            var joint = rot.transform.Find("Joint");
+            var r = slab != null ? slab.GetComponent<MeshRenderer>() : null;
+            if (r == null || joint == null) continue;
+            bool isSpine = name.Contains("Spine") && spine != null;
+            Skin(r, isSpine ? spine : cone, joint.GetComponent<Renderer>());
+            float length = slab.localScale.z;
+            float y = slab.localPosition.y;                         // the slab's middle (its top is the pivot)
+            var holder = PropHolder(rot.transform);
+            var stops = isSpine ? new[] { 0f, 0.25f, 0.5f, 0.75f, 1f } : new[] { 0f, 1f };
+            foreach (float f in stops)
+            {
+                float size = f == 0f ? 0.9f : f == 1f ? 0.7f : 0.6f;   // head, tip, vertebra joints
+                var b = Piece(ball, new Vector3(0, f == 0f ? 0f : y, length * f), Quaternion.identity, Vector3.one * size, holder);
+                Follow(b, r, new Renderer[0]);
+            }
+            n++;
+        }
+        return n;
+    }
+
+    // --- Polly's weight plates: an orange pad with a blue cross and pink corners, and a pink dot that
+    // floats above it and drops onto the pad while it is pressed
+    static int Plates()
+    {
+        var pad = MeshOf("Kit_Plate_Pad");
+        var dot = MeshOf("Kit_Plate_Dot");
+        if (pad == null || dot == null) return 0;
+        int n = 0;
+        foreach (var wp in Object.FindObjectsByType<Pipeline.WeightPlate>(FindObjectsSortMode.None))
+        {
+            if (wp.plate == null || wp.transform.Find("KitProp") != null) continue;
+            var holder = PropHolder(wp.transform);
+            var look = holder.gameObject.AddComponent<PlateLook>();
+            look.plate = wp;
+            look.hidden = WithInk(wp.plate);
+            look.pad = Piece(pad, Vector3.zero, Quaternion.identity, Vector3.one, holder).transform;
+            look.dot = Piece(dot, new Vector3(0, 1.6f, 0), Quaternion.identity, Vector3.one, holder).transform;
+            n++;
+        }
+        return n;
+    }
+
+    class PlateLook : MonoBehaviour
+    {
+        public Pipeline.WeightPlate plate;
+        public Transform pad, dot;
+        public Renderer[] hidden;
+        static readonly int Emission = Shader.PropertyToID("_EmissionColor");
+        MaterialPropertyBlock _mpb;
+        float _press;
+
+        void OnDisable() { foreach (var h in hidden) if (h != null) h.forceRenderingOff = false; }
+
+        void LateUpdate()
+        {
+            foreach (var h in hidden) if (h != null) h.forceRenderingOff = KitSkin.Enabled;
+            if (plate == null) return;
+            _press = Mathf.MoveTowards(_press, plate.Pressed ? 1f : 0f, Time.deltaTime * 6f);
+            pad.localPosition = Vector3.down * 0.05f * _press;
+            float bob = Mathf.Sin(Time.time * 2.2f) * 0.12f * (1f - _press);
+            dot.localPosition = new Vector3(0, Mathf.Lerp(1.6f, 0.3f, _press) + bob, 0);
+            float s = 1f + 0.15f * _press;
+            dot.localScale = new Vector3(s, 1f - 0.2f * _press, s);
+            _mpb ??= new MaterialPropertyBlock();
+            _mpb.SetColor(Emission, Color.white * (0.12f + 0.45f * _press));   // glows while pressed
+            foreach (var r in GetComponentsInChildren<MeshRenderer>())
+                if (r.sharedMaterial == _propMat) r.SetPropertyBlock(_mpb);
+        }
+    }
+
+    // --- the publish stage: Jerry's pad stays (it lights up when the shot is ready); his three frame bars
+    // become a frame of bones with joint balls, with a row of sharpened pencils behind it
+    static int Stages()
+    {
+        var stage = MeshOf("Kit_Publish_Stage");
+        if (stage == null) return 0;
+        int n = 0;
+        foreach (var pp in Object.FindObjectsByType<Pipeline.PublishPad>(FindObjectsSortMode.None))
+        {
+            if (pp.transform.Find("KitProp") != null) continue;
+            var frame = new List<Renderer>();
+            foreach (var bar in new[] { "FrameL", "FrameR", "FrameTop" })
+            {
+                var t = pp.transform.Find(bar);
+                if (t != null && t.TryGetComponent<Renderer>(out var br)) frame.Add(br);
+            }
+            var holder = PropHolder(pp.transform);
+            Piece(stage, Vector3.zero, Quaternion.identity, Vector3.one, holder);
+            holder.gameObject.AddComponent<HideWhileKit>().hidden = WithInk(frame.ToArray());
+            n++;
+        }
+        return n;
+    }
+
+    class HideWhileKit : MonoBehaviour
+    {
+        public Renderer[] hidden;
+        void LateUpdate() { foreach (var h in hidden) if (h != null) h.forceRenderingOff = KitSkin.Enabled; }
+        void OnDisable() { foreach (var h in hidden) if (h != null) h.forceRenderingOff = false; }
+    }
+
+    // --- rig controls (tail, whip, pendant, clip dials): Blender's rotate gizmo on a navy post
+    static int Controls()
+    {
+        var gizmo = MeshOf("Kit_Control_Gizmo");
+        var post = MeshOf("Kit_Control_Post");
+        if (gizmo == null) return 0;
+        var posts = new List<MeshRenderer>();
+        foreach (var mr in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+            if (mr.name == "Post") posts.Add(mr);
+        int n = 0;
+        foreach (var rot in Object.FindObjectsByType<Pipeline.Rotatable>(FindObjectsSortMode.None))
+        {
+            var ring = rot.transform.Find("Ring");
+            var pointer = rot.transform.Find("Pointer");
+            if (ring == null || pointer == null || rot.transform.Find("KitProp") != null) continue;
+            var ringR = ring.GetComponent<Renderer>();
+            var holder = PropHolder(rot.transform);
+            var g = Piece(gizmo, Vector3.zero, Quaternion.identity, Vector3.one, holder, ink: false);   // thin rings: no hull
+            Follow(g, ringR, WithInk(ringR, pointer.GetComponent<Renderer>()));
+            // Kit.Control puts the post in the set, 0.6 m under the ring's centre
+            Vector3 floor = rot.transform.position - Vector3.up * 1.1f;
+            foreach (var pr in posts)
+            {
+                if (post == null || Vector3.Distance(pr.transform.position, floor + Vector3.up * 0.5f) > 0.15f) continue;
+                var ph = PropHolder(pr.transform.parent != null ? pr.transform.parent : _root.transform);
+                Piece(post, floor, Quaternion.identity, Vector3.one, null).transform.SetParent(ph, true);
+                ph.gameObject.AddComponent<HideWhileKit>().hidden = WithInk(pr);
+                break;
+            }
+            n++;
+        }
         return n;
     }
 

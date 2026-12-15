@@ -15,6 +15,13 @@ A running diary of the project: what we did, why, what went wrong and what's nex
 
 ---
 
+## 2026-12-14: Props from TongLin's sketches (unreleased)
+**Who:** TongLin (with Claude)
+**Did:** Drew sketches for the operated props and had them modelled by a Blender script (`Blender/make_props.py`): the scalable "Meow" box, Rick's bones (a cone with joint balls, the spine in four vertebrae), Polly's weight plate, the publish stage (a frame of bones with pencils behind it) and the rig control as Blender's rotate gizmo. `KitSkin` swaps them in at runtime.
+**Decided:** a palette of their own, so the kit's department textures don't change. Tape and drawings on the box are re-sized every frame so they don't stretch when Polly scales or extrudes it. The gizmo's rings get no ink hull (a scaled hull pulls thin rings off-centre).
+**Problems:** not run in Unity yet.
+**Next:** check in Play mode (decals on the right faces, pencils on the floor behind each publish pad).
+
 ## 2026-12-14: Release of the playtest fixes (v0.34.0)
 **Who:** Jerry (with Claude)
 **Did:** Pulled TongLin's playtest fixes, re-cut the fonts for their new texts, ran the whole suite (129 tests) and released it.

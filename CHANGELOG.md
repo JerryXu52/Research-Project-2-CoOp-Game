@@ -19,6 +19,15 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## TongLin: sketched props, 2026-12-14 (not yet released)
+Five props modelled from TongLin's sketches with a Blender script (`Blender/make_props.py`, or `make_props.bat` on her PC; preview in `Blender/previews/props.png`). They have their own palette (`Textures/Kit_Props.png`), so the department kits are untouched. `KitSkin` puts them on at runtime, like the rest of the kit: colliders, scenes and puzzles are unchanged, and K still switches the kit off to compare.
+- **Meow box** (Modeling's scale boxes and extrude columns: BodyBox, Haunch, TailColumn, TailTip): a coral cardboard box with orange tape over the top, "Meow", a paw print and a cat face on both side faces. The tape and the drawings keep their size as the box scales or extrudes.
+- **Bones** (Rigging's spine, thigh, shin, femur, tibia, ramp): a tapered cone from a joint ball at the pivot to a smaller ball at the tip. The spine is four vertebrae with joints between them. The cat-tail bones (tail, whip, bridge) stay cat tails.
+- **Weight plate** (Polly's pin plates): an orange pad with a blue cross and pink corners. A pink dot floats above it, drops onto the pad and glows while the plate is pressed.
+- **Publish stage**: Jerry's pad stays (it still lights up when the shot is ready). His three frame bars become a frame of bones with joint balls, with a row of sharpened pencils behind the pad like mountains.
+- **Rig controls** (tail, whip, pendant, the clip dials): Blender's rotate gizmo, a flat red ring with an arrow (the turn) and an upright blue ring, on a navy post.
+- Not yet checked in Unity: the decals' facing, and whether the pencils behind each publish pad stand on the floor.
+
 ## v0.34.0, 2026-12-14: real-player playtest fixes
 - **Includes TongLin's work** (entry below): fixes for the issues found playtesting v0.33.1 with real players.
 - **Fonts re-cut** for the new texts: 目 (Simplified), 夠 (Traditional), 볼 and 족 (Korean) and the minus sign in "−0:30" were missing from the bundled fonts, so they would have come from a system font. Symbols used in the game's code are now included too.
