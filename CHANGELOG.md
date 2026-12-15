@@ -19,6 +19,14 @@ Older names for some versions (`2d-prototype-final`, `biped-style-demo`, `pode-r
 
 ---
 
+## Full playthrough fixes, 2026-12-15 (not yet released)
+Found by having both artists walk the whole game, title to end card, for the demo video.
+- **Rendering ▸ Turntable:** Rick can pan the camera from the far deck. It hangs 4 m up, past the normal 3.5 m vertical reach, so from most of the deck he was told it was too high up. The test had checked from higher than he stands; it now uses both artists' real heights.
+- **Menus:** notes ("miss it: back to the autosave, +2 min") and sliders no longer overlap their labels, and Arabic rows are fully mirrored.
+- **End card:** the "A game by" line is no longer cut off at the bottom.
+- **Credits:** Jianrui Xu, by full name, on the title screen and end card in all eight languages, in both READMEs and in NOTICE.
+- All 129 tests pass.
+
 ## TongLin: sketched props, 2026-12-14 (not yet released)
 Five props modelled from TongLin's sketches with a Blender script (`Blender/make_props.py`, or `make_props.bat` on her PC; preview in `Blender/previews/props.png`). They have their own palette (`Textures/Kit_Props.png`), so the department kits are untouched. `KitSkin` puts them on at runtime, like the rest of the kit: colliders, scenes and puzzles are unchanged, and K still switches the kit off to compare.
 - **Meow box** (Modeling's scale boxes and extrude columns: BodyBox, Haunch, TailColumn, TailTip): a coral cardboard box with orange tape over the top, "Meow", a paw print and a cat face on both side faces. The tape and the drawings keep their size as the box scales or extrudes.
