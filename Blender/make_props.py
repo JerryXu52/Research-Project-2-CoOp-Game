@@ -12,8 +12,10 @@ own (Textures/Kit_Props.png), department-independent, so the kit's textures and 
 
 Unit pieces (box body, tape, bone cone) fill the -0.5..0.5 box and are stretched by the game to the
 part's size. Pieces that must not stretch (lettering, paw print, cat face, joint balls) are separate
-and KitSkin keeps them at a fixed size. Decals are authored facing Unity's -Z, reading left to right
-along Unity's +X (Unity x = -Blender x, so they are mirrored here on purpose).
+and KitSkin keeps them at a fixed size. Everything is authored in Unity's directions: Unity +Z is Blender
++Y here, and decals face Unity's -Z, reading left to right along Unity's +X (Unity x = -Blender x, so
+they are mirrored here on purpose). The export mirrors Blender Y, since the FBX lands in Unity as
+(-x, z, -y) (see flip_depth).
 """
 import bpy
 import bmesh
@@ -369,7 +371,26 @@ def props_material(img):
     bsdf.inputs["Roughness"].default_value = 1.0
     return m
 
+def flip_depth(mesh):
+    """Mirror Blender Y in place. The FBX export with -Z forward / Y up lands in Unity as
+    (x, y, z) = (-x_b, z_b, -y_b), but the pieces are authored as if Unity z = +y_b; mirroring Y
+    just for the export puts the backdrop behind the pad, the bone heads at the pivot and the gizmo's
+    arrow along +Z (PLAYTEST note, 2026-12-15: the pencils stood in front of the publish pad)."""
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.scale(bm, vec=(1, -1, 1), verts=bm.verts)
+    bmesh.ops.reverse_faces(bm, faces=bm.faces)                  # keep the faces facing out
+    bm.to_mesh(mesh)
+    bm.free()
+
 def export_fbx(obj):
+    flip_depth(obj.data)
+    try:
+        return _export_fbx(obj)
+    finally:
+        flip_depth(obj.data)                                      # back again for the preview
+
+def _export_fbx(obj):
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
