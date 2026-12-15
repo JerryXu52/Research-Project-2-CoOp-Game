@@ -186,7 +186,7 @@ PIPELINE COMPLETE!	اكتمل خط الإنتاج!
 {0} CLEAR!	اجتياز {0}!
 BACK TO THE TITLE  ▶	العودة إلى العنوان  ▶
 NEXT  ▶  {0}	التالي  ▶  {0}
-Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter	Jerry Xu & TongLin · لعبة ألغاز تعاونية للاعبَين · Polly: WASD، Space، E · Rick: الأسهم، Right Shift، Enter
+Jianrui Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter	Jianrui Xu & TongLin · لعبة ألغاز تعاونية للاعبَين · Polly: WASD، Space، E · Rick: الأسهم، Right Shift، Enter
 Polly and Rick are stuck inside the file. Finish the commercial before the 08:59 deadline.	Polly وRick عالقان داخل الملف. أنهِيا الإعلان قبل الموعد النهائي 08:59.
 Inserted keyframe at frame {0}	أُدرج إطار مفتاحي عند الإطار {0}
 Insert keyframe	إدراج إطار مفتاحي
@@ -246,8 +246,8 @@ Glitches fixed  {0}    Parts snapped  {1}	أخطاء مُصلحة  {0}    أجز
 Falls  {0}    Undos  {1}	سقطات  {0}    تراجعات  {1}
 Crash recoveries  {0}	التعافي من الانهيار  {0}
 Play time this session  {0} min	وقت اللعب في هذه الجلسة  {0} دقيقة
-<b>A game by Jerry Xu & TongLin</b>	<b>لعبة من Jerry Xu وTongLin</b>
-Jerry Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI	Jerry Xu: التحكم باللاعبين، آليات التعاون، بناء المراحل، سير اللعبة · TongLin: فن الشخصيات والبيئات، التحريك، الواجهة
+<b>A game by Jianrui Xu & TongLin</b>	<b>لعبة من Jianrui Xu وTongLin</b>
+Jianrui Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI	Jianrui Xu: التحكم باللاعبين، آليات التعاون، بناء المراحل، سير اللعبة · TongLin: فن الشخصيات والبيئات، التحريك، الواجهة
 Made in Unity, set in a fictional Blender file. MEOW-MUNCH is a made-up brand. SVA, Research Project 2, 2026.	صُنعت بـ Unity، وتدور داخل ملف Blender خيالي. MEOW-MUNCH علامة تجارية مختلَقة. SVA، Research Project 2، 2026.
 <b>Press any key</b> for the title screen	<b>اضغط أي زر</b> للعودة إلى شاشة العنوان
 stray vertices	رؤوس شاردة

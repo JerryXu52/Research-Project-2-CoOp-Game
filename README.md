@@ -2,7 +2,7 @@
 
 **English** | [中文](README.zh-CN.md)
 
-**Team:** Jerry Xu & TongLin
+**Team:** Jianrui Xu & TongLin
 **Engine:** Unity 6.3 LTS (`6000.3.29f1`), 3D (URP), C#
 **Category:** Go somewhere unfamiliar. This is our first full game built in Unity.
 
@@ -149,7 +149,7 @@ We're both on **Unity 6.3 LTS, `6000.3.29f1`** (changeset `96d2fe17529c`). Openi
 3. When Hub asks which modules to add, the defaults are enough. Windows builds are already included with the Windows editor.
 4. Clone this repo and open it from Hub with **Add → Add project from disk**.
 
-(Jerry is on macOS. To make a Windows `.exe` from a Mac, add the **Windows Build Support (Mono)** module in Hub.)
+(Jianrui is on macOS. To make a Windows `.exe` from a Mac, add the **Windows Build Support (Mono)** module in Hub.)
 
 The editor package **MCP for Unity** (used to drive the editor from Claude Code) is pinned to a fixed commit in `Packages/manifest.json`, so both machines resolve the same version.
 
@@ -192,6 +192,6 @@ See [docs/PRODUCER_REVIEW.md](docs/PRODUCER_REVIEW.md#still-open-recommended-ord
 - Accessibility (text size, rebinding); voice blips for the banter; name the cat.
 
 ## Tentative split
-- **Jerry:** player controllers, co-op mechanics, level building, game flow.
+- **Jianrui:** player controllers, co-op mechanics, level building, game flow.
 - **TongLin:** character and environment art, animation, UI.
 - **Together:** world and story, level design, playtesting, sound, trailer.

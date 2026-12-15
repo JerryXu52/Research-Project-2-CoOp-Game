@@ -113,9 +113,9 @@ namespace Pipeline
 
             // ---- credits ----
             float cy = tv.yMax + 62 * u;
-            Loc.Label(new Rect(0, cy, Screen.width, 24 * u), "<b>A game by Jerry Xu & TongLin</b>", _h2c);
+            Loc.Label(new Rect(0, cy - 4 * u, Screen.width, 32 * u), "<b>A game by Jianrui Xu & TongLin</b>", _h2c);
             Loc.Label(new Rect(0, cy + 26 * u, Screen.width, 22 * u),
-                "Jerry Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI", _small);
+                "Jianrui Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI", _small);
             Loc.Label(new Rect(0, cy + 48 * u, Screen.width, 22 * u),
                 "Made in Unity, set in a fictional Blender file. MEOW-MUNCH is a made-up brand. SVA, Research Project 2, 2026.", _small);
             if (_t > 2.5f)

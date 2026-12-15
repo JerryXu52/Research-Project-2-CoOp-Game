@@ -488,7 +488,7 @@ public class LevelTitle : MonoBehaviour
         UiSkin.Fill(new Rect(0, Screen.height - strip, Screen.width, strip), Palette.WithAlpha(Palette.Ink, 0.75f));
         _foot.normal.textColor = UiSkin.Ui(Palette.WithAlpha(Palette.LavenderSoft, 0.95f));
         Loc.Label(new Rect(0, Screen.height - strip, Screen.width, strip),
-            "Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter", _foot);
+            "Jianrui Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter", _foot);
 
         // the story line under the logo
         _tag ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = true };

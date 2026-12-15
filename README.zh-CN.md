@@ -2,7 +2,7 @@
 
 [English](README.md) | **中文**
 
-**团队：** Jerry Xu & TongLin
+**团队：** Jianrui Xu & TongLin
 **引擎：** Unity 6.3 LTS（`6000.3.29f1`），3D（URP），C#
 **类别：** 去一个陌生的领域。这是我们第一款完整的 Unity 游戏。
 
@@ -150,7 +150,7 @@ docs/                     设计、关卡设计、角色、参考资料、开发
 3. Hub 询问要添加哪些模块时，默认选项就够了。Windows 编辑器已经包含 Windows 打包支持。
 4. 克隆这个仓库，在 Hub 中用 **Add → Add project from disk** 打开。
 
-（Jerry 用的是 macOS。要在 Mac 上打包 Windows `.exe`，需要在 Hub 中添加 **Windows Build Support (Mono)** 模块。）
+（Jianrui 用的是 macOS。要在 Mac 上打包 Windows `.exe`，需要在 Hub 中添加 **Windows Build Support (Mono)** 模块。）
 
 编辑器插件 **MCP for Unity**（用于让 Claude Code 操作编辑器）在 `Packages/manifest.json` 中锁定在固定的提交上，确保两台电脑使用相同版本。
 
@@ -193,6 +193,6 @@ docs/                     设计、关卡设计、角色、参考资料、开发
 - 无障碍（文字大小、按键重绑定）；对话配上"咿呀"声；给猫起名字。
 
 ## 暂定分工
-- **Jerry：** 角色控制器、合作机制、关卡搭建、游戏流程。
+- **Jianrui：** 角色控制器、合作机制、关卡搭建、游戏流程。
 - **TongLin：** 角色和环境美术、动画、UI。
 - **一起：** 世界观和故事、关卡设计、试玩测试、音效、预告片。

@@ -1,6 +1,6 @@
 # Notice
 
-**Research Project 2** is a student game project by Jerry Xu and TongLin. It's non-commercial and made for a class.
+**Research Project 2** is a student game project by Jianrui Xu and TongLin. It's non-commercial and made for a class.
 
 ## Trademarks and inspirations
 - **Blender** is a registered trademark of the Blender Foundation. The game is *set inside* a Blender-like interface and borrows its colour scheme for parody and homage. **This project is not made, endorsed or sponsored by the Blender Foundation.** We don't use the Blender logo; all icons and UI art are our own.
@@ -12,7 +12,7 @@
 Reference images in [`docs/references/`](docs/references/README.md) come from Wikimedia Commons under CC0, CC BY 4.0 and CC BY-SA 4.0, with authors and licences listed there. They're study references and are not part of the game build.
 
 ## Code and project files
-Unity packages keep their own licences (see `Packages/manifest.json`). Everything else, including code, design documents and concept art, © 2026 Jerry Xu and TongLin unless stated otherwise.
+Unity packages keep their own licences (see `Packages/manifest.json`). Everything else, including code, design documents and concept art, © 2026 Jianrui Xu and TongLin unless stated otherwise.
 
 ## Versions
 Every release is tagged and listed in [CHANGELOG.md](CHANGELOG.md). See there for how to roll back.

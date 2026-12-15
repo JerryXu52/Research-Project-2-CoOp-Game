@@ -121,7 +121,7 @@ namespace Pipeline
 
             _small.normal.textColor = UiSkin.Ui(Palette.WithAlpha(Palette.LavenderSoft, 0.9f));
             Loc.Label(new Rect(0, Screen.height - 34 * u, Screen.width, 24 * u),
-                "Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter", _small);
+                "Jianrui Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter", _small);
         }
     }
 }

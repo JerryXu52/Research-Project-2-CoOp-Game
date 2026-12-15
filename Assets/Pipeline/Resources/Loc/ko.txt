@@ -186,7 +186,7 @@ PIPELINE COMPLETE!	파이프라인 완료!
 {0} CLEAR!	{0} 클리어!
 BACK TO THE TITLE  ▶	타이틀로 돌아가기  ▶
 NEXT  ▶  {0}	다음  ▶  {0}
-Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter	Jerry Xu & TongLin · 2인 협동 퍼즐 게임 · Polly: WASD, Space, E · Rick: 방향키, Right Shift, Enter
+Jianrui Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter	Jianrui Xu & TongLin · 2인 협동 퍼즐 게임 · Polly: WASD, Space, E · Rick: 방향키, Right Shift, Enter
 Polly and Rick are stuck inside the file. Finish the commercial before the 08:59 deadline.	Polly와 Rick이 파일 안에 갇혔어요. 08:59 마감 전에 광고를 완성하세요.
 Inserted keyframe at frame {0}	{0}프레임에 키프레임 삽입
 Insert keyframe	키프레임 삽입
@@ -246,8 +246,8 @@ Glitches fixed  {0}    Parts snapped  {1}	고친 글리치  {0}    스냅한 파
 Falls  {0}    Undos  {1}	추락  {0}    실행 취소  {1}
 Crash recoveries  {0}	크래시 복구  {0}
 Play time this session  {0} min	이번 플레이 시간  {0}분
-<b>A game by Jerry Xu & TongLin</b>	<b>Jerry Xu & TongLin의 게임</b>
-Jerry Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI	Jerry Xu: 플레이어 컨트롤, 협동 메커니즘, 레벨 제작, 게임 흐름 · TongLin: 캐릭터 및 환경 아트, 애니메이션, UI
+<b>A game by Jianrui Xu & TongLin</b>	<b>Jianrui Xu & TongLin의 게임</b>
+Jianrui Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI	Jianrui Xu: 플레이어 컨트롤, 협동 메커니즘, 레벨 제작, 게임 흐름 · TongLin: 캐릭터 및 환경 아트, 애니메이션, UI
 Made in Unity, set in a fictional Blender file. MEOW-MUNCH is a made-up brand. SVA, Research Project 2, 2026.	Unity로 제작, 가상의 Blender 파일이 무대예요. MEOW-MUNCH는 가상의 브랜드입니다. SVA, Research Project 2, 2026.
 <b>Press any key</b> for the title screen	<b>아무 키나 누르면</b> 타이틀 화면으로
 stray vertices	떠도는 버텍스

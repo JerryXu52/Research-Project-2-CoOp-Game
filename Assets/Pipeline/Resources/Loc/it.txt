@@ -186,7 +186,7 @@ PIPELINE COMPLETE!	PIPELINE COMPLETATA!
 {0} CLEAR!	{0} SUPERATO!
 BACK TO THE TITLE  ▶	TORNA AL TITOLO  ▶
 NEXT  ▶  {0}	AVANTI  ▶  {0}
-Jerry Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter	Jerry Xu & TongLin · un puzzle cooperativo per due giocatori · Polly: WASD, Space, E · Rick: frecce, Right Shift, Enter
+Jianrui Xu & TongLin · a two-player co-op puzzle game · Polly: WASD, Space, E · Rick: arrows, Right Shift, Enter	Jianrui Xu & TongLin · un puzzle cooperativo per due giocatori · Polly: WASD, Space, E · Rick: frecce, Right Shift, Enter
 Polly and Rick are stuck inside the file. Finish the commercial before the 08:59 deadline.	Polly e Rick sono bloccati dentro il file. Finite lo spot prima della scadenza delle 08:59.
 Inserted keyframe at frame {0}	Fotogramma chiave inserito al fotogramma {0}
 Insert keyframe	Inserisci fotogramma chiave
@@ -246,8 +246,8 @@ Glitches fixed  {0}    Parts snapped  {1}	Glitch riparati  {0}    Parti aggancia
 Falls  {0}    Undos  {1}	Cadute  {0}    Annullamenti  {1}
 Crash recoveries  {0}	Ripristini dopo crash  {0}
 Play time this session  {0} min	Tempo di gioco della sessione  {0} min
-<b>A game by Jerry Xu & TongLin</b>	<b>Un gioco di Jerry Xu & TongLin</b>
-Jerry Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI	Jerry Xu: controlli dei giocatori, meccaniche cooperative, costruzione dei livelli, flusso di gioco · TongLin: arte di personaggi e ambienti, animazione, interfaccia
+<b>A game by Jianrui Xu & TongLin</b>	<b>Un gioco di Jianrui Xu & TongLin</b>
+Jianrui Xu: player controllers, co-op mechanics, level building, game flow · TongLin: character and environment art, animation, UI	Jianrui Xu: controlli dei giocatori, meccaniche cooperative, costruzione dei livelli, flusso di gioco · TongLin: arte di personaggi e ambienti, animazione, interfaccia
 Made in Unity, set in a fictional Blender file. MEOW-MUNCH is a made-up brand. SVA, Research Project 2, 2026.	Realizzato con Unity, ambientato in un file Blender immaginario. MEOW-MUNCH è un marchio inventato. SVA, Research Project 2, 2026.
 <b>Press any key</b> for the title screen	<b>Premi un tasto</b> per tornare alla schermata del titolo
 stray vertices	vertici sparsi
