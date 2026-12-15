@@ -4143,6 +4143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Pipeline.Runtime::Pipeline.Rotatable
   reach: 40
+  verticalReach: 6
   highlight:
   - {fileID: 237951537}
   - {fileID: 1381972904}
@@ -4171,6 +4172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Pipeline.Runtime::Pipeline.Grabbable
   reach: 40
+  verticalReach: 6
   highlight:
   - {fileID: 237951537}
   - {fileID: 1381972904}

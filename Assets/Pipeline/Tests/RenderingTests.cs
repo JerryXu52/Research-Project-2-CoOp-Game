@@ -174,6 +174,20 @@ namespace Pipeline.Tests
             // The camera is remote: Polly can dolly it and Rick can pan it from the far deck.
             Assert.IsTrue(dolly.InReach(new Vector3(5f, 0.9f, 75f)), "Polly dollies from the near side");
             Assert.IsTrue(pan.InReach(new Vector3(3f, 0.9f, 95f)), "Rick pans from the far deck");
+            // ...from the height they really stand at, whichever way the camera is turned and parked.
+            for (float z = 74f; z <= 92f; z += 6f)
+                for (float yaw = -120f; yaw <= 120f; yaw += 40f)
+                {
+                    dolly.Restore(new Vector3(camX, camY, z)); pan.Restore(yaw);
+                    yield return new WaitForFixedUpdate(); yield return new WaitForFixedUpdate();
+                    foreach (var spot in new[] { new Vector3(-6f, 0f, 75.5f), new Vector3(5f, 0f, 75.5f), new Vector3(-6f, 0f, 90f), new Vector3(5f, 0f, 95f) })
+                    {
+                        Assert.IsTrue(dolly.InReach(spot + Vector3.up * 0.7f), $"Polly dollies from {spot} (camera z {z}, yaw {yaw})");
+                        Assert.IsTrue(pan.InReach(spot + Vector3.up * 0.6f), $"Rick pans from {spot} (camera z {z}, yaw {yaw})");
+                    }
+                }
+            dolly.Restore(new Vector3(camX, camY, 76f)); pan.Restore(0f);
+            yield return new WaitForFixedUpdate(); yield return new WaitForFixedUpdate();
             // The clip window never covers more than two tiles: no setting makes the whole bridge.
             for (float st = clip.minStart; st <= clip.maxStart; st += 0.25f)
             {

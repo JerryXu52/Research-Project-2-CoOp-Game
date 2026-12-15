@@ -614,6 +614,9 @@ namespace Pipeline.Building
                                          pan: true, startPan: 0f, railAlongZ: true);
             turnCam.GetComponent<Grabbable>().reach = 40f;   // remote: dolly from anywhere in the room
             turnCam.GetComponent<Rotatable>().reach = 40f;   // remote: pan from anywhere in the room
+            // It hangs 4 m up: with the normal 3.5 m vertical reach Rick (the shorter one) was told "too high"
+            // from most of the far deck, where he has to pan it for Polly.
+            turnCam.GetComponent<Grabbable>().verticalReach = turnCam.GetComponent<Rotatable>().verticalReach = 6f;
             for (int i = 0; i < 6; i++)
                 k.FramedTile($"TurnTile{i}", new Vector3(0, -0.2f, 77.5f + i * 2f), new Vector3(3f, 0.4f, 2f), clip: clip2, frame: turnCam);   // z 76.5..88.5
             clip2.slider = k.Grab("ClipSlider2", new Vector3(-6, 0.4f, 75.2f), Vector3.one * 0.8f, new Vector3(-6, 0.4f, 75.2f), new Vector3(3, 0.4f, 75.2f), x: true, y: false, z: false, mat: k.PollyMat);
