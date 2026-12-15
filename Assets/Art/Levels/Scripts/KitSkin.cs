@@ -607,8 +607,8 @@ public static class KitSkin
                 _placed.Add(_to);
                 break;
             }
-            _dotA ??= Glow(new Color(1.6f, 2.2f, 3.2f));                       // peri, glowing
-            _dotB ??= Glow(new Color(3.2f, 2.6f, 1.2f));                       // butter, glowing
+            if (_dotA == null) _dotA = Glow(new Color(1.6f, 2.2f, 3.2f));     // peri, glowing (not ??=: see LevelLightBeams)
+            if (_dotB == null) _dotB = Glow(new Color(3.2f, 2.6f, 1.2f));     // butter, glowing
             var mesh = Resources.GetBuiltinResource<Mesh>("New-Sphere.fbx");
             for (int i = 0; i < 16; i++)
             {

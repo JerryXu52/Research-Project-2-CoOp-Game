@@ -38,7 +38,9 @@ public static class LevelLightBeams
         foreach (var lamp in Object.FindObjectsByType<StageLamp>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
             if (lamp.GetComponent<Beam>() != null) continue;
-            _mat ??= new Material(Shader.Find("Sprites/Default")) { name = "LampBeam" };   // vertex colour, alpha blended, both sides
+            // not ??=: Play mode keeps statics between runs (no domain reload), and the material is destroyed when a run
+            // ends; Unity's == null sees that, ??= doesn't, and a destroyed material renders magenta (PLAYTEST #17)
+            if (_mat == null) _mat = new Material(Shader.Find("Sprites/Default")) { name = "LampBeam" };   // vertex colour, alpha blended, both sides
             var holder = new GameObject("KitProp");   // K switches every KitProp
             holder.transform.SetParent(lamp.transform, false);
             var go = new GameObject("Beam");

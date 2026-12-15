@@ -27,6 +27,7 @@ Five props modelled from TongLin's sketches with a Blender script (`Blender/make
 - **Publish stage**: Jerry's pad stays (it still lights up when the shot is ready). His three frame bars become a frame of bones with joint balls, with a row of sharpened pencils behind the pad like mountains.
 - **Rig controls** (tail, whip, pendant, the clip dials): Blender's rotate gizmo, a flat red ring with an arrow (the turn) and an upright blue ring, on a navy post.
 - Not yet checked in Unity: the decals' facing, and whether the pencils behind each publish pad stand on the floor.
+- **Fix (PLAYTEST #17 follow-up):** from the second Play run on, lamp beams were solid magenta and hid Key Light's bridge. Their static material was destroyed at the end of the previous run (the project skips the domain reload) and `??=` doesn't notice that; `LevelLightBeams` and two glow materials in `KitSkin` now check with `== null`.
 
 ## v0.34.0, 2026-12-14: real-player playtest fixes
 - **Includes TongLin's work** (entry below): fixes for the issues found playtesting v0.33.1 with real players.
